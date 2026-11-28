@@ -22,7 +22,7 @@ def lower (a : ℝ) : ℝ := max (-a) 0
 
 theorem upper_eq_partialUpper (a : ℝ) : upper a = partialUpper a 0 := by
   by_cases h : 0 ≤ a
-  · simp [upper, partialUpper, h, max_eq_left h]
+  · simp [upper, partialUpper, h]
   · have hn : a ≤ 0 := le_of_not_ge h
     simp [upper, partialUpper, h, max_eq_right hn]
 

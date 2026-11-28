@@ -1,0 +1,91 @@
+name: Alpoge exact forward-height research cut
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/alpoge_forward_height/**'
+      - '.github/workflows/alpoge-forward-height-cut.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: alpoge-forward-height-cut-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-source:
+    name: Native exact source and #1205 handoff (4.34.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/lean-setup
+      - name: Verify native source and existing consequences
+        run: lake build RHLean.Analysis.AlpogeNativeBoundConsequences
+  compact-cut:
+    name: Isolated compact forward-height cut (4.35.0, NOT native acceptance)
+    runs-on: ${{ vars.RHLEAN_ALPOGE_REPLAY_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lsernau/grh-lean
+          ref: 72fead102f663d5c7a407964a13dc0cf9d977207
+          path: compact-upstream
+          persist-credentials: false
+      - name: Restore isolated exact compact compiler
+        id: compiler
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.elan/toolchains
+          key: alpoge-compact-compiler-v1-${{ runner.os }}-${{ runner.arch }}-4.35.0
+      - name: Restore exact compact Mathlib packages
+        id: packages
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/packages
+          key: alpoge-compact-packages-v1-${{ runner.os }}-${{ runner.arch }}-56a005855ea17e0b0958f73ec801ae140b0a1679
+      - name: Install pinned compact dependencies
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream fetch
+      - name: Save compact compiler before proof work
+        if: steps.compiler.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.elan/toolchains
+          key: ${{ steps.compiler.outputs.cache-primary-key }}
+      - name: Save compact Mathlib cache before proof work
+        if: steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/packages
+          key: ${{ steps.packages.outputs.cache-primary-key }}
+      - name: Restore exact compact nonterminal supplier build
+        id: suppliers
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: alpoge-compact-cut-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
+      - name: Build only the nonterminal suppliers
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream dependencies
+      - name: Save reusable nonterminal suppliers
+        if: steps.suppliers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: ${{ steps.suppliers.outputs.cache-primary-key }}
+      - name: Check exact one-argument cut and axioms
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream compile
+      - name: Preserve research replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpoge-forward-height-research-cut
+          if-no-files-found: warn
+          path: |
+            alpoge-forward-height-cut.log
+            compact-upstream/grh-compact/ForwardHeightCut.lean
+            compact-upstream/grh-compact/ForwardHeightCut.olean

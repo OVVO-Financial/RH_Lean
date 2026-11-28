@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Isolated hosted replay only; never changes the native Lean environment.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+upstream="$(cd "${1:?pinned upstream checkout required}" && pwd)"
+phase="${2:-compile}"
+pin=72fead102f663d5c7a407964a13dc0cf9d977207
+test "$(git -C "$upstream" rev-parse HEAD)" = "$pin"
+cd "$upstream/grh-compact"
+test "$(cat lean-toolchain)" = leanprover/lean4:v4.35.0
+python3 - <<'PY'
+import json
+from pathlib import Path
+m = json.loads(Path("lake-manifest.json").read_text())
+assert any(p["name"] == "mathlib" and p["rev"] ==
+    "56a005855ea17e0b0958f73ec801ae140b0a1679" for p in m["packages"])
+PY
+case "$phase" in
+  fetch)
+    bash "$root/scripts/ci/install_pinned_lean_retry.sh"
+    if [[ ! -f .lake/packages/.rhlean-compact-mathlib-complete ]]; then
+      lake exe cache get
+      touch .lake/packages/.rhlean-compact-mathlib-complete
+    fi
+    ;;
+  dependencies)
+    # Deliberately do not build LongForms, New.Main, Main or Challenge.
+    lake build New.Exchange.CrudeRows New.Endgame.ShortAndEnough \
+      New.Selmer.FitTwistsExist New.Rows.LiftVolumeHeight New.Data.DataExist Statements
+    ;;
+  compile)
+    cp "$root/scripts/alpoge_forward_height/ForwardHeightCut.lean.in" ForwardHeightCut.lean
+    lake env lean --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
+      2>&1 | tee "$root/alpoge-forward-height-cut.log"
+    grep -F "FORWARD_HEIGHT_CUT_CHECKED" "$root/alpoge-forward-height-cut.log"
+    ;;
+  *) echo "Unknown replay phase: $phase" >&2; exit 2 ;;
+esac
