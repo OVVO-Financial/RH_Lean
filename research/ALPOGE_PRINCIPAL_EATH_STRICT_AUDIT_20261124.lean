@@ -11,6 +11,7 @@ import «research.NativeRetainedDegreePreimage»
 import «research.NativePhysicalJetTransport»
 import «research.NativeCoDivSynthesis»
 import «research.NativeVandermondeResidueEnergy»
+import «research.NativeProjectiveCharacterLift»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -80,6 +81,15 @@ private partial def strictClosure (env : Environment) (todo : List Name)
 run_cmd do
   let env ← getEnv
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativeProjectiveCharacter.diagonal_correlation,
+    ``RHLean.Analysis.NativeProjectiveCharacter.off_diagonal_correlation,
+    ``RHLean.Analysis.NativeProjectiveCharacter.conference_gram,
+    ``RHLean.Analysis.NativeProjectiveCharacter.contract_gram,
+    ``RHLean.Analysis.NativeProjectiveCharacter.linear_reduction_none,
+    ``RHLean.Analysis.NativeProjectiveCharacter.linear_reduction_some,
+    ``RHLean.Analysis.NativeProjectiveCharacter.linear_kernel,
+    ``RHLean.Analysis.NativeProjectiveCharacter.two_moments_surjective,
+    ``RHLean.Analysis.NativeProjectiveCharacter.constant_affine,
     ``RHLean.Analysis.NativeVandermondeResidue.residueEnergy_nonneg,
     ``RHLean.Analysis.NativeVandermondeResidue.collision_formula,
     ``RHLean.Analysis.NativeVandermondeResidue.collision_residue,

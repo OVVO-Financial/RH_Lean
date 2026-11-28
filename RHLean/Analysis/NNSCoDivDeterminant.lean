@@ -32,8 +32,6 @@ theorem divergent_transpose (S : Finset α) (w : α → ℝ) (x : α → ι → 
   ext i j
   unfold finiteDLPM finiteDUPM
   exact Finset.sum_congr rfl fun a _ => by
-    change w a * partialLower (x a j) (t j) * partialUpper (x a i) (t i) =
-      w a * partialUpper (x a i) (t i) * partialLower (x a j) (t j)
     ring
 
 theorem clpm_symmetric (S : Finset α) (w : α → ℝ) (x : α → ι → ℝ)
@@ -41,8 +39,6 @@ theorem clpm_symmetric (S : Finset α) (w : α → ℝ) (x : α → ι → ℝ)
   ext i j
   unfold finiteCLPM
   exact Finset.sum_congr rfl fun a _ => by
-    change w a * partialLower (x a j) (t j) * partialLower (x a i) (t i) =
-      w a * partialLower (x a i) (t i) * partialLower (x a j) (t j)
     ring
 
 theorem cupm_symmetric (S : Finset α) (w : α → ℝ) (x : α → ι → ℝ)
@@ -50,8 +46,6 @@ theorem cupm_symmetric (S : Finset α) (w : α → ℝ) (x : α → ι → ℝ)
   ext i j
   unfold finiteCUPM
   exact Finset.sum_congr rfl fun a _ => by
-    change w a * partialUpper (x a j) (t j) * partialUpper (x a i) (t i) =
-      w a * partialUpper (x a i) (t i) * partialUpper (x a j) (t j)
     ring
 
 theorem co_symmetric (S : Finset α) (w : α → ℝ) (x : α → ι → ℝ)
@@ -269,6 +263,7 @@ theorem finite_log_synthesis {α : Type*} (S : Finset α) (w : α → ℝ)
 
 /-- A nonsingular original Gram automatically has a positive definite
 convergent baseline; no independent full-rank assumption is needed. -/
+omit [DecidableEq ι] in
 theorem co_posDef_of_second_moment {α : Type*} (S : Finset α) (w : α → ℝ)
     (x : α → ι → ℝ) (t : ι → ℝ) (hw : ∀ a ∈ S, 0 ≤ w a)
     (hg : (finiteTargetSecondMoment S w x t).PosDef) :
@@ -285,6 +280,7 @@ theorem co_posDef_of_second_moment {α : Type*} (S : Finset α) (w : α → ℝ)
 
 /-- A rigorous sufficient bound for net synthesis gain. The trace has
 its actual sign; it is not replaced by an unsigned estimate. -/
+omit [DecidableEq ι] in
 theorem log_spectrum_le_neg_sum {ell : ι → ℝ} (h : ∀ i, ell i < 1) :
     (∑ i, Real.log (1-ell i)) ≤ -(∑ i, ell i) := by
   rw [← Finset.sum_neg_distrib]
