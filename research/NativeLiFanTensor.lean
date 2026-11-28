@@ -31,6 +31,7 @@ private theorem positive_ode (p : ℕ) :
     simp only [derivative_pow_succ, derivative_add, derivative_one,
       derivative_X, zero_add, mul_one]
     rw [pow_succ (1+X:ℝ[X]) p]
+    push_cast
     ring
 
 private theorem negative_ode (n : ℕ) :
@@ -42,6 +43,7 @@ private theorem negative_ode (n : ℕ) :
     simp only [derivative_pow_succ, derivative_sub, derivative_one,
       derivative_X, zero_sub]
     rw [pow_succ (1-X:ℝ[X]) n]
+    push_cast
     ring
 
 /-- The differential identity of the literal two-sign product. -/
@@ -67,8 +69,9 @@ private theorem count_differential' (p n : ℕ) :
 
 theorem countCoeff_one (p n : ℕ) : countCoeff p n 1 = (p:ℝ)-n := by
   have h := congrArg (fun f : ℝ[X] => f.coeff 0) (count_differential' p n)
+  have hz : (countPolynomial p n).coeff 0 = 1 := countCoeff_zero p n
   simpa [coeff_sub, coeff_derivative, coeff_mul_X_pow', coeff_C_mul,
-    coeff_mul_X_zero, ← countCoeff] using h
+    coeff_mul_X_zero, countCoeff, hz] using h
 
 private theorem derivative_shift (f : ℝ[X]) (k : ℕ) :
     (derivative f*X^2).coeff (k+1) = (k:ℝ)*f.coeff k := by
@@ -77,6 +80,7 @@ private theorem derivative_shift (f : ℝ[X]) (k : ℕ) :
   | succ k =>
     change (derivative f*X^2).coeff (k+2) = ((k+1:ℕ):ℝ)*f.coeff (k+1)
     rw [coeff_mul_X_pow, coeff_derivative]
+    push_cast
     ring
 
 /-- Krawtchouk recurrence, with natural order shifted to avoid
