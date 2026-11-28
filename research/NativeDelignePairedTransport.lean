@@ -68,6 +68,7 @@ theorem transport_power_trace (q : K) (hq : q ≠ 0)
     (k : ℕ) : ((transport q B C W)^k).trace = (W^k).trace := by
   rw [transport_pow q hq B C W h h', transport_trace q hq B C _ h]
 
+omit [DecidableEq I] in
 /-- At the degree-one embedding, B=P*Q factors through two moments.
 The numerator B W C and its conjugate C W B are simultaneously
 cleared by two pairs of moments on the same source vector. This is
@@ -94,6 +95,7 @@ variable {R : Type*} [CommRing R]
 
 def outer (u v : I → R) : Matrix I I R := fun i j => u i * v j
 
+omit [DecidableEq I] in
 theorem outer_mul (u v w z : I → R) :
     outer u v * outer w z = (∑ i, v i*w i) • outer u z := by
   ext i j
@@ -102,9 +104,13 @@ theorem outer_mul (u v w z : I → R) :
   intro a _
   ring
 
+omit [DecidableEq I] in
 theorem outer_trace (u v : I → R) :
     (outer u v).trace = ∑ i, v i*u i := by
-  simp only [Matrix.trace, outer, mul_comm]
+  change (∑ i, u i * v i) = ∑ i, v i * u i
+  apply Finset.sum_congr rfl
+  intro i _
+  exact mul_comm _ _
 
 theorem outer_pow_succ (u v : I → R) (k : ℕ) :
     outer u v ^ (k+1) = (∑ i, v i*u i)^k • outer u v := by
@@ -119,6 +125,7 @@ theorem outer_power_trace (u v : I → R) (k : ℕ) :
     (outer u v ^ (k+1)).trace = (∑ i, v i*u i)^(k+1) := by
   rw [outer_pow_succ, Matrix.trace_smul, outer_trace, smul_eq_mul, pow_succ]
 
+omit [DecidableEq I] in
 theorem mul_outer (B : Matrix I I R) (u v : I → R) :
     B * outer u v = outer (B *ᵥ u) v := by
   ext i j
@@ -127,6 +134,7 @@ theorem mul_outer (B : Matrix I I R) (u v : I → R) :
   intro a _
   ring
 
+omit [DecidableEq I] in
 theorem outer_mul_matrix (C : Matrix I I R) (u v : I → R) :
     outer u v * C = outer u (v ᵥ* C) := by
   ext i j
@@ -224,7 +232,7 @@ def nativeRounded (x : ℝ) (N : ℕ) (c : ℝ) (i : Fin (N+1)) : ℤ :=
 
 theorem nativeRounded_zero (x : ℝ) (N : ℕ) (c : ℝ) :
     nativeRounded x N c 0 = 0 := by
-  simp [nativeRounded, rounded, nativeSource, ArithmeticFunction.vonMangoldt_apply]
+  simp [nativeRounded, rounded, nativeSource]
 
 theorem nativeRounded_total (x : ℝ) (N : ℕ) (c : ℝ) :
     0 ≤ c * (∑ i : Fin (N+1), nativeSource x N i) -

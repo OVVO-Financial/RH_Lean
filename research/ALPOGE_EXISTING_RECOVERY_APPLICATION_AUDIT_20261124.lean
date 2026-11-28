@@ -15,6 +15,7 @@ import «research.NativeVandermondeResidueEnergy»
 import «research.NativeProjectiveCharacterLift»
 import «research.NativeDelignePairedTransport»
 import «research.NativePartialMomentTensor»
+import «research.NativeLiFanTensor»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -119,6 +120,14 @@ open Lean Elab Command in
 run_cmd do
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativeLiFanTensor.count_differential,
+    ``RHLean.Analysis.NativeLiFanTensor.countCoeff_zero,
+    ``RHLean.Analysis.NativeLiFanTensor.countCoeff_one,
+    ``RHLean.Analysis.NativeLiFanTensor.count_recurrence,
+    ``RHLean.Analysis.NativeLiFanTensor.recurrence_persistence,
+    ``RHLean.Analysis.NativeLiFanTensor.count_persistence,
+    ``RHLean.Analysis.NativeLiFanTensor.count_nonpositive_bound,
+    ``RHLean.Analysis.NativeLiFanTensor.actualTensor_one,
     ``RHLean.Analysis.NativePartialTensor.upper_eq_partialUpper,
     ``RHLean.Analysis.NativePartialTensor.lower_eq_partialLower,
     ``RHLean.Analysis.NativePartialTensor.upper_sub_lower,
@@ -805,3 +814,12 @@ run_cmd do
 #print axioms RHLean.Analysis.NativePartialTensor.twistMean_square_le
 #print axioms RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy
 #print axioms RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy_le
+
+#print axioms RHLean.Analysis.NativeLiFanTensor.count_differential
+#print axioms RHLean.Analysis.NativeLiFanTensor.countCoeff_zero
+#print axioms RHLean.Analysis.NativeLiFanTensor.countCoeff_one
+#print axioms RHLean.Analysis.NativeLiFanTensor.count_recurrence
+#print axioms RHLean.Analysis.NativeLiFanTensor.recurrence_persistence
+#print axioms RHLean.Analysis.NativeLiFanTensor.count_persistence
+#print axioms RHLean.Analysis.NativeLiFanTensor.count_nonpositive_bound
+#print axioms RHLean.Analysis.NativeLiFanTensor.actualTensor_one

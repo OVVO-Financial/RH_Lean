@@ -14,6 +14,7 @@ import «research.NativeVandermondeResidueEnergy»
 import «research.NativeProjectiveCharacterLift»
 import «research.NativeDelignePairedTransport»
 import «research.NativePartialMomentTensor»
+import «research.NativeLiFanTensor»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -83,6 +84,14 @@ private partial def strictClosure (env : Environment) (todo : List Name)
 run_cmd do
   let env ← getEnv
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativeLiFanTensor.count_differential,
+    ``RHLean.Analysis.NativeLiFanTensor.countCoeff_zero,
+    ``RHLean.Analysis.NativeLiFanTensor.countCoeff_one,
+    ``RHLean.Analysis.NativeLiFanTensor.count_recurrence,
+    ``RHLean.Analysis.NativeLiFanTensor.recurrence_persistence,
+    ``RHLean.Analysis.NativeLiFanTensor.count_persistence,
+    ``RHLean.Analysis.NativeLiFanTensor.count_nonpositive_bound,
+    ``RHLean.Analysis.NativeLiFanTensor.actualTensor_one,
     ``RHLean.Analysis.NativePartialTensor.upper_eq_partialUpper,
     ``RHLean.Analysis.NativePartialTensor.lower_eq_partialLower,
     ``RHLean.Analysis.NativePartialTensor.upper_sub_lower,
