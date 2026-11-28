@@ -13,6 +13,7 @@ import «research.NativePhysicalJetTransport»
 import «research.NativeCoDivSynthesis»
 import «research.NativeVandermondeResidueEnergy»
 import «research.NativeProjectiveCharacterLift»
+import «research.NativeDelignePairedTransport»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -117,6 +118,24 @@ open Lean Elab Command in
 run_cmd do
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativeDeligneTransport.transport_mul,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_one,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_pow,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_power_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.paired_moment_recovery,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_mul,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_pow_succ,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_power_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.mul_outer,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_mul_matrix,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_outer,
+    ``RHLean.Analysis.NativeDeligneTransport.zero_seat_readout,
+    ``RHLean.Analysis.NativeDeligneTransport.affine_power_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.rounded_total,
+    ``RHLean.Analysis.NativeDeligneTransport.nativeRounded_zero,
+    ``RHLean.Analysis.NativeDeligneTransport.nativeRounded_total,
     ``RHLean.Analysis.NativeProjectiveCharacter.diagonal_correlation,
     ``RHLean.Analysis.NativeProjectiveCharacter.off_diagonal_correlation,
     ``RHLean.Analysis.NativeProjectiveCharacter.conference_gram,
@@ -727,3 +746,22 @@ run_cmd do
 #print axioms RHLean.Analysis.NativeProjectiveCharacter.linear_kernel
 #print axioms RHLean.Analysis.NativeProjectiveCharacter.two_moments_surjective
 #print axioms RHLean.Analysis.NativeProjectiveCharacter.constant_affine
+
+#print axioms RHLean.Analysis.NativeDeligneTransport.transport_mul
+#print axioms RHLean.Analysis.NativeDeligneTransport.transport_one
+#print axioms RHLean.Analysis.NativeDeligneTransport.transport_pow
+#print axioms RHLean.Analysis.NativeDeligneTransport.transport_trace
+#print axioms RHLean.Analysis.NativeDeligneTransport.transport_power_trace
+#print axioms RHLean.Analysis.NativeDeligneTransport.paired_moment_recovery
+#print axioms RHLean.Analysis.NativeDeligneTransport.outer_mul
+#print axioms RHLean.Analysis.NativeDeligneTransport.outer_trace
+#print axioms RHLean.Analysis.NativeDeligneTransport.outer_pow_succ
+#print axioms RHLean.Analysis.NativeDeligneTransport.outer_power_trace
+#print axioms RHLean.Analysis.NativeDeligneTransport.mul_outer
+#print axioms RHLean.Analysis.NativeDeligneTransport.outer_mul_matrix
+#print axioms RHLean.Analysis.NativeDeligneTransport.transport_outer
+#print axioms RHLean.Analysis.NativeDeligneTransport.zero_seat_readout
+#print axioms RHLean.Analysis.NativeDeligneTransport.affine_power_trace
+#print axioms RHLean.Analysis.NativeDeligneTransport.rounded_total
+#print axioms RHLean.Analysis.NativeDeligneTransport.nativeRounded_zero
+#print axioms RHLean.Analysis.NativeDeligneTransport.nativeRounded_total

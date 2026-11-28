@@ -261,9 +261,9 @@ theorem finite_log_synthesis {α : Type*} (S : Finset α) (w : α → ℝ)
   refine ⟨hk,fun i => ⟨(he i).1,lt_of_le_of_ne (he i).2 (fun h => hs i (by rw [h, sub_self]))⟩,?_⟩
   rw [hf, Real.log_mul hc.det_pos.ne' hn, Real.log_prod (fun i _ => hs i)]
 
+omit [DecidableEq ι] in
 /-- A nonsingular original Gram automatically has a positive definite
 convergent baseline; no independent full-rank assumption is needed. -/
-omit [DecidableEq ι] in
 theorem co_posDef_of_second_moment {α : Type*} (S : Finset α) (w : α → ℝ)
     (x : α → ι → ℝ) (t : ι → ℝ) (hw : ∀ a ∈ S, 0 ≤ w a)
     (hg : (finiteTargetSecondMoment S w x t).PosDef) :
@@ -278,9 +278,9 @@ theorem co_posDef_of_second_moment {α : Type*} (S : Finset α) (w : α → ℝ)
   rw [he]
   exact (hg.add_posSemidef (synthesis_psd S w x t hw).2).smul (by norm_num)
 
+omit [DecidableEq ι] in
 /-- A rigorous sufficient bound for net synthesis gain. The trace has
 its actual sign; it is not replaced by an unsigned estimate. -/
-omit [DecidableEq ι] in
 theorem log_spectrum_le_neg_sum {ell : ι → ℝ} (h : ∀ i, ell i < 1) :
     (∑ i, Real.log (1-ell i)) ≤ -(∑ i, ell i) := by
   rw [← Finset.sum_neg_distrib]

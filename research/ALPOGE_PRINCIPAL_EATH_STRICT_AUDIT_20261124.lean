@@ -12,6 +12,7 @@ import «research.NativePhysicalJetTransport»
 import «research.NativeCoDivSynthesis»
 import «research.NativeVandermondeResidueEnergy»
 import «research.NativeProjectiveCharacterLift»
+import «research.NativeDelignePairedTransport»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -81,6 +82,24 @@ private partial def strictClosure (env : Environment) (todo : List Name)
 run_cmd do
   let env ← getEnv
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativeDeligneTransport.transport_mul,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_one,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_pow,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_power_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.paired_moment_recovery,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_mul,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_pow_succ,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_power_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.mul_outer,
+    ``RHLean.Analysis.NativeDeligneTransport.outer_mul_matrix,
+    ``RHLean.Analysis.NativeDeligneTransport.transport_outer,
+    ``RHLean.Analysis.NativeDeligneTransport.zero_seat_readout,
+    ``RHLean.Analysis.NativeDeligneTransport.affine_power_trace,
+    ``RHLean.Analysis.NativeDeligneTransport.rounded_total,
+    ``RHLean.Analysis.NativeDeligneTransport.nativeRounded_zero,
+    ``RHLean.Analysis.NativeDeligneTransport.nativeRounded_total,
     ``RHLean.Analysis.NativeProjectiveCharacter.diagonal_correlation,
     ``RHLean.Analysis.NativeProjectiveCharacter.off_diagonal_correlation,
     ``RHLean.Analysis.NativeProjectiveCharacter.conference_gram,
