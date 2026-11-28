@@ -13,6 +13,7 @@ import «research.NativeCoDivSynthesis»
 import «research.NativeVandermondeResidueEnergy»
 import «research.NativeProjectiveCharacterLift»
 import «research.NativeDelignePairedTransport»
+import «research.NativePartialMomentTensor»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -82,6 +83,25 @@ private partial def strictClosure (env : Environment) (todo : List Name)
 run_cmd do
   let env ← getEnv
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativePartialTensor.upper_eq_partialUpper,
+    ``RHLean.Analysis.NativePartialTensor.lower_eq_partialLower,
+    ``RHLean.Analysis.NativePartialTensor.upper_sub_lower,
+    ``RHLean.Analysis.NativePartialTensor.merge_upper,
+    ``RHLean.Analysis.NativePartialTensor.merge_upm,
+    ``RHLean.Analysis.NativePartialTensor.parityMul_signed,
+    ``RHLean.Analysis.NativePartialTensor.paritySectors_signed,
+    ``RHLean.Analysis.NativePartialTensor.paritySectors_nonneg,
+    ``RHLean.Analysis.NativePartialTensor.coeff_one,
+    ``RHLean.Analysis.NativePartialTensor.twice_coeff_two,
+    ``RHLean.Analysis.NativePartialTensor.six_coeff_three,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_const,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_add,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_mul,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_square_cons,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_square,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_square_le,
+    ``RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy,
+    ``RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy_le,
     ``RHLean.Analysis.NativeDeligneTransport.transport_mul,
     ``RHLean.Analysis.NativeDeligneTransport.transport_one,
     ``RHLean.Analysis.NativeDeligneTransport.transport_pow,

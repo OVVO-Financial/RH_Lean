@@ -14,6 +14,7 @@ import «research.NativeCoDivSynthesis»
 import «research.NativeVandermondeResidueEnergy»
 import «research.NativeProjectiveCharacterLift»
 import «research.NativeDelignePairedTransport»
+import «research.NativePartialMomentTensor»
 import «research.NativeCenteredThickCompensation»
 import «research.NativeAnchoredMain»
 import «research.NativePrimitiveSlotSplitting»
@@ -118,6 +119,25 @@ open Lean Elab Command in
 run_cmd do
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let roots : Array Name := #[
+    ``RHLean.Analysis.NativePartialTensor.upper_eq_partialUpper,
+    ``RHLean.Analysis.NativePartialTensor.lower_eq_partialLower,
+    ``RHLean.Analysis.NativePartialTensor.upper_sub_lower,
+    ``RHLean.Analysis.NativePartialTensor.merge_upper,
+    ``RHLean.Analysis.NativePartialTensor.merge_upm,
+    ``RHLean.Analysis.NativePartialTensor.parityMul_signed,
+    ``RHLean.Analysis.NativePartialTensor.paritySectors_signed,
+    ``RHLean.Analysis.NativePartialTensor.paritySectors_nonneg,
+    ``RHLean.Analysis.NativePartialTensor.coeff_one,
+    ``RHLean.Analysis.NativePartialTensor.twice_coeff_two,
+    ``RHLean.Analysis.NativePartialTensor.six_coeff_three,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_const,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_add,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_mul,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_square_cons,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_square,
+    ``RHLean.Analysis.NativePartialTensor.twistMean_square_le,
+    ``RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy,
+    ``RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy_le,
     ``RHLean.Analysis.NativeDeligneTransport.transport_mul,
     ``RHLean.Analysis.NativeDeligneTransport.transport_one,
     ``RHLean.Analysis.NativeDeligneTransport.transport_pow,
@@ -765,3 +785,23 @@ run_cmd do
 #print axioms RHLean.Analysis.NativeDeligneTransport.rounded_total
 #print axioms RHLean.Analysis.NativeDeligneTransport.nativeRounded_zero
 #print axioms RHLean.Analysis.NativeDeligneTransport.nativeRounded_total
+
+#print axioms RHLean.Analysis.NativePartialTensor.upper_eq_partialUpper
+#print axioms RHLean.Analysis.NativePartialTensor.lower_eq_partialLower
+#print axioms RHLean.Analysis.NativePartialTensor.upper_sub_lower
+#print axioms RHLean.Analysis.NativePartialTensor.merge_upper
+#print axioms RHLean.Analysis.NativePartialTensor.merge_upm
+#print axioms RHLean.Analysis.NativePartialTensor.parityMul_signed
+#print axioms RHLean.Analysis.NativePartialTensor.paritySectors_signed
+#print axioms RHLean.Analysis.NativePartialTensor.paritySectors_nonneg
+#print axioms RHLean.Analysis.NativePartialTensor.coeff_one
+#print axioms RHLean.Analysis.NativePartialTensor.twice_coeff_two
+#print axioms RHLean.Analysis.NativePartialTensor.six_coeff_three
+#print axioms RHLean.Analysis.NativePartialTensor.twistMean_const
+#print axioms RHLean.Analysis.NativePartialTensor.twistMean_add
+#print axioms RHLean.Analysis.NativePartialTensor.twistMean_mul
+#print axioms RHLean.Analysis.NativePartialTensor.twistMean_square_cons
+#print axioms RHLean.Analysis.NativePartialTensor.twistMean_square
+#print axioms RHLean.Analysis.NativePartialTensor.twistMean_square_le
+#print axioms RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy
+#print axioms RHLean.Analysis.NativePartialTensor.native_prime_tensor_energy_le

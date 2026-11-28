@@ -23,9 +23,13 @@ theorem coDiv_spectral {J I : Type*} [Fintype J] [Fintype I] [DecidableEq I]
       (∀ i, -1 ≤ hK.eigenvalues i ∧ hK.eigenvalues i ≤ 1) ∧
       (coDiv X).det = (finiteCo Finset.univ (fun _ => 1) X 0).det *
         ∏ i, (1-hK.eigenvalues i) := by
-  obtain ⟨hk,he,hf⟩ := finite_spectral_synthesis Finset.univ (fun _ => 1) X 0
-    (fun _ _ => zero_le_one) hc
-  rw [two_matrix, ← coDiv_two_matrix] at hf
+  obtain ⟨hk,he,hf⟩ := finite_spectral_synthesis Finset.univ (fun _ => 1)
+    (fun z i => X z i) (fun _ => 0) (fun _ _ => zero_le_one) hc
+  have hG : finiteTargetSecondMoment Finset.univ (fun _ => 1)
+      (fun z i => X z i) (fun _ => 0) = coDiv X :=
+    (finiteTargetSecondMoment_eq_partial_reassembly Finset.univ
+      (fun _ => 1) (fun z i => X z i) (fun _ => 0)).trans rfl
+  rw [hG] at hf
   exact ⟨hk,he,hf⟩
 
 end RHLean.Analysis.AlpogeThin.SlotProjector.WheelNNS
