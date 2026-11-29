@@ -3,7 +3,6 @@ import New.Endgame.ShortAndEnough
 import New.Selmer.FitTwistsExist
 import New.Rows.LiftVolumeHeight
 import New.Data.DataExist
-import Lean.Util.CollectAxioms
 
 /-! Source: Alpöge with Claude, Sernau compact edition, Apache-2.0,
 72fead102f663d5c7a407964a13dc0cf9d977207. Modified by RH_Lean:
@@ -235,26 +234,3 @@ lemma eventually_primeError_le_rpow_of_forward (forward : ForwardHeightCompariso
       (-(1e6 * D.logX)) := by grw [star_inequality_of_forward forward, w]
     -- the first term is `f log⁵ b / (m #thick) ≤ φ(N₀) log⁶ b / √x`, and `log b = x ^ ε`
     _ ≤ _ := D'.le_of_hasLogBound (by grind)
-
-namespace ForwardCutAudit
-
-open Lean Elab Command
-
-private def kernelRefs : ConstantInfo → List Name
-  | .inductInfo v => v.all ++ v.ctors
-  | .ctorInfo v => [v.induct]
-  | .recInfo v => v.all ++ v.rules.flatMap fun r => r.ctor :: r.rhs.getUsedConstants.toList
-  | _ => []
-
-partial def closure (env : Environment) (pending : List Name)
-    (seen : NameSet := {}) : Except String NameSet := do
-  match pending with
-  | [] => return seen
-  | n :: rest =>
-    if seen.contains n then return ← closure env rest seen
-    let some c := env.checked.get.find? n | throw s!"missing kernel constant {n}"
-    let value := ((c.value? (allowOpaque := true)).map Expr.getUsedConstants).getD #[]
-    closure env (c.type.getUsedConstants.toList ++ value.toList ++ kernelRefs c ++ rest)
-      (seen.insert n)
-
-end ForwardCutAudit

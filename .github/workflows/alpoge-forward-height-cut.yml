@@ -109,6 +109,7 @@ jobs:
         with:
           name: alpoge-forward-height-research-cut
           if-no-files-found: warn
+          include-hidden-files: true
           path: |
             alpoge-forward-height-cut.log
             compact-upstream/grh-compact/ForwardHeightSpine.lean
@@ -149,7 +150,7 @@ jobs:
           key: native-forward-port-v1-${{ runner.os }}-${{ runner.arch }}-72fead10-${{ github.event.pull_request.head.sha || github.sha }}
       - name: Pack native modules with their kernel bodies
         run: |
-          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean RHLean FixedTwistResidue.olean
+          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean RHLean FixedTwistResidue.olean ForwardHeightAudit.olean
           cp compact-upstream/grh-compact/native-source-manifest.json native-source-manifest.json
       - uses: actions/upload-artifact@v4
         with:
@@ -157,3 +158,4 @@ jobs:
           path: |
             native-port.tar
             native-source-manifest.json
+            compact-upstream/grh-compact/fixed-twist-kernel-closure.txt

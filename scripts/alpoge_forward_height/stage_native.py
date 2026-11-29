@@ -68,7 +68,7 @@ def stage(project: Path) -> None:
                     'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
     # These are the same source files used by the isolated replay. Give the
     # native theorem an importable module and a standard Lake build target.
-    for module in ("ForwardHeightSpine", "FixedTwistResidue",
+    for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
         path = Path(*module.split(".")).with_suffix(".lean")
         source = Path(__file__).with_name(path.name + ".in")

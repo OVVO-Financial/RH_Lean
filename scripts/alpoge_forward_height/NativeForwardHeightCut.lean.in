@@ -1,4 +1,5 @@
 import ForwardHeightSpine
+import ForwardHeightAudit
 import FixedTwistResidue
 import RHLean.Analysis.AlpogeNativeBoundConsequences
 import RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment
@@ -103,7 +104,6 @@ run_cmd do
     if (env.find? n).isSome then throwError "Forbidden imported endpoint or forward result: {n}"
   let root := `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison
   let windows := `RHLean.Analysis.ForwardHeightReturn.smallEpsilonWindow_of_forward
-  let allowed := #[`propext, `Classical.choice, `Quot.sound]
   for (r, required) in [(root, [windows,
       `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound]),
       (windows, [`RHLean.Analysis.AlpogeThin.explicitFormula_closed,
@@ -121,22 +121,8 @@ run_cmd do
       throwError "Unexpected terminal type: {body}"
     if r == windows && !body.getAppFn.isConstOf `RHLean.Analysis.AlpogeNativeBoundHandoff.SmallEpsilonWindowBound then
       throwError "Unexpected window proposition: {body}"
-    let reached ← match ForwardCutAudit.closure env [r] with
-      | .ok names => pure names
-      | .error msg => throwError "{msg}"
-    for dep in required do
-      unless reached.contains dep do throwError "Missing proof dependency: {dep} in {r}"
-    for dep in [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis,
+    let count ← ForwardCutAudit.recordClosure env r required [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis,
         `riemannHypothesis_of_forwardHeightComparison, `nonvanishing_of_forward,
-        `zeta_zeros_on_line_from_nonvanishing] do
-      if reached.contains dep then throwError "Terminal shortcut: {dep} in {r}"
-    let out ← IO.FS.Handle.mk (r.toString ++ ".closure.txt") .write
-    for n in reached.toArray.qsort Name.lt do
-      let some c := env.checked.get.find? n | throwError "Unresolved dependency: {n}"
-      if c.isUnsafe then throwError "Unsafe dependency: {n}"
-      if let .axiomInfo _ := c then
-        unless allowed.contains n do throwError "Unauthorized axiom: {n}"
-      out.putStrLn n.toString
-    out.flush
-    logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {reached.size}"
+        `zeta_zeros_on_line_from_nonvanishing] (r.toString ++ ".closure.txt")
+    logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {count}"
   logInfo "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED"

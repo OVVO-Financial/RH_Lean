@@ -1,4 +1,5 @@
 import New.Endgame.OneSidedCriterion
+import ForwardHeightAudit
 import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
 
 set_option autoImplicit false
@@ -107,3 +108,18 @@ theorem exists_fixed_twist_detecting_native_zero (M : ℕ) [NeZero M] {a : ZMod 
 #print axioms exists_fixed_twist_detecting_native_zero
 
 end RHLean.Analysis.ForwardHeightReturn
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let root := `RHLean.Analysis.ForwardHeightReturn.exists_fixed_twist_detecting_native_zero
+  let count ← ForwardCutAudit.recordClosure env root
+    [`RHLean.Analysis.alpogeNativeGzTransform_at_zero,
+     `RHLean.Analysis.AlpogeThin.principal_level_preserves_zeta_order,
+     `RHLean.Analysis.ForwardHeightReturn.protected_principal_order,
+     `RHLean.Analysis.ForwardHeightReturn.fixedTwist_real_nonneg,
+     `exists_entireL_quadTwist_ne_zero, `isPolar_primeError, `IsPolar.landau]
+    [`entireL_ne_zero_of_primeError_le, `Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
+    "fixed-twist-kernel-closure.txt"
+  logInfo m!"FIXED_TWIST_PROOF_CLOSURE {count}"

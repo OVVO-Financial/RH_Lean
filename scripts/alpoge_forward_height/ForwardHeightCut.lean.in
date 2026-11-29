@@ -1,4 +1,5 @@
 import ForwardHeightSpine
+import ForwardHeightAudit
 import Statements
 
 /-! Conditional compact endpoint from the pinned Alpöge–Sernau endgame. -/
@@ -84,25 +85,13 @@ run_cmd do
         throwError "Unapproved axiom for {n}: {a}"
     logInfo m!"FORWARD_CUT_AXIOMS {n} {axioms}"
   let .thmInfo _ := info | throwError "Expected a kernel theorem for {root}"
-  let reached ← match closure env [root] with
-    | .ok names => pure names
-    | .error message => throwError "{message}"
-  for n in [`Data.heightLe_inv_ratio, `Data.heightLe_liftVolume_ratio,
+  let count ← recordClosure env root [`Data.heightLe_inv_ratio, `Data.heightLe_liftVolume_ratio,
       `Data.heightLe_volume_ratio_sq, `Data.short_forms, `Data.enough_forms,
       `Data.exists_family_covolumeSq_le, `exists_isFitFamily, `HeightLe.nonneg,
       `Data.integral_forms_long_of_forward, `star_inequality_of_forward,
       `eventually_primeError_le_rpow_of_forward, `exists_entireL_quadTwist_ne_zero,
-      `isPolar_primeError, `IsPolar.landau] do
-    unless reached.contains n do throwError "Supplier absent from proof closure: {n}"
-  let out ← IO.FS.Handle.mk "forward-height-kernel-closure.txt" .write
-  for n in reached.toArray.qsort Name.lt do
-    let some c := env.checked.get.find? n | throwError "Missing dependency: {n}"
-    if c.isUnsafe then throwError "Unsafe dependency: {n}"
-    if let .axiomInfo _ := c then
-      unless allowed.contains n do throwError "Unauthorized kernel axiom: {n}"
-    out.putStrLn n.toString
-  out.flush
-  logInfo m!"FORWARD_HEIGHT_PROOF_CLOSURE {reached.size}"
+      `isPolar_primeError, `IsPolar.landau] [] "forward-height-kernel-closure.txt"
+  logInfo m!"FORWARD_HEIGHT_PROOF_CLOSURE {count}"
   logInfo "FORWARD_HEIGHT_CUT_CHECKED: one explicit argument; no original forward or terminal theorem in environment"
 
 end ForwardCutAudit
