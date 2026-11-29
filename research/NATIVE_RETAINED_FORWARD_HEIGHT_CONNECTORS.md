@@ -43,4 +43,13 @@ Read upstream New/Endgame/LongForms.lean:39-58, New/Exchange/CrudeRows.lean:191-
 
 ## Execution and audit boundary
 
+The [physical paired-evaluation continuation](NATIVE_PHYSICAL_PAIRED_EVALUATION_20261129.md)
+constructs the contragredient tests and a common full-rank count-recovery
+table on every original physical address. It pays the Hasse metric and
+count-denominator costs explicitly. The fixed global determinant still
+requires restoring each local pivot factor and identifying the nominal
+factorial/branching coefficient kernel with that actual measured family.
+The companion exact regression checks these statements and the surviving
+local correction index; it is not a Lean receipt or the forward supplier.
+
 Use the existing ALPOGE_EXISTING_RECOVERY_APPLICATION_AUDIT_20261124.lean, ALPOGE_PRINCIPAL_EATH_STRICT_AUDIT_20261124.lean and ALPOGE_CERTIFICATE_INDEPENDENCE_AUDIT_20261128.lean roots. Recheck exact-head compilation and proof-body closure; source presence is not a successful receipt. A fetch of NativePrincipalSpectralReturn.lean at the baseline returned 404, so this map does not rely on it. The compact 4.35.0 cut and native 4.34.1 return remain distinct. No change to proof acceptance. This document adds no mathematical proof, no Lean declarations and no new conditional interface.
