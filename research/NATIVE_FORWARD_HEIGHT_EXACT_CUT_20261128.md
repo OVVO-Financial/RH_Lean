@@ -1,10 +1,11 @@
 # One forward-height comparison — exact source cut on #1214
 
-Status: **submitted for hosted verification**, not a closed native RH
-proof. This deliberately isolates the mathematical obligation on the
-actual compact Alpöge objects instead of assigning another generic
-native height, splitting the source, or naming an equivalent target.
-No #1214 acceptance or production proof contract is relaxed.
+PR #1214 establishes the implication from the exact forward-height
+comparison through the native #1205 window to literal Mathlib RH.
+[PR #1216](https://github.com/OVVO-Financial/RH_Lean/pull/1216) owns the
+independent proof of that comparison on the retained rows. The hosted
+receipts below distinguish the bridge from the separate unconditional
+production check.
 
 ## 1. Exact frontier
 
@@ -112,6 +113,7 @@ have their stated stronger hypotheses.
 | `0ee0e516f2999954ef8fa0826536e0079d3801d2` | [Selected research closure](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46209170044/job/141178868589) and [strict physical and signed ledgers](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46209170044/job/141178868389) | Both passed. The warning-fatal closure covered the physical jet transport, projective character lift and Vandermonde residue energy. The second pass reused all 64 selected modules. |
 | `ac13df991f835daa91c843c6c6c33b99b36449cf` | [Isolated compact replay](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46205956191/job/141168576932) | The 9,837-task nonterminal build and the single-argument compact theorem passed. The audit traversed 207,143 dependencies of the proof body and checked every required supplier. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. [Closure and compiled theorem](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46205956191/artifacts/15293422875), ZIP SHA-256 `935f338792886f3e30b19b921d8f0a12427956765c49f5fd061ab59ebf0062ad`. |
 | `84f7dc122ee56d9b9cb1cc475317bc23dbac0019` | [Fixed-twist kernel and standalone recheck](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46212833504/job/141190150907) | The fixed-twist closure contained 76,123 declarations, including the native Mellin multiplicity, the level change, the selected quadratic twist and Landau. [Source hashes, compiled modules and closure](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46212833504/artifacts/15290975786), ZIP SHA-256 `47d40790fe8688b529125a9ff5f537a9b3db82ada15e4ca92b7eaca498ae9357`. |
+| `d99ec6018abaed8c81bc3d6201fad7e09ec7d0cc` | [Separated compact endpoint and native window audit](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46220990440/job/141215789930) | The isolated proof and its standalone kernel replay passed. The native window audit reached 209,251 declarations and its #1205 consequence reached 209,401. The complete job failed at the addition inequality in the candidate-removal corollary. |
 
 The native build retains its original toolchain. For the joint proof,
 `stage_native.py` rebuilds the needed native sources against the exact same

@@ -103,7 +103,7 @@ jobs:
       - name: "Kernel-check original native windows and #1205 in the compact environment"
         if: ${{ !cancelled() && steps.native_modules.outcome == 'success' }}
         run: |
-          tar -xf native-port/native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean
+          tar -xf native-port/native-port.tar -C compact-upstream/grh-compact/.lake/build
           bash scripts/alpoge_forward_height/replay.sh compact-upstream joint
       - name: Preserve research replay evidence
         if: always()
@@ -152,7 +152,8 @@ jobs:
           key: native-forward-port-v1-${{ runner.os }}-${{ runner.arch }}-72fead10-${{ github.event.pull_request.head.sha || github.sha }}
       - name: Pack native modules with their kernel bodies
         run: |
-          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean RHLean FixedTwistResidue.olean ForwardHeightAudit.olean
+          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build \
+            lib/lean/RHLean ir/RHLean lib/lean/FixedTwistResidue.olean lib/lean/ForwardHeightAudit.olean
           cp compact-upstream/grh-compact/native-source-manifest.json native-source-manifest.json
       - uses: actions/upload-artifact@v4
         with:

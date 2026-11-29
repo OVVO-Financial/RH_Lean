@@ -89,8 +89,10 @@ theorem candidateRemoval_of_forward (forward : ForwardHeightComparison)
   refine ⟨C, hC, 2, fun N hN hN1 ↦ ?_⟩
   have h := (le_abs_self _).trans (bound (N : ℝ) (by exact_mod_cast hN))
   rw [statementOCGz_natCast] at h
+  have hexp : 1 / 2 + ε ≤ 1 / 2 + η :=
+    add_le_add (le_refl (1 / 2 : ℝ)) (min_le_left η (1 / 8 : ℝ))
   exact h.trans (mul_le_mul_of_nonneg_left
-    (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN1) (add_le_add_left (min_le_left _ _) _)) hC)
+    (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN1) hexp) hC)
 
 end RHLean.Analysis.ForwardHeightReturn
 
@@ -124,5 +126,18 @@ run_cmd do
     let count ← ForwardCutAudit.recordClosure env r required [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis,
         `riemannHypothesis_of_forwardHeightComparison, `nonvanishing_of_forward,
         `zeta_zeros_on_line_from_nonvanishing] (r.toString ++ ".closure.txt")
+    logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {count}"
+  for (r, required) in [
+      (`RHLean.Analysis.ForwardHeightReturn.principalCyclic_and_NNS_of_forward,
+        [`RHLean.Analysis.AlpogeThin.nativePrincipalCyclicGm_eq_statementOCGz,
+         `RHLean.Analysis.nativeAlpogeGz_eq_NNSHistory,
+         `RHLean.Analysis.alpogeGzNNSHistory_eq_nativeCenteredHistory,
+         `RHLean.Analysis.nativeAlpogeGz_rpow_le_iff_NNSUpper]),
+      (`RHLean.Analysis.ForwardHeightReturn.candidateRemoval_of_forward,
+        [`RHLean.Analysis.nativeAlpogeGz_eventual_rpow_iff_candidateRemoval,
+         `RHLean.Analysis.AlpogeThin.principalGz_abs_le_of_zero_exclusion])] do
+    let count ← ForwardCutAudit.recordClosure env r required
+      [`RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound]
+      (r.toString ++ ".closure.txt")
     logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {count}"
   logInfo "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED"
