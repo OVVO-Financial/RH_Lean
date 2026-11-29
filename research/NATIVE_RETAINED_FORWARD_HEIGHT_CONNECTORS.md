@@ -61,5 +61,12 @@ The common scalar and the common table determinant can cancel, but the
 literal forward argument still keeps its original retained `IndexLe`
 and its complementary exponent d-n. The new result does not substitute
 a full-frame scalar correction for that complement-only allowance.
+Its further paper derivation uses the source's actual Weyl/Fock Gram
+identity to embed distinct homogeneous address labels with an integer
+decoder C I and log C<=ceil(log_2(U+1)) log(B_max). The selected native
+thick-site counts supply enough existing coordinates. The original
+degree binding and recovery through the arithmetic kernel remain open;
+one rank-one projected pairing cannot retain several independent
+physical directions.
 
 Use the existing ALPOGE_EXISTING_RECOVERY_APPLICATION_AUDIT_20261124.lean, ALPOGE_PRINCIPAL_EATH_STRICT_AUDIT_20261124.lean and ALPOGE_CERTIFICATE_INDEPENDENCE_AUDIT_20261128.lean roots. Recheck exact-head compilation and proof-body closure; source presence is not a successful receipt. A fetch of NativePrincipalSpectralReturn.lean at the baseline returned 404, so this map does not rely on it. The compact 4.35.0 cut and native 4.34.1 return remain distinct. No change to proof acceptance. This document adds no mathematical proof, no Lean declarations and no new conditional interface.

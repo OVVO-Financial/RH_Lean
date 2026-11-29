@@ -494,10 +494,158 @@ auxiliary-form spanning/size among its construction inputs. Its
 arithmetic local calculations are useful sources for (14)--(16), but
 do not by themselves instantiate the missing native map.
 
-## 9. Verification and source references
+## 9. A primitive realization inside the actual Weyl coefficient lattice
 
-- Lean source: `NativePhysicalCoefficientAttachment.lean`; exact-head
-  hosted verification pending at initial submission.
+As in section 1, this construction is for one original source/site block.
+It preserves that block's physical column rank. Independence of different
+blocks after the arithmetic map is part of the full family identification.
+
+The pinned coefficient source supplies more than an abstract Fock
+analogy. At the original degree B_tau at each embedding, put
+
+    F_0 = product_tau B_tau!,    F_a = alpha_a!,
+    q_a = F_0/F_a.
+
+For every admissible monomial alpha_a supported in the original selected
+rows, `exists_int_vector_harmonicPoly_eq` constructs an integer Weyl
+vector v_a with harmonic polynomial q_a X^(alpha_a). For distinct alpha_a,
+the actual Weyl Gram is exactly
+
+    <v_a,v_b>_Weyl = if a=b then q_a else 0.         (20)
+
+Indeed `toPoly_eq_rename_harmonicPoly` identifies their polynomials,
+`fockPairing_toPoly_toPoly` identifies the Fock pairing with the hook
+number times the Weyl pairing, and `hookNumber_eq_prod_factorial` makes
+that hook number F_0. Orthogonality of distinct monomials and
+q_a^2 F_a=F_0 q_a prove (20). The huge common nominal factorial cancels
+inside this actual metric calculation.
+
+There is a useful conditional construction of a small range of q_a
+without changing any prescribed degree. It requires available original
+coordinates; that capacity is a proof obligation, not a new parameter
+choice. The qualified rank-12 kernel has 12 coordinates per embedding.
+Reserve coordinate zero for homogenization. Let K=ceil(log_2(U+1)). If
+the original degrees and embeddings permit integers
+
+    0<=d_tau<=min(11,B_tau),    sum_tau d_tau=K,
+
+assign the K bits of each original physical integer address to these
+existing coordinates. Set its coordinate-zero exponent at tau to
+B_tau-m_tau(a), where m_tau(a) is the number of its nonzero assigned
+bits there. These monomials are distinct and keep each degree B_tau.
+No address is removed or replicated. Since the tag exponents are 0 or 1,
+
+    q_a = product_tau (B_tau)_(m_tau(a)),
+    q_a divides C = product_tau (B_tau)_(d_tau),
+    1<=q_a<=C,    log C<=K log(B_max).               (21)
+
+Here (B)_j is the falling factorial and B_max>=1 bounds the original
+degrees on the assigned sites. The common multiple C, rather than the largest individual
+q_a, controls integral recovery; its price is independent of the number
+of physical addresses.
+
+The selected native regime supplies the needed number of coordinates
+without enlarging its host. With log b=x^epsilon and U<=(x+1)b,
+K=O(x^epsilon+log x). The host-size bound in
+`nativeConstructedDyadicGzPayment`, its original density lower bound,
+and `alpogeNativeThickPositiveSites_card` give
+
+    #thick = #T2 >= x^(2+7 epsilon-epsilon/100).
+
+This exceeds K for all sufficiently large x. Assign one bit to each
+of K distinct existing thick positive sites. At the native prescribed
+orders B_tau=ceil(w_tau), their original bounds give
+b<=B_tau<=b+h+1. Thus d_tau is only 0 or 1 and
+
+    C = product_(K assigned sites) B_tau,
+    log C <= K log(b+h+1).
+
+The allocation is an elementary consequence of the selected scale,
+not a claim for arbitrary b>=exp(x^epsilon). An explicit identification
+of these native orders with the arithmetic X.jetDeg is still required;
+the generic physical transport theorem alone does not supply it.
+
+Let S have the integer coordinate columns v_a and G_W be the actual
+integer Weyl Gram. Equation (20) gives S^T G_W S=diag(q_a). Therefore
+
+    R_tag = diag(C/q_a) S^T G_W
+
+is an integer matrix satisfying R_tag S=C I. On the unchanged physical
+Hasse frame this gives the explicit recovery
+
+    (H_D R) R_tag S T X_D = C I_r.                 (22)
+
+Thus this coefficient-module construction preserves the original
+retained rank. Its one-sided saturation index divides C^r, because
+every Smith invariant is killed by the integer decoder in (22).
+The logarithmic index price is at most r log C; two separately paid
+conjugate corrections still follow the original 2 delta convention.
+
+Its measured energy and determinant are equally explicit:
+
+    ||S u||_Weyl^2 = sum_a q_a |u_a|^2,
+    G_Weyl(S T X_D) = (T X_D)^T diag(q_a) (T X_D).
+
+The two-sided physical U^4 bound is preserved with a further factor at
+most C in squared operator norm. A sharper direct comparison gives
+signed log-covolume-ratio error at most
+
+    4r log U + (r/2) log C
+      <= 4r log U + (r/2) K log(B_max).             (23)
+
+For (23), each weighted log-Gram correction is in the SAME interval
+[0,r log C], so their difference has absolute value at most r log C.
+Under actual bounds log U, log B_max=O(x^epsilon+log x), the extra
+normalized term would have the form O(sqrt(x) log U log B_max), which
+is within a small-exponent window after the original epsilon rescaling.
+Those original degree/capacity bindings must be established before
+using this conclusion for the full native family. The binary encoding
+also retains T as the original matrix acting on coefficients; it does
+not claim that a shear of the new binary monomials is that matrix.
+
+There is no residual factorial obstruction at the coefficient-module
+level. But (20) is not the arithmetic projected Gram. The source
+`exists_test_form_inner_kernelForm` carries each admissible monomial
+to an actual `IsTestForm` through `pointForm` and three `xiSum` maps,
+with its full class-sum, vacuum, L-value and modKernel normalizers.
+The coefficient-module decoder does not yet descend through this map.
+In particular, admissibility does not supply the favorable nonzero
+kernel coefficient chosen in the separate `depth_indicator_jet` step.
+
+A rank check makes the distinction precise. `DenominatorLe.rank_one_bound`
+projects all its test forms onto the SAME line spanned by `trivialLift`.
+For any family Xi_a, the matrix
+
+    h' <Xi_a, pr_(C trivialLift) Xi_b>
+
+is an outer product and has rank at most one. When r>1 it cannot equal
+the positive coefficient Gram in (20) or its full-rank r-column physical
+restriction, nor dominate that Gram by any positive constant: a
+nonzero vector in the projected pairing's kernel contradicts such a
+lower bound. Independent actual lift directions and their common
+table can supply the larger rank in the full source proof; varying
+the monomial alone does not supply those directions. This is why the
+coefficient realization, though constructive and economical, does not
+by itself discharge the qualified arithmetic attachment.
+
+## 10. Verification and source references
+
+- Lean source: `NativePhysicalCoefficientAttachment.lean`; hosted
+  warning-fatal compilation PASSED at commit
+  `51168ce6f31bfce05fc8ffc6b5301cb09844cb9d`, source blob
+  `18a3bce7a9d9fd90742e7913dba35d6839eec95b`.
+  [Targeted job 141436305267](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46291578158/job/141436305267)
+  compiled the new file (`compiled=1 cached=19`) and then passed the
+  required artifact-reuse check (`compiled=0 cached=20`). Later
+  documentation-only changes retain this exact verified Lean source.
+- The initial submission at `d5bcdc1` reached the new file after its
+  prerequisites compiled, then failed three fatal tactic-linter checks.
+  The repair removed two unnecessary tactic combinators and one
+  unreachable tactic. No theorem statement or validation gate changed.
+- The new Lean file covers the literal native rank-one attachment in
+  sections 2--4. The forward normalization, tensor comparison and Weyl
+  tag construction above are paper derivations and source identifications,
+  not additional claims of native Lean verification.
 - Exact diagnostics: `check_native_physical_paired_evaluation.py` now
   evaluates nominal monomials over Gaussian rationals, their literal
   Fock pairings, integer Hasse/CRT recovery, equal-rank determinants,
@@ -509,6 +657,11 @@ do not by themselves instantiate the missing native map.
   profiles arise from the original factorial certificate.
 - No new RH assumption, arbitrary assigned height, altered degree,
   cropped population, or conditional RH endpoint is introduced.
+- The tensor and homogeneous-coefficient calculations were independently
+  reviewed as mathematical derivations. Their source hypotheses remain
+  explicit. The targeted Lean receipt does not close the full forward
+  cut, establish the original retained-rank quota after the arithmetic
+  map, or certify the terminal RH declaration.
 
 Primary source pointers:
 
@@ -520,3 +673,9 @@ Primary source pointers:
 5. Native source: `NativeThetaFock.lean`, `NativeRankOneEulerRepayment.lean`,
    `NativeWheelFitProjector.lean`, `NativeThetaJetEvaluation.lean` and
    `NativeThetaInvariantPrincipalSymbol.lean`.
+6. [Pinned integral monomial vectors](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean),
+   [actual Weyl/Fock Gram](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GLn/SchurModule/Gram.lean),
+   and [hook and polynomial identifications](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/AlgebraicPartDefs.lean).
+7. [Pinned arithmetic rank-one projection](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RankOneDenominator.lean).
+8. [Native selected host and density hypotheses](../RHLean/Analysis/AlpogeThin/NativeConstructedDyadicGzPayment.lean)
+   and [actual thick-site cardinality](../RHLean/Analysis/AlpogeNativeThickFreezing.lean).
