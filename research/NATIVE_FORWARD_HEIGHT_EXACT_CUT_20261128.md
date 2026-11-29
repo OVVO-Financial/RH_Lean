@@ -110,6 +110,8 @@ have their stated stronger hypotheses.
 | `00339aed294a7e00a33e8eb82ed7eda5d0efc4d0` | [Native order preservation](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206929051/job/141171650634) | The source including principal modulus change and spectral return passed the warning-fatal 4.34.1 check. |
 | `f40eadceba6d1735a0967ef111a9c5103edd846e` | [Fixed-twist protection on the common 4.35.0 kernel](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46207871078/job/141174629320) | `exists_fixed_twist_detecting_native_zero` compiled. It selects a single prime, proves the multiplicity inequality and applies `IsPolar.landau`. Lean reported exactly `propext`, `Classical.choice` and `Quot.sound`. [Compiled modules and source manifest](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46207871078/artifacts/15288905131), ZIP SHA-256 `605320370a8d32fb58ad327f5499610b1eee96c69304e30297ad1cddc4e6c524`. |
 | `0ee0e516f2999954ef8fa0826536e0079d3801d2` | [Selected research closure](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46209170044/job/141178868589) and [strict physical and signed ledgers](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46209170044/job/141178868389) | Both passed. The warning-fatal closure covered the physical jet transport, projective character lift and Vandermonde residue energy. The second pass reused all 64 selected modules. |
+| `ac13df991f835daa91c843c6c6c33b99b36449cf` | [Isolated compact replay](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46205956191/job/141168576932) | The 9,837-task nonterminal build and the single-argument compact theorem passed. The audit traversed 207,143 dependencies of the proof body and checked every required supplier. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. [Closure and compiled theorem](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46205956191/artifacts/15293422875), ZIP SHA-256 `935f338792886f3e30b19b921d8f0a12427956765c49f5fd061ab59ebf0062ad`. |
+| `84f7dc122ee56d9b9cb1cc475317bc23dbac0019` | [Fixed-twist kernel and standalone recheck](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46212833504/job/141190150907) | The fixed-twist closure contained 76,123 declarations, including the native Mellin multiplicity, the level change, the selected quadratic twist and Landau. [Source hashes, compiled modules and closure](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46212833504/artifacts/15290975786), ZIP SHA-256 `47d40790fe8688b529125a9ff5f537a9b3db82ada15e4ca92b7eaca498ae9357`. |
 
 The native build retains its original toolchain. For the joint proof,
 `stage_native.py` rebuilds the needed native sources against the exact same
@@ -121,8 +123,9 @@ prime-error estimate. Its standard Lake target is
 absent from this environment. Its receipt requires both the complete
 window supplier and its use by the original #1205 consumer.
 
-Until the isolated cut and the joint proof-body checks pass, the
-one-premise frontier is unverified. The unconditional gate separately
+The first isolated compact cut passed at the revision listed above. The
+replay after separating the geometric and native modules must also check
+the joined proof bodies before the native one-premise frontier is verified. The unconditional gate separately
 requires the production theorem `native_riemannHypothesis`. A measured
 native frame still needs to prove the precise forward estimate on the
 rows and fitted twists in section 1 to discharge that premise.

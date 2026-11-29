@@ -9,7 +9,7 @@ open DirichletCharacter Real Finset Filter Data Parameters ZMod Module
 /-- Zero exclusion for the specified character and the specified point. -/
 lemma lFunction_ne_zero_at_of_forward (forward : ForwardHeightComparison)
     (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ)
-    (hρ : 1 / 2 < ρ.re) (pole : χ ≠ 1 ∨ ρ ≠ 1) : LFunction χ ρ ≠ 0 := by
+    (hρ : 1 / 2 < ρ.re) (pole : χ ≠ 1 ∨ ρ ≠ 1) : DirichletCharacter.LFunction χ ρ ≠ 0 := by
   intro zero
   -- `51` gives `ε < 1 / 100` and `8 ε + 1 / 2 < re ρ`
   set ε := (ρ.re ⊓ 1 - 2⁻¹) / 51

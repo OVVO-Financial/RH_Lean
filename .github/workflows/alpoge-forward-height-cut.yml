@@ -83,6 +83,7 @@ jobs:
           path: compact-upstream/grh-compact/.lake/build
           key: alpoge-compact-cut-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
       - name: Build only the nonterminal suppliers
+        id: geometry
         run: bash scripts/alpoge_forward_height/replay.sh compact-upstream dependencies
       - name: Save reusable nonterminal suppliers
         if: steps.suppliers.outputs.cache-hit != 'true'
@@ -93,13 +94,14 @@ jobs:
       - name: Check exact one-argument cut and axioms
         run: bash scripts/alpoge_forward_height/replay.sh compact-upstream compile
       - name: Retrieve native modules compiled on the same pin and revision
-        if: needs.native-port.result == 'success'
+        id: native_modules
+        if: ${{ !cancelled() && steps.geometry.outcome == 'success' && needs.native-port.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: native-port-${{ github.event.pull_request.head.sha || github.sha }}
           path: native-port
       - name: "Kernel-check original native windows and #1205 in the compact environment"
-        if: needs.native-port.result == 'success'
+        if: ${{ !cancelled() && steps.native_modules.outcome == 'success' }}
         run: |
           tar -xf native-port/native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean
           bash scripts/alpoge_forward_height/replay.sh compact-upstream joint
