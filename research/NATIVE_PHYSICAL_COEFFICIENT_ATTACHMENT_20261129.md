@@ -185,12 +185,23 @@ Q multiplying an integral physical pairing, take
 
 The constant family Q has `HeightLe (-log Q)` using multiplier Q^(-1):
 its finite product is one and every complex conjugate of the multiplier
-has absolute value Q^(-1). Define the finite test lattice by
+has absolute value Q^(-1). Extend the displayed coefficient map
+complex-linearly from physical coordinates. There is an inner-product
+convention to preserve here: native `fockInner` is linear in its first
+argument, whereas the compact theorem's Lean inner product is linear
+in its second. For that theorem use
+
+    inner(Phi(x),Phi(y)) = Fock(Phi(y),Phi(x))
+                         = Q sum_a conjugate(x_a) y_a.
+
+This reversal leaves the positive Grams of the real physical frames
+unchanged. Define the finite test lattice by
 
     Lambda_j = gamma Phi(O_j^Omega).
 
-Both conjugate test lattices have integral pairings, because the factor
-gamma^2 Q is exactly one. For integral physical columns, the common
+For x in Lambda_(j composed with conjugation) and y in Lambda_j, the
+displayed inner product is j-integral: j(conjugate(x_a)) and j(y_a)
+are integral, and gamma^2 Q is exactly one. For integral physical columns, the common
 recombination gamma I_r has determinant gamma^r; no further scalar
 index is hidden. The baseline log-Gram allowance is
 
@@ -199,6 +210,23 @@ index is hidden. The baseline log-Gram allowance is
 Thus the actual determinant expression cancels the common scalar:
 
     alpha_arch + r g = alpha_physical.               (11)
+
+This full-block example takes k=r because gamma rescales all r columns.
+The literal forward cut instead uses k=d-n on the complementary rows.
+Equation (11) does not authorize replacing that complement exponent by
+r or asserting its db allowance: the retained index and the actual
+integral lattices must still be matched. The relative determinant
+cancellation (9) is algebraic and does not depend on making that
+replacement.
+
+For example, with pairing Q=1/F on d=n+k coordinates, scaling only
+the k complementary coordinates by sqrt(F) leaves the n retained
+pairings nonintegral. Scaling the retained coordinates as well costs
+e_p=(n/2)v_p(F)log p and hence 2 delta=n log F. The three terms
+-d log F+n log F+k log F cancel correctly. Dropping the retained
+index term would create a false saving. Whether the actual `IndexLe`
+already supplies the needed integral retained frame is part of the
+remaining source identification.
 
 This shows why charging the full common factorial as an unavoidable
 additional loss would be wrong. Ordinary coefficient-integrality and
@@ -221,6 +249,10 @@ diagonalization
 
     B_j = A_j^T diag_{i != j}(D_i/E_i) A_j^(-T).
 
+For this rational invariant-factor calculation assume q is a nonzero
+rational scalar. Actual nonzero character coefficients have the same
+local norm as the rational `payment` by `nonzero_projector_price`, so
+the same valuation calculation applies at each specified embedding.
 At a prime p put nu=v_p(q), delta_i=v_p(D_i/E_i). The elementary-divisor
 valuations of q B_j are nu+delta_i. Hence the minimal full-rank integral
 preimage index has exponent
@@ -232,9 +264,17 @@ One common correction making both qI and qB_j integral has exponent
     sum_{i != j} max(0,-nu,-nu-delta_i).             (13)
 
 For nu=-t<=0 this is rt+sum(-delta_i)_+. Removing the shared scalar
-removes rt, with the signed profile information still explicit. Count
-correction replaces delta_i by delta_i+v_p(n_i) and charges the count
-table's own determinant.
+removes rt, with the signed profile information still explicit.
+
+For the single counted table q B_j C_j(n), formula (12) replaces
+delta_i by delta_i+kappa_i, where kappa_i=v_p(n_i). If the count table
+is applied to both qI and qB_j, the two tables are q C_j(n) and
+q B_j C_j(n). Their common additional correction has exponent
+
+    sum_{i != j} max(0,-nu-kappa_i,-nu-delta_i-kappa_i),
+
+in addition to the already-paid count exponent sum kappa_i. This
+counts each actual correction once.
 
 At the place-dependent owner pivot, every retained D_i/E_i is a p-unit,
 so the normalized local cross table has no depth pole. However,
@@ -256,8 +296,16 @@ directions, and the actual gauge g_0, it proves
     formalColumnJet(f,a) = a! coeff_a(f) g_0.         (14)
 
 It uses the actual formal-group law; it does not replace it by the
-additive law. Substituting (14) into `shortValueOfFormalGerms` retains
-the full source normalizer. Writing a_(m,b)=columnExponent(m,b), it is
+additive law. To substitute (14) into `shortValueOfFormalGerms`, the row
+directions must be identified with the normalized coordinate directions
+indexed by Fin(1) x Fin(d). For arbitrary source directions the principal
+symbol contains their actual coefficient contraction instead. Under
+the stated coordinate identification, put
+
+    gamma_0 = constantCoeff(exp(N^2 * lineGauge(actW0,phi))),
+    a_(m,b) = columnExponent(m,b).
+
+The full source normalizer then gives
 
     Short(P) = gamma_0^n /
       (beta * index * |Q| * N^(totalDegree P))
@@ -265,8 +313,9 @@ the full source normalizer. Writing a_(m,b)=columnExponent(m,b), it is
           (product_b a_(m,b)!)
           (product_b coeff_(a_(m,b))(f_(q,j,b))).      (15)
 
-Equation (15) applies when each actual germ in that term vanishes below
-the required column degree. For arbitrary supplied germs, it is the
+Equation (15) applies under that coordinate-direction identification
+when each actual germ in that term vanishes below the required column
+degree. For arbitrary supplied germs, the corresponding identity is the
 associated-graded formula, rather than an equality of the full jets.
 
 That distinction has a concrete reason. For the one-dimensional formal
@@ -305,6 +354,67 @@ lifts. The primitive coefficient-pairing calculation is a component
 of that proof. The new direct sum has not been proved to satisfy all
 of those source conditions on the actual retained family.
 
+There is a more precise formulation in the compact comparison-form
+construction. `exists_comparison_forms` supplies a common surjection
+A from actual tables to good forms and maps gl_theta with
+
+    u_theta^* gl_theta = gamma_theta A.
+
+Its eligible tested vectors are gl_theta(A^*y), not arbitrary table
+coordinates. One sufficient native attachment is therefore a controlled
+inclusion of the physical table span in range(A^*), with its original
+metric and integral structure. In the actual table metric the projector
+is Pi=A^*(AA^*)^(-1)A. For an explicitly identified physical column
+matrix U, the metric defect is exactly
+
+    U^*U - U^*Pi U = ((I-Pi)U)^*((I-Pi)U) >= 0.      (17)
+
+Exact preservation is Pi U=U. A lower comparison
+U^*Pi U >= (1-eta) U^*U, 0<=eta<1, pays at most
+-(r/2)log(1-eta) in log covolume. Neither the existence of ambient
+class-coordinate delta forms nor surjectivity of A proves this
+restriction estimate.
+
+The source itself has an alternative that should be retained. Its
+`det_compressedGramOp` gives
+
+    normDet(u_theta)^2 det(S_theta)
+      = h^d |gamma_theta|^(2d) det(AA^*),             (18)
+
+where S_theta is the positive compression of h gl_theta gl_theta^*
+to the lift image. The same det(AA^*) cancels across twists; it need
+not be bounded separately. Thus (17) is a sufficient route, not a
+mandatory new requirement imposed on the source proof. A native
+identification of the two actual lifts and an independent bound for
+their compressed operators is another valid route.
+
+The finite physical counterpart of (18) is explicit. Put U_D=TX_D,
+G_D=U_D^T U_D, Y_(D,j)=R^T W_D^j, and
+P_D=U_D G_D^(-1) U_D^T. Since U_D^T Y_(D,j)=I for every pivot,
+
+    P_D Y_(D,j) = U_D G_D^(-1),
+    Gram(P_D Y_(D,j)) = G_D^(-1),
+    det(G_D) det(Gram(P_D Y_(D,j))) = 1.             (19)
+
+The common table is indeed I, independent of both depth and pivot.
+However, local integrality of Y_(D,j) does not imply local integrality
+of its positive compression. For the diagnostic physical slots 1--7,
+counts (2,3,2), and D=(8,9,5), the measured Hasse Gram is
+
+    G_D = [[464,-51],[-51,120]],
+    det G_D = 53079 = 3*13*1361.
+
+At 13 and 1361 the original sparse dual is integral, while G_D^(-1)
+has entries of valuation -1. The exact script verifies this. These
+same projected vectors are obtained from the globally integral CRT dual
+(H_D R)^T: its pairing with U_D is I, and its projected Gram is again
+G_D^(-1). Thus the issue is not a denominator introduced solely by a
+particular sparse test. These
+arbitrary diagnostic depths do not disprove the intended arithmetic
+estimate; they show the additional price introduced by the actual
+retained-range projection. The nominal componentwise projector in
+sections 2--4 and this physical range projector are distinct.
+
 The current Adriazola reconstruction separately records realization
 by integral test forms, normalized kernel/period identities and
 auxiliary-form spanning/size among its construction inputs. Its
@@ -332,6 +442,8 @@ Primary source pointers:
 1. [Pinned one-determinant theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean).
 2. [Pinned qualified coefficient evaluation](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean).
 3. [Adriazola construction register](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/3dd303f7af5190d7cc3cb3c23a2e8b072e6518d8/canonical/sections/register.tex).
-4. Native source: `NativeThetaFock.lean`, `NativeRankOneEulerRepayment.lean`,
+4. [Pinned common comparison forms](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean)
+   and [compressed Gram determinant](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean).
+5. Native source: `NativeThetaFock.lean`, `NativeRankOneEulerRepayment.lean`,
    `NativeWheelFitProjector.lean`, `NativeThetaJetEvaluation.lean` and
    `NativeThetaInvariantPrincipalSymbol.lean`.

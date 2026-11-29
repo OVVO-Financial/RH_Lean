@@ -7,9 +7,11 @@ can cancel at equal retained rank, including through the forward theorem's
 common scalar. Section 6 below describes the original identification issue;
 it is not a proof that every such controlled attachment is impossible.
 
-Status: explicit paper construction and exact finite diagnostics. The native
-forward-height supplier remains OPEN. No new Lean declarations, conditional
-RH interface, population restriction, or change to the acceptance gate.
+Status at the original commit: explicit paper construction and exact finite
+diagnostics, without new Lean declarations. The linked follow-up adds Lean
+coefficient-attachment proofs. The native forward-height supplier remains
+OPEN; no conditional RH interface, population restriction, or change to the
+acceptance gate is introduced.
 
 This continues #1216 on its original physical family. Inputs are
 [the physical Hasse transport](NATIVE_PHYSICAL_JET_TRANSPORT_20261128.md),

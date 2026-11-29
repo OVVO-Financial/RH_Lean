@@ -519,6 +519,34 @@ def coefficient_attachment_checks(checks):
                 assert actual_cross == [[scale(a, paired_price) for a in row] for row in cross]
                 checks["literal_native_paired_coefficient_cross_table"] += 1
 
+    # Actual compression onto the retained physical range is additional
+    # to the componentwise nominal projection. All sparse pivots have the
+    # same compressed dual and exactly the inverse retained Gram.
+    gd = gram(ud)
+    gd_inv = inverse(gd)
+    projector = multiply(multiply(ud, gd_inv), transpose(ud))
+    assert multiply(projector, projector) == projector == transpose(projector)
+    integral_dual = transpose(multiply(crt_decoder([8, 9, 5], layers), recovery))
+    assert integral(integral_dual)
+    assert multiply(transpose(ud), integral_dual) == identity(r)
+    assert gram(multiply(projector, integral_dual)) == gd_inv
+    checks["integral_crt_dual_has_same_compression"] += 1
+    for pivot in range(3):
+        yd = multiply(transpose(recovery), sparse_dual([8, 9, 5], counts, layers, pivot))
+        assert multiply(transpose(ud), yd) == identity(r)
+        compressed = multiply(projector, yd)
+        assert compressed == multiply(ud, gd_inv)
+        assert gram(compressed) == gd_inv
+        assert determinant(gd) * determinant(gram(compressed)) == 1
+        checks["actual_compressed_dual_and_common_table_identity"] += 1
+    assert gd == [[Q(464), Q(-51)], [Q(-51), Q(120)]]
+    assert factorization(int(determinant(gd))) == {3: 1, 13: 1, 1361: 1}
+    yd = multiply(transpose(recovery), sparse_dual([8, 9, 5], counts, layers, 0))
+    for p in (13, 1361):
+        assert all(not a or valuation(a, p) >= 0 for row in yd for a in row)
+        assert min(valuation(a, p) for row in gd_inv for a in row if a) == -1
+        checks["integral_dual_does_not_make_compressed_gram_integral"] += 1
+
     # Orthogonal remainder changes no tested alpha coefficient, but can
     # make the full norm arbitrarily larger. This rejects a false equality
     # between a projected block and an unspecified complete arithmetic germ.
