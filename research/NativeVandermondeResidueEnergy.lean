@@ -55,7 +55,8 @@ theorem collision_formula (n d : ℕ) (hd : 0 < d) :
     refine Finset.sum_bij (fun j _ => d*(j+1)) ?_ ?_ ?_ ?_
     · intro j hj
       have hj' := (Nat.le_div_iff_mul_le hd).mp (Nat.succ_le_of_lt (mem_range.mp hj))
-      exact mem_filter.mpr ⟨mem_Icc.mpr ⟨by positivity, by simpa only [Nat.mul_comm] using hj'⟩,
+      exact mem_filter.mpr ⟨mem_Icc.mpr ⟨Nat.succ_le_of_lt (Nat.mul_pos hd (Nat.succ_pos j)),
+        by simpa only [Nat.mul_comm] using hj'⟩,
         ⟨j+1,rfl⟩⟩
     · intro i _ j _ hij
       have h' := Nat.eq_of_mul_eq_mul_left hd hij
@@ -86,7 +87,7 @@ theorem collision_residue (n d : ℕ) (hd : 0 < d) :
   have hn : (n:ℝ) = (d:ℝ)*(n/d:ℕ)+(n%d:ℕ) := by linarith only [hh]
   rw [collision_formula n d hd, residueEnergy, hn]
   field_simp [hdR]
-  <;> ring
+  ring
 
 /-- Literal logarithm of the consecutive-slot Vandermonde product. -/
 def pairLog (n : ℕ) : ℝ :=
