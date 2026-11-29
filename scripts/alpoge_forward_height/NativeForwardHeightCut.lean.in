@@ -7,12 +7,88 @@ open RHLean.Analysis RHLean.Analysis.AlpogeNativeBoundHandoff
 
 namespace RHLean.Analysis.ForwardHeightReturn
 
-private theorem principal_ne_zero (forward : ForwardHeightComparison) (s : ℂ)
-    (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0 := by
-  rcases eq_or_ne s 1 with rfl | h
-  · exact riemannZeta_one_ne_zero
-  · simpa only [DirichletCharacter.LFunction_modOne_eq] using
-      lFunction_ne_zero_at_of_forward forward 1 1 s hs (Or.inr h)
+open Complex DirichletCharacter Finset Filter Topology
+
+/-- The residue function in the conclusion of the pinned `isPolar_primeError`. -/
+private noncomputable def residue (d : Nat.Primes) (M : ℕ) [NeZero M] (s : ℂ) : ℂ :=
+  (∑ ξ : DirichletCharacter ℂ M, (analyticOrderNatAt (entireL ξ) s -
+      analyticOrderNatAt (entireL (quadTwist ξ d)) s : ℂ)) / M.totient / (s * (1 - s))
+
+private theorem residue_of_twists (d : Nat.Primes) (M : ℕ) [NeZero M] (s : ℂ)
+    (h : ∀ ξ : DirichletCharacter ℂ M, entireL (quadTwist ξ d) s ≠ 0) :
+    residue d M s = ((∑ ξ : DirichletCharacter ℂ M, analyticOrderNatAt (entireL ξ) s : ℕ) : ℂ) /
+      M.totient / (s * (1 - s)) := by
+  have H (ξ : DirichletCharacter ℂ M) :
+      analyticOrderNatAt (entireL (quadTwist ξ d)) s = 0 :=
+    (tendsto_sub_mul_logDeriv_entireL _).1.2 (h ξ)
+  simp [residue, H, Nat.cast_sum]
+
+/-- Clearing the actual twisted residue leaves every copy of the native principal
+zero, together with the nonnegative orders of the other characters. -/
+private theorem protected_principal_order (d : Nat.Primes) (M : ℕ) [NeZero M] {ρ : ℂ}
+    (hρ : 0 < ρ.re) (h1 : ρ ≠ 1)
+    (h : ∀ ξ : DirichletCharacter ℂ M, entireL (quadTwist ξ d) ρ ≠ 0) :
+    (analyticOrderNatAt riemannZeta ρ : ℝ) ≤
+      ((M.totient : ℂ) * (ρ * (1 - ρ)) * residue d M ρ).re := by
+  classical
+  have hφ : (M.totient : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.totient_pos.mpr (NeZero.pos M)).ne'
+  have clear (v : ℂ) :
+      (M.totient : ℂ) * (ρ * (1 - ρ)) * (v / M.totient / (ρ * (1 - ρ))) = v := by
+    field_simp [hφ, Complex.ne_zero_of_re_pos hρ, sub_ne_zero.mpr h1.symm]
+  have hp : analyticOrderNatAt (entireL (1 : DirichletCharacter ℂ M)) ρ =
+      analyticOrderNatAt riemannZeta ρ := by
+    rw [entireL, if_pos rfl]
+    exact AlpogeThin.principal_level_preserves_zeta_order M hρ h1
+  rw [residue_of_twists d M ρ h, clear, ← hp]
+  exact_mod_cast Finset.single_le_sum
+    (f := fun ξ : DirichletCharacter ℂ M ↦ analyticOrderNatAt (entireL ξ) ρ)
+    (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ (1 : DirichletCharacter ℂ M))
+
+private theorem principal_ne_zero (forward : ForwardHeightComparison) (ρ : ℂ)
+    (hs : 1 / 2 < ρ.re) : riemannZeta ρ ≠ 0 := by
+  classical
+  intro hz
+  have hρ : 0 < ρ.re := by linarith
+  have h1 : ρ ≠ 1 := fun e ↦ riemannZeta_one_ne_zero (e ▸ hz)
+  obtain ⟨m, hm, hmpos, _⟩ := alpogeNativeGzTransform_at_zero hρ hz
+  let ε := (min ρ.re 1 - 1 / 2) / 51
+  let β := 8 * ε + 2⁻¹
+  have εpos : 0 < ε := by dsimp [ε]; linarith [lt_min hs (by norm_num : (1:ℝ)/2 < 1)]
+  have εsmall : ε < 1 / 100 := by dsimp [ε]; linarith [min_le_right ρ.re 1]
+  have hβ : 1 / 2 < β := by dsimp [β]; linarith
+  have near : β < ρ.re := by dsimp [β, ε]; linarith [min_le_left ρ.re 1]
+  let a : ZMod 18480 := 9239
+  have ha : IsUnit a := IsUnit.of_mul_eq_one a (by decide)
+  have H (d : Nat.Primes) (e : (d.val : ZMod 18480) = a) :
+      (d.val % 8 = 7 ∧ Nat.Coprime 18480 d.val) ∧
+      ∀ᶠ x in atTop, primeError d 18480 x ≤ x ^ (β - 1) := by
+    let P : Parameters := ⟨18480, d, dvd_refl _, d.2, by
+      constructor <;> rw [← ZMod.natCast_eq_zero_iff] <;> push_cast <;> rw [e] <;> decide⟩
+    exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
+      eventually_primeError_le_rpow_of_forward forward P ⟨by linarith, εsmall⟩⟩
+  obtain ⟨d, e, free⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (fun d e ↦ (H d e).1)
+  have protected := protected_principal_order d 18480 hρ h1 (fun ξ ↦ free ξ ρ near.le le_rfl)
+  have realpos (x : ℝ) (hx : β < x) : 0 ≤ (residue d 18480 (x : ℂ)).re := by
+    rw [residue_of_twists d 18480 x (fun ξ ↦ free ξ x hx.le (by simp))]
+    rcases le_or_gt 1 x with x1 | x1
+    · have allzero (ξ : DirichletCharacter ℂ 18480) :
+          analyticOrderNatAt (entireL ξ) (x : ℂ) = 0 :=
+        (tendsto_sub_mul_logDeriv_entireL ξ).1.2 (entireL_ne_zero ξ x1)
+      simp [allzero]
+    · let n := ∑ ξ : DirichletCharacter ℂ 18480, analyticOrderNatAt (entireL ξ) (x : ℂ)
+      change 0 ≤ ((n : ℂ) / (Nat.totient 18480 : ℂ) / ((x : ℂ) * (1 - x))).re
+      have realvalue : ((n : ℂ) / (Nat.totient 18480 : ℂ) / ((x : ℂ) * (1 - x))) =
+          (((n : ℝ) / (Nat.totient 18480 : ℝ) / (x * (1 - x)) : ℝ) : ℂ) := by push_cast <;> rfl
+      rw [realvalue, Complex.ofReal_re]
+      have hx0 : 0 < x := by linarith
+      have hx1 := sub_pos.mpr x1
+      positivity
+  have polar : IsPolar (fun v : ℝ ↦ primeError d 18480 v.exp) (residue d 18480) :=
+    isPolar_primeError (H d e).1.1 (H d e).1.2
+  have vanish := polar.landau (by linarith : 0 < β) realpos
+    (.mono (Real.tendsto_exp_atTop (H d e).2) (by simp [Real.exp_mul, mul_comm])) near
+  have hle : (m : ℝ) ≤ 0 := by simpa only [hm, vanish, mul_zero, Complex.zero_re] using protected
+  exact (not_le_of_gt (show 0 < (m : ℝ) by exact_mod_cast hmpos)) hle
 
 /-- The same real source at every location in every requested window. -/
 theorem smallEpsilonWindow_of_forward (forward : ForwardHeightComparison) :
@@ -42,7 +118,9 @@ run_cmd do
         `RHLean.Analysis.AlpogeThin.zerosWindow_closed, `RHLean.Analysis.AlpogeThin.QH.g_integral,
         `RHLean.Analysis.AlpogeThin.Formalism.HermitianLattices.GL2a2.psi_zero_integral_constant,
         `Data.integral_forms_long_of_forward, `Data.heightLe_inv_ratio,
-        `exists_entireL_quadTwist_ne_zero, `IsPolar.landau])] do
+        `RHLean.Analysis.alpogeNativeGzTransform_at_zero,
+        `RHLean.Analysis.AlpogeThin.principal_level_preserves_zeta_order,
+        `exists_entireL_quadTwist_ne_zero, `isPolar_primeError, `IsPolar.landau])] do
     let some (.thmInfo thm) := env.checked.get.find? r | throwError "Missing theorem: {r}"
     let .forallE _ dom body _ := thm.type | throwError "Expected a single argument: {r}"
     unless dom == mkConst `ForwardHeightComparison && !body.isForall do

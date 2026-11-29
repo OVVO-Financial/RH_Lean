@@ -20,6 +20,33 @@ open private QH.pt_zero_sum QH.pt_zero_symm from
 
 private abbrev principal := (1 : DirichletCharacter ℂ 1)
 
+open Filter Topology in
+/-- At a possible offending zero, raising the principal level retains its full order.
+The pole-removing factor and every removed Euler factor are analytic units there. -/
+theorem principal_level_preserves_zeta_order (M : ℕ) [NeZero M] {ρ : ℂ}
+    (hρ : 0 < ρ.re) (h1 : ρ ≠ 1) :
+    analyticOrderNatAt (DirichletCharacter.LFunctionTrivChar₁ M) ρ =
+      analyticOrderNatAt riemannZeta ρ := by
+  classical
+  let U (z : ℂ) := (z - 1) * ∏ p ∈ M.primeFactors, (1 - (p : ℂ) ^ (-z))
+  have hU : Differentiable ℂ U := by
+    intro z
+    apply (differentiableAt_id.sub_const _).mul
+    refine DifferentiableAt.fun_finsetProd fun p hp ↦ ?_
+    have : NeZero p := ⟨(Nat.prime_of_mem_primeFactors hp).ne_zero⟩
+    fun_prop
+  have hu : U ρ ≠ 0 := mul_ne_zero (sub_ne_zero.mpr h1)
+    (Finset.prod_ne_zero_iff.mpr fun p hp ↦
+      Formalism.ZeroFreeDirichlet.one_sub_prime_cpow_neg_ne_zero p (Nat.prime_of_mem_primeFactors hp) hρ)
+  have he : DirichletCharacter.LFunctionTrivChar₁ M =ᶠ[𝓝 ρ] U * riemannZeta := by
+    filter_upwards [isOpen_ne.mem_nhds h1] with z hz
+    simp only [DirichletCharacter.LFunctionTrivChar₁, Function.update_of_ne hz,
+      DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta hz, Pi.mul_apply, U, mul_assoc]
+  rw [analyticOrderNatAt, analyticOrderAt_congr he,
+    analyticOrderAt_mul (hU.analyticAt _) (differentiableOn_riemannZeta.analyticAt
+      (isOpen_ne.mem_nhds h1)), (hU.analyticAt _).analyticOrderAt_eq_zero.mpr hu, zero_add]
+  rfl
+
 private theorem principalPsi_bound
     (hz : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ u : ℝ, 2 ≤ u →

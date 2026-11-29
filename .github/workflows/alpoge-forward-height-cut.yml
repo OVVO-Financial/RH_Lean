@@ -124,7 +124,7 @@ jobs:
     timeout-minutes: 180
     concurrency:
       group: alpoge-forward-native-port-${{ github.ref }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     steps:
       - *project-checkout
       - *compact-checkout
