@@ -3,6 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
+      - 'RHLean/**/*.lean'
       - 'scripts/alpoge_forward_height/**'
       - '.github/workflows/alpoge-forward-height-cut.yml'
   workflow_dispatch:
@@ -10,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: alpoge-forward-height-cut-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   native-source:
     name: "Native exact source and #1205 handoff (4.34.1)"
@@ -22,8 +23,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/lean-setup
+      - uses: ./.github/actions/lean-compiled-cache
       - name: Verify native source and existing consequences
-        run: lake build RHLean.Analysis.AlpogeNativeBoundConsequences
+        run: lake build RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn RHLean.Analysis.AlpogeNativeBoundConsequences
   compact-cut:
     name: Isolated compact forward-height cut (4.35.0, NOT native acceptance)
     runs-on: ${{ vars.RHLEAN_ALPOGE_REPLAY_RUNNER || 'ubuntu-latest' }}

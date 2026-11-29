@@ -30,6 +30,7 @@ def conference (f : F → R) : Matrix (Option F) (Option F) R :=
   | some _, none => 1
   | some s, some t => f (s+t)
 
+omit [DecidableEq F] in
 private theorem star_mul_self_char (χ : MulChar F ℂ) (a : F) :
     star (χ a)*χ a = (1 : MulChar F ℂ) a := by
   rw [MulChar.star_apply', ← MulChar.mul_apply, MulChar.inv_mul]
@@ -37,7 +38,7 @@ private theorem star_mul_self_char (χ : MulChar F ℂ) (a : F) :
 private theorem char_shift (χ : MulChar F ℂ) (hχ : χ ≠ 1) (t : F) :
     (∑ s : F, χ (s+t)) = 0 := by
   calc
-    _ = ∑ s : F, χ s := (Equiv.addRight t).sum_comp χ
+    _ = ∑ s : F, χ s := Equiv.sum_comp (Equiv.addRight t) χ
     _ = 0 := MulChar.sum_eq_zero_of_ne_one hχ
 
 private theorem star_char_shift (χ : MulChar F ℂ) (hχ : χ ≠ 1) (t : F) :
@@ -50,7 +51,7 @@ theorem diagonal_correlation (χ : MulChar F ℂ) (t : F) :
     (∑ s : F, star (χ (s+t))*χ (s+t)) + 1 = (Fintype.card F:ℂ) := by
   simp_rw [star_mul_self_char]
   have h : (∑ s : F, (1 : MulChar F ℂ) (s+t)) = (Fintype.card Fˣ:ℂ) :=
-    ((Equiv.addRight t).sum_comp (1 : MulChar F ℂ)).trans MulChar.sum_one_eq_card_units
+    (Equiv.sum_comp (Equiv.addRight t) (1 : MulChar F ℂ)).trans MulChar.sum_one_eq_card_units
   rw [h]
   exact_mod_cast (Fintype.card_eq_card_units_add_one (α := F)).symm
 
@@ -80,7 +81,7 @@ theorem off_diagonal_correlation (χ : MulChar F ℂ) (hχ : χ ≠ 1)
         _ = _ := by rw [unit_d, one_mul]
     _ = ∑ z : F, star (χ (-z))*χ (1-z) := by
       simpa only [sub_eq_add_neg] using
-        ((Equiv.neg F).sum_comp (fun z => star (χ z)*χ (1+z))).symm
+        (Equiv.sum_comp (Equiv.neg F) (fun z => star (χ z)*χ (1+z))).symm
     _ = star (χ (-1:F))*jacobiSum χ⁻¹ χ := by
       rw [jacobiSum, mul_sum]
       apply sum_congr rfl
@@ -101,23 +102,19 @@ theorem conference_gram (χ : MulChar F ℂ) (hχ : χ ≠ 1) :
   cases i with
   | none =>
     cases j with
-    | none => simp [conference, Matrix.one_apply]
-    | some t => simp [conference, Matrix.one_apply, char_shift χ hχ t]
+    | none => simp [conference]
+    | some t => simp [conference, char_shift χ hχ t]
   | some t =>
     cases j with
-    | none => simp [conference, Matrix.one_apply, star_char_shift χ hχ t]
+    | none =>
+      simpa [conference] using star_char_shift χ hχ t
     | some u =>
       by_cases h : t = u
       · subst u
-        simp only [Matrix.conjTranspose_apply, conference, star_one, one_mul,
-          Matrix.smul_apply, Matrix.one_apply, if_pos rfl, smul_eq_mul, mul_one]
-        rw [add_comm]
-        exact diagonal_correlation χ t
-      · simp only [Matrix.conjTranspose_apply, conference, star_one, one_mul,
-          Matrix.smul_apply, Matrix.one_apply, Option.some.injEq, if_neg h, smul_eq_mul,
-          mul_zero]
-        rw [off_diagonal_correlation χ hχ t u]
-        ring
+        simpa [conference, add_comm 1] using diagonal_correlation χ t
+      · have h' : (some t : Option F) ≠ some u := fun e => h (Option.some.inj e)
+        simp [conference, Matrix.one_apply, h', h,
+          off_diagonal_correlation χ hχ t u h, starRingEnd_apply]
 
 /-- Real squared volume contraction on the actual padded observations;
 all nontrivial character twists have the same complex Gram. -/
@@ -149,10 +146,12 @@ def moment0 (v : Option F → F) : F := ∑ t : F, v (some t)
 def moment1 (v : Option F → F) : F :=
   v none + ∑ t : F, t * v (some t)
 
+omit [DecidableEq F] in
 theorem linear_reduction_none (v : Option F → F) :
     (conference (id : F → F) *ᵥ v) none = moment0 v := by
   simp [Matrix.mulVec, dotProduct, Fintype.sum_option, conference, moment0]
 
+omit [DecidableEq F] in
 theorem linear_reduction_some (v : Option F → F) (s : F) :
     (conference (id : F → F) *ᵥ v) (some s) =
       s * moment0 v + moment1 v := by

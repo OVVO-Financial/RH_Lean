@@ -514,6 +514,7 @@ import RHLean.Analysis.AlpogeThin.NativeIdealClassBound
 import RHLean.Analysis.AlpogeThin.NativePrimeExponentAncestry
 import RHLean.Analysis.AlpogeThin.NativePrimeTowerCentering
 import RHLean.Analysis.AlpogeThin.NativePrincipalEAtH
+import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
 import RHLean.Analysis.AlpogeThin.NativePrincipalThin
 import RHLean.Analysis.AlpogeThin.NativeRawHostDifferent
 import RHLean.Analysis.AlpogeThin.NativeRayAnalyticFamily
