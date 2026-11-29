@@ -13,12 +13,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native-source:
-    name: Native exact source and #1205 handoff (4.34.1)
+    name: "Native exact source and #1205 handoff (4.34.1)"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/lean-setup
       - name: Verify native source and existing consequences
@@ -30,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -89,3 +91,4 @@ jobs:
             alpoge-forward-height-cut.log
             compact-upstream/grh-compact/ForwardHeightCut.lean
             compact-upstream/grh-compact/ForwardHeightCut.olean
+            compact-upstream/grh-compact/forward-height-kernel-closure.txt

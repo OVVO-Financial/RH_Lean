@@ -281,14 +281,36 @@ theorem riemannHypothesis_of_forwardHeightComparison
 #print axioms eventually_primeError_le_rpow_of_forward
 #print axioms riemannHypothesis_of_forwardHeightComparison
 
-open Lean Elab Command in
+namespace ForwardCutAudit
+
+open Lean Elab Command
+
+private def kernelRefs : ConstantInfo → List Name
+  | .inductInfo v => v.all ++ v.ctors
+  | .ctorInfo v => [v.induct]
+  | .recInfo v => v.all ++ v.rules.flatMap fun r => r.ctor :: r.rhs.getUsedConstants.toList
+  | _ => []
+
+private partial def closure (env : Environment) (pending : List Name)
+    (seen : NameSet := {}) : Except String NameSet := do
+  match pending with
+  | [] => return seen
+  | n :: rest =>
+    if seen.contains n then return ← closure env rest seen
+    let some c := env.checked.get.find? n | throw s!"missing kernel constant {n}"
+    let value := ((c.value? (allowOpaque := true)).map Expr.getUsedConstants).getD #[]
+    closure env (c.type.getUsedConstants.toList ++ value.toList ++ kernelRefs c ++ rest)
+      (seen.insert n)
+
+set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   -- The source cut imports neither LongForms nor either Main. The
   -- original forward result must be ABSENT, not merely unused by name.
   for n in [`Data.heightLe_volume_rows, `Data.integral_forms_long,
       `star_inequality, `eventually_primeError_le_rpow, `New.grh,
-      `New.zeta_zeros_on_line, `riemannHypothesis] do
+      `New.zeta_zeros_on_line, `New.zeros_on_line, `riemannHypothesis, `riemannZeta_eq_zero_re,
+      `LFunction_ne_zero_of_half_lt_re, `LFunction_eq_zero_re, `LFunction_eq_zero_re_of_isPrimitive] do
     if (env.find? n).isSome then
       throwError "Forbidden original supplier in isolated cut: {n}"
   let root := `riemannHypothesis_of_forwardHeightComparison
@@ -307,4 +329,26 @@ run_cmd do
       unless allowed.contains a do
         throwError "Unapproved axiom for {n}: {a}"
     logInfo m!"FORWARD_CUT_AXIOMS {n} {axioms}"
+  let .thmInfo thm := info | throwError "Expected a kernel theorem for {root}"
+  let reached ← match closure env thm.value.getUsedConstants.toList with
+    | .ok names => pure names
+    | .error message => throwError "{message}"
+  for n in [`Data.heightLe_inv_ratio, `Data.heightLe_liftVolume_ratio,
+      `Data.heightLe_volume_ratio_sq, `Data.short_forms, `Data.enough_forms,
+      `Data.exists_family_covolumeSq_le, `exists_isFitFamily, `HeightLe.nonneg,
+      `Data.integral_forms_long_of_forward, `star_inequality_of_forward,
+      `eventually_primeError_le_rpow_of_forward, `exists_entireL_quadTwist_ne_zero,
+      `isPolar_primeError, `IsPolar.landau] do
+    unless reached.contains n do throwError "Supplier absent from proof closure: {n}"
+  let out ← IO.FS.Handle.mk "forward-height-kernel-closure.txt" .write
+  for n in reached.toArray.qsort Name.lt do
+    let some c := env.checked.get.find? n | throwError "Missing dependency: {n}"
+    if c.isUnsafe then throwError "Unsafe dependency: {n}"
+    if let .axiomInfo _ := c then
+      unless allowed.contains n do throwError "Unauthorized kernel axiom: {n}"
+    out.putStrLn n.toString
+  out.flush
+  logInfo m!"FORWARD_HEIGHT_PROOF_CLOSURE {reached.size}"
   logInfo "FORWARD_HEIGHT_CUT_CHECKED: one explicit argument; no original forward or terminal theorem in environment"
+
+end ForwardCutAudit

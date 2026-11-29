@@ -33,14 +33,10 @@ theorem restricted_mul {I J σ : Type} [Fintype I] [Fintype J] [Fintype σ]
       rw [entry_zero_of_not_le e s h, zero_mul]
   have hs : (∑ k : J, g (f k)) = ∑ k : I, g k := by
     calc
-      _ = ∑ k : Set.range f, g k.val :=
-        Fintype.sum_equiv (Equiv.ofInjective f f.injective) _ _ fun _ => rfl
-      _ = _ := by
-        have hz : (∑ k : {k : I // k ∉ Set.range f}, g k.val) = 0 :=
-          Finset.sum_eq_zero fun k _ => hzero k
-        have hh := Fintype.sum_subtype_add_sum_subtype (fun k : I => k ∈ Set.range f) g
-        rw [hz, add_zero] at hh
-        exact hh
+      _ = ∑ k ∈ Finset.univ.image f, g k :=
+        (Finset.sum_image (fun _ _ _ _ h => f.injective h)).symm
+      _ = ∑ k : I, g k := Finset.sum_subset (Finset.subset_univ _) fun k _ hk =>
+        hzero ⟨k, fun ⟨j, hj⟩ => hk (Finset.mem_image.mpr ⟨j, Finset.mem_univ j, hj⟩)⟩
   change (∑ k : J, g (f k)) = translation e (s+t) (f i) (f j)
   rw [hs]
   exact congrArg (fun M : Matrix I I ℤ => M (f i) (f j))
@@ -96,7 +92,7 @@ def physicalEmbedding {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
   { toFun := fun a => ⟨(e a).val, Finset.mem_Ioc.mpr
       ⟨(Nat.zero_le _).trans_lt (Finset.mem_Ioc.mp (e a).property).1,
         (Finset.mem_Ioc.mp (e a).property).2⟩⟩
-    inj' := fun a b hab => e.injective (Subtype.ext (congrArg (fun k : Prefix ⌊h 0⌋₊ => k.val) hab)) }
+    inj' := fun _ _ hab => e.injective (Subtype.ext (congrArg (fun k : Prefix ⌊h 0⌋₊ => k.val) hab)) }
 
 theorem physicalEmbedding_val {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (a : Address (bands h v)) :

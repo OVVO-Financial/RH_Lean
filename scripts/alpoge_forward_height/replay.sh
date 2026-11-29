@@ -7,6 +7,9 @@ phase="${2:-compile}"
 pin=72fead102f663d5c7a407964a13dc0cf9d977207
 test "$(git -C "$upstream" rev-parse HEAD)" = "$pin"
 cd "$upstream/grh-compact"
+# The installer runs in a child shell. GITHUB_PATH takes effect next step.
+export PATH="${ELAN_HOME:-$HOME/.elan}/bin:$PATH"
+ulimit -s unlimited
 test "$(cat lean-toolchain)" = leanprover/lean4:v4.35.0
 python3 - <<'PY'
 import json
@@ -30,7 +33,7 @@ case "$phase" in
     ;;
   compile)
     cp "$root/scripts/alpoge_forward_height/ForwardHeightCut.lean.in" ForwardHeightCut.lean
-    lake env lean --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
+    lake env lean -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
       2>&1 | tee "$root/alpoge-forward-height-cut.log"
     grep -F "FORWARD_HEIGHT_CUT_CHECKED" "$root/alpoge-forward-height-cut.log"
     ;;
