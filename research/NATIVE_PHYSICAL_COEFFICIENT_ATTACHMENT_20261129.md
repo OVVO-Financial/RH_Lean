@@ -379,14 +379,34 @@ The source itself has an alternative that should be retained. Its
 `det_compressedGramOp` gives
 
     normDet(u_theta)^2 det(S_theta)
-      = h^d |gamma_theta|^(2d) det(AA^*),             (18)
+      = H^d |gamma_theta|^(2d) det(AA^*),             (18)
 
-where S_theta is the positive compression of h gl_theta gl_theta^*
-to the lift image. The same det(AA^*) cancels across twists; it need
+where S_theta is the positive compression of H gl_theta gl_theta^*
+to the lift image. Here H is the common positive operator scalar
+(`smallHookNumber` in the source application), not an identification
+with the native class multiplier h. The same det(AA^*) cancels across twists; it need
 not be bounded separately. Thus (17) is a sufficient route, not a
 mandatory new requirement imposed on the source proof. A native
 identification of the two actual lifts and an independent bound for
 their compressed operators is another valid route.
+
+For two injective lifts on that same d-dimensional domain, with the
+same positive H and the same surjective A, division of (18) gives the
+exact comparison
+
+    normDet(u_D)^2 / normDet(u_E)^2
+      = |gamma_D/gamma_E|^(2d) det(S_E)/det(S_D).
+
+Equivalently, the signed log-covolume difference is
+
+    d log|gamma_D/gamma_E|
+      + (log det(S_E) - log det(S_D))/2.
+
+This isolates the precise quantity for which an independent arithmetic
+estimate is needed. It introduces no error term from the common table
+and does not require A to be an isometry. Identifying both physical
+frames with those actual lifts, and qualifying their compressed
+operators for the source estimates, remain part of the construction.
 
 The finite physical counterpart of (18) is explicit. Put U_D=TX_D,
 G_D=U_D^T U_D, Y_(D,j)=R^T W_D^j, and
@@ -414,6 +434,59 @@ arbitrary diagnostic depths do not disprove the intended arithmetic
 estimate; they show the additional price introduced by the actual
 retained-range projection. The nominal componentwise projector in
 sections 2--4 and this physical range projector are distinct.
+
+Tensoring one qualified seed pair does not automatically supply the
+missing common map. Explicitly, take a seed u_theta:C->H_theta,
+g_theta:T_0->H_theta and a surjection A_0:T_0->C with
+u_theta^* g_theta=gamma_theta A_0 and gamma_theta nonzero. Put V=C^Omega,
+W=C^r and let B_theta:W->V be the original injective physical frame. The rank-preserving
+tensor lift U_theta=(u_theta tensor I_V) B_theta satisfies
+
+    U_theta^* (g_theta tensor I_V)
+      = gamma_theta B_theta^* (A_0 tensor I_V).
+
+Surjectivity of A_0 makes this common only when the B_theta^* maps
+are common, up to an explicitly absorbed scalar. Choosing dual frames
+B_theta^* Y_theta=I restores a common map:
+
+    U_theta^* (g_theta tensor Y_theta)
+      = gamma_theta (A_0 tensor I_W).
+
+The source's `tst` condition must now hold relative to the orthogonal
+complement of range(U_theta), which includes the extra physical
+complement range(u_theta) tensor range(B_theta)^perp. Qualification
+relative to the full tensor lift range does not prove this stronger
+condition. With G_theta=B_theta^* B_theta, the physical projection is
+B_theta G_theta^(-1) B_theta^*, and its projected dual has the Gram in
+(19). More explicitly, if t_theta is the scalar of the seed compressed
+operator H pr_range(u_theta) g_theta g_theta^* on its one-dimensional
+range, the repaired tensor compressed operator is conjugate via U_theta
+to t_theta G_theta^(-1). Its determinant is exactly
+
+    det(S_theta) = t_theta^r / det(G_theta),
+
+independently of the chosen dual. For B_theta=TX_D, G_theta is an
+integer positive Gram, so det(G_theta)>=1 and every field conjugation
+fixes it. Consequently the seed determinant bound does transfer at
+every complex embedding, without an added archimedean loss:
+
+    |sigma(det S_theta)| <= |sigma(t_theta)|^r.
+
+At a finite place the exact factor is instead
+
+    |det S_theta|_p = |t_theta|_p^r p^(v_p(det G_theta)).
+
+The actual seed numerator may cancel some or all of that factor; such
+cancellation must be proved for the original data. A seed upper bound
+alone does not price the new finite denominator. This calculation
+concerns the proposed tensor construction and is not a claim of
+circularity in the original arithmetic source proof. Thus the tensor
+repair returns to a concrete finite compression and qualification
+issue; rank alone is not the obstruction.
+Likewise, a cheap synthetic tensor `IndexLe` would still
+need its actual intertwining with the fixed D.Theta on D.rows and the
+original integral-form lattice. No automatic extra index loss is
+asserted merely from tensoring an integral frame.
 
 The current Adriazola reconstruction separately records realization
 by integral test forms, normalized kernel/period identities and
