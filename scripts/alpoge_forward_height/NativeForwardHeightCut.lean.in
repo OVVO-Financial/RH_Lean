@@ -114,7 +114,11 @@ run_cmd do
     let .forallE _ dom body _ := thm.type | throwError "Expected a single argument: {r}"
     unless dom == mkConst `ForwardHeightComparison && !body.isForall do
       throwError "Unexpected premise: {r}"
-    let reached ← match ForwardCutAudit.closure env thm.value.getUsedConstants.toList with
+    if r == root && body != mkConst `RiemannHypothesis then
+      throwError "Unexpected terminal type: {body}"
+    if r == windows && !body.getAppFn.isConstOf `RHLean.Analysis.AlpogeNativeBoundHandoff.SmallEpsilonWindowBound then
+      throwError "Unexpected window proposition: {body}"
+    let reached ← match ForwardCutAudit.closure env [r] with
       | .ok names => pure names
       | .error msg => throwError "{msg}"
     for dep in required do

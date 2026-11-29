@@ -39,6 +39,7 @@ case "$phase" in
     cp "$root/scripts/alpoge_forward_height/FixedTwistResidue.lean.in" FixedTwistResidue.lean
     lake env lean -DmaxHeartbeats=4000000 --tstack=400000 \
       -o .lake/build/lib/lean/FixedTwistResidue.olean FixedTwistResidue.lean
+    lake env leanchecker --verbose FixedTwistResidue
     ;;
   joint)
     cp "$root/scripts/alpoge_forward_height/NativeForwardHeightCut.lean.in" NativeForwardHeightCut.lean

@@ -83,8 +83,8 @@ run_cmd do
       unless allowed.contains a do
         throwError "Unapproved axiom for {n}: {a}"
     logInfo m!"FORWARD_CUT_AXIOMS {n} {axioms}"
-  let .thmInfo thm := info | throwError "Expected a kernel theorem for {root}"
-  let reached ← match closure env thm.value.getUsedConstants.toList with
+  let .thmInfo _ := info | throwError "Expected a kernel theorem for {root}"
+  let reached ← match closure env [root] with
     | .ok names => pure names
     | .error message => throwError "{message}"
   for n in [`Data.heightLe_inv_ratio, `Data.heightLe_liftVolume_ratio,

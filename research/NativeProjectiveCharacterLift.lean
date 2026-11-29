@@ -57,6 +57,7 @@ theorem diagonal_correlation (χ : MulChar F ℂ) (t : F) :
   rw [h]
   exact_mod_cast (Fintype.card_eq_card_units_add_one (α := F)).symm
 
+omit [DecidableEq F] in
 /-- Distinct affine columns have correlation -1; the single projective
 seat supplies precisely the missing +1. -/
 theorem off_diagonal_correlation (χ : MulChar F ℂ) (hχ : χ ≠ 1)
