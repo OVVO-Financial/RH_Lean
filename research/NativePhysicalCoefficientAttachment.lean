@@ -81,7 +81,8 @@ theorem integer_rowPair_place {S I : Type*} [Fintype I] (p : ℕ) [Fact p.Prime]
       ‖ι (tested α r h z z')‖ := by
   have hi : (∑ i, (((u i : ℝ) * (v i : ℝ) : ℝ) : ℂ)) =
       ((∑ i, u i * v i : ℤ) : ℂ) := by
-    push_cast <;> rfl
+    push_cast
+    rfl
   rw [rowPair_eq, hi, map_mul, map_intCast, norm_mul]
   exact mul_le_of_le_one_right (norm_nonneg _)
     (IsUltrametricDist.norm_intCast_le_one (PadicAlgCl p) _)
@@ -150,7 +151,7 @@ theorem measuredTest_norm {S : Type*} (α : S →₀ ℕ) (s : ℝ) (z : ℂ) :
     Real.norm_eq_abs, Complex.norm_natCast, div_pow, mul_pow, sq_abs]
   have hf : (multiFactorial α : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (multiFactorial_pos α).ne'
-  field_simp [hf] <;> ring
+  field_simp [hf]
 
 theorem onRows_norm {S I : Type*} (α : S →₀ ℕ) (s : ℝ) (z : ℂ)
     (u : I → ℝ) (i : I) :
@@ -202,7 +203,8 @@ theorem pairMatrix_eq {S I J K : Type*} [Fintype I] (α : S →₀ ℕ) (r : ℚ
   rw [pairMatrix, rowPair_eq]
   change tested α r h z z' * (∑ i, ((X i a * Y i b : ℝ) : ℂ)) =
     tested α r h z z' * ((∑ i, X i a * Y i b : ℝ) : ℂ)
-  push_cast <;> rfl
+  push_cast
+  rfl
 
 /-- Every original retained direction receives the same nominal scalar,
 once per determinant dimension. -/
