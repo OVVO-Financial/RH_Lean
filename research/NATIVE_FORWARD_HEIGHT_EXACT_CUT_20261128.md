@@ -109,13 +109,15 @@ have their stated stronger hypotheses.
 | `97db96f0653e1b884273edab50ea11d7c0de8902` | [Native sources rebuilt under the compact pin](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206349686/job/141169820059) | 287 staged native source modules. Lake completed the 9,333-task closure under Lean 4.35.0 with the compact Mathlib pin. [Artifact with source hashes](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206349686/artifacts/15288680643), ZIP SHA-256 `dc4d89dc5337ddb6cf0b54b642f711117a8e5b1848d0b04992f721913643bb63`. |
 | `00339aed294a7e00a33e8eb82ed7eda5d0efc4d0` | [Native order preservation](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206929051/job/141171650634) | The source including principal modulus change and spectral return passed the warning-fatal 4.34.1 check. |
 | `f40eadceba6d1735a0967ef111a9c5103edd846e` | [Fixed-twist protection on the common 4.35.0 kernel](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46207871078/job/141174629320) | `exists_fixed_twist_detecting_native_zero` compiled. It selects a single prime, proves the multiplicity inequality and applies `IsPolar.landau`. Lean reported exactly `propext`, `Classical.choice` and `Quot.sound`. [Compiled modules and source manifest](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46207871078/artifacts/15288905131), ZIP SHA-256 `605320370a8d32fb58ad327f5499610b1eee96c69304e30297ad1cddc4e6c524`. |
+| `0ee0e516f2999954ef8fa0826536e0079d3801d2` | [Selected research closure](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46209170044/job/141178868589) and [strict physical and signed ledgers](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46209170044/job/141178868389) | Both passed. The warning-fatal closure covered the physical jet transport, projective character lift and Vandermonde residue energy. The second pass reused all 64 selected modules. |
 
 The native build retains its original toolchain. For the joint proof,
 `stage_native.py` rebuilds the needed native sources against the exact same
 compiler and Mathlib as the compact suppliers. Its manifest records the
 original and staged hashes, including the two source projections. The joint
 proof imports those 4.35.0 outputs and the geometric proof through its
-prime-error estimate. It checks that the separate compact RH endpoint is
+prime-error estimate. Its standard Lake target is
+`RHLean.Analysis.AlpogeThin.NativeForwardHeightCut`. It checks that the separate compact RH endpoint is
 absent from this environment. Its receipt requires both the complete
 window supplier and its use by the original #1205 consumer.
 

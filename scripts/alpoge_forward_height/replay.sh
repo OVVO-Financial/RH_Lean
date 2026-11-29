@@ -36,18 +36,17 @@ case "$phase" in
     lake build RHLean.Analysis.AlpogeNativeBoundConsequences \
       RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment \
       RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn New.Endgame.OneSidedCriterion
-    cp "$root/scripts/alpoge_forward_height/FixedTwistResidue.lean.in" FixedTwistResidue.lean
-    lake env lean -DmaxHeartbeats=4000000 --tstack=400000 \
-      -o .lake/build/lib/lean/FixedTwistResidue.olean FixedTwistResidue.lean
+    lake env lean --root=src -DmaxHeartbeats=4000000 --tstack=400000 \
+      -o .lake/build/lib/lean/FixedTwistResidue.olean src/FixedTwistResidue.lean
     lake env leanchecker --verbose FixedTwistResidue
     ;;
   joint)
-    cp "$root/scripts/alpoge_forward_height/NativeForwardHeightCut.lean.in" NativeForwardHeightCut.lean
-    lake env lean -DmaxHeartbeats=4000000 --tstack=400000 -o NativeForwardHeightCut.olean NativeForwardHeightCut.lean \
+    python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
+    lake build RHLean.Analysis.AlpogeThin.NativeForwardHeightCut \
       2>&1 | tee "$root/alpoge-native-forward-height.log"
     grep -F "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED" "$root/alpoge-native-forward-height.log"
-    cp NativeForwardHeightCut.olean .lake/build/lib/lean/
-    lake env leanchecker --verbose NativeForwardHeightCut 2>&1 | tee -a "$root/alpoge-native-forward-height.log"
+    lake env leanchecker --verbose RHLean.Analysis.AlpogeThin.NativeForwardHeightCut \
+      2>&1 | tee -a "$root/alpoge-native-forward-height.log"
     ;;
   compile)
     cp "$root/scripts/alpoge_forward_height/ForwardHeightSpine.lean.in" ForwardHeightSpine.lean

@@ -117,8 +117,8 @@ jobs:
             compact-upstream/grh-compact/ForwardHeightCut.olean
             compact-upstream/grh-compact/forward-height-kernel-closure.txt
             alpoge-native-forward-height.log
-            compact-upstream/grh-compact/NativeForwardHeightCut.lean
-            compact-upstream/grh-compact/NativeForwardHeightCut.olean
+            compact-upstream/grh-compact/src/RHLean/Analysis/AlpogeThin/NativeForwardHeightCut.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/RHLean/Analysis/AlpogeThin/NativeForwardHeightCut.olean
             compact-upstream/grh-compact/RHLean.Analysis.ForwardHeightReturn.*.closure.txt
   native-port:
     name: Native spectral return and original consumer on Lean 4.35.0

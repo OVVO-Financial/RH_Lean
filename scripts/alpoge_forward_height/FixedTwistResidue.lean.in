@@ -1,6 +1,9 @@
 import New.Endgame.OneSidedCriterion
 import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
 
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
 namespace RHLean.Analysis.ForwardHeightReturn
 
 open Complex DirichletCharacter Finset Filter Topology

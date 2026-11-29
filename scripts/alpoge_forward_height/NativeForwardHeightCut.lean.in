@@ -4,6 +4,9 @@ import RHLean.Analysis.AlpogeNativeBoundConsequences
 import RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment
 import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
 
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
 open RHLean.Analysis RHLean.Analysis.AlpogeNativeBoundHandoff
 
 namespace RHLean.Analysis.ForwardHeightReturn
