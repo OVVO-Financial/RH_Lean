@@ -35,7 +35,10 @@ case "$phase" in
     python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
     lake build RHLean.Analysis.AlpogeNativeBoundConsequences \
       RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment \
-      RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
+      RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn New.Endgame.OneSidedCriterion
+    cp "$root/scripts/alpoge_forward_height/FixedTwistResidue.lean.in" FixedTwistResidue.lean
+    lake env lean -DmaxHeartbeats=4000000 --tstack=400000 \
+      -o .lake/build/lib/lean/FixedTwistResidue.olean FixedTwistResidue.lean
     ;;
   joint)
     cp "$root/scripts/alpoge_forward_height/NativeForwardHeightCut.lean.in" NativeForwardHeightCut.lean

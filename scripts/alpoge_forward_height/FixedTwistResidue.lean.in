@@ -1,0 +1,72 @@
+import New.Endgame.OneSidedCriterion
+import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
+
+namespace RHLean.Analysis.ForwardHeightReturn
+
+open Complex DirichletCharacter Finset Filter Topology
+
+/-- The residue function in the conclusion of the pinned `isPolar_primeError`. -/
+noncomputable def fixedTwistResidue (d : Nat.Primes) (M : ℕ) [NeZero M] (s : ℂ) : ℂ :=
+  (∑ ξ : DirichletCharacter ℂ M, (analyticOrderNatAt (entireL ξ) s -
+      analyticOrderNatAt (entireL (quadTwist ξ d)) s : ℂ)) / M.totient / (s * (1 - s))
+
+private theorem residue_of_twists (d : Nat.Primes) (M : ℕ) [NeZero M] (s : ℂ)
+    (h : ∀ ξ : DirichletCharacter ℂ M, entireL (quadTwist ξ d) s ≠ 0) :
+    fixedTwistResidue d M s = ((∑ ξ : DirichletCharacter ℂ M, analyticOrderNatAt (entireL ξ) s : ℕ) : ℂ) /
+      M.totient / (s * (1 - s)) := by
+  have H (ξ : DirichletCharacter ℂ M) :
+      analyticOrderNatAt (entireL (quadTwist ξ d)) s = 0 :=
+    (tendsto_sub_mul_logDeriv_entireL _).1.2 (h ξ)
+  simp [fixedTwistResidue, H, Nat.cast_sum]
+
+/-- Clearing the actual twisted residue leaves every copy of the native principal
+zero, together with the nonnegative orders of the other characters. -/
+theorem protected_principal_order (d : Nat.Primes) (M : ℕ) [NeZero M] {ρ : ℂ}
+    (hρ : 0 < ρ.re) (h1 : ρ ≠ 1)
+    (h : ∀ ξ : DirichletCharacter ℂ M, entireL (quadTwist ξ d) ρ ≠ 0) :
+    (analyticOrderNatAt riemannZeta ρ : ℝ) ≤
+      ((M.totient : ℂ) * (ρ * (1 - ρ)) * fixedTwistResidue d M ρ).re := by
+  classical
+  have hφ : (M.totient : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.totient_pos.mpr (NeZero.pos M)).ne'
+  have cancel_denominator (v : ℂ) :
+      (M.totient : ℂ) * (ρ * (1 - ρ)) * (v / M.totient / (ρ * (1 - ρ))) = v := by
+    field_simp [hφ, Complex.ne_zero_of_re_pos hρ, sub_ne_zero.mpr h1.symm]
+  have hp : analyticOrderNatAt (entireL (1 : DirichletCharacter ℂ M)) ρ =
+      analyticOrderNatAt riemannZeta ρ := by
+    rw [entireL, if_pos rfl]
+    exact AlpogeThin.principal_level_preserves_zeta_order M hρ h1
+  rw [residue_of_twists d M ρ h, cancel_denominator, ← hp]
+  exact_mod_cast Finset.single_le_sum
+    (f := fun ξ : DirichletCharacter ℂ M ↦ analyticOrderNatAt (entireL ξ) ρ)
+    (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ (1 : DirichletCharacter ℂ M))
+
+/-- The class fixed by the principal level has exactly the congruences required
+in Alpöge's arithmetic parameters. -/
+theorem fixed_modulus_congruence (d : Nat.Primes) (e : (d.val : ZMod 18480) = 9239) :
+    18480 ∣ 2 * (d.val + 1) ∧ ¬18480 ∣ d.val + 1 := by
+  constructor <;> rw [← ZMod.natCast_eq_zero_iff] <;> push_cast <;> rw [e] <;> decide
+
+/-- Nonnegativity on the real axis for this same discriminant and the whole
+fixed character family, including the totalized value at one. -/
+theorem fixedTwist_real_nonneg (d : Nat.Primes) (M : ℕ) [NeZero M] {β y : ℝ}
+    (hβ : 0 < β) (hy : 0 ≤ y)
+    (free : ∀ (ξ : DirichletCharacter ℂ M) (s : ℂ), β ≤ s.re → |s.im| ≤ y →
+      entireL (quadTwist ξ d) s ≠ 0) (x : ℝ) (hx : β < x) :
+    0 ≤ (fixedTwistResidue d M (x : ℂ)).re := by
+  classical
+  rw [residue_of_twists d M x (fun ξ ↦ free ξ x hx.le (by simpa using hy))]
+  rcases le_or_gt 1 x with x1 | x1
+  · have allzero (ξ : DirichletCharacter ℂ M) :
+        analyticOrderNatAt (entireL ξ) (x : ℂ) = 0 :=
+      (tendsto_sub_mul_logDeriv_entireL ξ).1.2 (entireL_ne_zero ξ x1)
+    simp [allzero]
+  · let n := ∑ ξ : DirichletCharacter ℂ M, analyticOrderNatAt (entireL ξ) (x : ℂ)
+    change 0 ≤ ((n : ℂ) / (M.totient : ℂ) / ((x : ℂ) * (1 - x))).re
+    have realvalue : ((n : ℂ) / (M.totient : ℂ) / ((x : ℂ) * (1 - x))) =
+        (((n : ℝ) / (M.totient : ℝ) / (x * (1 - x)) : ℝ) : ℂ) := by push_cast <;> rfl
+    rw [realvalue, Complex.ofReal_re]
+    have hx0 := hβ.trans hx
+    have hx1 := sub_pos.mpr x1
+    positivity
+
+end RHLean.Analysis.ForwardHeightReturn

@@ -35,12 +35,14 @@ private theorem star_mul_self_char (χ : MulChar F ℂ) (a : F) :
     star (χ a)*χ a = (1 : MulChar F ℂ) a := by
   rw [MulChar.star_apply', ← MulChar.mul_apply, MulChar.inv_mul]
 
+omit [DecidableEq F] in
 private theorem char_shift (χ : MulChar F ℂ) (hχ : χ ≠ 1) (t : F) :
     (∑ s : F, χ (s+t)) = 0 := by
   calc
     _ = ∑ s : F, χ s := Equiv.sum_comp (Equiv.addRight t) χ
     _ = 0 := MulChar.sum_eq_zero_of_ne_one hχ
 
+omit [DecidableEq F] in
 private theorem star_char_shift (χ : MulChar F ℂ) (hχ : χ ≠ 1) (t : F) :
     (∑ s : F, star (χ (s+t))) = 0 := by
   have h := congrArg (starRingEnd ℂ) (char_shift χ hχ t)
@@ -80,7 +82,8 @@ theorem off_diagonal_correlation (χ : MulChar F ℂ) (hχ : χ ≠ 1)
         _ = (star (χ d)*χ d)*(star (χ z)*χ (1+z)) := by ring
         _ = _ := by rw [unit_d, one_mul]
     _ = ∑ z : F, star (χ (-z))*χ (1-z) := by
-      simpa only [sub_eq_add_neg] using
+      have neg_apply (z : F) : (Equiv.neg F) z = -z := rfl
+      simpa only [neg_apply, sub_eq_add_neg] using
         (Equiv.sum_comp (Equiv.neg F) (fun z => star (χ z)*χ (1+z))).symm
     _ = star (χ (-1:F))*jacobiSum χ⁻¹ χ := by
       rw [jacobiSum, mul_sum]
@@ -111,10 +114,14 @@ theorem conference_gram (χ : MulChar F ℂ) (hχ : χ ≠ 1) :
     | some u =>
       by_cases h : t = u
       · subst u
-        simpa [conference, add_comm 1] using diagonal_correlation χ t
+        rw [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one]
+        change star (1 : ℂ) * 1 + (∑ s : F, star (χ (s+t)) * χ (s+t)) = _
+        rw [star_one, one_mul, add_comm]
+        exact diagonal_correlation χ t
       · have h' : (some t : Option F) ≠ some u := fun e => h (Option.some.inj e)
-        simp [conference, Matrix.one_apply, h', h,
-          off_diagonal_correlation χ hχ t u h, starRingEnd_apply]
+        rw [Matrix.smul_apply, Matrix.one_apply_ne h', smul_zero]
+        change star (1 : ℂ) * 1 + (∑ s : F, star (χ (s+t)) * χ (s+u)) = 0
+        rw [star_one, one_mul, off_diagonal_correlation χ hχ t u h, add_neg_cancel]
 
 /-- Real squared volume contraction on the actual padded observations;
 all nontrivial character twists have the same complex Gram. -/
@@ -159,6 +166,7 @@ theorem linear_reduction_some (v : Option F → F) (s : F) :
     moment0, moment1, add_mul, sum_add_distrib, mul_sum]
   ring
 
+omit [DecidableEq F] in
 theorem linear_kernel (v : Option F → F) :
     conference (id : F → F) *ᵥ v = 0 ↔ moment0 v = 0 ∧ moment1 v = 0 := by
   constructor

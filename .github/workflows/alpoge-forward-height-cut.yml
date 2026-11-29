@@ -147,7 +147,7 @@ jobs:
           key: native-forward-port-v1-${{ runner.os }}-${{ runner.arch }}-72fead10-${{ github.event.pull_request.head.sha || github.sha }}
       - name: Pack native modules with their kernel bodies
         run: |
-          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean RHLean
+          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build/lib/lean RHLean FixedTwistResidue.olean
           cp compact-upstream/grh-compact/native-source-manifest.json native-source-manifest.json
       - uses: actions/upload-artifact@v4
         with:

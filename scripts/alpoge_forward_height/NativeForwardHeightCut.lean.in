@@ -1,4 +1,5 @@
 import ForwardHeightCut
+import FixedTwistResidue
 import RHLean.Analysis.AlpogeNativeBoundConsequences
 import RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment
 import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
@@ -8,41 +9,6 @@ open RHLean.Analysis RHLean.Analysis.AlpogeNativeBoundHandoff
 namespace RHLean.Analysis.ForwardHeightReturn
 
 open Complex DirichletCharacter Finset Filter Topology
-
-/-- The residue function in the conclusion of the pinned `isPolar_primeError`. -/
-private noncomputable def residue (d : Nat.Primes) (M : ℕ) [NeZero M] (s : ℂ) : ℂ :=
-  (∑ ξ : DirichletCharacter ℂ M, (analyticOrderNatAt (entireL ξ) s -
-      analyticOrderNatAt (entireL (quadTwist ξ d)) s : ℂ)) / M.totient / (s * (1 - s))
-
-private theorem residue_of_twists (d : Nat.Primes) (M : ℕ) [NeZero M] (s : ℂ)
-    (h : ∀ ξ : DirichletCharacter ℂ M, entireL (quadTwist ξ d) s ≠ 0) :
-    residue d M s = ((∑ ξ : DirichletCharacter ℂ M, analyticOrderNatAt (entireL ξ) s : ℕ) : ℂ) /
-      M.totient / (s * (1 - s)) := by
-  have H (ξ : DirichletCharacter ℂ M) :
-      analyticOrderNatAt (entireL (quadTwist ξ d)) s = 0 :=
-    (tendsto_sub_mul_logDeriv_entireL _).1.2 (h ξ)
-  simp [residue, H, Nat.cast_sum]
-
-/-- Clearing the actual twisted residue leaves every copy of the native principal
-zero, together with the nonnegative orders of the other characters. -/
-private theorem protected_principal_order (d : Nat.Primes) (M : ℕ) [NeZero M] {ρ : ℂ}
-    (hρ : 0 < ρ.re) (h1 : ρ ≠ 1)
-    (h : ∀ ξ : DirichletCharacter ℂ M, entireL (quadTwist ξ d) ρ ≠ 0) :
-    (analyticOrderNatAt riemannZeta ρ : ℝ) ≤
-      ((M.totient : ℂ) * (ρ * (1 - ρ)) * residue d M ρ).re := by
-  classical
-  have hφ : (M.totient : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.totient_pos.mpr (NeZero.pos M)).ne'
-  have clear (v : ℂ) :
-      (M.totient : ℂ) * (ρ * (1 - ρ)) * (v / M.totient / (ρ * (1 - ρ))) = v := by
-    field_simp [hφ, Complex.ne_zero_of_re_pos hρ, sub_ne_zero.mpr h1.symm]
-  have hp : analyticOrderNatAt (entireL (1 : DirichletCharacter ℂ M)) ρ =
-      analyticOrderNatAt riemannZeta ρ := by
-    rw [entireL, if_pos rfl]
-    exact AlpogeThin.principal_level_preserves_zeta_order M hρ h1
-  rw [residue_of_twists d M ρ h, clear, ← hp]
-  exact_mod_cast Finset.single_le_sum
-    (f := fun ξ : DirichletCharacter ℂ M ↦ analyticOrderNatAt (entireL ξ) ρ)
-    (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ (1 : DirichletCharacter ℂ M))
 
 private theorem principal_ne_zero (forward : ForwardHeightComparison) (ρ : ℂ)
     (hs : 1 / 2 < ρ.re) : riemannZeta ρ ≠ 0 := by
@@ -62,32 +28,17 @@ private theorem principal_ne_zero (forward : ForwardHeightComparison) (ρ : ℂ)
   have H (d : Nat.Primes) (e : (d.val : ZMod 18480) = a) :
       (d.val % 8 = 7 ∧ Nat.Coprime 18480 d.val) ∧
       ∀ᶠ x in atTop, primeError d 18480 x ≤ x ^ (β - 1) := by
-    let P : Parameters := ⟨18480, d, dvd_refl _, d.2, by
-      constructor <;> rw [← ZMod.natCast_eq_zero_iff] <;> push_cast <;> rw [e] <;> decide⟩
+    let P : Parameters := ⟨18480, d, dvd_refl _, d.2, fixed_modulus_congruence d e⟩
     exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
       eventually_primeError_le_rpow_of_forward forward P ⟨by linarith, εsmall⟩⟩
   obtain ⟨d, e, free⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (fun d e ↦ (H d e).1)
-  have protected := protected_principal_order d 18480 hρ h1 (fun ξ ↦ free ξ ρ near.le le_rfl)
-  have realpos (x : ℝ) (hx : β < x) : 0 ≤ (residue d 18480 (x : ℂ)).re := by
-    rw [residue_of_twists d 18480 x (fun ξ ↦ free ξ x hx.le (by simp))]
-    rcases le_or_gt 1 x with x1 | x1
-    · have allzero (ξ : DirichletCharacter ℂ 18480) :
-          analyticOrderNatAt (entireL ξ) (x : ℂ) = 0 :=
-        (tendsto_sub_mul_logDeriv_entireL ξ).1.2 (entireL_ne_zero ξ x1)
-      simp [allzero]
-    · let n := ∑ ξ : DirichletCharacter ℂ 18480, analyticOrderNatAt (entireL ξ) (x : ℂ)
-      change 0 ≤ ((n : ℂ) / (Nat.totient 18480 : ℂ) / ((x : ℂ) * (1 - x))).re
-      have realvalue : ((n : ℂ) / (Nat.totient 18480 : ℂ) / ((x : ℂ) * (1 - x))) =
-          (((n : ℝ) / (Nat.totient 18480 : ℝ) / (x * (1 - x)) : ℝ) : ℂ) := by push_cast <;> rfl
-      rw [realvalue, Complex.ofReal_re]
-      have hx0 : 0 < x := by linarith
-      have hx1 := sub_pos.mpr x1
-      positivity
-  have polar : IsPolar (fun v : ℝ ↦ primeError d 18480 v.exp) (residue d 18480) :=
+  have hmass := protected_principal_order d 18480 hρ h1 (fun ξ ↦ free ξ ρ near.le le_rfl)
+  have polar : IsPolar (fun v : ℝ ↦ primeError d 18480 v.exp) (fixedTwistResidue d 18480) :=
     isPolar_primeError (H d e).1.1 (H d e).1.2
-  have vanish := polar.landau (by linarith : 0 < β) realpos
+  have pos : 0 < β := by linarith
+  have vanish := polar.landau pos (fixedTwist_real_nonneg d 18480 pos (abs_nonneg ρ.im) free)
     (.mono (Real.tendsto_exp_atTop (H d e).2) (by simp [Real.exp_mul, mul_comm])) near
-  have hle : (m : ℝ) ≤ 0 := by simpa only [hm, vanish, mul_zero, Complex.zero_re] using protected
+  have hle : (m : ℝ) ≤ 0 := by simpa only [hm, vanish, mul_zero, Complex.zero_re] using hmass
   exact (not_le_of_gt (show 0 < (m : ℝ) by exact_mod_cast hmpos)) hle
 
 /-- The same real source at every location in every requested window. -/
@@ -102,6 +53,49 @@ theorem smallEpsilonWindow_of_forward (forward : ForwardHeightComparison) :
 theorem riemannHypothesis_of_forwardHeightComparison (forward : ForwardHeightComparison) :
     RiemannHypothesis :=
   riemannHypothesis_of_smallEpsilonWindowBound (by norm_num) (smallEpsilonWindow_of_forward forward)
+
+/-- Read the same real estimate on the principal cyclic section and at each signed
+integer endpoint. Both readings use the constant from the spectral integral. -/
+theorem principalCyclic_and_NNS_of_forward (forward : ForwardHeightComparison)
+    {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 4) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      (∀ x : ℝ, 2 ≤ x →
+        |(AlpogeThin.Formalism.HC.Level.cyc AlpogeThin.Formalism.HC.PChar.one).Gm x| ≤
+          C * x ^ (1 / 2 + ε)) ∧
+      ∀ N : ℕ, 2 ≤ N →
+        |(N : ℝ) * nativeAlpogeCenteredHistory N| ≤ C * (N : ℝ) ^ (1 / 2 + ε) ∧
+        alpogeGzNNSUpper N ≤ alpogeGzNNSLower N + Real.log N - (harmonic N : ℝ) -
+          Real.eulerMascheroniConstant + C * (N : ℝ) ^ (-1 / 2 + ε) := by
+  obtain ⟨C, hC, bound⟩ :=
+    AlpogeThin.principalGz_abs_le_of_zero_exclusion (principal_ne_zero forward) hε hsmall
+  refine ⟨C, hC, fun x hx ↦ ?_, fun N hN ↦ ?_⟩
+  · rw [AlpogeThin.nativePrincipalCyclicGm_eq_statementOCGz]
+    exact bound x hx
+  · have habs := bound (N : ℝ) (by exact_mod_cast hN)
+    rw [statementOCGz_natCast] at habs
+    have hN1 : 1 ≤ N := by omega
+    refine ⟨?_, (nativeAlpogeGz_rpow_le_iff_NNSUpper N hN1 C ε).1 ((le_abs_self _).trans habs)⟩
+    rwa [nativeAlpogeGz_eq_NNSHistory N hN1, alpogeGzNNSHistory_eq_nativeCenteredHistory] at habs
+
+/-- The same critical exponent on every physically prime-complete candidate family. -/
+theorem candidateRemoval_of_forward (forward : ForwardHeightComparison)
+    (candidates : ℕ → Finset ℕ) (hsub : ∀ N, candidates N ⊆ Finset.Icc 1 N)
+    (hprime : ∀ N p, p ∈ Finset.Icc 1 N → p.Prime → p ∈ candidates N) :
+    ∀ η : ℝ, 0 < η → ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ N →
+      nativeSquareCandidateCapacity (candidates N) N - C * (N : ℝ) ^ (1 / 2 + η) ≤
+        nativeSquareCompositeRemoval (candidates N) N := by
+  apply (nativeAlpogeGz_eventual_rpow_iff_candidateRemoval candidates hsub hprime).1
+  intro η hη
+  let ε := min η (1 / 8 : ℝ)
+  have hε : 0 < ε := lt_min hη (by norm_num)
+  have hsmall : ε < 1 / 4 := (min_le_right _ _).trans_lt (by norm_num)
+  obtain ⟨C, hC, bound⟩ :=
+    AlpogeThin.principalGz_abs_le_of_zero_exclusion (principal_ne_zero forward) hε hsmall
+  refine ⟨C, hC, 2, fun N hN hN1 ↦ ?_⟩
+  have h := (le_abs_self _).trans (bound (N : ℝ) (by exact_mod_cast hN))
+  rw [statementOCGz_natCast] at h
+  exact h.trans (mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN1) (add_le_add_left (min_le_left _ _) _)) hC)
 
 end RHLean.Analysis.ForwardHeightReturn
 
