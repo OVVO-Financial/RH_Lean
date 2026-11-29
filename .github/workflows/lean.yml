@@ -63,7 +63,7 @@ permissions:
 jobs:
   # Reject inexpensive source/configuration failures before starting Lean.
   audit:
-    if: github.event_name != 'pull_request_review' || github.event.pull_request.number == 1214
+    if: github.event_name != 'pull_request_review' || github.event.pull_request.number == 1216
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -72,7 +72,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.number == 1214 && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.number == 1216 && github.event.pull_request.head.sha || github.sha }}
 
       - name: Check paper / Analysis boundary
         run: bash scripts/check_paper_analysis_boundary.sh
@@ -108,7 +108,7 @@ jobs:
 
       - name: Choose changed research Lean targets
         id: targets
-        if: github.event_name == 'pull_request' || github.event.pull_request.number == 1214
+        if: github.event_name == 'pull_request' || github.event.pull_request.number == 1216
         shell: bash
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -166,7 +166,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.number == 1214 && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.number == 1216 && github.event.pull_request.head.sha || github.sha }}
 
       # Save cold dependencies before compiling proofs; exact complete hits
       # skip the repeated Mathlib download/unpack.
@@ -315,7 +315,7 @@ jobs:
           lake env lean --run scripts/lean/DeclGraph.lean lean-decl-graph.jsonl
           # On the final PR the same mandatory review stop runs below, after
           # publication of the graph reviewers need. Other builds retain the open census.
-          if [[ "$FINAL_PR" != 1214 ]]; then
+          if [[ "$FINAL_PR" != 1216 ]]; then
             python3 scripts/check_kernel_rh_status.py lean-decl-graph.jsonl
           fi
           python3 scripts/decl_graph.py \
@@ -410,7 +410,7 @@ jobs:
 
   terminal_contract:
     name: Require the reviewed closed native RH theorem
-    if: always() && github.event.pull_request.number == 1214
+    if: always() && github.event.pull_request.number == 1216
     needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -466,7 +466,7 @@ jobs:
             });
             for (const run of runs) {
               // These jobs audit independent proof roots on this revision.
-              if (pr.number === 1214 && ['.github/workflows/native-rh-completion.yml',
+              if ([1214, 1216].includes(pr.number) && ['.github/workflows/native-rh-completion.yml',
                   '.github/workflows/alpoge-forward-height-cut.yml'].includes(run.path)) continue;
               if (run.id === context.runId || run.status === 'completed' ||
                   run.head_sha !== pr.head.sha || run.head_branch !== pr.head.ref ||

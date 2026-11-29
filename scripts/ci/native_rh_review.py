@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Require a current, independent mathematical approval of the exact #1214 head."""
+"""Require a current, independent mathematical approval of the exact terminal-PR head.
+
+#1214 is the conditional ForwardHeightComparison -> RiemannHypothesis bridge;
+the closed terminal theorem is accepted only on #1216, which supplies the premise.
+"""
 import json
 import os
 import re
@@ -7,7 +11,7 @@ import subprocess
 import sys
 
 REPOSITORY = "OVVO-Financial/RH_Lean"
-PR = 1214
+PR = 1216
 TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 
 
@@ -16,7 +20,7 @@ def require_review(pr, reviews, sha):
         raise ValueError("Missing exact proof commit")
     if (pr["number"] != PR or pr["state"] != "open" or pr["head"]["sha"] != sha
             or pr["base"]["repo"]["full_name"].lower() != REPOSITORY.lower()):
-        raise ValueError("Review evidence does not belong to the current #1214 proof commit")
+        raise ValueError(f"Review evidence does not belong to the current #{PR} proof commit")
     author = pr["user"]["login"].lower()
     current = {}
     for review in sorted(reviews, key=lambda r: (r.get("submitted_at") or "", r["id"])):
