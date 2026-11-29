@@ -111,6 +111,8 @@ jobs:
           if-no-files-found: warn
           path: |
             alpoge-forward-height-cut.log
+            compact-upstream/grh-compact/ForwardHeightSpine.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/ForwardHeightSpine.olean
             compact-upstream/grh-compact/ForwardHeightCut.lean
             compact-upstream/grh-compact/ForwardHeightCut.olean
             compact-upstream/grh-compact/forward-height-kernel-closure.txt

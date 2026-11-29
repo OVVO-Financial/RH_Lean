@@ -42,16 +42,25 @@ case "$phase" in
     ;;
   joint)
     cp "$root/scripts/alpoge_forward_height/NativeForwardHeightCut.lean.in" NativeForwardHeightCut.lean
-    cp ForwardHeightCut.olean .lake/build/lib/lean/ForwardHeightCut.olean
-    lake env lean --tstack=400000 -o NativeForwardHeightCut.olean NativeForwardHeightCut.lean \
+    lake env lean -DmaxHeartbeats=4000000 --tstack=400000 -o NativeForwardHeightCut.olean NativeForwardHeightCut.lean \
       2>&1 | tee "$root/alpoge-native-forward-height.log"
     grep -F "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED" "$root/alpoge-native-forward-height.log"
+    cp NativeForwardHeightCut.olean .lake/build/lib/lean/
+    lake env leanchecker --verbose NativeForwardHeightCut 2>&1 | tee -a "$root/alpoge-native-forward-height.log"
     ;;
   compile)
+    cp "$root/scripts/alpoge_forward_height/ForwardHeightSpine.lean.in" ForwardHeightSpine.lean
+    lake env lean -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 --tstack=400000 \
+      -o .lake/build/lib/lean/ForwardHeightSpine.olean ForwardHeightSpine.lean \
+      2>&1 | tee "$root/alpoge-forward-height-cut.log"
     cp "$root/scripts/alpoge_forward_height/ForwardHeightCut.lean.in" ForwardHeightCut.lean
     lake env lean -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
-      2>&1 | tee "$root/alpoge-forward-height-cut.log"
+      2>&1 | tee -a "$root/alpoge-forward-height-cut.log"
     grep -F "FORWARD_HEIGHT_CUT_CHECKED" "$root/alpoge-forward-height-cut.log"
+    cp ForwardHeightCut.olean .lake/build/lib/lean/
+    for module in ForwardHeightSpine ForwardHeightCut; do
+      lake env leanchecker --verbose "$module" 2>&1 | tee -a "$root/alpoge-forward-height-cut.log"
+    done
     ;;
   *) echo "Unknown replay phase: $phase" >&2; exit 2 ;;
 esac

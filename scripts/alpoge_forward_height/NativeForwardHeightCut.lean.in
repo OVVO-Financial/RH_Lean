@@ -1,4 +1,4 @@
-import ForwardHeightCut
+import ForwardHeightSpine
 import FixedTwistResidue
 import RHLean.Analysis.AlpogeNativeBoundConsequences
 import RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment
@@ -14,9 +14,6 @@ private theorem principal_ne_zero (forward : ForwardHeightComparison) (ρ : ℂ)
     (hs : 1 / 2 < ρ.re) : riemannZeta ρ ≠ 0 := by
   classical
   intro hz
-  have hρ : 0 < ρ.re := by linarith
-  have h1 : ρ ≠ 1 := fun e ↦ riemannZeta_one_ne_zero (e ▸ hz)
-  obtain ⟨m, hm, hmpos, _⟩ := alpogeNativeGzTransform_at_zero hρ hz
   let ε := (min ρ.re 1 - 1 / 2) / 51
   let β := 8 * ε + 2⁻¹
   have εpos : 0 < ε := by dsimp [ε]; linarith [lt_min hs (by norm_num : (1:ℝ)/2 < 1)]
@@ -24,22 +21,16 @@ private theorem principal_ne_zero (forward : ForwardHeightComparison) (ρ : ℂ)
   have hβ : 1 / 2 < β := by dsimp [β]; linarith
   have near : β < ρ.re := by dsimp [β, ε]; linarith [min_le_left ρ.re 1]
   let a : ZMod 18480 := 9239
-  have ha : IsUnit a := IsUnit.of_mul_eq_one a (by decide)
+  have ha : IsUnit a := IsUnit.of_mul_eq_one a (by rfl)
   have H (d : Nat.Primes) (e : (d.val : ZMod 18480) = a) :
       (d.val % 8 = 7 ∧ Nat.Coprime 18480 d.val) ∧
       ∀ᶠ x in atTop, primeError d 18480 x ≤ x ^ (β - 1) := by
     let P : Parameters := ⟨18480, d, dvd_refl _, d.2, fixed_modulus_congruence d e⟩
     exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
       eventually_primeError_le_rpow_of_forward forward P ⟨by linarith, εsmall⟩⟩
-  obtain ⟨d, e, free⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (fun d e ↦ (H d e).1)
-  have hmass := protected_principal_order d 18480 hρ h1 (fun ξ ↦ free ξ ρ near.le le_rfl)
-  have polar : IsPolar (fun v : ℝ ↦ primeError d 18480 v.exp) (fixedTwistResidue d 18480) :=
-    isPolar_primeError (H d e).1.1 (H d e).1.2
-  have pos : 0 < β := by linarith
-  have vanish := polar.landau pos (fixedTwist_real_nonneg d 18480 pos (abs_nonneg ρ.im) free)
-    (.mono (Real.tendsto_exp_atTop (H d e).2) (by simp [Real.exp_mul, mul_comm])) near
-  have hle : (m : ℝ) ≤ 0 := by simpa only [hm, vanish, mul_zero, Complex.zero_re] using hmass
-  exact (not_le_of_gt (show 0 < (m : ℝ) by exact_mod_cast hmpos)) hle
+  obtain ⟨d, e, detect⟩ := exists_fixed_twist_detecting_native_zero 18480 hβ near hz ha
+    (fun d e ↦ (H d e).1)
+  exact detect (H d e).2
 
 /-- The same real source at every location in every requested window. -/
 theorem smallEpsilonWindow_of_forward (forward : ForwardHeightComparison) :
@@ -103,6 +94,10 @@ open Lean Elab Command in
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  for n in [`Data.heightLe_volume_rows, `Data.integral_forms_long, `New.grh, `riemannHypothesis,
+      `riemannHypothesis_of_forwardHeightComparison, `nonvanishing_of_forward,
+      `zeta_zeros_on_line_from_nonvanishing, `lFunction_ne_zero_at_of_forward] do
+    if (env.find? n).isSome then throwError "Forbidden imported endpoint or forward result: {n}"
   let root := `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison
   let windows := `RHLean.Analysis.ForwardHeightReturn.smallEpsilonWindow_of_forward
   let allowed := #[`propext, `Classical.choice, `Quot.sound]

@@ -19,7 +19,7 @@ Here d is rowDim, V bounds every conjugate's untwisted squared
 covolume, delta is the index of these same rows, and b is the
 actual scale. This is exactly Data.heightLe_volume_rows, from
 New/Endgame/LongForms.lean:39-58. The typed frontier is
-ForwardHeightComparison in scripts/alpoge_forward_height/ForwardHeightCut.lean.in.
+ForwardHeightComparison in scripts/alpoge_forward_height/ForwardHeightSpine.lean.in.
 No separate arbitrary volume, rank, sign, norm or recovery witness
 can replace the actual arguments.
 
@@ -65,63 +65,61 @@ research declaration is exactly
     theorem riemannHypothesis_of_forwardHeightComparison
         (forward : ForwardHeightComparison) : RiemannHypothesis
 
-The argument is neither an axiom nor an admitted theorem. The
-checker requires the literal one-binder type, absence of the
-original forward and terminal declarations, and only the standard
-three axioms on all six roots. The hosted replay builds only the
-nonterminal import closure and saves the compact and native caches
-separately. The unchanged native #1205 handoff is checked on its
-own 4.34.1 environment. Do not claim that the new source cut has
-compiled until its exact-head receipts report success.
+The cut checker inspects the theorem type and traverses the kernel types and
+proof bodies. Its required dependency list includes the coefficient gain,
+the reciprocal lift and total comparisons, short rows, rank, fitted twists,
+the product formula, the exponent estimate, twist selection and Landau.
+It also checks the imported environment for the original forward and terminal
+declarations. The replay writes its dependency names to an artifact.
 
-## 3. No additional independent mathematical target on the native
-arithmetic after the spectral cut
+## 3. Return to the native source
 
-Keep the complete native finite source G_z(x) in
-RHLean/Analysis/AlpogeNativeBoundHandoff.lean, including all prime
-powers, the exact centered NNS history, the native upper/lower
-and candidate-removal equivalences in AlpogeNativeBoundConsequences,
-and the actual Li/VF count tensors. The preceding
-NATIVE_DELIGNE_ALPOGE_SPECTRAL_TETHER_20261128.md gives the
-source-level derivation:
- * the compact lambdaClass is the same weighted von Mangoldt ramp
-   with the original residue and quadratic character multiplier;
- * the actual quadratic-twist selection protects the nonzero
-   multiplicity of a hypothetical native zeta zero;
- * the compact forward/reciprocal height product, rank and short
-   rows give the contradiction, with the sqrt(x) from the actual m;
- * the smoothed explicit formula then yields, for all real x>=1,
-   |G_z(x)| <= (2+gamma-log(4pi))*sqrt(x)+log(2pi).
-   Thus the existing native #1205 full-window claim is satisfied
-   mathematically, with fixed K=1, eps1=1 and C independent of Y.
-   The exact NNS history and the Li fan follow as previously proved
-   at paper level. This uses actual upstream nonterminal geometric
-   and analytic inputs, NOT an independent geometry-free proof.
+The native proof `principalGz_abs_le_of_zero_exclusion` uses the principal
+truncated explicit formula at height `T = u`. Reflection of its zeros and
+the multiplicity-weighted zero count bound the centered Chebyshev function
+by a constant times `sqrt(u) * (1 + log u)^2`. The exact tail integral
+`QH.g_integral` then gives, for each `0 < ε < 1/4`, one nonnegative constant
+such that `|statementOCGz y| ≤ C * y^(1/2 + ε)` at every real `y ≥ 2`.
+This is the critical-power variant allowed in the frontier specification.
+The explicit square-root coefficient in the spectral note is a stronger
+paper-level statement.
 
-The compact proof does not need a new independent tensor estimate.
-The tensor persistence and fan results are explanatory corollaries,
-not extra premises for the compact replay.
+At an offending zero the Euler factors removed when the principal modulus
+is raised have absolute-value factors `|p^(-ρ)| < 1`. Thus each
+`1 - p^(-ρ)` is a unit in the analytic germ there. The pole-removing factor
+`ρ - 1` is also a unit. The theorem `principal_level_preserves_zeta_order`
+gives equality of the principal order at the raised level and the native
+zeta multiplicity. The joined source uses modulus 18480 and a single
+quadratic prime in the class 9239. All the twisted orders for the selected
+family vanish throughout its rectangle. The remaining sum of nonnegative
+orders includes the complete native principal order.
 
-## 4. Strict acceptance boundary (do not conceal)
+The combined source sets `K = 1`, `ε₁ = 1/4` and `Y = max Y₀ 2` for the
+original #1205 windows. The same endpoint identities give the cyclic
+reading, the centered NNS history, upper/lower populations and candidate
+removal. All bounds use the original prime powers and Euler centering.
+The sharper square-clock and Li-fan consequences in the spectral note
+have their stated stronger hypotheses.
 
-The one-argument cut is isolated in a different toolchain. It is
-not yet a same-environment Lean theorem applying #1205 on the
-actual RH_Lean 4.34.1 source. The compact remainder is on fixed
-quadratic parameters, not the moving discriminant of the native
-wheel; the previous ledger proves that direct substitution is
-invalid. The complete analytic return to the native literal
-window statement is presently a paper derivation, not a kernel
-proof in the native library. A native replacement of the forward
-comparison alone on a different arbitrary measured frame would
-NOT discharge the literal compact cut. Native transport and
-production compatibility must still be justified, as must the
-native supplier's semantic independence and terminal replay.
-Thus #1214 cannot honestly be described as kernel-complete except
-for the forward comparison. The single mathematical cut in the
-separate compact replay is the explicit one above. All native
-acceptance requirements and terminal failure behavior remain.
+## 4. Verification receipts
 
-The narrow proof task is to transport the existing forward
-determinant estimate, using actual independently measured
-complementary rows, compatible gamma and integral pairings. Do
-not restart the equivalent-bound or low/high research loop.
+| Commit | Hosted check | Result |
+| --- | --- | --- |
+| `97db96f0653e1b884273edab50ea11d7c0de8902` | [Native 4.34.1](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206349686/job/141169819880) | The principal spectral return and original arithmetic consequences compiled, including the warning-fatal rerun. |
+| `97db96f0653e1b884273edab50ea11d7c0de8902` | [Native sources rebuilt under the compact pin](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206349686/job/141169820059) | 287 staged native source modules. Lake completed the 9,333-task closure under Lean 4.35.0 with the compact Mathlib pin. [Artifact with source hashes](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206349686/artifacts/15288680643), ZIP SHA-256 `dc4d89dc5337ddb6cf0b54b642f711117a8e5b1848d0b04992f721913643bb63`. |
+| `00339aed294a7e00a33e8eb82ed7eda5d0efc4d0` | [Native order preservation](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46206929051/job/141171650634) | The source including principal modulus change and spectral return passed the warning-fatal 4.34.1 check. |
+
+The native build retains its original toolchain. For the joint proof,
+`stage_native.py` rebuilds the needed native sources against the exact same
+compiler and Mathlib as the compact suppliers. Its manifest records the
+original and staged hashes, including the two source projections. The joint
+proof imports those 4.35.0 outputs and the geometric proof through its
+prime-error estimate. It checks that the separate compact RH endpoint is
+absent from this environment. Its receipt requires both the complete
+window supplier and its use by the original #1205 consumer.
+
+Until the isolated cut and the joint proof-body checks pass, the
+one-premise frontier is unverified. The unconditional gate separately
+requires the production theorem `native_riemannHypothesis`. A measured
+native frame still needs to prove the precise forward estimate on the
+rows and fitted twists in section 1 to discharge that premise.
