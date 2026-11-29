@@ -18,6 +18,10 @@ full-rank correction index.  A common integer count-recovery table cancels
 every physical layer-count denominator for D, E and their common maximum,
 without cropping slots.  Its aggregate bill uses local prime parts of the
 place-dependent determinants, not a repeated product of entire determinants.
+Nominal coefficient tests additionally evaluate the actual Fock monomials
+over Gaussian rationals on the same physical addresses. Their common
+factorial cancels at equal rank; shifted finite invariant factors and the
+distinction between projection and a full arithmetic germ are checked.
 Explicit counterchecks reject an unchanged Gram
 ratio merely from ambient unimodularity, a universal identical decoder, and
 dropping the omitted pivot factor.  These are diagnostics, not a Lean proof or
@@ -27,7 +31,7 @@ an asymptotic signed estimate.  The native forward-height bound remains OPEN.
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import comb, gcd, prod
+from math import comb, factorial, gcd, prod
 from random import Random
 
 
@@ -432,6 +436,126 @@ def counterchecks(checks):
     print("  local count prime-parts cost 2 <= 12, not the repeated determinant product 144.")
 
 
+def coefficient_attachment_checks(checks):
+    """Evaluate actual monomial coefficients before comparing their matrices.
+
+    Gaussian rationals are pairs, so no floating point enters the Fock
+    pairing.  The nominal exponent is identical at every ORIGINAL address;
+    there is no new polynomial tag for an address.  These are tests of the
+    constructed native coefficient block, not of an unprovided theta germ.
+    """
+    zero = (Q(0), Q(0))
+
+    def add(z, w):
+        return (z[0] + w[0], z[1] + w[1])
+
+    def scale(a, z):
+        return (a * z[0], a * z[1])
+
+    def cmul(z, w):
+        return (z[0] * w[0] - z[1] * w[1],
+                z[0] * w[1] + z[1] * w[0])
+
+    def csum(values):
+        total = zero
+        for value in values:
+            total = add(total, value)
+        return total
+
+    def fock_pair(f, g):
+        return csum(scale(prod(factorial(e) for e in a),
+                          cmul(z, (g[a][0], -g[a][1])))
+                    for a, z in f.items() if a in g)
+
+    def left_multiply(a, b):
+        return [[csum(scale(v, b[k][j]) for k, v in enumerate(row))
+                 for j in range(len(b[0]))] for row in a]
+
+    layers, counts = [0, 0, 1, 1, 1, 2, 2], [2, 3, 2]
+    slots = list(range(1, 8))
+    t, recovery = hasse(slots, 1), hasse(slots, -1)
+    xd, xe = star([8, 9, 5], layers), star([2, 27, 25], layers)
+    ud, ue = multiply(t, xd), multiply(t, xe)
+    z, zp, h, r = (Q(3), Q(4)), (Q(5), Q(-2)), 7, 2
+
+    for alpha in ((0,), (7, 3), (12, 5, 2)):
+        fac = prod(factorial(e) for e in alpha)
+        for s in (Q(1), Q(3, 2), Q(5, 3)):
+            def jet(value, amplitude):
+                return {alpha: scale(s * amplitude / fac, value)}
+
+            derivative = {alpha: (1 / s, Q(0))}
+            price = h * s * s * (z[0] ** 2 + z[1] ** 2) / fac
+            paired_price = scale(h * s * s / fac, cmul(z, (zp[0], -zp[1])))
+            gr = []
+            for u, x, depth in ((ud, xd, [8, 9, 5]), (ue, xe, [2, 27, 25])):
+                actual = [[fock_pair(jet(z, a), derivative) for a in row] for row in u]
+                assert actual == [[scale(a, z) for a in row] for row in u]
+                recovered = left_multiply(recovery, actual)
+                assert recovered == [[scale(a, z) for a in row] for row in x]
+                decoded = left_multiply(crt_decoder(depth, layers), recovered)
+                assert decoded == [[scale(a, z) for a in row] for row in identity(r)]
+                checks["literal_nominal_derivative_and_integral_recovery"] += 1
+                actual_gram = [[csum(scale(h, fock_pair(jet(z, row[i]), jet(z, row[j])))
+                                      for row in u) for j in range(r)] for i in range(r)]
+                expected = [[scale(price * a, (Q(1), Q(0))) for a in row]
+                            for row in gram(u)]
+                assert actual_gram == expected
+                gr.append([[a[0] for a in row] for row in actual_gram])
+                assert determinant(gr[-1]) == price ** r * determinant(gram(u))
+                assert [[a / price for a in row] for row in gr[-1]] == gram(u)
+                assert gram_bound(x, u, slots[-1] ** 4)
+                checks["literal_fock_gram_and_common_gamma_cancellation"] += 1
+            assert determinant(gr[0]) / determinant(gr[1]) == (
+                determinant(gram(ud)) / determinant(gram(ue)))
+            checks["equal_rank_nominal_factor_cancels"] += 1
+
+            for pivot in range(3):
+                test = multiply(transpose(recovery), sparse_dual([2, 27, 25], counts, layers, pivot))
+                actual_cross = [[csum(scale(h, fock_pair(jet(z, u[i]), jet(zp, v[j])))
+                                      for u, v in zip(ud, test))
+                                 for j in range(r)] for i in range(r)]
+                cross = multiply(transpose(ud), test)
+                assert actual_cross == [[scale(a, paired_price) for a in row] for row in cross]
+                checks["literal_native_paired_coefficient_cross_table"] += 1
+
+    # Orthogonal remainder changes no tested alpha coefficient, but can
+    # make the full norm arbitrarily larger. This rejects a false equality
+    # between a projected block and an unspecified complete arithmetic germ.
+    a, other = (2, 1), (3, 1)
+    f, probe = {a: (Q(1), Q(0))}, {a: (Q(1), Q(0))}
+    augmented = {**f, other: (Q(100), Q(0))}
+    assert fock_pair(f, probe) == fock_pair(augmented, probe)
+    assert fock_pair(augmented, augmented)[0] > fock_pair(f, f)[0]
+    checks["projection_does_not_bound_unmeasured_remainder"] += 1
+
+    # The scalar's finite valuation shifts every invariant factor.  A
+    # common correction for qI and qB uses the intersection of their
+    # integral preimages.  Removing the shared scalar leaves depth costs.
+    for pivot in range(3):
+        kept = [i for i in range(3) if i != pivot]
+        change = transpose(submatrix(star([1, 1, 1], list(range(3))), kept, range(r)))
+        change_inv = inverse(change)
+        cross = multiply(transpose(xd), sparse_dual([2, 27, 25], counts, layers, pivot))
+        ratios = [Q(4), Q(1, 3), Q(1, 5)]
+        for p in (2, 3, 5, 7):
+            orders = [valuation(ratios[i], p) for i in kept]
+            for nu in (-2, -1, 0, 1, 2):
+                scalar = Q(p) ** nu
+                table = [[scalar * a for a in row] for row in cross]
+                shifted = sorted(nu + v for v in orders)
+                assert all(minor_order(table, p, k) == sum(shifted[:k]) for k in range(1, r + 1))
+                exponents = [max(0, -nu, -nu - v) for v in orders]
+                correction = multiply(multiply(change, diagonal([p ** e for e in exponents])), change_inv)
+                for corrected in ([[scalar * a for a in row] for row in correction],
+                                  multiply(table, correction)):
+                    assert all(not a or valuation(a, p) >= 0 for row in corrected for a in row)
+                assert valuation(determinant(correction), p) == sum(exponents)
+                if nu <= 0:
+                    assert sum(exponents) == -r * nu + sum(max(0, -v) for v in orders)
+                checks["scalar_shifted_joint_integral_index"] += 1
+
+
 def main():
     checks, rng = Counter(), Random(121620261129)
     prime_pool = [2, 3, 5, 7]
@@ -444,6 +568,7 @@ def main():
                    rng.sample(prime_pool, d), [rng.randint(0, 3) for _ in range(d)],
                    [rng.randint(0, 3) for _ in range(d)], checks)
     counterchecks(checks)
+    coefficient_attachment_checks(checks)
     for key in sorted(checks):
         print(f"{key}: {checks[key]}")
     print("All exact finite diagnostics passed. Native signed estimate: OPEN.")

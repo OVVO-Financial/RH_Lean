@@ -1,5 +1,12 @@
 # Paired evaluation and common recovery on the physical Hasse rows
 
+Follow-up: [the exact nominal coefficient attachment](NATIVE_PHYSICAL_COEFFICIENT_ATTACHMENT_20261129.md)
+constructs the native tested kernel on these same addresses and transfers
+the existing physical norm bound. In particular, a common nominal factorial
+can cancel at equal retained rank, including through the forward theorem's
+common scalar. Section 6 below describes the original identification issue;
+it is not a proof that every such controlled attachment is impossible.
+
 Status: explicit paper construction and exact finite diagnostics. The native
 forward-height supplier remains OPEN. No new Lean declarations, conditional
 RH interface, population restriction, or change to the acceptance gate.
