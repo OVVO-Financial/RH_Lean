@@ -237,12 +237,11 @@ lemma eventually_primeError_le_rpow_of_forward (forward : ForwardHeightCompariso
     -- the first term is `f log⁵ b / (m #thick) ≤ φ(N₀) log⁶ b / √x`, and `log b = x ^ ε`
     _ ≤ _ := D'.le_of_hasLogBound (by grind)
 
-/-- The generalised Riemann hypothesis for Dirichlet L-functions, in half-plane form: for every
-N ≥ 1 and every Dirichlet character χ mod N, L(s, χ) ≠ 0 when Re s > 1/2, the pole s = 1 of the
-principal character excepted.
-
-No Dirichlet L-function vanishes in Re s > 1/2. -/
-lemma nonvanishing_of_forward (forward : ForwardHeightComparison) : DirichletLNonvanishingRightOfHalf := fun q _ χ ρ hρ pole zero ↦ by
+/-- Zero exclusion for the specified character and the specified point. -/
+lemma lFunction_ne_zero_at_of_forward (forward : ForwardHeightComparison)
+    (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ)
+    (hρ : 1 / 2 < ρ.re) (pole : χ ≠ 1 ∨ ρ ≠ 1) : LFunction χ ρ ≠ 0 := by
+  intro zero
   -- `51` gives `ε < 1 / 100` and `8 ε + 1 / 2 < re ρ`
   set ε := (ρ.re ⊓ 1 - 2⁻¹) / 51
   -- pass to the modulus `N₀ = 18480 q` and the class `N₀ / 2 - 1`, whose square is `1`
@@ -260,6 +259,10 @@ lemma nonvanishing_of_forward (forward : ForwardHeightComparison) : DirichletLNo
   exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
     eventually_primeError_le_rpow_of_forward forward P (by grind)⟩
 
+
+lemma nonvanishing_of_forward (forward : ForwardHeightComparison) :
+    DirichletLNonvanishingRightOfHalf :=
+  fun q _ χ ρ hρ pole ↦ lFunction_ne_zero_at_of_forward forward q χ ρ hρ pole
 
 lemma zeta_zeros_on_line_from_nonvanishing (h : DirichletLNonvanishingRightOfHalf) :
     RiemannZetaZerosOnLine := fun s ↦ by
@@ -291,7 +294,7 @@ private def kernelRefs : ConstantInfo → List Name
   | .recInfo v => v.all ++ v.rules.flatMap fun r => r.ctor :: r.rhs.getUsedConstants.toList
   | _ => []
 
-private partial def closure (env : Environment) (pending : List Name)
+partial def closure (env : Environment) (pending : List Name)
     (seen : NameSet := {}) : Except String NameSet := do
   match pending with
   | [] => return seen

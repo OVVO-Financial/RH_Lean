@@ -1,0 +1,68 @@
+import ForwardHeightCut
+import RHLean.Analysis.AlpogeNativeBoundConsequences
+import RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment
+import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
+
+open RHLean.Analysis RHLean.Analysis.AlpogeNativeBoundHandoff
+
+namespace RHLean.Analysis.ForwardHeightReturn
+
+private theorem principal_ne_zero (forward : ForwardHeightComparison) (s : ℂ)
+    (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0 := by
+  rcases eq_or_ne s 1 with rfl | h
+  · exact riemannZeta_one_ne_zero
+  · simpa only [DirichletCharacter.LFunction_modOne_eq] using
+      lFunction_ne_zero_at_of_forward forward 1 1 s hs (Or.inr h)
+
+/-- The same real source at every location in every requested window. -/
+theorem smallEpsilonWindow_of_forward (forward : ForwardHeightComparison) :
+    SmallEpsilonWindowBound 1 (1 / 4) := by
+  intro ε hε hsmall
+  obtain ⟨C, _, hC⟩ :=
+    AlpogeThin.principalGz_abs_le_of_zero_exclusion (principal_ne_zero forward) hε hsmall
+  refine ⟨C, fun Y₀ ↦ ⟨max Y₀ 2, le_max_left _ _, fun y hy ↦ ?_⟩⟩
+  simpa only [one_mul] using (le_abs_self _).trans (hC y ((le_max_right _ _).trans hy.1))
+
+theorem riemannHypothesis_of_forwardHeightComparison (forward : ForwardHeightComparison) :
+    RiemannHypothesis :=
+  riemannHypothesis_of_smallEpsilonWindowBound (by norm_num) (smallEpsilonWindow_of_forward forward)
+
+end RHLean.Analysis.ForwardHeightReturn
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let root := `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison
+  let windows := `RHLean.Analysis.ForwardHeightReturn.smallEpsilonWindow_of_forward
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  for (r, required) in [(root, [windows,
+      `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound]),
+      (windows, [`RHLean.Analysis.AlpogeThin.explicitFormula_closed,
+        `RHLean.Analysis.AlpogeThin.zerosWindow_closed, `RHLean.Analysis.AlpogeThin.QH.g_integral,
+        `RHLean.Analysis.AlpogeThin.Formalism.HermitianLattices.GL2a2.psi_zero_integral_constant,
+        `Data.integral_forms_long_of_forward, `Data.heightLe_inv_ratio,
+        `exists_entireL_quadTwist_ne_zero, `IsPolar.landau])] do
+    let some (.thmInfo thm) := env.checked.get.find? r | throwError "Missing theorem: {r}"
+    let .forallE _ dom body _ := thm.type | throwError "Expected a single argument: {r}"
+    unless dom == mkConst `ForwardHeightComparison && !body.isForall do
+      throwError "Unexpected premise: {r}"
+    let reached ← match ForwardCutAudit.closure env thm.value.getUsedConstants.toList with
+      | .ok names => pure names
+      | .error msg => throwError "{msg}"
+    for dep in required do
+      unless reached.contains dep do throwError "Missing proof dependency: {dep} in {r}"
+    for dep in [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis,
+        `riemannHypothesis_of_forwardHeightComparison, `nonvanishing_of_forward,
+        `zeta_zeros_on_line_from_nonvanishing] do
+      if reached.contains dep then throwError "Terminal shortcut: {dep} in {r}"
+    let out ← IO.FS.Handle.mk (r.toString ++ ".closure.txt") .write
+    for n in reached.toArray.qsort Name.lt do
+      let some c := env.checked.get.find? n | throwError "Unresolved dependency: {n}"
+      if c.isUnsafe then throwError "Unsafe dependency: {n}"
+      if let .axiomInfo _ := c then
+        unless allowed.contains n do throwError "Unauthorized axiom: {n}"
+      out.putStrLn n.toString
+    out.flush
+    logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {reached.size}"
+  logInfo "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED"

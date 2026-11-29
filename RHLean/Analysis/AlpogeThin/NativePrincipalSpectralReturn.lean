@@ -138,7 +138,7 @@ theorem principalGz_abs_le_of_zero_exclusion
   rw [integral_const_mul, integral_Ioi_rpow_of_lt exponent hy0] at htint
   have hg := QH.g_integral 1 principal DirichletCharacter.isPrimitive_one_level_one y (by linarith)
   have heq : QH.G0 principal y = (AlpogeNativeBoundHandoff.statementOCGz y : ℂ) := by
-    simp only [QH.G0, principal, if_true, Formalism.HermitianLattices.ZeroFreeRegionGL2.G1,
+    simp only [QH.G0, principal, ite_true, Formalism.HermitianLattices.ZeroFreeRegionGL2.G1,
       AlpogeNativeBoundHandoff.statementOCGz, AlpogeNativeBoundHandoff.statementOCSz]
     congr 1
     ring
@@ -151,6 +151,6 @@ theorem principalGz_abs_le_of_zero_exclusion
   rw [e, Real.rpow_sub hy0, Real.rpow_one]
   change _ = B / (1 - α) * y ^ α
   field_simp [hy0.ne', sub_ne_zero.mpr (ne_of_lt hα), sub_ne_zero.mpr (ne_of_gt hα)]
-  <;> ring
+  ring
 
 end RHLean.Analysis.AlpogeThin

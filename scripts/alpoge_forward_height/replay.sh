@@ -31,6 +31,19 @@ case "$phase" in
     lake build New.Exchange.CrudeRows New.Endgame.ShortAndEnough \
       New.Selmer.FitTwistsExist New.Rows.LiftVolumeHeight New.Data.DataExist Statements
     ;;
+  native-port)
+    python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
+    lake build RHLean.Analysis.AlpogeNativeBoundConsequences \
+      RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment \
+      RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
+    ;;
+  joint)
+    cp "$root/scripts/alpoge_forward_height/NativeForwardHeightCut.lean.in" NativeForwardHeightCut.lean
+    cp ForwardHeightCut.olean .lake/build/lib/lean/ForwardHeightCut.olean
+    lake env lean --tstack=400000 -o NativeForwardHeightCut.olean NativeForwardHeightCut.lean \
+      2>&1 | tee "$root/alpoge-native-forward-height.log"
+    grep -F "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED" "$root/alpoge-native-forward-height.log"
+    ;;
   compile)
     cp "$root/scripts/alpoge_forward_height/ForwardHeightCut.lean.in" ForwardHeightCut.lean
     lake env lean -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
