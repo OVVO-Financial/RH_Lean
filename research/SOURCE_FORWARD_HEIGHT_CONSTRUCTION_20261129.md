@@ -1,19 +1,18 @@
 # Explicit source forward construction and native analytic return
 
-Status: the source-derived forward producer, the original complete native
-window bound, the literal Mathlib RH consequence, and the direct signed NNS
-and candidate-removal consequences passed warnings-fatal hosted Lean 4.35.0
-and independent kernel replay at
-`a877803373bf0052effa7ee113e1375eb782cbc7`, and passed again at
-`0be90a9c2a4dd131ee05f0e4d7f78a11f0ac1a8b` and
-`0e4c9847c7cadba22b86b15db8f1c10f01cdfbea`. The theta recovery extension
-also passed. The short-form integral-span extension first passed at
-`0be90a9c`, and the actual qualified paired-test selection first passed
-at `0e4c9847`. The exact receipts are below.
-This is an auxiliary source-derived proof; the physical Hasse attachment
-and the production native RH acceptance contract are not complete. The
-new paired-determinant primitive retains its separate pending verification
-status.
+Status: the complete hosted source workflow passed at
+`b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`. The source-derived forward
+producer, original complete native window bound, literal Mathlib RH
+consequence, direct signed NNS and candidate-removal consequences, theta
+recovery, actual qualified paired-test selection, short-form integral span,
+and new paired-determinant primitive all passed warnings-fatal Lean 4.35.0
+compilation and independent kernel replay together. Both native prerequisite
+jobs passed. The exact current receipt and earlier receipts are below.
+
+This is an auxiliary source-derived proof. The physical Hasse attachment
+and the production native RH acceptance contract are not complete. In
+particular, the verified generic paired-determinant primitive does not
+assert the remaining source/physical lattice inclusion.
 
 ## Exact construction
 
@@ -84,7 +83,65 @@ The repository's production environment and its terminal acceptance target are
 unchanged. This source-derived return is deliberately not named or installed
 as the production `native_riemannHypothesis`.
 
-## Verified core receipt
+## Complete verified receipt
+
+[Run 46365150738, compact job 141669815364](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46365150738/job/141669815364)
+completed successfully at code head
+`b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`. The native 4.34.1
+prerequisite job `141669024458` and the isolated native 4.35.0 port job
+`141669024684` also completed successfully. All nine source-phase modules
+compiled with warnings fatal and passed independent `leanchecker` replay;
+every final success-marker and closure-file check passed.
+
+The environment uses Lean 4.35.0, source revision
+`72fead102f663d5c7a407964a13dc0cf9d977207`, and Mathlib revision
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. The checked source blobs are:
+
+| Template | Verified Git blob |
+| --- | --- |
+| SourceForwardHeightConstruction.lean.in | `28777747f5460e66aa0a8d4708b05393bdb91870` |
+| SourceForwardHeightReturn.lean.in | `78f25ec6debe314fba7c1cb303b214d45571de0d` |
+| SourceThetaJetRecovery.lean.in | `dee0c4cb768bdcc539e5303538ea37152e1d405e` |
+| SourcePairedTestSelection.lean.in | `83e2d7e64f7950e88ff01edfaf768c6e17d272be` |
+| SourceShortFormIntegralSpan.lean.in | `e76444fd972add8af54274a830f206ac57a0a807` |
+| SourcePairedOneDeterminant.lean.in | `2ea835e1aadbf6e584dcb79d57df9d8a4fc2536b` |
+
+Each root below printed exactly `propext`, `Classical.choice`, and
+`Quot.sound` as its transitive axioms. The closure audit follows types
+and proof bodies, including opaque bodies.
+
+| Checked declaration | Type-and-body closure count |
+| --- | ---: |
+| SourceForwardHeightConstruction.forwardHeightComparison | 144351 |
+| RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow | 209864 |
+| RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis | 210014 |
+| RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS | 209967 |
+| RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval | 209883 |
+| SourceThetaJetRecovery.synthesis_evaluation | 67222 |
+| SourceThetaJetRecovery.evaluation_injective | 67223 |
+| SourcePairedTestSelection.common_rank_one_test | 126699 |
+| SourceShortFormIntegralSpan.short_forms_integral_span | 152730 |
+| SourceShortFormIntegralSpan.short_forms_integer_recombination | 152731 |
+| SourcePairedOneDeterminant.one_determinant_paired | 40058 |
+
+The native coefficient-choice, determinant-choice and Auerbach roots also
+passed, with closure counts 6118, 10091 and 22762. The repaired paired
+determinant theorem emitted `SOURCE_PAIRED_ONE_DETERMINANT_CHECKED`,
+completed its independent replay, and passed the final required-file gate.
+Its hypotheses still include actual paired output membership, the original
+complete basis, the actual scalar-height estimate, and the allowance for
+every finite subset. No physical source-map identification was added as a
+conclusion or silently supplied as an instance.
+
+The [complete preserved artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46365150738/artifacts/15352114035)
+has ZIP SHA-256
+`2dfe86c68541764f5516753faa1606d2c0b30484aced3f8ef4e78ab358b6e3ef`.
+This is the current successful code receipt. Subsequent documentation-only
+updates do not change which code revision was independently replayed. The
+earlier receipts below preserve the development record and their exact
+limitations; their later-helper failures are resolved by this run.
+
+## First verified core receipt
 
 [Run 46355482347, compact job 141639037743](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46355482347/job/141639037743)
 checked these exact source blobs at head
@@ -175,9 +232,10 @@ diagnostics were two universe mismatches: the pinned `AuxPair` and
 `LValueData` require index types in `Type`, while the candidate declared
 `Type*`. The later errors and heartbeat timeouts followed those mismatches.
 The repair changes those two declarations to the upstream-required universe;
-it changes no proof body, heartbeat limit or audit guard. That repaired
-module still requires its own successful replay. SourceShortFormIntegralSpan
-was not reached in this run and remains pending.
+it changes no proof body, heartbeat limit or audit guard. At that revision,
+the repaired module still required its own successful replay.
+SourceShortFormIntegralSpan was not reached in that run. Their later
+successful receipts are recorded below and in the complete receipt above.
 
 The [expanded replay artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46356845049/artifacts/15349639146)
 has ZIP SHA-256
@@ -577,12 +635,13 @@ bound, actual complementary scalar, complementary exponent, and the
 allowance for every finite subset. Its conclusion is exactly the source
 height allowance `alpha + 2 delta + k g`. The proof evaluates the actual
 paired integral Gram determinant and follows the original height algebra.
-This is a primitive determinant inequality, not a new RH criterion. Its
-first hosted attempt at code head
-`0e4c9847c7cadba22b86b15db8f1c10f01cdfbea` failed as recorded above.
-The repair makes conjugation and the matrix-entry norm explicit and uses
-the final product identity directly; its fresh hosted verification is
-pending. The statement and every audit gate are unchanged.
+This is a primitive determinant inequality. Its repaired source blob
+`2ea835e1aadbf6e584dcb79d57df9d8a4fc2536b` passed fresh warnings-fatal
+compilation, its 40058-declaration dependency audit, and independent kernel
+replay at `b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`, as recorded in the
+complete receipt. The statement and every audit gate were preserved. The
+physical application in section 22 remains a paper construction; the generic
+formal theorem does not certify its missing source-map attachment.
 
 For the original common-price physical block, put `d = r + 1` and keep
 its two retained stars, of total rank `n = 2r`, with the two existing
@@ -644,6 +703,26 @@ needed to remove its unsigned term has not been supplied by this
 generic dual-lattice construction. The verified source-derived native
 bound and the complete scalar consequence remain available through
 their independent, explicitly identified source route.
+
+Section 22.7 removes the common-price restriction for the two original
+positive rational metric scalars. Put `a = q_plus q_minus`, use
+`chi = a^(-1/4)`, and retain the original allowance
+`delta_0 = (r/2)(log den(q_plus) + log den(q_minus))`. The height witness
+is the actual algebraic number `a^(-1/2)`, whose conjugates have equal
+modulus. The same full-amplitude integrality proves the finite estimate,
+with original rank `2r` and complement count `2`. Its forward allowance is
+
+    2 log(P_M P_D) + 2 log Delta
+      + r(log num(q_plus) + log num(q_minus)).
+
+After canceling the unsigned sector, the exact normalized allowance is
+`(1/2) log den(S)` for the positive rational
+`S = a^r Delta^2 R^2`. The original-budget comparison would therefore be
+`(1/2) log den(S) <= delta_0`. Across the actual matrix population the
+products `S_b` are combined before taking that denominator, and the
+outside scalar ledger is preserved. This extension covers the given
+rational metric prices without asserting an equality with an arbitrary
+complex tested coefficient or with the source's arithmetic scalar.
 
 ## Exact extent of the remaining projected source comparison
 

@@ -13,8 +13,15 @@ hosted-verified in `NativePairedCoefficientChoice.lean`, blob
 `589507aecffb96bdd878c2c1d32fea29e958fab2`, at branch commit
 `8eb60a8d02b856321d404d5f8750441a100c5dbe`:
 [warnings-fatal research job 141601664408](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46343833085/job/141601664408).
-This receipt does not certify the other paper constructions or the pending
-isolated source modules. The arithmetic theta input is the pinned compact source at
+The isolated source theta recovery, qualified paired-test selection,
+short-form integral span, paired-determinant primitive, and source-derived
+native return subsequently passed together at
+`b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`:
+[complete hosted replay 141669815364](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46365150738/job/141669815364).
+The [source proof receipt](SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129.md)
+records exact source blobs, closure counts and scope. These receipts do not
+certify the other paper constructions or the remaining physical/source
+lattice inclusion. The arithmetic theta input is the pinned compact source at
 `72fead102f663d5c7a407964a13dc0cf9d977207`:
 
 - `Lib/Shimura/GoodReduction/ThetaOrthogonality.lean`,
@@ -4662,10 +4669,14 @@ works for both the capacity fit and the gain fit. The latter retains a
 precisely measured unsigned baseline. Canceling that baseline has an
 exact denominator cost, rather than an unspecified inverse-Gram cost.
 The separate `SourcePairedOneDeterminant.one_determinant_paired`
-candidate was first published at `0e4c984`. That attempt failed on
-conjugation scope and matrix-entry elaboration; the repaired template
-requires its own hosted verification. The exact statuses are recorded in
-the source proof receipt. No new Lean claim is made here.
+is now formally verified at `b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`,
+source blob `2ea835e1aadbf6e584dcb79d57df9d8a4fc2536b`: fresh
+warnings-fatal compilation, a 40058-declaration type-and-body audit with
+only the three standard axioms, and independent kernel replay all passed.
+The [source proof receipt](SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129.md)
+records the complete successful run. This section's physical instantiation
+remains a paper proof and does not acquire a source-map identification from
+the verified generic determinant theorem.
 
 ### 22.1. Reciprocal normalization and the literal determinant theorem
 
@@ -4923,3 +4934,50 @@ qualified-test bound; projected matching alone does not supply it.
 No source reciprocal gain is imported after canceling its volume.
 The source-backed complete scalar estimate in §19 is separate and
 remains established; it was not used in the native calculation above.
+
+### 22.7. Two different original rational metric prices
+
+The same construction permits the two original positive rational Gram
+scalars \(q_+,q_-\) of §20. Keep \(d=r+1\), retained rank
+\(n=2r\), and the original complement exponent \(k=2\). Put
+\(a=q_+q_->0\), and choose
+\[
+ \chi=a^{-1/4},\quad g=-\tfrac12\log a,\quad
+ e_{0,p}=\tfrac r2\bigl((-v_pq_+)_++(-v_pq_-)_+\bigr)\log p,
+ \quad\delta_0=\tfrac r2\bigl(\log\operatorname{den}q_+
+                          +\log\operatorname{den}q_-\bigr).
+                                                               \tag{22.12}
+\]
+The constant family \(|\chi|^{-2}=\sqrt a\) has HeightLe \(g\):
+use the common witness \(a^{-1/2}\), whose every complex conjugate
+has modulus \(a^{-1/2}\), and zero local errors. Set \(e_{0,p}=0\)
+at nonprimes; (22.2) holds with \(\delta_0\). For either native fit,
+\[
+ \mathcal D_\vartheta=a^d\Delta^2|P_MP_s|^2,\qquad
+ \mathcal D_\vartheta(\bar\chi\chi)^k
+                         =a^r\Delta^2|P_MP_s|^2.             \tag{22.13}
+\]
+The all-embedding integrality of \(P_MP_s\) pays its local deficit
+within \(2e_{0,p}\). Thus the exact forward allowance is
+\[
+ 2\log(P_MP_D)+2\log\Delta
+        +r\bigl(\log\operatorname{num}q_+
+                          +\log\operatorname{num}q_-\bigr). \tag{22.14}
+\]
+After canceling the fixed \(P_M\), set the positive rational number
+\(S=a^r\Delta^2R^2\). For the gain fit the sharp normalized
+allowance is \(e_p^*=\tfrac12(-v_pS)_+\log p\), hence
+\(\delta^*=\tfrac12\log\operatorname{den}S\). Reusing the original
+allowance would require \(\tfrac12\log\operatorname{den}S\le\delta_0\).
+With the sharp allowance, the forward bound is exactly
+\(2\log P_E+\log\operatorname{num}S\), so the same reciprocal
+reading yields only \(\log\operatorname{num}S\ge0\).
+For the full population, multiply all \(S_b\) before taking the
+half-log denominator, retaining same-prime credits; the original
+allowance is \(\sum_b\delta_{0,b}\). When blocks are nonempty, choose
+the common positive scalar with \(\chi^k=(\prod_b a_b)^{-1/2}\)
+and the original \(k=2\#\{b\}\); its height contribution is
+\(kg=-\sum_b\log a_b\). Rank-zero and other outside scalar factors
+stay in their original ledger. This extends only the fixed original
+rational metric prices; it makes no arbitrary complex tested-reading
+identification and supplies no new source/native map equality.
