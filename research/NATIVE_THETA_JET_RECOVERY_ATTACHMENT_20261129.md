@@ -3263,3 +3263,347 @@ original rows with their paid norm and retained index.
 No ambient isometry is required by this argument, and none
 is asserted. The original physical \(d,n,k=d-n\), complete
 nominal population and scalar ledger remain unchanged.
+
+## 18. The source rank quota, the original population and an anchored improvement
+
+This section is a paper calculation from the literal source and native
+declarations. It is not a newly compiled theorem. It separates three
+issues which do not have the same answer: the size of the source row
+space, the missing-anchor fraction of the bare-star construction in
+§12.5, and the determinant price when the existing anchors are genuinely
+retained. In particular, a large source dimension does not by itself
+rule out choosing a large original native translation count.
+
+### 18.1. An actual lower bound for the source row dimension
+
+Use source notation in this subsection. Put
+
+\[
+ C_{\rm col}=\dim_{\mathbb C}D.\mathrm{Column},\qquad
+ d_{\rm src}=D.\mathrm{rowDim},\qquad
+ k=D.r+1-D.m,\quad a=D.a,\quad b=D.b.
+\]
+
+The source gives more than the upper bound in RowDimension.lean.
+Apply FillingTheorem.lean, Data.ramifiedColumns_fill_rows, to the zero
+subspace. By the definition of IsSpread in OneDeterminant.lean, one
+actual map
+
+\[
+ D.\mathrm{goodProjTranslate}(s)\circ D.\mathrm{poincare}
+       \circ(c\,D.\mathrm{ramifyingOp}(\mathrm{univ}))
+\]
+
+has kernel of dimension at most
+\((1/2+b^{-2})C_{\rm col}\). Rank-nullity therefore proves
+
+\[
+ d_{\rm src}\ge(1/2-b^{-2})C_{\rm col}.                    \tag{18.1}
+\]
+
+This uses the full column domain of the stated spread theorem, including
+its actual ramifying operator. No lower bound for the dimension of an
+arbitrarily chosen short-image span is substituted for (18.1).
+
+There is also an exact description of the relevant column dimension.
+ColumnDefs.lean defines Column at stage zero, where \(|X_0|=k\), and
+LiveSum.lean defines its weight \(\kappa\). For \(1\le h<k\), the only
+nonzero \(\kappa_\tau(h)\) is \(\kappa_\tau(1)=a\) at a top; it is
+zero at a non-top. The additional columns of height \(k\) or higher
+do not enter this rank-\(k\) Weyl module. The determinant exponent
+lastEntry at stage zero is zero. For \(k>1\), Hook.lean,
+schur_one_row_eq_symPowMatrix, identifies a top's basis with degree-\(a\)
+monomials in \(k\) variables. The number of these monomials is
+\(\binom{a+k-1}{k-1}\). At the other places the module is one-dimensional.
+
+Let \(c_{\rm cls}\) be the actual number of classes of columnLevel.
+The theorem classAut_columnLevel_eq_bot and DeltaForms.lean,
+finrank_levelSpace_smoothFormRep, consequently give
+
+\[
+ C_{\rm col}
+   =c_{\rm cls}\binom{a+k-1}{k-1}^{\,|D.\mathrm{tops}|}
+   \ge\binom{a+k-1}{k-1}.                                    \tag{18.2}
+\]
+
+Here \(c_{\rm cls}\ge1\) because the identity has a class, and the
+identity infinite place is a top by the definition of tops. Thus no
+mass lower bound, unspecified eigenvalue count or asymptotic dimension
+formula is needed. The elementary monomial count and its application
+to these declarations are paper deductions in this section.
+
+For the actual family chosen by DataExist.lean, exists_data, take
+\(0<\varepsilon<1/100\), \(D.x=x\) and \(\log b=x^\varepsilon\).
+AdmissibleData.lean gives
+
+\[
+ a\ge xb,\qquad x^5\le D.r\le3x^5,\qquad D.m\le2\sqrt x.
+\]
+
+For all sufficiently large \(x\),
+\(x^5/2\le k-1\le3x^5\),
+\(\log(a/(k-1))\ge\tfrac12\log b\), and
+\(1/2-b^{-2}\ge1/3\). Since
+\(\binom{a+k-1}{k-1}\ge(a/(k-1))^{k-1}\), (18.1)--(18.2) imply
+
+\[
+ \boxed{\displaystyle
+ \log d_{\rm src}\ge\tfrac14 x^{5+\varepsilon}-\log3.}       \tag{18.3}
+\]
+
+This comparison uses the stated identification of the source scale
+\(D.x\) with \(x\). It is not a parameter matching theorem for the
+other source and native data.
+
+### 18.2. The native rank is explicit, but its translation count is free
+
+Now use the native notation of NativeSignSchurHandoff.originalGx.
+Let \(P\ne\varnothing\) be the original admitted prime set,
+\(\mathrm{Top}\) the original nonempty top set, \(T\) the original
+nonempty translating set and \(n_{\rm tr}>0\) its row parameter. Put
+
+\[
+ V=\operatorname{occupied}(\mathrm{Top},P,g),\qquad
+ k_{\rm tr}=|T|n_{\rm tr}.
+\]
+
+Write \(l_s=|\operatorname{partnerPrimes}(s)|\) for each occupied
+site. With the original nonempty-band hypotheses, one block has
+anchored rank \(l_s\) and bare-star rank \(l_s-1\). The exact
+declarations primeAt_sum with weight one and siteRows_card give
+
+\[
+ \sum_{s\in V}l_s=|\mathrm{Top}|\,|P|,
+\]
+
+\[
+ \begin{split}
+ M&=k_{\rm tr}|\mathrm{Top}|\,|P|,\\
+ B&=k_{\rm tr}|V|,\\
+ n_{\rm star}&=M-B .
+ \end{split}                                                   \tag{18.4}
+\]
+
+Here \(M\) is the sum of the anchored block ranks and \(B\) is the
+number of existing block anchors. The four-sector observation matrix
+has twice the anchored rank, as its fixed change of coordinates gives
+the unsigned and signed anchored blocks. These are ranks in the
+direct sum which represents the product of the original block
+determinants. A rank-zero star still has its existing anchor; the
+separate scalar factors in the complete certificate are not deleted
+or counted as new independent star columns.
+
+For the selected high-thick population, the host is the original
+AlpogeNativeDyadicH, \(|P|\le x\), and
+nativeConstructedDyadicGzPayment supplies
+\(|H|\le x^{2+8\varepsilon+\varepsilon/100}\). Thus
+
+\[
+ M\le n_{\rm tr}x^{5+16\varepsilon+2\varepsilon/100}.          \tag{18.5}
+\]
+
+However, that same native theorem quantifies over **every** positive
+\(n_{\rm tr}\). Its height, width, density, host and conductor
+hypotheses place no upper bound on this parameter. Given one admissible
+width row, assigning that same width to every original row label gives
+an admissible family at any chosen finite \(n_{\rm tr}\). The upper
+address bound \(U\le(x+1)b\), the original Hasse energy bound \(U^4\)
+and every per-row coefficient norm remain unchanged. The sums and their
+earned normalization both acquire the same factor \(n_{\rm tr}\).
+
+Consequently, (18.3) and (18.5) obstruct a near-full-source comparison
+for a *fixed* original population whose \(\log n_{\rm tr}\) is too
+small, but do not obstruct a parameterized construction that legitimately
+chooses an enormous original \(n_{\rm tr}\). There is no asserted
+polynomial bound on this free parameter. Once a particular population
+has been fixed, changing its row count is a change of construction and
+must not be represented as preserving that population.
+
+There is a separate shared-address distinction. In
+NativeTranslatedSlotFrame.translated_augmented_frame, the translates
+are inserted into the same coordinate interval at each site, and their
+operators are summed before the trace-square estimate. Their shared
+ambient dimension is at most
+
+\[
+                    \sum_{s\in V}(\lfloor h_s(0)\rfloor+1),  \tag{18.6}
+\]
+
+independently of \(n_{\rm tr}\). Repeating a width row does not add
+linearly independent vectors there. The direct-sum rank in (18.4)
+therefore cannot be used as the rank of this overlapping shared-address
+union. A proposed map must specify which of these actual spaces it uses;
+the product-of-block-determinants identity alone does not identify the
+two ranks.
+
+### 18.3. The bare-star fraction problem does not disappear with more rows
+
+The particular realization in §12.5 assigns an independent source
+vector to every original band in its common anchored layer space.
+For the direct sum in (18.4), it requires \(M\le d_{\rm src}\),
+while retaining only the original stars gives \(n=M-B\).
+The literal source forward theorem requires
+
+\[
+             \frac{d_{\rm src}-n}{d_{\rm src}}\le4/b^2.
+\]
+
+For every \(d_{\rm src}\ge M\), however,
+
+\[
+ \frac{d_{\rm src}-n}{d_{\rm src}}
+ \ge\frac{B}{M}
+ =\frac{|V|}{|\mathrm{Top}|\,|P|}
+ \ge\frac1{|P|}.                                              \tag{18.7}
+\]
+
+The last step uses \(l_s\le|P|\) and
+\(\sum_s l_s=|\mathrm{Top}|\,|P|\). Thus this **bare-star,
+independent-common-layer** realization cannot meet the literal source
+quota when \(b^2>4|P|\), regardless of how large the original
+translation count is chosen. Doubling both the retained and omitted
+directions in the four-sector realization leaves this fraction
+unchanged. If a different variant already retains the anchor in one
+sector, its retained and omitted counts must instead be recomputed;
+(18.7) is not assigned to that variant without this count. A block
+with no star directions only increases the missing
+fraction; it is not silently removed.
+
+This conclusion is about the stated realization and the literal
+near-full-source theorem. It does not apply to a construction that
+genuinely retains the existing anchors, or to a direct eligible-cut
+denominator/common-table argument that does not invoke that quota. In
+particular it is not a reason to require an ambient isometry.
+
+### 18.4. Genuinely retained anchors have a sharper determinant price
+
+There is a favorable improvement to the upper Gram comparison for this
+second variant. Suppose \(M\) independent vectors \(Y=(y_i)\) have
+actually been selected from the same short source family of §12.5.
+Keep their actual \(q,B_s,S,t\), hence the actual uniform source
+index \(\delta_{\rm src}=|t|C_{\rm col}D.\mathrm{budget}\).
+Let \(\widehat A_D\) be the block-diagonal matrix of the original
+square anchored amplitude matrices, and let
+\(J=\bigoplus_bJ_b\) be the complete original physical Hasse layer
+frame. Put \(\Delta_b=\det(J_b^*J_b)\ge1\).
+
+The column bounds in short_forms and Hadamard's inequality give, at
+every conjugated realization,
+
+\[
+ \det\operatorname{Gram}_\sigma(\Theta_1Y)
+                         \le e^{M H_{\rm short}}.
+\]
+
+The matrix \(\widehat A_D\) is square and integral. Consequently
+
+\[
+ \begin{split}
+ \det\operatorname{Gram}_\sigma(\Theta_1Y\widehat A_D)
+ &\le e^{M H_{\rm short}}|\det\widehat A_D|^2\\
+ &=\frac{e^{M H_{\rm short}}}{\prod_b\Delta_b}
+       \det\operatorname{Gram}(J\widehat A_D).                 \tag{18.8}
+ \end{split}
+\]
+
+There is **no \(M\log M\) loss** in this full anchored determinant
+calculation, and no additional Hasse energy loss. It does not use an
+orthogonal short basis. The scalar-to-conjugated-Gram conversion needed
+by one_determinant is the same norm_map_det_gram_le argument used in
+§12.5; arbitrary automorphisms are not assumed to commute with complex
+conjugation.
+
+If a block's already specified positive physical metric has scalar
+\(Q_b>0\), its determinant is instead
+\(Q_b^{l_b}\Delta_b|\det A_{D,b}|^2\). Relative to that fixed
+physical Gram, (18.8) has the exact extra log determinant allowance
+
+\[
+ M H_{\rm short}-\sum_b\log\Delta_b-\sum_b l_b\log Q_b.       \tag{18.9}
+\]
+
+The actual positive metric scalar is meant here, not the possibly
+nonpositive mixed tested coefficient. Every class/factorial multiplier
+already present in that metric stays in \(Q_b\).
+
+The integral-span result in §12.5 supplies IndexLe for
+\(Y\widehat A_D\) with the same \(\delta_{\rm src}\); it now
+applies to the anchor columns as well as the star columns. This is an
+actual arithmetic and norm payment for retaining the existing anchors,
+not a declaration that those directions are free. It changes the
+retained rank from the bare-star value in (18.4), and any use must state
+that rank and its complete determinant. Nor does it identify
+\(\delta_{\rm src}\) with an originally prescribed native allowance.
+
+Even for this variant, one must actually select \(M\) independent
+short columns and verify the source quota. The source supplies a lower
+bound for the short-span dimension, while \(M\) in (18.4) has its
+actual divisibility and block-count restrictions. Neither choosing a
+large row parameter nor (18.8) by itself proves that both requirements
+hold simultaneously.
+
+### 18.5. The next arithmetic map keeps the genuine source gain
+
+The concrete map available from the actual source remains
+
+\[
+ \mathcal F=Y\,\operatorname{diag}_b(P_bR_b),\qquad
+ \mathcal F(J\widehat A_D)=Y\widehat A_D,                       \tag{18.10}
+\]
+
+on the corresponding direct sum of original blocks. Its qualifications
+are the actual short images and their integral recombinations, not a
+claim that columnCoords is the physical Hasse map. The declaration
+columnCoords in New/Filling/ColumnCoords.lean is specifically class
+evaluation followed by the Weyl--Bessel coordinate equivalence.
+
+The finite-place gain in (18.10) comes from
+LocalStatement.lean, exists_indexDvd_Bmu_divisible. Before multiplying
+by the rational \(q\) of short_forms, it constructs a column submodule
+\(S_p\) with IndexDvd dividing \(p^{\ell_p}\), where
+\(\ell_p\le D.\mathrm{allowedLoss}(p)C_{\rm col}\), on which the actual
+theta-chain map \(B_\mu\) has its required \(p^\beta\) divisibility.
+This is the source's determinant-index statement over its valuation
+ring, not a claim of finite cardinal index in a \(\mathbb C_p\) lattice.
+The same submodule works for the good data and twists in that
+declaration. IndexDvd.sup and its integral-span extension carry this
+already established gain through (18.10).
+
+This is a different finite calculation from dividing a primitive native
+frame by \(p^\beta\). For a native integer frame \(X\) with the
+actual integral left inverse, physical_lift_left_inverse gives
+
+\[
+ \{z\in\mathcal O^r:p^{-\beta}TXz\in\mathcal O^\Omega\}
+                           =p^\beta\mathcal O^r
+ \quad(\beta\in\mathbb N),                                  \tag{18.11}
+\]
+
+because applying that left inverse proves the reverse inclusion.
+The scalar division then costs exactly \(r\beta\log p\) on the
+original coefficient lattice. No common-table identity turns (18.11)
+into the source's pre-normalization divisibility theorem.
+
+Finally, for a square fitted amplitude \(\widehat A_\vartheta\)
+on the same selected source columns, the exact determinant reading is
+
+\[
+ \frac{\det\operatorname{Gram}(\Theta_\vartheta
+                         Y\widehat A_\vartheta)}
+      {\det\operatorname{Gram}(\Theta_1Y\widehat A_D)}
+ =\underbrace{\frac{\det\operatorname{Gram}(\Theta_\vartheta Y)}
+                   {\det\operatorname{Gram}(\Theta_1Y)}}_
+                  {\displaystyle\zeta_Y(\vartheta)}
+       \left|\frac{\det\widehat A_\vartheta}
+                    {\det\widehat A_D}\right|^2.              \tag{18.12}
+\]
+
+The common metric cancels between D and E at one fixed twist, exactly
+as in (12.14). Across twists, (18.12) keeps its actual source factor.
+It equals the full source volume ratio only when the selected columns
+span all source rows. The new range descent and finite output
+normalization in §§15--17 do not assign this factor a native value.
+Thus (18.8) pays a previously unnecessary determinant-size loss, and
+(18.7) resolves the bare-star quota question for its stated map; neither
+is asserted to establish the remaining source/native fitted-determinant
+comparison or the final native height bound.

@@ -47,8 +47,18 @@ declarations are:
 
 - `RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow`, with the
   original `SmallEpsilonWindowBound 1 (1/4)` and complete real windows;
+- `RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS`, with
+  one constant controlling the principal cyclic source at every real point
+  and the original signed NNS quantities at every integer endpoint;
+- `RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval`, with the
+  existing estimate on every complete prime-containing candidate family;
 - `RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis`, with exactly
   Mathlib's `RiemannHypothesis`, through the original #1205 consumer.
+
+The two direct native consequences apply the constructed arithmetic producer
+to the existing bridge. Their dependency guards explicitly forbid both the
+new terminal RH theorem and the original #1205 RH consumer; those endpoints
+are not used to obtain the native prime bounds.
 
 The hosted replay compiles the new files with warnings fatal, records complete
 kernel type-and-body dependency closures, checks required arithmetic producer
@@ -178,7 +188,7 @@ in the stated ledger.
 
 ## Actual comparison tests and the output lattice
 
-Sections 15--17 of the theta recovery attachment give additional paper
+Sections 15--18 of the theta recovery attachment give additional paper
 constructions on the actual source maps. Write
 `G_theta = u_theta* u_theta`, `C = A A*`, and `S = A* C^-1`, where
 `u_theta* gl_theta = gamma_theta A` is the literal source comparison.
@@ -222,3 +232,20 @@ descent does not supply the quantitative comparison. In particular the
 source's genuine divisibility of `B_mu` before normalization, its loss
 index, and its nearly full rank must not be replaced by an assigned
 scalar gain on a primitive physical frame.
+
+Section 18 checks the source rank quota against the complete original
+incidence counts. The specific bare-star construction with an independent
+source column for every band has missing fraction at least `1 / |P|`;
+it therefore cannot meet the literal source quota when `b^2 > 4 |P|`.
+The original translation-count parameter is genuinely free, but repeating
+the rows does not improve that fraction or increase the rank of the
+overlapping shared-address union. This does not rule out direct eligible-cut
+or common-table methods.
+
+For genuinely retained original anchors, the full square determinant
+calculation also sharpens the earlier norm estimate: Hadamard gives
+`M Hshort - sum log Delta_b - sum l_b log Q_b` relative to the original
+physical Gram, with no `M log M` or additional Hasse loss. The source
+integral-span result covers those anchor columns with the same source
+index. Their actual retained rank and determinant must be stated; the
+fitted cross-twist source factor still remains in the comparison.

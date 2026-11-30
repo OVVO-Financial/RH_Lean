@@ -68,6 +68,7 @@ case "$phase" in
         2>&1 | tee -a "$root/alpoge-source-forward-height.log"
     done
     grep -F "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED" "$root/alpoge-source-forward-height.log"
+    grep -F "SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCES_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_THETA_JET_RECOVERY_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_PAIRED_TEST_SELECTION_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "NATIVE_PAIRED_DETERMINANT_CHECKED" "$root/alpoge-source-forward-height.log"
@@ -77,6 +78,8 @@ case "$phase" in
     test -s SourceShortFormIntegralSpan.short_forms_integral_span.closure.txt
     test -s SourceForwardHeightConstruction.forwardHeightComparison.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow.closure.txt
+    test -s RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS.closure.txt
+    test -s RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis.closure.txt
     ;;
   compile)

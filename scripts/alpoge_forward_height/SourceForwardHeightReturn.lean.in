@@ -23,6 +23,33 @@ theorem smallEpsilonWindow : SmallEpsilonWindowBound 1 (1 / 4) :=
   ForwardHeightReturn.smallEpsilonWindow_of_forward
     SourceForwardHeightConstruction.forwardHeightComparison
 
+/-- The original principal cyclic source and signed NNS endpoints, with
+one actual constant for every real point and every integer endpoint.
+This consequence uses the arithmetic forward producer directly. -/
+theorem principalCyclic_and_NNS
+    {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 4) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      (∀ x : ℝ, 2 ≤ x →
+        |(AlpogeThin.Formalism.HC.Level.cyc AlpogeThin.Formalism.HC.PChar.one).Gm x| ≤
+          C * x ^ (1 / 2 + ε)) ∧
+      ∀ N : ℕ, 2 ≤ N →
+        |(N : ℝ) * nativeAlpogeCenteredHistory N| ≤ C * (N : ℝ) ^ (1 / 2 + ε) ∧
+        alpogeGzNNSUpper N ≤ alpogeGzNNSLower N + Real.log N - (harmonic N : ℝ) -
+          Real.eulerMascheroniConstant + C * (N : ℝ) ^ (-1 / 2 + ε) :=
+  ForwardHeightReturn.principalCyclic_and_NNS_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison hε hsmall
+
+/-- The existing removal estimate on every complete prime-containing
+candidate family. No terminal RH theorem is used to supply this bound. -/
+theorem candidateRemoval
+    (candidates : ℕ → Finset ℕ) (hsub : ∀ N, candidates N ⊆ Finset.Icc 1 N)
+    (hprime : ∀ N p, p ∈ Finset.Icc 1 N → p.Prime → p ∈ candidates N) :
+    ∀ η : ℝ, 0 < η → ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ N →
+      nativeSquareCandidateCapacity (candidates N) N - C * (N : ℝ) ^ (1 / 2 + η) ≤
+        nativeSquareCompositeRemoval (candidates N) N :=
+  ForwardHeightReturn.candidateRemoval_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison candidates hsub hprime
+
 /-- The literal Mathlib proposition through the original #1205 consumer.
 This auxiliary declaration is not the production native acceptance root. -/
 theorem riemannHypothesis : RiemannHypothesis :=
@@ -32,6 +59,8 @@ end RHLean.Analysis.SourceForwardHeightReturn
 
 #print axioms SourceForwardHeightConstruction.forwardHeightComparison
 #print axioms RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval
 #print axioms RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis
 
 open Lean Elab Command in
@@ -79,4 +108,16 @@ run_cmd do
       if s.contains "anygeometry" || s.contains "geocl" then
         throwError "Forbidden geometric placeholder supplier: {n}"
     logInfo m!"SOURCE_FORWARD_HEIGHT_CLOSURE {r} {count}"
+  for (r, bridge) in [
+      (`RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS,
+        `RHLean.Analysis.ForwardHeightReturn.principalCyclic_and_NNS_of_forward),
+      (`RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval,
+        `RHLean.Analysis.ForwardHeightReturn.candidateRemoval_of_forward)] do
+    let count ← ForwardCutAudit.recordClosure env r [forward, bridge]
+      (root :: `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison ::
+        `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound ::
+        forbidden)
+      (r.toString ++ ".closure.txt")
+    logInfo m!"SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCE_CLOSURE {r} {count}"
+  logInfo "SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCES_CHECKED"
   logInfo "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED: closed source-derived producer and original native windows; physical attachment not asserted"
