@@ -174,7 +174,8 @@ def main():
     print("exact real-target flows, original pairs, high readings, rounding steps:", counts)
     print("floor-target infeasibilities in the same 91 finite populations:", floor_failures)
     print("large exact floor-target cut obstructions: 2")
-    print("Universal real-target cuts and economical real norm: NOT PROVED")
+    print("Universal real-target cuts: sine-weight proof in the companion note.")
+    print("Economical real norm for an exact-target flow: NOT PROVED")
 
 
 if __name__ == "__main__":

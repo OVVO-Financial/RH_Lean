@@ -3,12 +3,15 @@
 Date: 2026-11-30. Scope: the existing #1216 native arithmetic frontier.
 
 This note proves an exact finite characterization of repair inside the
-original complementary allocations and gives an obstruction to an exact
-floor-target repair, even at a large original real-clock scale. It also
-shows precisely when incidence rounding would make a repaired flow cheap
-at both the large-prime and small-prime coordinates. It proves no new
-square-root bound for the signed arithmetic source and adds no conditional
-RH endpoint. The source-derived Chebyshev/Li return keeps its separate
+original complementary allocations, then proves all the real-target cuts
+by one elementary sine-weight certificate on the complete address set.
+Thus the exact real ramp and all its ceiling targets are realizable.
+It also gives an obstruction to exact floor targets, even at a large
+original real-clock scale, and prices incidence rounding at both the
+large-prime and small-prime coordinates. The economical real norm of a
+target realization remains unproved. No new square-root bound for the
+signed arithmetic source or conditional RH endpoint is asserted.
+The source-derived Chebyshev/Li return keeps its separate
 [existing verification receipt](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md).
 
 ## 1. Keep the literal addresses and capacities
@@ -132,13 +135,159 @@ the exact condition is instead
 \]
 
 For ceiling targets `t_p^+=ceil(c(m/p-1))`, replace `ceil(ca_p)` in
-(3.3) by `floor(ca_p)`. Thus a proof of (3.2) would give integral
-realizability of all ceiling targets. It would not, by itself, price
+(3.3) by `floor(ca_p)`. The proof of (3.2) below therefore gives integral
+realizability of all ceiling targets. This does not, by itself, price
 the real logarithm of that chosen realization.
 
-No proof of the universal arithmetic inequality (3.2) is asserted here.
-It is now an explicit finite arithmetic statement; it is not supplied
-by total unimodularity alone.
+The universal inequality (3.2) has the following unconditional elementary
+proof. The exact floor-target condition (3.3) is stronger and can fail,
+as section 4 shows.
+
+### 3.1. One sine-weight certificate proves every real-target cut
+
+Define, for `0<=t<=1`,
+
+\[
+ \omega(t)=2-2t+\frac{\sin(2\pi t)}{\pi}.
+\]
+
+Then
+
+\[
+ 0\le\omega(t)\le2,\qquad
+ \omega(t)+\omega(1-t)=2,\qquad\omega(1/2)=1.       \tag{3.4}
+\]
+
+The first statement follows from `omega(0)=2`, `omega(1)=0` and
+`omega'(t)=-2+2 cos(2 pi t)<=0`. The other two follow directly from
+the sine addition identities.
+
+The substantive scalar inequality is, for **every real `u>1`**,
+
+\[
+ \boxed{\ \sum_{j=1}^{\lceil u\rceil-1}\omega(j/u)
+                   \le u-1.\ }                    \tag{3.5}
+\]
+
+When `u` is an integer, complementary terms `j,u-j` in (3.4)
+give equality, with the midpoint contributing one when present.
+For nonintegral `u`, put `n=floor(u)` and `f=u-n`, so `0<f<1`.
+The linear part sums to
+
+\[
+ \sum_{j=1}^{n}(2-2j/u)
+       =u-1+\frac{f(1-f)}{u}.
+\]
+
+The finite sine sum is exact:
+
+\[
+ \sum_{j=1}^{n}\sin(2\pi j/u)
+ =-\frac{\sin(\pi f/u)\sin(\pi(1-f)/u)}{\sin(\pi/u)}.
+\]
+
+Write `a=pi f/u`, `b=pi(1-f)/u`. These satisfy `a,b>0` and
+`a+b=pi/u<pi`. For any `0<s<pi`,
+
+\[
+ \sin s-s\cos s=\int_0^s t\sin t\,dt>0,
+ \qquad\text{hence}\qquad\cot s<1/s.
+\]
+
+Since `cot(a)+cot(b)=sin(a+b)/(sin(a)sin(b))>0`, taking
+reciprocals gives
+
+\[
+ \frac{\sin a\sin b}{\sin(a+b)}
+ \ge\frac{ab}{a+b}.
+\]
+
+After division by `pi`, its right side is `f(1-f)/u`.
+The sine correction therefore cancels at least the positive linear
+excess, proving (3.5). The inequality is strict for nonintegral `u`.
+The integer case above avoids division by a zero endpoint sine.
+
+Now assign the **same** weight `omega(a/m)` to every original address
+`1<=a<m`. For a high prime `p`, take `u=m/p` in (3.5). Its complete
+address population is exactly `p,2p,...,n_p p`, so
+
+\[
+ \sum_{j=1}^{n_p}\omega(jp/m)\le m/p-1.             \tag{3.6}
+\]
+
+For an arbitrary `S subset P`, the high-prime address populations
+are disjoint: two distinct primes exceeding `sqrt(m)` cannot divide
+the same positive address below `m`. On every internal complementary
+edge, including a loop, (3.4) contributes exactly two. If the midpoint
+label belongs to `S`, its contribution is exactly one. All boundary
+contributions are nonnegative. Consequently
+
+\[
+ \begin{aligned}
+ 2I(S)+\mathbf1_{\operatorname{label}(m/2)\in S}
+ &\le \sum_{p\in S}\sum_{j=1}^{n_p}\omega(jp/m)\\
+ &\le \sum_{p\in S}(m/p-1).
+ \end{aligned}                                      \tag{3.7}
+\]
+
+Substituting the exact incidence identity (3.1) into (3.7) proves
+`B(S)>=sum_(p in S) a_p` for **every** subset of the original high
+prime labels. This supplies (3.2) uniformly for every original
+`m>=8` divisible by four. It uses no prime-distribution estimate,
+selected subset, hypothetical height, spectral comparison, or finite
+experiment. Primes dividing `m` give equality in (3.6), so their
+loops and possible midpoint are already included.
+
+There is an explicit nonnegative decomposition of the cut slack.
+Put `delta(u)=(u-1)-sum_(1<=j< u) omega(j/u)`. For each original
+boundary edge, let `a` denote its unique address whose label belongs
+to `S`. The same calculation gives
+
+\[
+ B(S)-\sum_{p\in S}a_p
+ =\sum_{p\in S}\delta(m/p)
+       +\sum_{\text{boundary addresses }a\text{ in }S}\omega(a/m).
+                                                               \tag{3.8}
+\]
+
+Every summand is nonnegative. Moreover `delta(u)>0` for nonintegral
+`u`, while it is zero for integral `u`. This certifies the cuts on
+their actual complete populations; it does not assign a norm to the
+flow that the cuts subsequently produce.
+
+### 3.2. Exact real and ceiling targets are therefore feasible
+
+Apply the finite flow theorem of section 2 to the now proved cuts.
+There exists a real allocation on the original pairs satisfying
+
+\[
+ 0\le B_k\le2c,\qquad H_p(B)=c(m/p-1)
+                 \quad\text{for every }p\in P.       \tag{3.9}
+\]
+
+These demands are rational. Scaling by the product of the finitely
+many high primes makes all capacities and demands integral, so the
+same theorem constructs a rational allocation. No transcendental
+coefficient is required in the resulting exact-target flow.
+
+For the ceiling targets, the proved inequality gives
+
+\[
+ cB(S)\ge c\sum_{p\in S}a_p
+                \ge\sum_{p\in S}\lfloor ca_p\rfloor.
+\]
+
+Their upper cuts remain automatic because each ceiling target is
+at most the integer `c n_p`. Thus there is an **integer** original
+complementary allocation realizing all `ceil(c(m/p-1))` at once.
+The exact floor targets still have the different condition (3.3).
+
+The sine weights are a simultaneous cut certificate; they usually
+underfill the high-prime targets and are not asserted to be the
+exact-target flow (3.9). The finite flow construction proves existence
+without controlling its signed real logarithm. In particular, (3.9)
+does not prove `L(B)-c M(m)=O(c sqrt(m))` or identify `B` with the
+independently norm-controlled calibrated allocation.
 
 ## 4. An exact floor-target flow is sometimes impossible
 
@@ -192,8 +341,8 @@ can be repaired for free.
 
 ## 5. What simultaneous rounding would prove, with both costs retained
 
-Suppose a real feasible allocation `B_k` for the real ramp targets has
-actually been constructed. Apply the already proved
+Take a real feasible allocation `B_k` for the real ramp targets supplied
+by section 3.2. Apply the already proved
 [cycle rounding](NATIVE_CHEBYSHEV_COMPLEMENTARY_ROUNDING_20261129.md#1-exact-network-rounding)
 on this same full graph. It produces integer allocations with
 
@@ -236,9 +385,9 @@ also costs at most `theta(m)/c`. This last correction is the existing
 signed multiplication/division operation; the resulting exact-target
 integer need not be a complementary allocation, as section 4 proves.
 
-Equations (5.1)--(5.3) control **rounding of the constructed real
-allocation**. They give no bound on `L(B)-c M(m)`. A proof of feasibility
-without an economical real norm would leave that signed estimate open.
+Equations (5.1)--(5.3) now give unconditional control of **rounding a
+feasible exact-ramp allocation**. They give no bound on `L(B)-c M(m)`.
+The newly established feasibility leaves that signed real-norm estimate open.
 Conversely, the calibrated allocation already has an independently
 priced real norm, but its prime response is the ramp plus the surviving
 signed residual. Conflating these two allocations would assume the
@@ -290,8 +439,10 @@ trial division. The imported rounding routine's final floating-point
 logarithm diagnostic is only a numerical diagnostic; all choices of
 cycle direction and all feasibility and valuation checks are exact.
 
-The experiment does not prove (3.2) for arbitrary `m`, does not prove
-an economical real norm for a target flow, and does not replace the
-qualified gain-bearing operator or the existing complete-window
-acceptance requirement. No Lean execution or new kernel receipt is
-claimed for this paper continuation.
+The universal assertion (3.2) is proved by the sine-weight argument in
+section 3.1, independently of this experiment. The finite checks verify
+the concrete flow and rounding implementation. Neither establishes an
+economical real norm for a target flow or replaces the qualified
+gain-bearing operator and existing complete-window acceptance requirement.
+No Lean execution or new kernel receipt is claimed for this paper
+continuation.

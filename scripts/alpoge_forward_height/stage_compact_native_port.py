@@ -166,6 +166,10 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
          "    simpa using k\n"
          "  · rw [(A hs).1]\n"
          "    exact Complex.exp_ne_zero _,", 1)),
+    "Lib.LocalGL.Green.CuspidalInnerProduct": (
+        ("simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card]",
+         "simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card]\n"
+         "    exact fun _ _ _ ↦ rfl", 1),),
 }
 
 

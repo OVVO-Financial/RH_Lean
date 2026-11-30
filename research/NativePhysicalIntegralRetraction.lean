@@ -67,13 +67,17 @@ theorem copyMatrix_map_mulVec {K : Type*} [Ring K] (z : Address S → K) :
 theorem copyMatrix_idempotent :
     copyMatrix S hS g * copyMatrix S hS g = copyMatrix S hS g := by
   ext a b
-  simp [Matrix.mul_apply, copyMatrix, ite_mul]
+  change ((copyMatrix S hS g).mulVec (fun k => copyMatrix S hS g k b)) a = _
+  rw [copyMatrix_mulVec]
+  rfl
 
 /-- The same retraction fixes all depth profiles, including rank zero. -/
 theorem copyMatrix_columns (D : Fin (r+1) → ℕ) :
     copyMatrix S hS g * columns S D = columns S D := by
   ext a j
-  simp [Matrix.mul_apply, copyMatrix, ite_mul, columns, starColumn]
+  change ((copyMatrix S hS g).mulVec (fun k => columns S D k j)) a = _
+  rw [copyMatrix_mulVec]
+  rfl
 
 /-- The original, nonconstant coordinate-wise degree-clearing lattice. -/
 def DegreeCleared (N : ℤ) (z : Address S → ℤ) : Prop :=
@@ -102,7 +106,7 @@ end Layer
 
 /-- Monotone diagonal clearing is preserved by the actual triangular
 Hasse translation. The inverse uses the same support and argument. -/
-theorem translation_cleared {I σ : Type*} [Fintype I] [Fintype σ]
+theorem translation_cleared {I σ : Type} [Fintype I] [Fintype σ]
     (e : I → σ →₀ ℕ) (g : I → ℕ)
     (hg : ∀ a b, e a ≤ e b → g a ≤ g b) (N s : ℤ) (z : I → ℤ)
     (hz : ∀ a, N^(g a) ∣ z a) :
@@ -263,6 +267,7 @@ theorem retraction_energy (z : Address (bands h v) → ℝ) :
         _ ≤ Fintype.card (PhysicalJet.Prefix ⌊h 0⌋₊) :=
           Fintype.card_le_of_embedding (PhysicalJet.physicalEmbedding h v hne)
         _ = _ := by simp [Nat.card_Ioc]
+    dsimp [U]
     exact_mod_cast hnat
   have hcopy : (∑ a, (copyMax (bands h v) hne g (R.mulVec z) a)^2) ≤
       U * ∑ a, (R.mulVec z a)^2 :=

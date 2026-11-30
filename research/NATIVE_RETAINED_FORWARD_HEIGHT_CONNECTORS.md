@@ -11,8 +11,9 @@ conjugating layer copying by the actual Hasse translation. It fixes every
 retained depth frame, preserves its full coefficient table under transpose
 retraction, preserves the original monotone clearing lattice without an
 additional index, and has squared real norm at most `U^9`. Its Lean proof
-source is submitted for hosted verification. Source testedness, the original
-retained index, and the complete global allowance remain separate obligations.
+source is submitted for hosted verification. A matched source-family indexing
+preserves testedness; its identification with the physical coefficient table,
+the original retained index, and the global allowance remain to be proved.
 
 The [anchored relative spectrum](NATIVE_ANCHORED_RELATIVE_SPECTRUM_20261130.md)
 derives the actual native relative operator and all its power and exterior
@@ -20,10 +21,11 @@ traces on the complete physical range. A literal Hasse example shows why
 these transition traces cannot be substituted for the positive relative
 Gram traces required by the spectral route. The
 [Chebyshev repair-flow analysis](NATIVE_CHEBYSHEV_REPAIR_FLOW_20261130.md)
-gives the exact cut criterion on all original complementary pairs and an
-original-scale obstruction to exact floor targets. Feasibility of the real
-target and the independent logarithmic size estimate are not inferred from
-finite diagnostics or from the existing rounding theorem.
+gives the exact cut criterion on all original complementary pairs. A symmetric
+sine-weight certificate proves every real-target cut, so the exact real
+targets and all ceiling targets are feasible on the full population. The
+original-scale obstruction to exact floor targets remains. The independent
+logarithmic size estimate for an exact-target flow is still open.
 
 The [November 30 Ramanujan-Petersson source audit](RAMANUJAN_PETERSSON_NATIVE_COMPARISON_20261130.md)
 records the user-supplied AxiomMath repository at its pinned head. Its

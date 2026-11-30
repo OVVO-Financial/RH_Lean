@@ -152,8 +152,25 @@ no positive-rank theorem is inferred for arbitrary test frames.
 For the retained physical frame itself the cost is exactly zero:
 `Q_g B_D=B_D`, so neither its Gram matrix nor its determinant changes.
 The bound in (4) is needed for transformed tests or other vectors, not
-as a fictional new cost on fixed physical rows. On the original
-incidence population, the existing bound
+as a fictional new cost on fixed physical rows.
+
+There is a concrete paper corollary for the locally short tests already
+constructed in
+[physical paired evaluation, section 3](NATIVE_PHYSICAL_PAIRED_EVALUATION_20261129.md).
+At a prime `p`, choose the existing owner pivot `j(p)` and keep
+`Y_p=R^T Z_D^{j(p)}`. Those tests are `p`-integral, their complete
+pairing table is the nonsingular `C_j(n)`, and their squared Frobenius
+norm is at most `r U^5`. Equations (3)--(4) therefore give
+
+    (Q_g^T Y_p)^T B_D = Y_p^T B_D,
+    ||Q_g^T Y_p||_F^2 <= r U^14.
+
+The new tests remain `p`-integral and full-rank, and the original
+count-determinant allowance is unchanged. This uses actual locally short
+tests; it does not rely on an unbounded global Bezout dual. It supplies
+no norm bound on a later map into the source arithmetic form space.
+
+On the original incidence population, the existing bound
 `sum r_block <= k |tops| |P|` would convert this particular test-norm
 cost under the original factor `6/(c k |tops|)` to at most
 `27 |P| log U/c`, when a common endpoint bound `U` is valid. This is
@@ -188,21 +205,176 @@ an unproved spectral bound.
 
 ## 6. The remaining arithmetic condition
 
-An external qualified test lies in the specific tested subspace built
-from the source finite idempotent, Hecke-polynomial kernel and unwanted
-lift complement. The construction above establishes integral physical
-representatives and exact physical readings. It does not show that
-`Q_g^T` preserves that source tested subspace, or identify its rows with
-the actual short-form image.
+The pinned source defines `AuxPair.IsTested e0 Z` by membership in an
+intersection of complex orthogonal submodules: for every eligible split
+place, the forbidden space is the intersection of the finite-idempotent
+image, the Hecke-polynomial kernel and `Z`. Testedness is consequently
+closed under complex linear combinations. At every finite place where
+the original forms are integral, their integer linear combinations also
+remain integral.
 
-For a tested subspace `V`, invariance of dual tests would require
-`Q_g^T V subset V`, equivalently `Q_g(V^perp) subset V^perp` in the
-fixed complex Hilbert realization. That condition must be derived from
-the actual arithmetic maps. It cannot be inferred from integer entries,
-idempotence, common physical range, or (3). The joint inclusion in
-section 22.6 of the
+This gives a useful distinction. If an actual qualified arithmetic family
+has already been constructed and an integer matrix recombines its **family
+indices**, qualification is automatic. The coefficients may be those of
+`Q_g` or `Q_g^T`; no additional invariance or commutator argument is needed.
+The source-level
+[`SourcePairedTestSelection`](../scripts/alpoge_forward_height/SourcePairedTestSelection.lean.in)
+already proves addition for the actual `IsTested` and rank-one
+`IsTestForm` predicates. Integer recombination uses their same submodule
+closure. This elementary closure is not itself a missing proof mechanism.
+
+The source also constructs the relevant tested forms. At pin
+`72fead102f663d5c7a407964a13dc0cf9d977207`,
+[`Data.exists_comparison_forms`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean)
+produces actual maps `gl_theta`, a common surjection `A`, and nonzero
+scalars `gamma_theta`. It proves
+
+    u_theta^* gl_theta = gamma_theta A,
+    gl_theta(A^* y) is tested for every actual good form y.
+
+The testedness proof uses `tableTheta_adjoint_eq_zero`, which derives
+vanishing of the actual theta periods on the forbidden space. The
+integrality statement separately requires the stated local Weyl-gauge
+condition and conductor coprimality; it does not say every such form is
+integral without normalization. The proof of
+[`norm_det_compressedGramOp_padic_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean)
+constructs local integral Auerbach tables and supplies the tested images
+needed by the original determinant bound. Its distinct all-place and
+chosen-place integrality conditions must remain as stated.
+
+What is still missing is the identification of the **complete physical
+family** with that actual source producer, preserving its coefficient
+readings, retained rank, twist scalar, measured norm and finite index.
+The retraction above acts on `Address (bands h v)`; that physical index
+type is not already a constructed basis of the source qualified forms.
+Once the required identification is supplied, integer recombination
+preserves qualification automatically. An arbitrary assignment of source
+qualified forms to addresses does not supply the required pairings or
+their quantitative bounds.
+
+The existing
+[`SourceShortFormIntegralSpan`](../scripts/alpoge_forward_height/SourceShortFormIntegralSpan.lean.in)
+controls integer recombinations of the normalized projected-Poincare
+images in `D.rows`, and integrality of their full-chain `D.Θ` outputs
+with the original `IndexLe` allowance. Those are different carriers from
+the single-lift comparison tests `gl_theta(A^* y)`. The theorem does not
+identify their integral lattices or provide the native coordinate map.
+The joint inclusion in section 22.6 of the
 [theta attachment](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md)
-also retains its original short-module index and comparison scalar.
+therefore retains its original short-module index and comparison scalar.
+
+If one instead defines an operator on the ambient arithmetic form space
+and applies it there, preservation of the tested subspace must be proved;
+integer entries in an unrelated physical coordinate system are
+insufficient. That is an optional approach, not an extra commutator
+obligation imposed on the source-family recombination route.
+
+### 6.1. An explicit local indexing and the pairing still to match
+
+The actual source Auerbach construction allows a common choice across
+twists, as a paper deduction from its displayed functionals. Fix the
+prime, chosen place and the source's adjusted class representatives.
+Its Fock-dual vectors `f_(a,p)` are independent of the twist. Pulling the
+functionals back to the good-form space `U_src` gives
+
+    inner(f_(a,p),gl_theta^* u_theta y)
+       =conjugate(gamma_theta) inner(f_(a,p),A^* y).
+
+The rightmost family separates `U_src`, since `A` is surjective and
+the Fock-dual table separates coordinates. Choose one Auerbach basis
+`B_p` for those functionals. Then the actual range basis
+`z_(theta,p)=conjugate(gamma_theta)^(-1) u_theta B_p` satisfies the
+same normalized coordinate inequalities for every permitted twist.
+With the unchanged source hook `H`, its second test family is
+
+    V_(theta,p)=H gl_theta gl_theta^* z_(theta,p)
+                 =H gl_theta A^* B_p,
+    u_theta^* V_(theta,p)=H gamma_theta K B_p,   K=A A^*>0.
+
+These forms are tested by the actual source producer. Their local
+integrality follows from the same Fock-dual/Weyl-gauge inequalities
+as in the original Auerbach proof, for twists prime to the chosen
+prime. The common scalar has canceled from the table inputs before
+the integral assertion. A paired Auerbach selection can likewise use
+the same representatives at the two conjugate places. This does not
+assert that the basis `B_p` itself is integral in the original source
+row coordinates, or assign it an archimedean norm.
+
+Suppose the complete physical common-layer rank satisfies
+
+    d_phys <= dim(U_src).
+
+For an injective candidate primal coordinate map `Y` with `d_phys`
+columns, `Y^* K B_p` has full row rank. Choose a `d_phys`-column
+subset `I` whose minor is nonzero, and use the corresponding columns
+`V_(theta,p,I)` as tests. The same subset works for every twist, and
+
+    M_p=Y^* K B_p[:,I]
+
+is a fixed nonsingular square matrix. For a complete multi-block
+population the dimension inequality concerns its total common-layer
+rank; reusing the same source columns independently in several blocks
+does not prove it. No such global dimension matching is asserted here.
+
+On the physical address space define the explicit map
+
+    Psi_(theta,p)(y)=V_(theta,p,I) J^T y,   J=TE.
+
+Because `J` is integral, this introduces no new denominator at any
+place where the selected source columns and the input are integral.
+Its outputs are tested by linear closure. For the original sparse
+tests, the actual Hasse inverse gives
+
+    Psi_(theta,p)(Y_p)=V_(theta,p,I) E^T Z_D^{j(p)}.
+
+Writing `S_D=diag(D) star`, the original nonsingular counting table
+satisfies
+
+    S_D^T E^T Z_D^{j(p)}=C_j(n).
+
+Hence `E^T Z_D^{j(p)}` has all `r` original retained directions, and
+the injectivity of the selected source test map preserves them.
+The same argument is
+blockwise with disjoint independent source columns on a complete
+direct sum. This constructs actual qualified local test images with
+no new local denominator or retained-rank loss under the stated
+dimension condition.
+
+It does not yet identify their measured pairing with the native one.
+For an actual candidate source primal map `u_theta Y S_D`, its table
+against these images is
+
+    H gamma_theta S_D^* M_p E^T Z_D^{j(p)}.
+
+The common nonscalar source determinant cancels across twists on a
+fixed square matched source family. A separately varying Auerbach
+normalization is therefore not an inherent obstruction. But invertible
+`M_p` does not imply invertibility of this particular `r`-column sparse
+compression, much less equality with its original physical reading.
+For example, take the original prime depths `D=(2,3)`, counts `(1,1)`
+and pivot `j=0`. Then `S_D=(-2,3)^T`, `E^T Z=(0,1/3)^T`, and
+`C_j(n)=1`. The positive integral unimodular matrix
+`M=[[5,3],[3,2]]` nevertheless gives `S_D^T M E^T Z=0`.
+This is a counterexample to an arbitrary-matrix inference, not an
+identification of the actual source `M_p` with that matrix.
+
+The native table is `C_j(n)`. Equality with it, or a sufficient common
+determinant comparison with independently priced losses, must therefore
+be proved for this actual mixed matrix. The source Auerbach construction
+normalizes `inner(f_a,gl_theta^* z)`, not the different physical table.
+Using a square anchored family can factor the common `M_p` algebraically,
+but must retain the original anchor amplitudes, index, complement count
+and norm price; it cannot silently replace the star consumer. Inserting
+a mixed-matrix inverse also requires its independent integral and norm
+price. The physical `r U^14` bound does not price the source synthesis
+map, and the source scalar `gamma_theta` has not been identified with
+the native depth reading or the original short-module inclusion.
+
+Thus assigning source qualified forms to the local sparse tests can
+be made explicit and rank-preserving. The unresolved step is the
+actual measured, integral pairing comparison with the original primal
+family and its original budget, not closure of qualified forms under
+integer sums or a missing name for the index set.
 
 The useful advance is an explicit integral, degree-preserving physical
 retraction with a proved norm price and an unchanged complete coefficient
