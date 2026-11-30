@@ -113,11 +113,28 @@ run_cmd do
         `RHLean.Analysis.ForwardHeightReturn.principalCyclic_and_NNS_of_forward),
       (`RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval,
         `RHLean.Analysis.ForwardHeightReturn.candidateRemoval_of_forward)] do
+    let some (.thmInfo thm) := env.checked.get.find? r |
+      throwError "Missing closed native consequence: {r}"
+    let some (.thmInfo original) := env.checked.get.find? bridge |
+      throwError "Missing original native consequence bridge: {bridge}"
+    unless thm.levelParams.isEmpty && original.levelParams.isEmpty do
+      throwError "Unexpected consequence universe parameters: {r}"
+    let .forallE _ dom target _ := original.type |
+      throwError "Missing forward argument on original consequence: {bridge}"
+    unless dom == mkConst `ForwardHeightComparison &&
+        thm.type == target.instantiate1 (mkConst forward) do
+      throwError "Changed original consequence quantifiers or target: {r}"
     let count ← ForwardCutAudit.recordClosure env r [forward, bridge]
       (root :: `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison ::
         `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound ::
         forbidden)
       (r.toString ++ ".closure.txt")
+    let .ok names := ForwardCutAudit.closure env [r] |
+      throwError "Incomplete native consequence dependency closure: {r}"
+    for n in names.toArray do
+      let s := n.toString.toLower.replace "_" ""
+      if s.contains "anygeometry" || s.contains "geocl" then
+        throwError "Forbidden geometric placeholder supplier: {n}"
     logInfo m!"SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCE_CLOSURE {r} {count}"
   logInfo "SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCES_CHECKED"
   logInfo "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED: closed source-derived producer and original native windows; physical attachment not asserted"
