@@ -4173,7 +4173,9 @@ on top of a proven zero-loss integral pairing. Nor is the class bill
 added again when a smaller valid denominator allowance is used.
 A determinant bound alone is not treated as entrywise integrality.
 
-If (20.8) is proved with \(\sum_\ell e_\ell\le\delta\), the
+If (20.8) is proved with the original uniform finite-sum allowance
+\(\sum_{\ell\in U}e_\ell\le\delta\) for every finite
+\(U\subset\mathbb N\), the
 resulting direct determinant allowance is
 \[
  \alpha+2\delta+k g_\chi+\sum_\ell b_\ell,
@@ -4313,3 +4315,611 @@ qualified evaluation bound in (20.12) would finish this specific
 finite-place step. The all-real source-backed scalar estimate of
 §19 remains proved independently of this further physical-map
 construction.
+
+## 21. Actual point-form recovery supplies the first mixed table
+
+This is a paper consequence of the literal source maps, with no new
+Lean claim. It sharpens (20.12): the first evaluation content has an
+actual supplier with its precise output hook. The second evaluation
+can also be normalized to the identity by an explicit algebraic
+source map; its output integrality has a specific matrix criterion.
+The finite theta recovery does not yet prove that criterion with
+the already paid scalar. A different, paired projected-lattice
+construction in §21.4 removes the saturated Gram determinant
+without requiring this integral second-table normalization.
+
+### 21.1. The output point forms recover every coordinate
+
+Fix one prime and the actual output auxiliary pair \(O\) of §20.
+Choose representatives \(r_c\) of its finite class set that are
+`integralAbove` at that prime. The source's representative lemma
+makes this choice work at every embedding above the same prime.
+Use these actual representatives to form the adjusted coordinate
+table \(\mathcal O_Z\) of the semilocal saturated frame
+\(Z=Z_\vartheta\). Put
+\[
+ h_{\rm out}=\operatorname{hookNumber}
+                 \bigl(O.\kappa,\operatorname{rankAt}(n)\bigr)>0.
+\]
+This is the hook of the **output** Weyl representation; it is not
+the `smallHookNumber` of the input table space. Let \(G_W\) be its
+Weyl Gram matrix and \(T_W\) its integer Fock-pairing matrix. The
+source identity `weylGram_mul_fockPairing`, and symmetry, give
+\[
+                  G_WT_W=T_WG_W=h_{\rm out}I.
+\]
+For each output coordinate \((c,a)\), take the actual delta form
+at \(r_c\) with value \((T_W)_{\cdot a}\). These are also actual
+`pointForm` instances: `exists_reduceAt_mul_incl_eq` chooses a
+matrix \(k\) independently of \(h\), so put \(h=r_ck^{-1}\).
+The source theorem `inner_pointForm` then gives, for every output
+form \(z\),
+\[
+ \langle f_{c,a},z\rangle
+   =\operatorname{gramForm}((T_W)_{\cdot a},z(r_c))
+   =h_{\rm out}\,z(r_c)_a.                              \tag{21.1}
+\]
+`weylGauge_deltaForm_le` and the integral-coordinate description at
+an `integralAbove` representative prove that every \(f_{c,a}\)
+is integral at **all** embeddings above the prime. No testedness
+condition is required of this first family in `DenominatorLe`.
+The exact class-sum delta identity already accounts for stabilizer
+orders; no additional class-order multiplier occurs in (21.1).
+
+Writing \(F\) for this complete first family, the column convention
+of §20 gives
+\[
+ F^*Z=h_{\rm out}\mathcal O_Z,
+ \qquad E_F=Z^*F=h_{\rm out}\mathcal O_Z^*.
+\]
+Saturation means that the maximal minors of \(\mathcal O_Z\)
+generate the semilocal unit ideal. Consequently, at each of the
+paired places,
+\[
+ \boxed{\Pi_{\jmath^c}(E_F)=|\jmath(h_{\rm out})|^d.}     \tag{21.2}
+\]
+Thus the first content in (20.12) is known exactly. This statement
+does not remove a separate pairing allowance for the normalized
+two-sector lattice in §20.4, and it does not assert that these
+point forms are qualified **second** tests.
+
+The source leaves are
+`New/Rows/MemberKernels.lean::inner_pointForm` and
+`theta_pointForm`,
+`Lib/Adelic/CuspForms/DeltaForms.lean::classSum_deltaForm`,
+`Lib/Adelic/CuspForms/ClassReps.lean::weylGauge_deltaForm_le`,
+and the Weyl/Fock Gram identity used explicitly in
+`New/Rows/LiftVolumeHeight.lean::norm_det_compressedGramOp_padic_le`.
+In particular, `theta_pointForm` identifies the theta image of
+each of these actual forms with its prescribed modular kernel;
+(21.1) is not an assigned coordinate pairing.
+
+### 21.2. The qualified dual table is algebraic and explicit
+
+Keep the repaired actual comparison table
+\(X_0=\mathrm{gl}_\vartheta K_0\), and define
+\[
+ E_0=Z^*X_0=\gamma_\vartheta C_\vartheta^{-*},\qquad
+ Q_\vartheta(s)=sX_0E_0^{-1}
+      ={s\over\gamma_\vartheta}X_0C_\vartheta^*.
+                                                               \tag{21.3}
+\]
+It has the exact properties
+\[
+ Z^*Q_\vartheta(s)=sI_d,\qquad
+ P_{L_\vartheta}Q_\vartheta(s)
+       =sZ(G_\vartheta^{\rm sat})^{-1}.                    \tag{21.4}
+\]
+Every column is tested against \(L_\vartheta^\perp\), since
+the repaired \(X_0\) has this property and it is closed under
+complex linear combinations. The matrices \(Z\), \(X_0\),
+their actual class-value metric, and their chosen gauge changes
+are algebraic by §§16--20. Hence \(E_0\), \(E_0^{-1}\), and
+\(Q_\vartheta(1)\) lie in one finite number field after enlarging
+it by these finitely many entries. Formula (21.3) therefore
+requires no algebraicity of an indefinite period matrix or of
+\(C_\vartheta\) separately.
+
+Let \(\mathcal O_{X_0}\) be the actual adjusted output coordinate
+table at the chosen representatives. At a specified place, the
+exact condition for \(Q_\vartheta(s)\) to be integral is
+\[
+ \boxed{\quad s\,\mathcal O_{X_0}E_0^{-1}
+                     \in M_{N,d}(\mathcal O_\jmath).\quad}       \tag{21.5}
+\]
+Here \(N\) counts the source output coordinates and is not a
+replacement for the original physical address count. Requiring
+(21.5) at every place above the prime supplies all-place
+integrality when that stronger qualification is needed. Semilocal
+clearing guarantees some nonzero \(s\); it does not bound its
+price on the native scale. No integrality of \(E_0^{-1}\) or of
+the separate coefficient factors is demanded: cancellations in
+the actual product in (21.5) are allowed.
+
+If \(s\ne0\) and (21.5) holds at \(\jmath\), use \(X=Q_\vartheta(s)\)
+as the second family. Equations (20.12), (21.2), and (21.4) yield
+the concrete inequality
+\[
+ \log|\jmath(\mathfrak g_\vartheta^{-1})|
+ \le d r_O\beta_\jmath
+       -d\log|\jmath(h_{\rm out})|
+       -d\log|\jmath(s)|.                                \tag{21.6}
+\]
+The clearing term is displayed, not declared paid. If one common
+\(s\) works at both places and both denominator suppliers apply,
+the corresponding sufficient allowance for (20.8) is
+\[
+ \begin{split}
+ \log|\jmath(\mathcal D_\vartheta)|
+ &+d r_O(\beta_\jmath+\beta_{\jmath^c})
+       -2d\log|\jmath(h_{\rm out})|
+       -d\log|\jmath(\overline s s)|\\
+ &+k\log|\jmath(\overline\chi\chi)|\le2e_\ell.
+ \end{split}                                                \tag{21.7}
+\]
+If the source supplies one uniform \(\beta_\ell\), its first
+line contains \(2d r_O\beta_\ell\). The determinant
+\(\mathcal D_\vartheta\) still includes the actual physical
+\(q_+,q_-\), both original amplitude determinants, and
+\(\Delta\). The exponent \(k\) is the original complement
+count. The alternative actual pairing allowances of §20.4 remain
+separate; first-table class cancellation does not erase them.
+
+### 21.3. What the literal theta recovery commutes with
+
+For the actual finite theta module, retain the exact identity
+\[
+             h_\Theta S_fE_\ell=|T|\,\ell(f)I.             \tag{21.8}
+\]
+Its pushforward through any actual complex linear kernel or period
+map \(\mathcal F\) is
+\[
+ h_\Theta\mathcal F S_fE_\ell
+                         =|T|\,\ell(f)\mathcal F.          \tag{21.9}
+\]
+This applies pointwise to the actual modular kernels in
+`theta_pointForm`, and then to finite class sums and the period
+functionals in `inner_adjoint_comparisonForm`. In a raw-kernel
+convention where the map is conjugate linear, conjugate the whole
+identity, including \(\ell(f)\); do not drop that conjugation.
+`Space.VacuumExpansion.sum_eq` is the literal source version with
+its own finite index and natural multiplier. All its factors,
+and the factorial, gauge and bad-prime clearings of §§4 and 10,
+remain part of the recovery scalar.
+
+Here is the precise integral consequence. Whenever the actual
+admissible input lattice \(\Lambda\) has cleared integral maps
+\(E,C\) with \(CE=s_{\rm rec}I\) and \(s_{\rm rec}\ne0\), the pushforward gives
+\[
+ s_{\rm rec}\mathcal F(\Lambda)
+   \subseteq\mathcal F(C\mathcal O^T)
+   \subseteq\mathcal F(\Lambda).                         \tag{21.10}
+\]
+Intersecting all three terms with any fixed qualified complex
+subspace preserves these inclusions. On a rank-\(d\) image
+lattice this bounds the relative recovery index by the scalar
+bill \(d\,v(s_{\rm rec})\). It is a useful bound on the
+**same image lattice**; it does not replace that lattice by the
+saturated output lattice or its metric dual. When moving from
+kernel functions to the fixed level-form space, admissibility
+and preservation of that level must also hold for the translated
+inputs; a pointwise theta identity alone does not assert them.
+
+For the proposed second table, the concrete input is
+\(K_0E_0^{-1}\). A recovery acting on this actual table space
+would give the exact composition
+\[
+ \mathrm{gl}_\vartheta C E K_0E_0^{-1}
+                     =s_{\rm rec}Q_\vartheta(1).           \tag{21.11}
+\]
+To use its scalar in (21.6), one must prove that the **output**
+on the left is integral at the required places. This is exactly
+(21.5) with \(s=s_{\rm rec}\), and permits cancellations
+inside the composition. The existing finite theta recovery does
+not assert that equality with integral output on the particular
+table \(K_0E_0^{-1}\). In the literal source, `Data.Tables`
+contains the Weyl-valued class tables used by `comparisonForm`,
+and `inner_adjoint_comparisonForm` reads their global periods.
+The prescribed rank-twelve indicator recovery reconstructs its
+finite Weil datum. Neither `theta_pointForm` nor that left
+recovery identifies the resulting integral image with the dual
+of this particular saturated cut.
+
+Equivalently, a sufficient actual statement is an integral,
+qualified synthesis \(R_\vartheta\) with
+\(Z^*R_\vartheta=s_{\rm rec}I_d\). The complete point/Fock
+table proves such a right recovery, with the output hook, for
+the unrestricted **first** tests. Giving it the second-test
+qualification is the additional step; the point forms are not
+automatically orthogonal to the required Hecke-kernel complement.
+The paired selection theorem preserves an existing qualification
+and an existing content bound, but does not create this right
+recovery.
+
+For a common integral second-table construction, the remaining
+estimate is therefore (21.5). It is not necessary for every direct
+paired determinant route, as the following alternative shows.
+
+### 21.4. Swapping the projected dual lattices removes the saturated Gram
+
+Write \(G=G_\vartheta^{\rm sat}\), \(g=\det G\),
+\(h=h_{\rm out}\), and \(Z^\#=ZG^{-1}\). The first-table
+construction has the additional exact consequence that the
+columns of \(hZ^\#\) are projections of actual all-place
+integral first tests. Indeed, semilocal saturation supplies an
+integral matrix \(W\) with
+\(\mathcal O_Z^*W=I_d\). Thus
+\[
+           P_L(FW)=ZG^{-1}Z^*FW=hZ^\#.                    \tag{21.12}
+\]
+This uses only integral combinations of the existing point/Fock
+tests. It neither says that \(hZ^\#\) itself is integral nor
+adds a second-test qualification to those first tests. In
+contrast, the columns of \(Z\) are integral and qualified
+because they lie in \(L\).
+
+At the paired places \(\jmath,\jmath^c\), use the following
+different ordered target bases on the two **already existing**
+anchored sectors:
+\[
+       \Xi_\jmath=\operatorname{diag}(hZ^\#,Z),
+       \qquad
+       \Xi_{\jmath^c}=\operatorname{diag}(Z,hZ^\#).
+                                                               \tag{21.13}
+\]
+Their cross Gram matrix is exactly
+\[
+                    \Xi_{\jmath^c}^*\Xi_\jmath
+                                      =hI_{2d}.            \tag{21.14}
+\]
+Let the corresponding lattices consist of combinations with
+coefficients integral at their respective places. Conjugation
+of a coefficient integral at \(\jmath^c\) is integral at
+\(\jmath\), so (21.14) proves the required paired inner-product
+integrality. There is no class-order or denominator-parameter
+allowance in this particular cross pairing. One can choose an
+orientation for every two-element orbit of
+\(\jmath\mapsto\jmath^c\) and swap the targets on its other
+member. The orbits have no fixed point, since a field embedding
+cannot identify \(\sqrt{-1}\) with its negative.
+
+This is an actual construction of the abstract paired lattices
+used in the direct determinant proof. They contain projected
+first tests, so it is **not** an assertion that both targets
+are lattices of integral output forms. It does not establish
+the stronger production `Data.IndexLe` on the retained columns.
+
+Let \(\mathcal P_\vartheta\) be the full coordinate matrix
+in (20.5). The recovery matrices, in column convention, are
+\[
+ \begin{split}
+ R_\jmath&=\mathcal P_\vartheta^{-1}
+                          \operatorname{diag}(hG^{-1},I_d),\\
+ R_{\jmath^c}&=\mathcal P_\vartheta^{-1}
+                          \operatorname{diag}(I_d,hG^{-1}).
+ \end{split}                                                \tag{21.15}
+\]
+The source row convention uses their transposes. Both determinants
+are
+\[
+ (q_+q_-)^{-d/2}
+ {\overline{\det C_\vartheta}\over\det C_\vartheta}
+ {h^d\over\Delta a_Ma_\vartheta}.
+\]
+In particular, \(g\) has canceled already in each complex
+determinant. The phase cancels between the paired places, giving
+\[
+ \boxed{\quad
+ |\jmath(\det R_\jmath)|\,
+ |\jmath^c(\det R_{\jmath^c})|
+       =\left|\jmath\!\left({h^{2d}\over
+                                  \mathcal D_\vartheta}\right)\right|.
+ \quad}                                                       \tag{21.16}
+\]
+Arbitrary complex recovery matrices are allowed in the direct
+determinant argument. As in §20.4, its proof needs the product of
+the two recovery determinant bounds; (21.16) does not purport to
+give the stronger individual uniform `IndexLe` bounds.
+
+Consequently the exact remaining sufficient local condition for
+this route is now
+\[
+ \boxed{\quad
+ \log\left|\jmath\!\left(
+      {\mathcal D_\vartheta(\overline\chi\chi)^k\over h^{2d}}
+                          \right)\right|\le2e_\ell.
+ \quad}                                                       \tag{21.17}
+\]
+The old complement exponent \(k\), physical scalars, full
+amplitude determinants and anchor determinant remain visible.
+The hook contributes \(-2d\log|\jmath(h)|\), with its
+actual output weight. For one fixed positive integer hook its
+sum over finite primes is \(2d\log h\); no such simplification
+is asserted across a varying family of output hooks. The
+required bound \(\sum_{\ell\in U}e_\ell\le\delta\) for every
+finite \(U\subset\mathbb N\), with the original budget, is not
+proved here. In particular, negative credits at unrelated primes do
+not reduce that uniform allowance. No source reciprocal scalar has
+been assigned to a physical gain, and no new gain follows merely
+from choosing dual lattices.
+
+This removes the saturated-output discriminant and the need for
+the second-table primitive-image assertion from this particular
+direct paired construction. The remaining question is the
+explicit signed allowance (21.17) with the actual source scalar
+and original population. It is narrower than an unpriced inverse
+period matrix or a required ambient isometry. All old blocks,
+pivots, unserved factors and rank-zero scalar factors remain in
+the complete certificate. The source-backed all-real scalar
+result of §19 remains unchanged.
+
+## 22. Exact native finite allowance and its surviving unsigned main
+
+This paper calculation improves §21.4: the generic paired-lattice
+contract allows reciprocal normalization that removes the output hook.
+For the original two sectors, the concrete native scalar allowance then
+works for both the capacity fit and the gain fit. The latter retains a
+precisely measured unsigned baseline. Canceling that baseline has an
+exact denominator cost, rather than an unspecified inverse-Gram cost.
+The separate `SourcePairedOneDeterminant.one_determinant_paired`
+candidate was first published at `0e4c984`. That attempt failed on
+conjugation scope and matrix-entry elaboration; the repaired template
+requires its own hosted verification. The exact statuses are recorded in
+the source proof receipt. No new Lean claim is made here.
+
+### 22.1. Reciprocal normalization and the literal determinant theorem
+
+With the notation of §21.4, take instead
+\[
+ \widehat\Xi_\jmath=\operatorname{diag}(hZ^\#,h^{-1}Z),\qquad
+ \widehat\Xi_{\jmath^c}=\operatorname{diag}(h^{-1}Z,hZ^\#).
+\]
+Their cross Gram is \(I_{2d}\), and their two target-coordinate
+determinants are both \((\det G)^{-1}\). Hence
+\[
+ |\jmath\det\widehat R_\jmath|\,
+ |\jmath^c\det\widehat R_{\jmath^c}|
+                    =|\jmath(\mathcal D_\vartheta^{-1})|.   \tag{22.1}
+\]
+The hook has canceled. The scaled primal target need not be integral
+as an output form, but the exact cross pairing proves the hypothesis
+on the paired sets in `one_determinant`. That hypothesis does not
+require these sets to be `integralForms`. Actual rows, maps, ranks,
+baseline Gram and complementary exponent have not been rescaled.
+
+For positive completed rank \(N=2d\), the paired determinant bound
+can even be converted to the literal individual bounds. If the two
+nonzero recovery determinants are \(d_\jmath,d_{\jmath^c}\), choose
+\[
+ a^{2N}={\overline{d_{\jmath^c}}\chi^k\over
+                      d_\jmath(\overline\chi)^k}.
+\]
+Scale the first target basis by \(a\), the conjugate target by
+\(\overline a^{-1}\). The cross Gram stays \(I_N\). The two
+determinant norms, divided by their respective \(|\jmath\chi|^k\),
+both become the square root of the original normalized paired product.
+They therefore each exceed \(e^{-e_p}\) when that product exceeds
+\(e^{-2e_p}\). Choose this coherently on each conjugation orbit as
+in §21.4. The theorem permits its paired sets to depend on the place;
+no new scalar-height or physical norm cost is introduced. This does
+not produce an integral retained `Data.IndexLe` matrix.
+
+### 22.2. Preserve the full finite-subset allowance
+
+The requirement remains
+\[
+       \forall U\subset\mathbb N\text{ finite},\qquad
+                       \sum_{p\in U}e_p\le\delta.           \tag{22.2}
+\]
+It is stronger than an eventual bound on signed prime-prefix sums in
+the definition of `HeightLe`. For a nonzero rational \(S\), if the
+local condition is \(\log|S|_p\le e_p\), the sharp allowance in
+(22.2) is \(\log\operatorname{den}(S)\). Indeed its positive local
+parts are \(v_p(\operatorname{den}S)\log p\); choose \(U\) to be
+the denominator support for necessity, and those nonnegative local
+parts for sufficiency. Negative terms at other primes do not pay this
+finite-subset budget. This is the same exact valuation arithmetic as
+`NativeWheelFitProjector.sharp_joint_total`, with no new signed estimate.
+
+### 22.3. Both native fits have the original full-recombination allowance
+
+Consider one existing block with \(d=r+1\) layers, two original star
+families of total retained rank \(n=2r\), and its two complementary
+anchors, so \(k=2\). Use restored product frames: their determinants
+are \(P_M=\prod_i p_i^{m_i}\), \(P_D=\prod_i p_i^{\beta_i}\),
+where \(m_i=\max(\alpha_i,\beta_i)\). The star columns are unchanged.
+The restored anchors have their actual scales \(M_0,D_0\), and their
+baseline norm costs are retained as in the positive-twist note.
+
+Take the actual common positive physical Gram scalar
+\(Q=\rho A_{\rm wheel}^2/F>0\) on these two sectors. This is the
+fixed nominal coefficient metric, not an arbitrary complex mixed test
+reading. Any class multiplier present in that metric stays in \(Q\).
+Write \(\Delta=\det(J^*J)\), \(\nu_p=v_p(Q)\), and choose
+\[
+ \chi_{\rm native}=Q^{-1/2},\qquad
+ \operatorname{HeightLe}(-\log Q,|\chi_{\rm native}|^{-2}).
+                                                               \tag{22.3}
+\]
+The height statement is exact: its family is the constant \(Q\),
+with common witness \(Q^{-1}\). The original native scalar allowance
+for the \(2r\) retained directions is
+\[
+ e_{Q,p}=r(-\nu_p)_+\log p,\qquad
+                 \delta_Q=r\log\operatorname{den}(Q).      \tag{22.4}
+\]
+Set \(e_{Q,p}=0\) at nonprimes; every finite subset satisfies (22.2).
+
+For the capacity fit, \(t_i=p_i^{\alpha_i}u_i^{\beta_i-\alpha_i}\)
+is integral at every embedding by the existing capacity lemma. For
+the gain fit, put \(s_i=p_i^{\beta_i-\alpha_i}v_i^{\alpha_i}\),
+where \(v_i\) is the actual monic-integral quartic root of the
+positive-twist note, chosen to be a unit at the selected place. Then
+\[
+ M_i s_i=p_i^{m_i+\beta_i-\alpha_i}v_i^{\alpha_i}
+                       \quad\text{is algebraically integral}. \tag{22.5}
+\]
+The displayed exponent is nonnegative. Thus in **both** cases the
+full amplitude product \(P_M P_s\) is integral at every embedding,
+even when an individual gain-fit star has a pole. The full Gram is
+\[
+ \mathcal D_\vartheta=Q^{2d}\Delta^2
+                     \overline{P_M P_s}(P_M P_s).
+\]
+Using \(k=2\) and (22.3), its paired local deficit is at most
+\(2r(-\nu_p)_+\log p=2e_{Q,p}\). Equation (22.1) and the
+literal balancing construction therefore give the forward determinant
+inequality with exactly \(\delta_Q\), \(n=2r\), and \(k=2\).
+No extra separate pole-index allowance is needed for this full
+recombination into the constructed paired sets. This is a positive
+finite-budget result; it does not assert production `Data.IndexLe`.
+
+### 22.4. The baseline and the reciprocal reading must be kept together
+
+The unchanged completed baseline determinant is
+\(Q^{2d}\Delta^2(P_M P_D)^2\). Its conjugates equal that same
+positive rational number, so its exact logarithm supplies the
+Archimedean hypothesis. The full forward allowance is consequently
+\[
+ 2\log(P_M P_D)+2\log\Delta
+                  +2r\log\operatorname{num}(Q).             \tag{22.6}
+\]
+For the gain fit, the relative squared determinant is
+\(y_\iota=\prod_i(s_i/D_i)^2\). Its selected local readings give
+the independently computed native bound
+\(\operatorname{HeightLe}(-2\log P_E,y^{-1})\), where
+\(P_E=\prod_i p_i^{\alpha_i}\). The product formula therefore yields
+\[
+ \log R\ge-\log P_M-\log\Delta
+                     -r\log\operatorname{num}(Q),\qquad
+                       R=P_D/P_E.                           \tag{22.7}
+\]
+The unsigned baseline is real and has not been canceled from (22.6).
+For the capacity fit, the inverse height is instead exactly
+\(-2\log R\); it is not the positive-profile reciprocal gain.
+The source lift-volume reciprocal cannot replace either reading:
+the metric-dual pair has canceled the source cross-twist volume,
+leaving precisely \(|P_s/P_D|^2\).
+
+### 22.5. The exact price of canceling the fixed unsigned sector
+
+A common map by \(A_M^{-1}\) on the first sector removes \(P_M\)
+from both completed determinants and preserves their physical relative
+determinant. It changes the absolute determinant used by the theorem,
+so its finite effect must be recomputed. Put \(\Gamma=Q^r\Delta\).
+For the gain fit the smallest local valuation of \(P_s\) at its owner
+prime is \(\delta_p=\beta_p-\alpha_p\), attained by the selected
+unit root; the companion valuation is \(\beta_p+\alpha_p\).
+At other primes these depth factors are units. Hence the exact
+smallest nonnegative local allowance and its finite-subset total are
+\[
+ e_p^*=(-v_p\Gamma-\delta_p)_+\log p,
+                  \delta^*=\log\operatorname{den}(\Gamma R).
+                                                               \tag{22.8}
+\]
+Here \(\delta_p=0\) outside this block's labels. Before the common
+normalization the sharp total was
+\(\log\operatorname{den}(P_M\Gamma R)\le\delta_Q\). Their
+difference is the exact integer cancellation identity
+\[
+ \log\operatorname{den}(\Gamma R)
+ -\log\operatorname{den}(P_M\Gamma R)
+            =\log\gcd(P_M,\operatorname{den}(\Gamma R)).    \tag{22.9}
+\]
+Thus the unsigned factor's finite credit is not silently retained
+after its Archimedean contribution is removed. With the sharp
+normalized allowance (22.8), the forward height is exactly
+\[
+ 2\log P_D+2\log\Gamma+2\log\operatorname{den}(\Gamma R)
+            =2\log P_E+2\log\operatorname{num}(\Gamma R).   \tag{22.10}
+\]
+Combining this particular bound with the native inverse height gives
+only \(\log\operatorname{num}(\Gamma R)\ge0\). This calculation
+does not rule out a stronger arithmetic supplier. To use the original
+\(\delta_Q\) after normalization, the concrete additional estimate
+would be \(\log\operatorname{den}(\Gamma R)\le\delta_Q\);
+the current identities do not establish it for the calibrated family.
+
+### 22.6. The complete population and the source arithmetic distinction
+
+For the actual block population, multiply \(\Gamma_b R_b\) before
+taking its denominator. The sharp joint allowance is
+\(\log\operatorname{den}(\prod_b\Gamma_bR_b)\), retaining all
+same-prime cross-block credits, whereas the original available scalar
+allowance is \(\sum_b r_b\log\operatorname{den}(Q_b)\).
+The unnormalized product \(\prod_bP_{M,b}R_b\) is integral, so
+the full finite-budget result survives this joint treatment. For a
+nonempty matrix block population, a common complement scalar can be
+chosen with
+\(\chi^k=\prod_b Q_b^{-1}\), \(k=2\#\{b\}\); its exact height
+contribution is \(-2\sum_b\log Q_b\), as above. No original
+incidence multiplicity is changed. Restored pivots keep their measured
+norm costs. Where a rank-zero factor or an unserved prime was recorded
+as a scalar outside the matrix, keep that scalar and its original
+reading separately; this argument inserts no anchor or partner row to
+represent it. The complete certificate still includes all of them.
+
+The source scalar is instead \(c(\theta_\iota)/c(1)\) from
+`Data.crude_rows`; `CostsSquares` supplies inverse-square height
+\(4m^2t x^{999}\). Neither this scalar nor `Data.IndexLe` has been
+identified with (22.3)--(22.4). Retaining the unnormalized repaired
+comparison \(X_0\) would preserve its source \(\gamma_\vartheta\)
+factor, but an actual integral normalization \(X_0W\) still has
+\(\det(Z^*X_0W)=\gamma_\vartheta^d\det W/\overline{\det C_\vartheta}\).
+The short-form `IndexDvd.sup` supplier controls its own constructed
+image; it supplies no current equality with this comparison-output
+preimage. A priced joint inclusion there could improve the result.
+
+The exact source square is worth separating from this proposed inclusion.
+`Data.seesaw` and `Data.iota_goodProjTranslate_apply` identify
+\(\Theta_\vartheta(q\,\mathrm{projectedPoincare}_s\phi)\) with
+\(q\) times the finite good-projection translate of the same
+\(B_{\mu,\vartheta}^{\Psi_\vartheta}\phi\).
+`Data.goodProjTranslate_mem_integralForms` and the verified
+`SourceShortFormIntegralSpan.short_forms_integral_span` transport its
+actual pre-normalization divisibility through the integer span. Here
+\(\Theta\) is the full chain on rows on \(Y_0\). In contrast,
+`Data.exists_comparison_forms` gives \(u_\vartheta^*gl_\vartheta
+=\gamma_\vartheta A\) for a single lift from good forms on \(W_j\).
+`IsTriangle.inner_weightedChain_eq` and
+`Data.volume_iota_eq_prod_liftVolume` connect their Gram determinants;
+they do not supply a lattice-preserving map between these two images.
+
+Even granting a lattice-preserving transfer of the short frame, the
+projected joint inclusion has an exact remaining equation. For the
+joint full-column-rank cut write \(B_\vartheta=u_\vartheta Y\),
+\(M_\vartheta=B_\vartheta^*B_\vartheta\), and
+\(B_\vartheta^*X_{0,\vartheta}=\boldsymbol\Gamma_\vartheta\),
+where \(\boldsymbol\Gamma_\vartheta=\operatorname{diag}
+(\gamma_{\vartheta,b}I_{d_b})\) is the comparison-scalar matrix,
+distinct from the native scalar \(\Gamma\) in (22.8). For square
+coefficient matrices \(W,F\) of this same rank,
+\[
+ X_{0,\vartheta}W-B_\vartheta F
+       \in\operatorname{range}(B_\vartheta)^\perp
+ \quad\Longleftrightarrow\quad
+ \boldsymbol\Gamma_\vartheta W=M_\vartheta F.               \tag{22.11}
+\]
+Membership on the left is columnwise. Under these equivalent conditions,
+\[
+ \det\boldsymbol\Gamma_\vartheta\det W
+                  =\det M_\vartheta\det F.
+\]
+This determinant identity is
+used before taking valuations: \(W,F\) may mix blocks, and off-cut
+components and all same-prime cancellations are allowed. Choosing
+\(F\) in the transferred short module and solving for \(W\)
+absorbs the apparent comparison-scalar gain into
+\(\det M_\vartheta\det F\). To use this supplier while keeping
+the unnormalized comparison, one needs a joint controlled-index
+inclusion of the columns of
+\(F=M_\vartheta^{-1}\boldsymbol\Gamma_\vartheta W\), in the
+transferred frame's coordinates, in the actual short module at the
+original native cost. The source square does not establish this inclusion
+or its fitted native amplitude reading. Actual output integrality of
+\(X_{0,\vartheta}W\) remains necessary when invoking the source's
+qualified-test bound; projected matching alone does not supply it.
+
+No source reciprocal gain is imported after canceling its volume.
+The source-backed complete scalar estimate in §19 is separate and
+remains established; it was not used in the native calculation above.

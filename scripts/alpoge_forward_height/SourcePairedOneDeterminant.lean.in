@@ -51,7 +51,7 @@ theorem one_determinant_paired
     (w : ∀ ι j, ∀ a ∈ Λ ι (j.comp (starRingEnd ℂ)),
       ∀ b ∈ Λ ι j, ‖j ⟪a, b⟫_ℂ‖ ≤ 1)
     (l : ∀ ι j, ∃ m_conj m : Matrix S S ℂ,
-      Real.exp (-(2 * e ι.1)) * ‖j (conj (γ ι) * γ ι)‖ ^ k ≤
+      Real.exp (-(2 * e ι.1)) * ‖j ((starRingEnd ℂ) (γ ι) * γ ι)‖ ^ k ≤
         ‖(j.comp (starRingEnd ℂ)) m_conj.det‖ * ‖j m.det‖ ∧
       (∀ a, ∑ b, m_conj a b • u (θ ι) (x b) ∈
         Λ ι (j.comp (starRingEnd ℂ))) ∧
@@ -65,12 +65,15 @@ theorem one_determinant_paired
   let j := complexToCp ι.2
   obtain ⟨m_conj, m, a, b_conj, b⟩ := l ι j
   have hInt :
-      ‖j (m_conjᴴᵀ * (gram ℂ (u (θ ι) ∘ x) * mᵀ)).det‖ ≤ 1 :=
-    IsIntMatrix.det_mem (R := valuation.integer.comap j) fun a c =>
-      star_dotProduct_gram_mulVec (u (θ ι) ∘ x) (m_conj a) (m c) ▸
-        w ι j _ (b_conj a) _ (b c)
+      ‖j (m_conjᴴᵀ * (gram ℂ (u (θ ι) ∘ x) * mᵀ)).det‖ ≤ 1 := by
+    apply IsIntMatrix.det_mem (R := valuation.integer.comap j)
+    intro a c
+    change ‖j ((m_conjᴴᵀ * (gram ℂ (u (θ ι) ∘ x) * mᵀ)) a c)‖ ≤ 1
+    change ‖j (star (m_conj a) ⬝ᵥ gram ℂ (u (θ ι) ∘ x) *ᵥ m c)‖ ≤ 1
+    rw [star_dotProduct_gram_mulVec]
+    exact w ι j _ (b_conj a) _ (b c)
   have hPair :
-      Real.exp (-(2 * e ι.1)) * ‖j (conj (γ ι) * γ ι)‖ ^ k *
+      Real.exp (-(2 * e ι.1)) * ‖j ((starRingEnd ℂ) (γ ι) * γ ι)‖ ^ k *
         ‖j (gram ℂ (u (θ ι) ∘ x)).det‖ ≤ 1 := by
     calc
       _ ≤ (‖(j.comp (starRingEnd ℂ)) m_conj.det‖ * ‖j m.det‖) *
@@ -84,8 +87,8 @@ theorem one_determinant_paired
   simp [gram, ← by simpa [normDet_comp_of_finrank_eq, gram, *] using
     (u · ∘ₗ (PiLp.basisFun 2 ..).constr ℂ x |>.normDet_sq_eq_det_gram ⟨.neg _⟩),
     ← (γ ι).conj_mul'] at *
-  simp [j, Z, field, mul_pow, Real.exp_neg, ← Real.exp_nsmul] at *
-  bound
+  simp [j, Z, field, mul_pow, Real.exp_neg] at *
+  simpa only [mul_assoc, mul_left_comm, mul_comm] using hPair
 
 end SourcePairedOneDeterminant
 

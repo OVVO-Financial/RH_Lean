@@ -4,12 +4,16 @@ Status: the source-derived forward producer, the original complete native
 window bound, the literal Mathlib RH consequence, and the direct signed NNS
 and candidate-removal consequences passed warnings-fatal hosted Lean 4.35.0
 and independent kernel replay at
-`a877803373bf0052effa7ee113e1375eb782cbc7`. The theta recovery extension
-also passed at that revision. The exact receipts are below.
+`a877803373bf0052effa7ee113e1375eb782cbc7`, and passed again at
+`0be90a9c2a4dd131ee05f0e4d7f78a11f0ac1a8b` and
+`0e4c9847c7cadba22b86b15db8f1c10f01cdfbea`. The theta recovery extension
+also passed. The short-form integral-span extension first passed at
+`0be90a9c`, and the actual qualified paired-test selection first passed
+at `0e4c9847`. The exact receipts are below.
 This is an auxiliary source-derived proof; the physical Hasse attachment
 and the production native RH acceptance contract are not complete. The
-remaining paired-test and short-form integral-span extensions have separate
-verification statuses.
+new paired-determinant primitive retains its separate pending verification
+status.
 
 ## Exact construction
 
@@ -183,6 +187,70 @@ The later helper failure does not turn the completed core, native-consequence
 or theta replays into unverified claims, nor is the whole workflow called
 successful.
 
+## Short-form integral span verified
+
+[Run 46360844301, compact job 141656157402](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46360844301/job/141656157402)
+checked head `0be90a9c2a4dd131ee05f0e4d7f78a11f0ac1a8b`. The source
+construction, expanded native return, native paired-choice helpers and theta
+recovery all passed again with their preceding closure counts unchanged.
+The independent-extension harness then reached and verified
+SourceShortFormIntegralSpan for the first time. Its exact source blob is
+`e76444fd972add8af54274a830f206ac57a0a807`.
+
+| Closed declaration | Checked type-and-body closure count |
+| --- | ---: |
+| SourceShortFormIntegralSpan.short_forms_integral_span | 152730 |
+| SourceShortFormIntegralSpan.short_forms_integer_recombination | 152731 |
+
+Both declarations compiled with warnings fatal, printed exactly `propext`,
+`Classical.choice` and `Quot.sound`, passed the required-producer and
+forbidden-endpoint audit, and passed independent `leanchecker` replay.
+The proof reconstructs the actual rational normalizer, projected Poincare
+maps and short integral spanning set. The original index allowance now
+holds on their entire integer span, and hence under any finite integer
+matrix recombination, without a new index charge. Its closure excludes
+`Data.short_forms` itself as well as the original forward and terminal
+endpoints; the listed arithmetic producers are genuinely used.
+
+The whole job failed because SourcePairedTestSelection had one remaining
+warnings-fatal diagnostic: the explicit `inner_add_left` simp argument
+was redundant. Its theorem and closure audit elaborated, but its failed
+fresh compile was not independently replayed and is not called verified.
+The repair removes only that redundant argument, preserving the statement,
+proof strategy and all verification gates. Both native prerequisite jobs
+succeeded. The successful short-form replay occurred after the independent
+paired-test failure, as the revised fail-closed harness permits.
+
+The [preserved artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46360844301/artifacts/15350902126)
+has ZIP SHA-256
+`0fe51efa2efb64662181cb3d416fdf33500588912af0182ed33152cb7aaa130e`.
+
+## Actual qualified paired-test selection verified
+
+[Run 46362961846, compact job 141662822930](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46362961846/job/141662822930)
+checked head `0e4c9847c7cadba22b86b15db8f1c10f01cdfbea`. The repaired
+SourcePairedTestSelection, blob `83e2d7e64f7950e88ff01edfaf768c6e17d272be`,
+compiled with warnings fatal and passed independent kernel replay. Its
+actual qualified `common_rank_one_test` closure has 126699 declarations
+and exactly `propext`, `Classical.choice`, and `Quot.sound` as axioms.
+The paired coefficient, determinant-selection and Auerbach closure counts
+are 6118, 10091 and 22762. Their success markers were emitted and the
+selected test retains the source's actual `IsTestForm`, conjugate
+readings, original rank-one projection and unchanged denominator allowance.
+
+The core forward/native return, theta recovery and short-form span all
+passed again with unchanged counts. Both native prerequisite jobs passed.
+The overall job failed later in the first attempt at the new
+SourcePairedOneDeterminant. Its diagnostics concerned an unqualified
+conjugation name, an explicit matrix-entry cast, and a redundant simp
+argument. The incomplete proof was rejected by the dependency audit and
+was not independently replayed. This receipt therefore verifies the
+qualified test attachment, but does not verify the new determinant lemma.
+
+The [preserved artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46362961846/artifacts/15352255544)
+has ZIP SHA-256
+`cabf2379843c33d09dd2ecd95395bf94695ec63032c9218435b864385709f0bc`.
+
 ## Physical obligation preserved
 
 The existing physical Hasse construction and its paid norm remain the primary
@@ -300,7 +368,8 @@ sizes. The proposed
 [integral-span extension](../scripts/alpoge_forward_height/SourceShortFormIntegralSpan.lean.in)
 reconstructs that same source choice of `q`, `B`, and the small spanning
 set, and exposes this stronger conclusion for the actual maps. Its
-hosted compilation and dependency audit are pending.
+warnings-fatal hosted compilation, dependency audit and independent replay
+passed at `0be90a9c`, as recorded above.
 
 The all-conjugate upper Gram comparison has explicit extra allowance
 `n (Hshort + log m + 4 log U)`, where `m` is the physical band count
@@ -416,8 +485,8 @@ The proof of `one_determinant` can use this paired product directly;
 an individual phase estimate or an integral coefficient inverse is
 not mandatory for that route.
 
-The remaining quantitative comparison concerns the actual qualified
-mixed-test content. Source `DenominatorLe` bounds the projected
+For this same-output-lattice route, the remaining quantitative comparison
+concerns the actual qualified mixed-test content. Source `DenominatorLe` bounds the projected
 pairing, and section 20 writes its determinant as the product of
 the actual two evaluation determinants divided by `det(G_sat)`.
 The repaired comparison family supplies tested full-rank evaluations,
@@ -428,3 +497,194 @@ source replay asserts that last identification. This is a narrower,
 explicit remaining arithmetic obligation after an exact determinant
 cancellation, rather than an assertion that a common-table route
 is impossible.
+
+## The direct paired route also cancels the saturated Gram
+
+Section 21 supplies the actual complete first test table. At integral class
+representatives, the output point forms with integer Fock values satisfy
+`F* Z = h_out O_Z`, where `h_out` is the hook of the actual output Weyl
+representation and `O_Z` is the adjusted coordinate table of the saturated
+output frame. Its maximal minors generate the semilocal unit ideal. The
+first evaluation content is therefore exactly `|j(h_out)|^d`, without
+an additional class-order multiplier. This is a composition of the actual
+`inner_pointForm`, delta-form and Weyl/Fock identities.
+
+The qualified second table has the explicit algebraic form
+`Q_theta(s) = s X0 (Z* X0)^-1`. Its evaluation is `s I`, and its projection
+is `s Z (Z* Z)^-1`. For a common integral second-table approach, the exact
+condition is that its adjusted output table
+`s O_X0 (Z* X0)^-1` is integral. The finite theta recovery composes with
+the actual kernel and period maps, but bounds its own image lattice; it
+does not by itself pay the clearing scalar for this particular saturated
+dual. This remains an optional route, not a necessary obstruction to the
+permitted direct determinant argument.
+
+The stronger construction in section 21.4 avoids that second-table
+integrality condition. Put `G = Z* Z` and `Z# = Z G^-1`. Semilocal
+saturation supplies integral combinations of the actual first point/Fock
+tests whose projections are `h_out Z#`. On the two existing anchored
+sectors use target bases `diag(h_out Z#, Z)` at `j` and
+`diag(Z, h_out Z#)` at its conjugate place. Their cross Gram is exactly
+`h_out I_(2d)`, so their paired inner products are integral. These are
+projected test lattices; they are not asserted to be two lattices of
+integral output forms or a proof of the stronger retained `IndexLe`.
+
+The explicit recovery determinants satisfy
+
+    |j(det R_j)| |j^c(det R_jc)| = |j(h_out^(2d) / D_theta)|.
+
+Thus the saturated Gram cancels in each recovery determinant, and the
+source-frame phase cancels in the paired product. The direct proof of
+`one_determinant` can use that paired product. It does not require an
+ambient isometry or separately priced inverse coefficient matrix.
+
+The sufficient finite allowance for these hooked targets is section
+(21.17):
+
+    log |j(D_theta (conj chi * chi)^k / h_out^(2d))| <= 2 e_l,
+    sum_(l in U) e_l <= delta_original for every finite U.
+
+Here `D_theta` is the unchanged complete physical Gram determinant,
+`chi` is the actual source complement scalar, and `k` is the original
+complement count. The original metric scalars, both amplitude
+determinants, anchors, pivots, unserved labels and rank-zero scalar factors
+remain in the complete population. For a fixed integer hook its displayed
+finite bill sums to `2d log h_out`; no uniform estimate for a varying
+family is assumed. The aggregate bound on the original allowance is not
+proved by this dual-lattice construction alone. Negative credits at
+unrelated primes cannot be spent under the uniform finite-sum condition.
+The next section prices a different balanced target and proves a native
+finite allowance for the complete physical sectors. The source-derived
+native return and the source-backed complete scalar bound above retain
+their separate proved statuses.
+
+## The complete native finite allowance can be paid
+
+Section 22 of the theta recovery attachment balances the target bases as
+`diag(h_out Z#, Z/h_out)` and `diag(Z/h_out, h_out Z#)`. Their cross Gram
+is the identity, and the product of the paired recovery determinant
+norms is exactly `|j(D_theta^-1)|`. Both the saturated Gram and the
+hook have disappeared. The target sets need not be integral output-form
+lattices: their required paired integrality is proved directly. For
+positive rank, reciprocal rescaling by a nonzero complex root preserves
+that cross pairing and converts the paired determinant inequality into
+the individual lower bounds of the literal `one_determinant` theorem.
+
+There is also a direct formal version of the paired argument in
+[SourcePairedOneDeterminant.lean.in](../scripts/alpoge_forward_height/SourcePairedOneDeterminant.lean.in).
+It retains the complete basis, original dimension, all-conjugate Gram
+bound, actual complementary scalar, complementary exponent, and the
+allowance for every finite subset. Its conclusion is exactly the source
+height allowance `alpha + 2 delta + k g`. The proof evaluates the actual
+paired integral Gram determinant and follows the original height algebra.
+This is a primitive determinant inequality, not a new RH criterion. Its
+first hosted attempt at code head
+`0e4c9847c7cadba22b86b15db8f1c10f01cdfbea` failed as recorded above.
+The repair makes conjugation and the matrix-entry norm explicit and uses
+the final product identity directly; its fresh hosted verification is
+pending. The statement and every audit gate are unchanged.
+
+For the original common-price physical block, put `d = r + 1` and keep
+its two retained stars, of total rank `n = 2r`, with the two existing
+restored anchors, `k = 2`. Keep the actual positive rational price `Q`
+and the measured Hasse Gram determinant `Delta`. Write
+`P_M = product p^max(alpha_p,beta_p)`, `P_D = product p^beta_p`, and
+`P_E = product p^alpha_p`. The native complementary scalar is
+`chi_native = Q^(-1/2)` and its exact height allowance is `-log Q`.
+It is not identified with the source's `crude_rows` scalar.
+
+For both the integral capacity fit and the stronger reciprocal-gain fit,
+the complete amplitude product `P_M P_s` is integral at every embedding.
+In the gain fit this follows explicitly from
+
+    M_p s_p = p^(max(alpha_p,beta_p)+beta_p-alpha_p) v_p^alpha_p,
+
+whose rational exponent is nonnegative and whose `v_p` is an algebraic
+integer. The complete determinant is
+`D_theta = Q^(2d) Delta^2 P_M^2 |P_s|^2`. Therefore the original allowance
+
+    e_Q,p = r max(-v_p(Q),0) log p,
+    delta_Q = r log den(Q)
+
+satisfies the paired finite determinant bound and every finite-subset
+sum bound, with `n` and `k` unchanged. This is a full recombination of
+the existing sectors. It avoids the separate retained-pole correction;
+it does not assert the stronger source `Data.IndexLe` on those rows.
+
+Applying the forward argument gives the complete allowance
+
+    2 log Delta + 2 log P_M + 2 log P_D + 2r log num(Q).
+
+The gain fit has its separately proved native inverse height
+`-2 log P_E`. Their combination consequently gives
+
+    log R >= -log P_M - log Delta - r log num(Q),
+    R = P_D / P_E.
+
+The displayed unsigned factor is still present. The source reciprocal
+lift-volume gain cannot be attached to this paired determinant, since
+the metric-dual construction canceled that source volume factor.
+
+Canceling the fixed unsigned sector from the maps has an exact finite
+counterpart. With `Gamma = Q^r Delta`, the sharp remaining allowance is
+`log den(Gamma R)`. Before that cancellation it is
+`log den(P_M Gamma R)`, so the difference is exactly
+`log gcd(P_M, den(Gamma R))`. Using the sharp normalized allowance in
+the forward argument and the native reciprocal gives precisely
+`0 <= 2 log num(Gamma R)`. Obtaining the stronger original-budget
+conclusion after this normalization would require a separately proved
+bound `log den(Gamma R) <= r log den(Q)`.
+
+For the complete population, products are combined before taking the
+denominator, preserving all credits between blocks at the same prime.
+Original pivot norm costs, unserved labels and rank-zero scalar
+restoration remain in the ledger. Thus the full native forward finite
+estimate above is proved at paper level; the further arithmetic input
+needed to remove its unsigned term has not been supplied by this
+generic dual-lattice construction. The verified source-derived native
+bound and the complete scalar consequence remain available through
+their independent, explicitly identified source route.
+
+## Exact extent of the remaining projected source comparison
+
+The verified short-source inclusion has an actual intertwiner. Combining
+`Data.seesaw`, `projectedPoincare`, and
+`Data.iota_goodProjTranslate_apply` expresses
+`Theta_theta (q projectedPoincare_s phi)` as the original finite integral
+combination of translates of the complete-chain `B_mu` output. The
+verified integer-span theorem applies to these same images with the
+unchanged source allowance. Physical Hasse integer recombination adds no
+index to that particular source inclusion.
+
+The repaired map `gl_theta K0` instead belongs to a specified single-lift
+cut. The actual triangle and `GoodFormTransfer` declarations supply the
+complete-chain Gram identity and the product of lift-volume determinants.
+They do not currently supply a map carrying the controlled-index
+`B_mu` preimage module to that single-lift comparison-output lattice.
+
+Even granting a lattice-preserving transfer of the short frame, the
+remaining projected equation is exact. Put `M_theta = B_theta* B_theta`
+and suppose the repaired comparison satisfies `B_theta* X0 = Gamma_theta`,
+with the actual comparison scalars on its block diagonal. Then
+
+    X0 W - B_theta F is orthogonal to range(B_theta)
+      if and only if Gamma_theta W = M_theta F.
+
+Consequently the required projected coefficient matrix is
+`F = M_theta^-1 Gamma_theta W`, and
+
+    det(Gamma_theta) det(W) = det(M_theta) det(F).
+
+This calculation allows arbitrary off-cut terms and joint mixing of
+columns between blocks. Valuations are taken only after the full
+determinant identity, so credits at the same prime are preserved. Choosing
+an already integral short-source `F` places the comparison scalar inside
+`det(M_theta) det(F)` through this identity; it cannot also be counted as
+an independent free gain. A useful stronger supplier would price the
+actual joint inclusion of `M_theta^-1 Gamma_theta W` in the specified
+short-source module at the original allowance, with the prescribed native
+amplitude reading. The actual output `X0 W` must also meet its integral
+test qualification. The current source trace has not established those
+statements. This is a relative projected-lattice requirement; it imposes
+neither an ambient isometry nor a separate absolute bound on every entry
+of an inverse matrix.
