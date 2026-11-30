@@ -1,0 +1,117 @@
+import New.Heights.OneDeterminant
+import ForwardHeightAudit
+
+/-!
+The source one-determinant argument with a paired recovery allowance.
+
+Source: Alpöge with Claude, Sernau compact edition, Apache-2.0, pinned at
+72fead102f663d5c7a407964a13dc0cf9d977207. See the pinned upstream LICENSE,
+NOTICE and ATTRIBUTION.md.
+
+The original basis, its dimension, the all-conjugate Gram bound, the
+actual complementary scalar and its height, and the bound on EVERY finite
+sum of local allowances are unchanged. Only the two separate determinant
+lower bounds are replaced by their product. The matrices need not be
+integral: their recombined vectors belong to the prescribed paired sets.
+
+This is a primitive determinant inequality. It does not supply its local
+allowance for a physical coefficient family or assert a new RH endpoint.
+Hosted verification is recorded in the companion attachment note.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open Module InnerProductSpace Finset EuclideanSpace Complex Matrix WithLp
+  Fintype LinearMap Real NormedField
+
+namespace SourcePairedOneDeterminant
+
+variable {Θ W S : Type} [NormedAddCommGroup W]
+    [InnerProductSpace ℂ W] [Module.Finite ℂ W]
+
+/-- The complete one-determinant estimate needs only the product of the
+two recovery determinants at the conjugate places. In particular, the
+original finite-subset allowance and complementary exponent are retained. -/
+theorem one_determinant_paired
+    {θ : PrimePadicIso → Θ} {H : Θ → Type}
+    [∀ ϑ, NormedAddCommGroup (H ϑ)]
+    [∀ ϑ, InnerProductSpace ℂ (H ϑ)]
+    (u : ∀ ϑ, W →ₗ[ℂ] H ϑ) {o : Θ}
+    (hu : (⇑(u o)).Injective) [Fintype S] {x : S → W}
+    (i : LinearIndependent ℂ x) (hk : finrank ℂ W = card S)
+    {α δ g : ℝ}
+    (hα : ∀ σ : ℂ ≃+* ℂ,
+      ‖σ (gram ℂ (u o ∘ x)).det‖ ≤ Real.exp α)
+    {γ : PrimePadicIso → ℂ} (γ0 : ∀ ι, γ ι ≠ 0)
+    (hγ : HeightLe g fun ι => (‖γ ι‖ ^ 2 : ℂ)⁻¹)
+    {e : ℕ → ℝ} (he : ∀ U : Finset ℕ, ∑ l ∈ U, e l ≤ δ)
+    (Λ : ∀ ι : PrimePadicIso, (ℂ →+* ℂ_[ι.1]) → Set (H (θ ι)))
+    (k : ℕ)
+    (w : ∀ ι j, ∀ a ∈ Λ ι (j.comp (starRingEnd ℂ)),
+      ∀ b ∈ Λ ι j, ‖j ⟪a, b⟫_ℂ‖ ≤ 1)
+    (l : ∀ ι j, ∃ m_conj m : Matrix S S ℂ,
+      Real.exp (-(2 * e ι.1)) * ‖j (conj (γ ι) * γ ι)‖ ^ k ≤
+        ‖(j.comp (starRingEnd ℂ)) m_conj.det‖ * ‖j m.det‖ ∧
+      (∀ a, ∑ b, m_conj a b • u (θ ι) (x b) ∈
+        Λ ι (j.comp (starRingEnd ℂ))) ∧
+      ∀ a, ∑ b, m a b • u (θ ι) (x b) ∈ Λ ι j) :
+    HeightLe (α + 2 * δ + k * g) fun ι =>
+      (u (θ ι)).normDet ^ 2 / (u o).normDet ^ 2 := by
+  classical
+  have Z := det_gram_ne_zero_iff_linearIndependent.2 (i.map_injOn _ hu.injOn)
+  refine (IsUnit.div_mul_cancel (by simp [Pi.isUnit_iff, *]) _).subst
+    (.mul ⟨_, α, 2 • e, Z, hα, fun ι => ?_, by simp [← mul_sum, *]⟩ (hγ.pow k))
+  let j := complexToCp ι.2
+  obtain ⟨m_conj, m, a, b_conj, b⟩ := l ι j
+  have hInt :
+      ‖j (m_conjᴴᵀ * (gram ℂ (u (θ ι) ∘ x) * mᵀ)).det‖ ≤ 1 :=
+    IsIntMatrix.det_mem (R := valuation.integer.comap j) fun a c =>
+      star_dotProduct_gram_mulVec (u (θ ι) ∘ x) (m_conj a) (m c) ▸
+        w ι j _ (b_conj a) _ (b c)
+  have hPair :
+      Real.exp (-(2 * e ι.1)) * ‖j (conj (γ ι) * γ ι)‖ ^ k *
+        ‖j (gram ℂ (u (θ ι) ∘ x)).det‖ ≤ 1 := by
+    calc
+      _ ≤ (‖(j.comp (starRingEnd ℂ)) m_conj.det‖ * ‖j m.det‖) *
+          ‖j (gram ℂ (u (θ ι) ∘ x)).det‖ :=
+        mul_le_mul_of_nonneg_right a (norm_nonneg _)
+      _ = ‖j (m_conjᴴᵀ * (gram ℂ (u (θ ι) ∘ x) * mᵀ)).det‖ := by
+        simp only [det_mul, det_transpose, det_conjTranspose, map_mul, norm_mul,
+          RingHom.comp_apply, starRingEnd_apply]
+        ring
+      _ ≤ 1 := hInt
+  simp [gram, ← by simpa [normDet_comp_of_finrank_eq, gram, *] using
+    (u · ∘ₗ (PiLp.basisFun 2 ..).constr ℂ x |>.normDet_sq_eq_det_gram ⟨.neg _⟩),
+    ← (γ ι).conj_mul'] at *
+  simp [j, Z, field, mul_pow, Real.exp_neg, ← Real.exp_nsmul] at *
+  bound
+
+end SourcePairedOneDeterminant
+
+#print axioms SourcePairedOneDeterminant.one_determinant_paired
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let root := `SourcePairedOneDeterminant.one_determinant_paired
+  let forbidden := [`Data.heightLe_volume_rows, `Data.integral_forms_long,
+    `New.grh, `riemannHypothesis, `riemannHypothesis_of_forwardHeightComparison,
+    `SourceForwardHeightConstruction.forwardHeightComparison,
+    `RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow,
+    `RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis]
+  let some (.thmInfo _) := env.checked.get.find? root |
+    throwError "Missing paired determinant theorem: {root}"
+  let count ← ForwardCutAudit.recordClosure env root
+    [`HeightLe.mul, `HeightLe.pow, `IsIntMatrix.det_mem,
+      `Matrix.star_dotProduct_gram_mulVec, `LinearMap.normDet_sq_eq_det_gram]
+    forbidden (root.toString ++ ".closure.txt")
+  let .ok names := ForwardCutAudit.closure env [root] |
+    throwError "Incomplete paired determinant dependency closure: {root}"
+  for n in names.toArray do
+    let s := n.toString.toLower.replace "_" ""
+    if s.contains "anygeometry" || s.contains "geocl" then
+      throwError "Forbidden geometric placeholder supplier: {n}"
+  logInfo m!"SOURCE_PAIRED_ONE_DETERMINANT_CLOSURE {count}"
+  logInfo "SOURCE_PAIRED_ONE_DETERMINANT_CHECKED"

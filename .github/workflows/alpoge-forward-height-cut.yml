@@ -145,6 +145,9 @@ jobs:
             compact-upstream/grh-compact/src/SourceShortFormIntegralSpan.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceShortFormIntegralSpan.olean
             compact-upstream/grh-compact/SourceShortFormIntegralSpan.*.closure.txt
+            compact-upstream/grh-compact/src/SourcePairedOneDeterminant.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/SourcePairedOneDeterminant.olean
+            compact-upstream/grh-compact/SourcePairedOneDeterminant.*.closure.txt
             compact-upstream/grh-compact/src/SourceForwardHeightConstruction.lean
             compact-upstream/grh-compact/src/SourceForwardHeightReturn.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceForwardHeightConstruction.olean

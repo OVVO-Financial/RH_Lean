@@ -73,6 +73,7 @@ def stage(project: Path) -> None:
                    "NativePairedAuerbach",
                    "SourceThetaJetRecovery",
                    "SourcePairedTestSelection", "SourceShortFormIntegralSpan",
+                   "SourcePairedOneDeterminant",
                    "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):

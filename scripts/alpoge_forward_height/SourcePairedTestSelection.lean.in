@@ -55,7 +55,7 @@ theorem common_test_pairing {p : ℕ} [Fact p.Prime]
   let L : O.FormV →+ ℂ :=
     { toFun := fun w => s * inner ℂ w F
       map_zero' := by simp
-      map_add' := by intro a b; simp [inner_add_left, mul_add] }
+      map_add' := by intro a b; simp [mul_add] }
   exact two_place_norm_choice_of_add_closed
     (ι₁.toAddMonoidHom.comp L) (ι₂.toAddMonoidHom.comp L)
     (O.IsTestForm p) (fun _ _ ha hb => isTestForm_add ha hb) u v hu hv

@@ -75,10 +75,10 @@ case "$phase" in
     for module in SourceForwardHeightConstruction SourceForwardHeightReturn NativePairedCoefficientChoice NativePairedDeterminantChoice NativePairedAuerbach; do
       check_source_module "$module"
     done
-    # These three extensions are independent. Collect each one's fresh
+    # These extensions are independent. Collect each one's fresh
     # diagnostics, while still failing the entire phase on ANY failure.
     source_attachment_failed=0
-    for module in SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan; do
+    for module in SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan SourcePairedOneDeterminant; do
       if check_source_module "$module"; then
         :
       else
@@ -93,8 +93,10 @@ case "$phase" in
     grep -F "NATIVE_PAIRED_DETERMINANT_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "NATIVE_PAIRED_AUERBACH_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_SHORT_FORM_INTEGRAL_SPAN_CHECKED" "$root/alpoge-source-forward-height.log"
+    grep -F "SOURCE_PAIRED_ONE_DETERMINANT_CHECKED" "$root/alpoge-source-forward-height.log"
     test -s SourcePairedTestSelection.common_rank_one_test.closure.txt
     test -s SourceShortFormIntegralSpan.short_forms_integral_span.closure.txt
+    test -s SourcePairedOneDeterminant.one_determinant_paired.closure.txt
     test -s SourceForwardHeightConstruction.forwardHeightComparison.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS.closure.txt
