@@ -1,0 +1,132 @@
+import Lib.Shimura.GoodReduction.ThetaOrthogonality
+import ForwardHeightAudit
+
+/-!
+Complete translated-jet recovery on the actual source theta space.
+
+Source: Alpöge with Claude, Sernau compact edition, Apache-2.0, pinned at
+72fead102f663d5c7a407964a13dc0cf9d977207. See the pinned upstream LICENSE,
+NOTICE and ATTRIBUTION.md.
+
+The source's theta translation orthogonality identity is applied to one
+linear functional. This includes a fixed nominal jet, with its original
+factorials, period and gauge normalization. No jet-surjectivity premise is
+introduced. Every translate in the original complete population is kept.
+
+This theorem concerns the actual theta coefficient space before a later
+good-forms/Selmer projection. It does not identify that projection with a
+physical Hasse frame or replace the retained-rank and denominator bounds.
+This file is submitted for hosted verification.
+-/
+
+noncomputable section
+
+open Module Submodule
+open scoped BigOperators
+
+namespace SourceThetaJetRecovery
+
+variable {V : Type} [FinComplexSpace V]
+    {L : Submodule ℤ V} [IsFullRankLattice L]
+    {B : LatticeForm L} {χ : V → ℂ}
+    [hB : IsAppellHumbert B χ] [IsPosRiemann B]
+    {T : Type} [Fintype T]
+
+/-- Evaluate the same functional on every contragredient finite translate
+of an actual theta section. -/
+def evaluation (a : T → B.dualLattice)
+    (ℓ : B.thetaSpace χ →ₗ[ℂ] ℂ) :
+    B.thetaSpace χ →ₗ[ℂ] (T → ℂ) :=
+  LinearMap.pi fun s => ℓ.comp (hB.thetaShiftEnd (-a s))
+
+@[simp] theorem evaluation_apply (a : T → B.dualLattice)
+    (ℓ : B.thetaSpace χ →ₗ[ℂ] ℂ) (g : B.thetaSpace χ) (s : T) :
+    evaluation a ℓ g s = ℓ (hB.thetaShiftEnd (-a s) g) := rfl
+
+/-- Synthesis uses the same complete population and actual translates of
+one section. Its integer dimension multiplier is retained in recovery. -/
+def synthesis (a : T → B.dualLattice) (f : B.thetaSpace χ) :
+    (T → ℂ) →ₗ[ℂ] B.thetaSpace χ := by
+  classical
+  exact ∑ s, (LinearMap.proj s : (T → ℂ) →ₗ[ℂ] ℂ).smulRight
+    (hB.thetaShiftEnd (a s) f)
+
+@[simp] theorem synthesis_apply (a : T → B.dualLattice)
+    (f : B.thetaSpace χ) (z : T → ℂ) :
+    synthesis a f z = ∑ s, z s • hB.thetaShiftEnd (a s) f := by
+  classical
+  simp [synthesis]
+
+/-- Apply the fixed functional to the first variable of the source's
+translation identity. The exact scalar is the cardinality of the complete
+population times the functional's value on the common section. -/
+theorem complete_translation_recovery
+    (a : T → B.dualLattice)
+    (ha : ∀ t : B.dualLattice, ∃ e : T ≃ T,
+      ∀ s, (t + a s - a (e s)).1 ∈ L)
+    (ℓ : B.thetaSpace χ →ₗ[ℂ] ℂ) (f g : B.thetaSpace χ) :
+    ((L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup).sqrt : ℂ) •
+        (∑ s, ℓ (hB.thetaShiftEnd (-a s) g) • hB.thetaShiftEnd (a s) f) =
+      ((Fintype.card T : ℂ) * ℓ f) • g := by
+  classical
+  apply Subtype.ext
+  funext w
+  have hw :
+      ((L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup).sqrt : ℂ) •
+          (∑ s, (hB.thetaShiftEnd (a s) f).1 w •
+            hB.thetaShiftEnd (-a s) g) =
+        ((Fintype.card T : ℂ) * g.1 w) • f := by
+    apply Subtype.ext
+    funext z
+    simpa [IsAppellHumbert.thetaShiftEnd, mul_comm, mul_left_comm, mul_assoc]
+      using hB.sum_shift_mul_shift T a ha f g z w
+  simpa [IsAppellHumbert.thetaShiftEnd, mul_comm, mul_left_comm, mul_assoc]
+    using congrArg ℓ hw
+
+/-- The same recovery expressed as the two concrete coefficient maps. -/
+theorem synthesis_evaluation
+    (a : T → B.dualLattice)
+    (ha : ∀ t : B.dualLattice, ∃ e : T ≃ T,
+      ∀ s, (t + a s - a (e s)).1 ∈ L)
+    (ℓ : B.thetaSpace χ →ₗ[ℂ] ℂ) (f g : B.thetaSpace χ) :
+    ((L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup).sqrt : ℂ) •
+        synthesis a f (evaluation a ℓ g) =
+      ((Fintype.card T : ℂ) * ℓ f) • g := by
+  simpa using complete_translation_recovery a ha ℓ f g
+
+/-- A nonzero value of the fixed functional makes its complete translated
+evaluation injective. Nonemptiness is necessary: the completeness condition
+alone would also be vacuously satisfied by an empty population. -/
+theorem evaluation_injective [Nonempty T]
+    (a : T → B.dualLattice)
+    (ha : ∀ t : B.dualLattice, ∃ e : T ≃ T,
+      ∀ s, (t + a s - a (e s)).1 ∈ L)
+    (ℓ : B.thetaSpace χ →ₗ[ℂ] ℂ) (f : B.thetaSpace χ)
+    (hf : ℓ f ≠ 0) : Function.Injective (evaluation a ℓ) := by
+  intro g g' h
+  have hcard : (Fintype.card T : ℂ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have hscalar : (Fintype.card T : ℂ) * ℓ f ≠ 0 := mul_ne_zero hcard hf
+  apply smul_right_injective _ hscalar
+  exact (synthesis_evaluation a ha ℓ f g).symm.trans
+    ((congrArg (fun z =>
+      ((L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup).sqrt : ℂ) •
+        synthesis a f z) h).trans (synthesis_evaluation a ha ℓ f g'))
+
+end SourceThetaJetRecovery
+
+#print axioms SourceThetaJetRecovery.synthesis_evaluation
+#print axioms SourceThetaJetRecovery.evaluation_injective
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  for root in [`SourceThetaJetRecovery.synthesis_evaluation,
+      `SourceThetaJetRecovery.evaluation_injective] do
+    let count ← ForwardCutAudit.recordClosure env root
+      [`IsAppellHumbert.sum_shift_mul_shift]
+      [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
+      (root.toString ++ ".closure.txt")
+    logInfo m!"SOURCE_THETA_JET_RECOVERY_CLOSURE {root} {count}"
+  logInfo "SOURCE_THETA_JET_RECOVERY_CHECKED"

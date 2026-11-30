@@ -57,17 +57,18 @@ case "$phase" in
     # native production acceptance target.
     python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
     : > "$root/alpoge-source-forward-height.log"
-    for module in SourceForwardHeightConstruction SourceForwardHeightReturn; do
+    for module in SourceThetaJetRecovery SourceForwardHeightConstruction SourceForwardHeightReturn; do
       lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
         -DmaxSynthPendingDepth=3 --tstack=400000 \
         -o ".lake/build/lib/lean/$module.olean" "src/$module.lean" \
         2>&1 | tee -a "$root/alpoge-source-forward-height.log"
     done
     grep -F "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED" "$root/alpoge-source-forward-height.log"
+    grep -F "SOURCE_THETA_JET_RECOVERY_CHECKED" "$root/alpoge-source-forward-height.log"
     test -s SourceForwardHeightConstruction.forwardHeightComparison.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis.closure.txt
-    for module in SourceForwardHeightConstruction SourceForwardHeightReturn; do
+    for module in SourceThetaJetRecovery SourceForwardHeightConstruction SourceForwardHeightReturn; do
       lake env leanchecker --verbose "$module" \
         2>&1 | tee -a "$root/alpoge-source-forward-height.log"
     done
