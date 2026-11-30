@@ -1,0 +1,82 @@
+import SourceForwardHeightConstruction
+import RHLean.Analysis.AlpogeThin.NativeForwardHeightCut
+
+/-!
+Auxiliary source-derived closure of the verified native analytic bridge.
+
+The forward producer below is reconstructed from the pinned source's actual
+arithmetic rows and determinant lemma. It does not identify the physical Hasse
+family with those rows. The original native production acceptance contract and
+the physical attachment obligation are unchanged.
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+open RHLean.Analysis.AlpogeNativeBoundHandoff
+
+namespace RHLean.Analysis.SourceForwardHeightReturn
+
+/-- A closed supplier for the original complete native windows, with the
+arithmetic provenance of `SourceForwardHeightConstruction` retained. -/
+theorem smallEpsilonWindow : SmallEpsilonWindowBound 1 (1 / 4) :=
+  ForwardHeightReturn.smallEpsilonWindow_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison
+
+/-- The literal Mathlib proposition through the original #1205 consumer.
+This auxiliary declaration is not the production native acceptance root. -/
+theorem riemannHypothesis : RiemannHypothesis :=
+  riemannHypothesis_of_smallEpsilonWindowBound (by norm_num) smallEpsilonWindow
+
+end RHLean.Analysis.SourceForwardHeightReturn
+
+#print axioms SourceForwardHeightConstruction.forwardHeightComparison
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let forward := `SourceForwardHeightConstruction.forwardHeightComparison
+  let windows := `RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow
+  let root := `RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis
+  let forbidden := [`Data.heightLe_volume_rows, `Data.integral_forms_long,
+    `New.grh, `riemannHypothesis, `riemannHypothesis_of_forwardHeightComparison,
+    `nonvanishing_of_forward, `zeta_zeros_on_line_from_nonvanishing,
+    `lFunction_ne_zero_at_of_forward]
+  for n in forbidden do
+    if (env.find? n).isSome then
+      throwError "Forbidden imported endpoint or original forward result: {n}"
+  for (r, required) in [
+      (forward, [`Data.crude_rows, `one_determinant,
+        `exists_extend_basis_of_span_eq_top, `Data.normSqAt_goodProjTranslate_le,
+        `Data.goodProjTranslate_mem_integralForms, `LevelPlaces.LevelForm.norm_inner_le_one]),
+      (windows, [forward,
+        `RHLean.Analysis.ForwardHeightReturn.smallEpsilonWindow_of_forward,
+        `RHLean.Analysis.AlpogeThin.principalGz_abs_le_of_zero_exclusion,
+        `Data.heightLe_inv_ratio, `Data.integral_forms_long_of_forward]),
+      (root, [windows, forward,
+        `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound])] do
+    let some (.thmInfo thm) := env.checked.get.find? r |
+      throwError "Missing auxiliary source theorem: {r}"
+    unless thm.levelParams.isEmpty do
+      throwError "Unexpected universe parameters: {r}"
+    if thm.type.isForall then throwError "Unexpected remaining theorem premise: {r}"
+    if r == forward && thm.type != mkConst `ForwardHeightComparison then
+      throwError "Wrong forward comparison type: {thm.type}"
+    if r == root && thm.type != mkConst `RiemannHypothesis then
+      throwError "Wrong terminal proposition: {thm.type}"
+    if r == windows && !thm.type.getAppFn.isConstOf
+        `RHLean.Analysis.AlpogeNativeBoundHandoff.SmallEpsilonWindowBound then
+      throwError "Wrong native window proposition: {thm.type}"
+    let count ← ForwardCutAudit.recordClosure env r required forbidden
+      (r.toString ++ ".closure.txt")
+    let .ok names := ForwardCutAudit.closure env [r] |
+      throwError "Incomplete source-derived dependency closure: {r}"
+    for n in names.toArray do
+      let s := n.toString.toLower.replace "_" ""
+      if s.contains "anygeometry" || s.contains "geocl" then
+        throwError "Forbidden geometric placeholder supplier: {n}"
+    logInfo m!"SOURCE_FORWARD_HEIGHT_CLOSURE {r} {count}"
+  logInfo "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED: closed source-derived producer and original native windows; physical attachment not asserted"

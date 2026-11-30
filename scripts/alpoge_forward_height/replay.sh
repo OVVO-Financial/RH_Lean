@@ -7,6 +7,9 @@ phase="${2:-compile}"
 pin=72fead102f663d5c7a407964a13dc0cf9d977207
 test "$(git -C "$upstream" rev-parse HEAD)" = "$pin"
 cd "$upstream/grh-compact"
+# The installer runs in a child shell. GITHUB_PATH takes effect next step.
+export PATH="${ELAN_HOME:-$HOME/.elan}/bin:$PATH"
+ulimit -s unlimited
 test "$(cat lean-toolchain)" = leanprover/lean4:v4.35.0
 python3 - <<'PY'
 import json
@@ -28,11 +31,63 @@ case "$phase" in
     lake build New.Exchange.CrudeRows New.Endgame.ShortAndEnough \
       New.Selmer.FitTwistsExist New.Rows.LiftVolumeHeight New.Data.DataExist Statements
     ;;
+  native-port)
+    python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
+    lake build RHLean.Analysis.AlpogeNativeBoundConsequences \
+      RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment \
+      RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn New.Endgame.OneSidedCriterion ForwardHeightAudit
+    lake env lean --root=src -DmaxHeartbeats=4000000 --tstack=400000 \
+      -o .lake/build/lib/lean/FixedTwistResidue.olean src/FixedTwistResidue.lean
+    test -s fixed-twist-kernel-closure.txt
+    lake env leanchecker --verbose FixedTwistResidue
+    ;;
+  joint)
+    python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
+    lake build RHLean.Analysis.AlpogeThin.NativeForwardHeightCut \
+      2>&1 | tee "$root/alpoge-native-forward-height.log"
+    grep -F "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED" "$root/alpoge-native-forward-height.log"
+    test -s RHLean.Analysis.ForwardHeightReturn.smallEpsilonWindow_of_forward.closure.txt
+    test -s RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison.closure.txt
+    lake env leanchecker --verbose RHLean.Analysis.AlpogeThin.NativeForwardHeightCut \
+      2>&1 | tee -a "$root/alpoge-native-forward-height.log"
+    ;;
+  source-construction)
+    # Auxiliary closure from the actual pinned arithmetic producers. This does
+    # not assert the still-required physical Hasse identification or change the
+    # native production acceptance target.
+    python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
+    : > "$root/alpoge-source-forward-height.log"
+    for module in SourceForwardHeightConstruction SourceForwardHeightReturn; do
+      lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
+        -DmaxSynthPendingDepth=3 --tstack=400000 \
+        -o ".lake/build/lib/lean/$module.olean" "src/$module.lean" \
+        2>&1 | tee -a "$root/alpoge-source-forward-height.log"
+    done
+    grep -F "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED" "$root/alpoge-source-forward-height.log"
+    test -s SourceForwardHeightConstruction.forwardHeightComparison.closure.txt
+    test -s RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow.closure.txt
+    test -s RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis.closure.txt
+    for module in SourceForwardHeightConstruction SourceForwardHeightReturn; do
+      lake env leanchecker --verbose "$module" \
+        2>&1 | tee -a "$root/alpoge-source-forward-height.log"
+    done
+    ;;
   compile)
-    cp "$root/scripts/alpoge_forward_height/ForwardHeightCut.lean.in" ForwardHeightCut.lean
-    lake env lean --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
+    cp "$root/scripts/alpoge_forward_height/ForwardHeightAudit.lean.in" ForwardHeightAudit.lean
+    lake env lean -o .lake/build/lib/lean/ForwardHeightAudit.olean ForwardHeightAudit.lean
+    cp "$root/scripts/alpoge_forward_height/ForwardHeightSpine.lean.in" ForwardHeightSpine.lean
+    lake env lean -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 --tstack=400000 \
+      -o .lake/build/lib/lean/ForwardHeightSpine.olean ForwardHeightSpine.lean \
       2>&1 | tee "$root/alpoge-forward-height-cut.log"
+    cp "$root/scripts/alpoge_forward_height/ForwardHeightCut.lean.in" ForwardHeightCut.lean
+    lake env lean -DmaxHeartbeats=4000000 -DmaxSynthPendingDepth=3 --tstack=400000 -o ForwardHeightCut.olean ForwardHeightCut.lean \
+      2>&1 | tee -a "$root/alpoge-forward-height-cut.log"
     grep -F "FORWARD_HEIGHT_CUT_CHECKED" "$root/alpoge-forward-height-cut.log"
+    test -s forward-height-kernel-closure.txt
+    cp ForwardHeightCut.olean .lake/build/lib/lean/
+    for module in ForwardHeightSpine ForwardHeightCut; do
+      lake env leanchecker --verbose "$module" 2>&1 | tee -a "$root/alpoge-forward-height-cut.log"
+    done
     ;;
   *) echo "Unknown replay phase: $phase" >&2; exit 2 ;;
 esac
