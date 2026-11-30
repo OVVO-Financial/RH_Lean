@@ -38,6 +38,14 @@ NATIVE = {
 COMPLETION = "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion"
 IMPORT = re.compile(r"^(?:(?:public|meta|private) )*import\s+(?:all )?([\w.]+)\s*$", re.M)
 MARKER = "-- BEGIN TEMPORARY PINNED NONTERMINAL SOURCE PORT"
+COMPATIBILITY_NOTICE = (
+    "/-\n"
+    "RH_Lean compatibility adaptation of lsernau/grh-lean at\n"
+    "72fead102f663d5c7a407964a13dc0cf9d977207.\n"
+    "Modified for Lean 4.34.1 and Mathlib d13f23b7; exact changes and original/final\n"
+    "hashes are recorded in the accompanying source provenance manifest.\n"
+    "-/\n\n"
+)
 
 # Exact API-name compatibility with production Mathlib d13f23b7. These rules
 # apply only after the original pinned Git blob has been verified below.
@@ -62,6 +70,8 @@ SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
         ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
     "Lib.Cohomology.ProperBaseChange.ValuativeDensity": (
         ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.Cyclotomic.Kolyvagin.ComponentBound": (
+        ("exists_isPrimitiveRoot", "exists_primitiveRoot", 1),),
     "Lib.DiscreteSeries.Bruhat.FloorGroups": (
         ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
     "Lib.DiscreteSeries.Theta.FischerDecomposition": (
@@ -116,6 +126,7 @@ SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
 # The old valuation API takes a homomorphism and separate monotonicity proof;
 # the source bundles them. The old indicator lemma takes MeasurableSet, which
 # is exactly the existing hs hypothesis at the sole retained use.
+# The old rational-integrality lemma orients its witness equality as x = q.
 SOURCE_APPLICATION_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.Shimura.ThetaNormality.NormalGeneration": (
         (".map ⟨g, k.monotone⟩ (valuation ℂ)", ".map g k.monotone (valuation ℂ)", 1),
@@ -124,6 +135,9 @@ SOURCE_APPLICATION_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = 
     "New.RealPlace.BandLimits": (
         ("memLp_indicator_iff_restrict hs.nullMeasurableSet",
          "memLp_indicator_iff_restrict hs", 1),),
+    "Lib.Weil.Construction.GaussSumSign": (
+        (".exists_int_iff_exists_rat.1 ⟨_, E.symm⟩",
+         ".exists_int_iff_exists_rat.1 ⟨_, E⟩", 1),),
 }
 # d13's valuation_liesOver uses ramificationIdx', while the source version
 # uses ramificationIdx. Apply the old theorem and its proved index equality;
@@ -224,7 +238,8 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         if pinned.get(tree_path) != blob:
             raise ValueError(f"Source bytes differ from the pinned Git object: {tree_path}")
         deps = imports(data.decode())
-        staged, edits = compatible_source(module, data)
+        adapted, edits = compatible_source(module, data)
+        staged = COMPATIBILITY_NOTICE.encode() + adapted if edits else adapted
         if imports(staged.decode()) != deps:
             raise ValueError(f"Compatibility edits changed imports: {module}")
         for dep in deps:
@@ -235,7 +250,8 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         target = VENDOR / rel
         outputs[target] = staged
         records[module] = {"source": tree_path, "target": str(target), "git_blob": blob,
-                           "source_sha256": sha(data), "staged_sha256": sha(staged),
+                           "source_sha256": sha(data), "compatibility_sha256": sha(adapted),
+                           "staged_sha256": sha(staged), "modification_notice": bool(edits),
                            "bytes": len(data), "staged_bytes": len(staged), "imports": deps,
                            "compatibility_edits": edits}
     rule_modules = (SOURCE_COMPATIBILITY.keys() | SOURCE_APPLICATION_COMPATIBILITY.keys()
@@ -308,6 +324,8 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         "source_prefix_counts": {p: sum(m.startswith(p + ".") for m in records)
                                  for p in ("Lib", "New")},
         "source_modules": dict(sorted(records.items())),
+        "compatibility_notice": {"text": COMPATIBILITY_NOTICE,
+                                 "sha256": sha(COMPATIBILITY_NOTICE.encode())},
         "provenance": provenance,
         "templates": dict(sorted(template_records.items())),
         "native_original_modules": native_before,
