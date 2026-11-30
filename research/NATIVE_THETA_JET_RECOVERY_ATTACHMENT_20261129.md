@@ -3607,3 +3607,709 @@ Thus (18.8) pays a previously unnecessary determinant-size loss, and
 (18.7) resolves the bare-star quota question for its stated map; neither
 is asserted to establish the remaining source/native fitted-determinant
 comparison or the final native height bound.
+
+## 19. The verified nonterminal source now bounds the complete certificate
+
+**The source-backed scalar estimate is now a paper consequence of the
+verified forward producer and the existing complete-certificate identity.**
+For every \(\varepsilon>0\), there are \(C_\varepsilon\ge0\) and
+\(X_\varepsilon\) such that, at every real \(x\ge X_\varepsilon\),
+
+\[
+ \boxed{\displaystyle
+ \left|\frac6{\lfloor\sqrt x\rfloor}
+                 \log R_{\rm full}(x)\right|
+       \le C_\varepsilon x^{1/2+\varepsilon}.}                \tag{19.1}
+\]
+
+This is an actual deduction from the source arithmetic development,
+not an argument assuming RH. It closes the previously open scalar
+estimate in that source-backed sense. The calibration identity used
+below remains a paper result, so (19.1) is not asserted to be a new
+Lean theorem. It also does not identify the physical Hasse family with
+the source's arithmetic rows or supply an independent proof from the
+primitive lattice identities of #1216.
+
+### 19.1. Keep the literal complete product
+
+For sufficiently large real \(x\), keep precisely the construction in
+[the sparse-anchor note, §5](NATIVE_SPARSE_ANCHOR_GLOBAL_HEIGHT_20261128.md)
+and [the split-factorial note, §§2--5](SIGNED_MOBIUS_SPLIT_COMPENSATION_20261127.md):
+
+\[
+ \begin{gathered}
+ c(x)=\lfloor\sqrt x\rfloor,\qquad m(x)=4\lfloor x/4\rfloor,\\
+ P^*(x)=\{p\text{ prime}:\sqrt x\le p,\ p+1\le x\},\\
+ d_p=\lfloor cx/p\rfloor-c,\qquad h_p=v_p(J),\\
+ \beta_p=d_p-\lfloor d_p/6\rfloor,\qquad
+ \alpha_p=d_p-\lfloor(h_p-6)_+/6\rfloor,\\
+ R_{\rm full}(x)=\prod_{p\in P^*(x)}p^{\beta_p-\alpha_p}.
+ \end{gathered}                                               \tag{19.2}
+\]
+
+Here \(J\) is the fixed calibrated integer from that construction,
+with its original integral-defined calibration parameter. More
+explicitly, for \(n=m/2\) and the original upper-address readings
+\(b_k=\lfloor cH_m(k)\rfloor\), it is
+
+\[
+        J=n^c\prod_{n<k<m}k^{b_k}(m-k)^{2c-b_k}.
+\]
+
+No calibration parameter is chosen using the new estimate.
+The capacity statements ensure that both original removals are
+legitimate; the exponent difference in (19.2) is an integer, possibly
+negative. Thus \(R_{\rm full}(x)\) is a positive rational number and
+its real logarithm is defined.
+
+The product is over the complete \(P^*\), not its served Frobenius
+subset. Every pivot factor omitted by a local sparse ratio has already
+been restored. A one-layer block contributes its scalar factor even
+though its star rank is zero. There are no added partner incidences,
+discarded unserved labels, or changes to the original scalar ledger.
+In particular, no auxiliary numerical centering is subtracted from the
+literal product before taking its logarithm.
+
+### 19.2. The calibration error is an unconditional uniform real bound
+
+Define the complete real arithmetic source
+
+\[
+ G_z(x)=\sum_{1\le n\le\lfloor x\rfloor}
+       \Lambda(n)(x/n-1)-x\log x+(1+\gamma)x.
+\]
+
+This is exactly statementOCGz in AlpogeNativeBoundHandoff.lean.
+The compiled identity nativePrincipalCyclicGm_eq_statementOCGz identifies
+it with the principal cyclic source, and statementOCGz_eq_native
+identifies it with the original native arithmetic source. All proper
+prime powers and the Euler centering are included.
+
+The complete handoff in the sparse-anchor note, §5, means that there
+are fixed constants \(K\ge0\) and \(X_{\rm cal}\ge4\) with
+
+\[
+ \mathcal E(x):=G_z(x)+\frac6{c(x)}\log R_{\rm full}(x),
+ \qquad
+ |\mathcal E(x)|\le K\sqrt x\log x
+ \quad(x\ge X_{\rm cal}).                                   \tag{19.3}
+\]
+
+The constants here are uniform in real \(x\). This is the existing
+paper calibration result; it contains no RH or signed prime-cancellation
+hypothesis. Its error ledger can be read directly from the stated local
+formula
+
+\[
+ \frac6c(\beta_p-\alpha_p)
+ =E(p/m)+O\!\left(\frac m{cp}+\frac1c+\frac1p\right)
+ \quad(p\in P^*).
+\]
+
+Chebyshev and partial summation give
+\(\sum_{p\in P^*}(\log p)/p=O(\log x)\) and
+\(\sum_{p\in P^*}\log p=O(x)\); also \(c\asymp\sqrt x\).
+These pay the displayed local rounding errors by
+\(O(\sqrt x\log x)\). The calibrated residual's
+\(E(y)=O(y)\) near zero and its vanishing on \([1/6,1]\), together
+with the small-divisor, proper-power and endpoint bounds in the
+split-factorial note, give the complete source rather than a filtered
+prime sum. Finally \(0\le x-m<4\) costs \(O(\log x)\) in the
+complete centered source. Floors and changes in \(P^*(x)\) therefore
+remain covered at their actual real endpoints; no continuity of
+\(R_{\rm full}\) is being assumed.
+
+The fixed subtraction of six in \(\alpha_p\), including the
+corresponding theta-type offset when separated in a numerical audit,
+is part of \(\mathcal E\). It is not removed by replacing
+\(R_{\rm full}\) with a different certificate.
+
+### 19.3. Obtain the complete real source bound without a terminal RH premise
+
+The auxiliary theorem
+SourceForwardHeightConstruction.forwardHeightComparison is now a
+verified closed producer of the original quantified ForwardHeightComparison.
+Apply the already compiled conditional theorem
+ForwardHeightReturn.principalCyclic_and_NNS_of_forward to that producer.
+For every \(0<\delta<1/4\), its first conclusion and the exact cyclic
+identity give a constant \(A_\delta\ge0\) such that
+
+\[
+          |G_z(x)|\le A_\delta x^{1/2+\delta}
+                    \quad\text{for every real }x\ge2.          \tag{19.4}
+\]
+
+The constant is selected before \(x\). The input is the arithmetic
+forward producer, not either the auxiliary terminal RH theorem or the
+native RH consumer. The bridge's proof goes through its nonterminal
+prime-error and zero-exclusion argument, then the explicit formula and
+Euler-centered integral for this precise source. The separately named
+closed principalCyclic_and_NNS wrapper is only the direct application
+of these declarations; its separate replay status does not change this
+paper instantiation of the verified producer and compiled conditional
+bridge.
+
+Now fix any \(\varepsilon>0\) and set
+\(\delta=\min(\varepsilon/2,1/8)\). Then
+\(0<\delta<1/4\) and \(\delta\le\varepsilon\). For \(x\ge1\),
+the elementary bound \(\log x\le x^\delta/\delta\) gives, using
+(19.3)--(19.4),
+
+\[
+ \begin{split}
+ \left|\frac6c\log R_{\rm full}(x)\right|
+  &=|\mathcal E(x)-G_z(x)|\\
+  &\le K\sqrt x\log x+A_\delta x^{1/2+\delta}\\
+  &\le (A_\delta+K/\delta)x^{1/2+\delta}\\
+  &\le (A_\delta+K/\delta)x^{1/2+\varepsilon}
+       \qquad(x\ge X_{\rm cal}).
+ \end{split}                                                   \tag{19.5}
+\]
+
+This proves (19.1), for example with
+\(C_\varepsilon=A_\delta+K/\delta\) and
+\(X_\varepsilon=X_{\rm cal}\). In particular it supplies both
+signs, including the previously requested direction
+
+\[
+ \boxed{\displaystyle
+ \log R_{\rm full}(x)
+   \ge-\frac{C_\varepsilon}{6}\,c(x)x^{1/2+\varepsilon}.}       \tag{19.6}
+\]
+
+The corresponding upper bound has the opposite sign. Multiplication
+by \(c/6>0\) is the only normalization in this step.
+
+### 19.4. The verified original windows already give the required lower bound
+
+There is also a direct deduction requiring only the verified closed
+SmallEpsilonWindowBound \(1\ (1/4)\). It preserves the original
+windows \([Y,Y^{3/2}]\) exactly.
+
+For the same \(\delta\), choose the constant \(A\) in that window
+theorem before specifying a location. Given any requested \(Y_0\),
+request a source window beyond
+\(\max(Y_0,X_{\rm cal},2)\). The theorem gives a single
+\(Y\ge\max(Y_0,X_{\rm cal},2)\) such that for **every** real
+\(y\in[Y,Y^{3/2}]\),
+\(G_z(y)\le A y^{1/2+\delta}\). Equation (19.3) then yields
+
+\[
+ \frac6{c(y)}\log R_{\rm full}(y)
+   \ge-(|A|+K/\delta)y^{1/2+\varepsilon}
+       \quad\text{for every }y\in[Y,Y^{3/2}].                 \tag{19.7}
+\]
+
+Thus even this one-sided window route pays the lower bound with a
+constant chosen before \(Y_0\), on the whole original interval.
+It does not select isolated integer points or replace that interval
+by a doubling window. The stronger (19.5) proves the absolute bound
+at all sufficiently large real points, so it in particular applies to
+these same complete windows.
+
+### 19.5. What has closed, and what this proof does not identify
+
+The source-backed inequality for the **actual** complete calibrated
+\(R_{\rm full}\) is now proved at paper level. The earlier statement
+in the sparse-anchor note that its scalar window bound had not been
+proved is superseded in this precise source-backed sense. For the
+served-frame notation of that note, its additional handoff
+
+\[
+ \frac6c\log R_{\rm full}
+       =L_x+U_x+O(\sqrt x\log x+x^{\varepsilon_0/8}\log x)
+\]
+
+therefore bounds the combined served-plus-unserved reading on its
+original admissible family as well, with the displayed errors retained.
+For the original small \(\varepsilon_0\) regime these errors are
+absorbed in any requested \(x^{1/2+\varepsilon}\) allowance. No
+bound for the served term alone is inferred by dropping \(U_x\).
+
+Likewise the exact signed constant-family bill
+\(-2\log R_{\rm full}\) appearing in the positive-fit calculation
+now satisfies
+\(-2\log R_{\rm full}\le(C_\varepsilon/3)c\,x^{1/2+\varepsilon}\).
+This bounds that arithmetic number using the verified source theorem;
+it does not turn the earlier primitive fitting argument into an
+independent proof of its smallness.
+
+Three statuses remain distinct. The nonterminal source producer and
+the original native analytic bridge are kernel-verified inputs. The
+calibrated complete-certificate identity and the deduction (19.5) are
+paper mathematics, not a newly checked certificate theorem in Lean.
+The construction of an independent arithmetic kernel on the prescribed
+physical Hasse rows, with its original fitted determinant, integral
+index and norm budget, remains the separate attachment problem studied
+in §§12--18. No claim about that map is used to prove (19.1), and no
+terminal RH theorem is used as a premise.
+
+## 20. A source frame and its metric dual cancel the cross-twist determinant
+
+There is a further concrete improvement to the physical attachment.
+The two existing anchored sectors can carry an actual source frame and
+its metric dual. Their **complete Gram determinant** then agrees with
+the original physical determinant at every twist: the factor
+\(\zeta_Y\) in (18.12) cancels. This needs neither an individual dual
+norm bound nor an ambient isometry. The finite-place calculation below
+identifies exactly what is required to turn that determinant identity
+into an arithmetic bound. It does not assert that this requirement is
+already paid, or that these constructed maps are the previously
+specified native nominal coefficient maps. This section is a paper
+construction; no new Lean theorem is claimed.
+
+### 20.1. Vary the maps on the fixed original sectors
+
+In one existing nonempty anchored block retain
+\[
+ J=TE,\qquad H=J^*J,\qquad \Delta=\det H>0,
+ \qquad d=\operatorname{rank}J.
+\]
+Here \(J\) has its actual integral left inverse from physical Hasse
+recovery. Let \(A_M,A_D\in GL_d(\mathbb Q)\) be the original unsigned
+and signed anchored amplitude matrices. Let \(A_\vartheta\) be the
+specified fitted signed amplitude, with \(A_o=A_D\) at the baseline.
+For the positive-capacity fit these are the literal matrices of
+NATIVE_POSITIVE_TWIST_FULL_RECOMBINATION_20261129.md. The argument also
+applies to the restored full-product matrices, with their original
+anchor and scalar ledger. Write \(a_M=\det A_M\) and
+\(a_\vartheta=\det A_\vartheta\).
+
+Keep the original positive rational physical metric scalars
+\(q_+,q_->0\) on the two sectors. They include a class or factorial
+factor only when that factor is actually present in the measured
+metric. They are not substituted for a mixed tested coefficient.
+The common-scalar case is \(q_+=q_-=q\).
+
+Choose an actual injective source frame on an invariant cut as in §16.6,
+\[
+ B_\vartheta=u_\vartheta Y,\qquad
+ L_\vartheta=\operatorname{range}B_\vartheta,
+ \qquad M_\vartheta=B_\vartheta^*B_\vartheta>0
+\]
+of rank \(d\). For the arithmetic statements below, use an eligible
+cut with the actual apt-label, lift, row and Selmer witnesses of
+denominatorLe_rowBudget, whose baseline output cut has algebraic
+coordinates in the realization of §17.5. These are qualifications on
+a chosen actual source cut, not an identification of that cut with
+the original physical rows.
+
+There is a direct way to supply the field premise at every fitted
+twist, without asserting that the entries of \(B_\vartheta\) are
+algebraic. Formula (16.5) makes \(K_0\) algebraic, and the actual
+comparison-form integrality makes
+\(X_0=\mathrm{gl}_\vartheta K_0\) algebraic in the finite adjusted
+class coordinates. Choose a split place \(w\) off the level and set
+\[
+ K_w=\operatorname{range}(e_0)\cap
+          \ker H_w(\operatorname{testValue}(w)).
+\]
+The exact range_goodLift_le, range_tupleIdem_le and
+heckePolyOnForms_testValue_eq_zero chain used in
+LiftVolumeHeight.lean puts \(L_\vartheta\) inside \(K_w\).
+Repaired testedness means that \(X_0\) is orthogonal to
+\(K_w\cap L_\vartheta^\perp\). Hence
+\[
+ P_{K_w}X_0=P_{L_\vartheta}X_0
+                =\gamma_\vartheta B_\vartheta M_\vartheta^{-1},
+ \qquad L_\vartheta=\operatorname{range}(P_{K_w}X_0).
+\]
+The finite-coset Hecke operators and the finite central idempotent
+are algebraic in these coordinates. The scalar testValue is algebraic
+as well: SplittingCharOnU1.lean::exists_chiFin_pow_eq_prod expresses a
+positive power of the finite character value as a product of algebraic
+numbers; FiniteMultiplier.lean relates this value to the splitting
+multiplier by an algebraic local norm factor; baseChange_upsilonU1,
+AutChar.spaceChar, frobValue and StackedDeterminants.lean::testValue
+then give the asserted algebraicity. This is a paper deduction from
+those declarations, not a separately compiled algebraicity lemma.
+Consequently \(K_w\), its orthogonal projector in the actual
+algebraic class/Weyl metric, and the displayed range are algebraic.
+A finite compositum with the actual gauge data supplies the
+conjugation-stable field needed for §16.2. No indefinite period
+coordinate has been declared algebraic in this argument.
+
+On the two fixed layer-coordinate spaces define
+\[
+ \mathcal B_\vartheta=
+   \operatorname{diag}\left(
+      \sqrt{q_+}\,B_\vartheta,
+      \sqrt{q_-}\,B_\vartheta M_\vartheta^{-1}H\right).
+                                                               \tag{20.1}
+\]
+The target is the orthogonal direct sum of two copies of the actual
+source output space, indexed by the two sectors already present in
+this physical block. Thus cross-sector orthogonality is part of this
+explicit direct-sum construction; it is not claimed for two arbitrary
+subspaces of one automorphic-form space. No extra physical sector,
+column or address is added. This target is also not silently identified
+with one original Data.rows module.
+
+To apply a determinant theorem to a **fixed input family**, take
+\(x=\operatorname{diag}(A_M,A_D)\) and the varying linear maps
+\[
+ \mathsf u_\vartheta=
+   \mathcal B_\vartheta
+                  \operatorname{diag}(I,A_\vartheta A_D^{-1}).
+\]
+Then
+\[
+ \mathsf u_\vartheta x=
+ \operatorname{diag}\left(
+   \sqrt{q_+}\,B_\vartheta A_M,
+   \sqrt{q_-}\,B_\vartheta M_\vartheta^{-1}H A_\vartheta
+                       \right).                              \tag{20.2}
+\]
+Composing with the integral left inverse of \(J\) in each sector
+realizes these maps on the original physical range. The retained
+columns of \(x\), and the already present complementary anchor
+columns, stay fixed. In particular their counts remain the original
+\(n\) and \(k=2d-n\) for this two-sector block. If only a different
+specified subset of those columns was retained, that subset and its
+actual complement must be used instead.
+
+The original four-sector observation is converted to these two
+orthogonal sectors by its existing fixed change of coordinates.
+Its actual coefficients, including any halves or square roots of two,
+remain in the integral-coordinate calculation. A real unitary change
+preserves the Gram determinant; this does not declare its entries
+integral at the prime 2.
+
+### 20.2. The complete measured determinant agrees exactly
+
+The second block in (20.1) has Gram
+\(q_- H M_\vartheta^{-1}H\). Therefore
+\[
+ \det\operatorname{Gram}(\mathsf u_\vartheta x)
+   =(q_+q_-)^d\Delta^2
+       \overline{a_Ma_\vartheta}\,a_Ma_\vartheta
+   =:\mathcal D_\vartheta.                                  \tag{20.3}
+\]
+This is exactly the Gram determinant of the original physical
+two-sector frame
+\(\operatorname{diag}(\sqrt{q_+}JA_M,
+\sqrt{q_-}JA_\vartheta)\). In particular
+\[
+ {\det\operatorname{Gram}(\mathsf u_\vartheta x)\over
+  \det\operatorname{Gram}(\mathsf u_o x)}
+       =\left|a_\vartheta/a_D\right|^2.                       \tag{20.4}
+\]
+The source determinant \(\det M_\vartheta\) cancels, rather than
+being assigned a fitted native value. The determinant is nonzero,
+so the complete column rank is exactly the old \(2d\).
+
+This directly supplies the Archimedean hypothesis hα of
+New/Heights/OneDeterminant.lean::one_determinant. That hypothesis is
+\(\lvert\sigma(\det\operatorname{Gram}(\mathsf u_o x))\rvert
+\le e^\alpha\), not an individual norm estimate for every column.
+Here \(\mathcal D_o\) is the original positive rational physical
+determinant, fixed by every \(\sigma\), so one can use its original
+complete-determinant allowance for \(\alpha\).
+
+This distinction matters. For an arbitrary automorphism of
+\(\mathbb C\), it is generally false that
+\(\sigma(M_\vartheta)
+=\operatorname{Gram}(\sigma B_\vartheta)\): the automorphism
+need not commute with complex conjugation. No such equality is used
+in (20.3). Conversely, (20.3) alone does not give the stronger
+all-conjugate positive covolumeSq bound on the retained subfamily
+required by the literal ForwardHeightComparison interface. The
+direct one-determinant route can use (20.3) without first proving
+that stronger interface premise.
+
+### 20.3. Exact coordinates in the actual integral output lattice
+
+Fix the indexed prime and twist. Use the actual class representatives,
+Weyl gauges and their clearings. Let \(Z_\vartheta\) be a common
+semilocal basis of the saturated integral intersection lattice in
+\(L_\vartheta\), as in §16.2, and put
+\[
+ B_\vartheta=Z_\vartheta C_\vartheta,
+ \qquad G_\vartheta^{\rm sat}=Z_\vartheta^*Z_\vartheta,
+ \qquad \mathfrak g_\vartheta=\det G_\vartheta^{\rm sat}>0.
+\]
+The basis is integral at every place above the indexed prime. Its
+scalar extension gives the actual local intersection lattice at
+each full field identification. The coordinate matrix
+\(C_\vartheta\) need not itself be integral or algebraic; the
+following identities are identities of complex matrices and can be
+read through the full field identifications used by the source.
+
+Since \(M_\vartheta=C_\vartheta^*
+G_\vartheta^{\rm sat}C_\vartheta\), the exact full coordinates of
+(20.2) in \(Z_\vartheta\oplus Z_\vartheta\) are
+\[
+ \mathcal P_\vartheta=
+ \operatorname{diag}\left(
+   \sqrt{q_+}\,C_\vartheta A_M,
+   \sqrt{q_-}\,(G_\vartheta^{\rm sat})^{-1}
+               C_\vartheta^{-*}H A_\vartheta\right).         \tag{20.5}
+\]
+Thus \(N_\vartheta=\mathcal P_\vartheta^{-1}\) recombines the
+full frame exactly into this actual integral basis, and
+\[
+ \det N_\vartheta
+  =(q_+q_-)^{-d/2}
+    {\overline{\det C_\vartheta}\over\det C_\vartheta}
+    {\mathfrak g_\vartheta\over
+                         \Delta a_Ma_\vartheta}.
+                                                               \tag{20.6}
+\]
+This uses column recombination; the source's row-combiner convention
+uses \(N_\vartheta^{\mathsf T}\), with the same determinant.
+This includes the physical scalar, the complete amplitude determinant
+and the physical discriminant. No one of them is a free normalizer.
+Changing the semilocal basis multiplies its Gram determinant by a
+product of two local units, so the paired local quantity below is
+independent of that choice.
+
+Let \(\jmath^c=\jmath\circ\mathrm{conj}\). The phase in (20.6)
+cancels exactly between these two places:
+\[
+ |\jmath(\det N_\vartheta)|\,
+ |\jmath^c(\det N_\vartheta)|
+       =\left|\jmath\left(
+                    {\mathfrak g_\vartheta^2\over
+                                           \mathcal D_\vartheta}
+                              \right)\right|.                \tag{20.7}
+\]
+No equality of the two individual absolute values is asserted.
+The corresponding Gram determinant after integral normalization is
+\(\mathfrak g_\vartheta^2\), since the output is precisely
+\(Z_\vartheta\oplus Z_\vartheta\). Thus cancellation of the
+source metric is compatible with an exact arithmetic calculation;
+it leaves the actual saturated source discriminant in that calculation.
+
+There is also an optimality statement for these fixed actual lattices.
+If a full recombination \(N'\) has integral output at \(\jmath\),
+then \(\mathcal P_\vartheta N'\) has integral entries. Hence
+\(\lvert\jmath(\det N')\rvert
+\le\lvert\jmath(\det\mathcal P_\vartheta)\rvert^{-1}\).
+Equality is attained by \(N_\vartheta\). This prices the best full
+determinant recombination into these lattices; it does not assert that
+this lattice is the only permitted arithmetic realization.
+
+### 20.4. What the paired determinant theorem actually needs
+
+The proof of one_determinant uses its two individual determinant
+lower bounds only through their product at \(\jmath\) and
+\(\jmath^c\). The same proof therefore accepts the paired lower
+bound
+\[
+ |\jmath(\det N)|\,|\jmath^c(\det N)|
+    \ge e^{-2e_\ell}
+          |\jmath(\overline\chi\chi)|^k,
+\]
+where \(\chi\) is the actual complementary scalar, with its own
+proved signed HeightLe bound, and \(k\) is the original complement
+count. It need not be the comparison-form scalar \(\gamma\).
+Consequently the exact requirement for the optimal paired
+normalization (20.7) is
+\[
+ \log\left|\jmath\left(
+             {\mathcal D_\vartheta\over\mathfrak g_\vartheta^2}
+                          \right)\right|
+       +k\log|\jmath(\overline\chi\chi)|
+                       \le 2e_\ell.                         \tag{20.8}
+\]
+This is a joint, signed local requirement. A standalone upper bound
+for the valuation of \(\mathfrak g_\vartheta\) would be one way
+to prove it; it is not necessary when the actual amplitude, scalar
+or complementary terms compensate it. No such compensation is
+discarded in (20.8).
+
+There are two ways to price the normalized pairing, and a positive
+denominator bill is not mandatory when the actual pairing is already
+integral. First, LevelForms.lean::norm_inner_le_one applies to the
+literal integralForms lattices. If the actual level has trivial class
+stabilizers, it gives the entrywise pairing bound required by the
+direct one-determinant proof, with no additional loss. This is the
+case verified for the completed chain level in
+SourceForwardHeightConstruction.forwardHeightComparison; that
+level assertion must be checked again for the chosen output space.
+The general AuxPair.FormV level fixes only the included block at
+the chosen places and is not automatically a free level. For example,
+the rational element \(\operatorname{diag}(I_r,-I_t)\), for a
+nonempty complementary block, belongs to that level and stabilizes
+the identity class. The completed-chain freeness assertion cannot
+simply be transferred to it.
+
+More generally, retain an actual integer \(A_{\rm cl}>0\) divisible
+by the orders of its class stabilizers. The same lemma says that
+\(A_{\rm cl}\) times every pairing of conjugate-integral forms is
+integral. For the \(2d\)-column determinant this allows
+\[
+ b_\ell=2d\,v_\ell(A_{\rm cl})\log\ell,
+ \qquad \sum_\ell b_\ell=2d\log A_{\rm cl}.
+\]
+Under its actual rank and level hypotheses,
+ChosenPlaceLevels.lean::card_classAut_dvd_chosenGroupOrder supplies
+\(A_{\rm cl}=D.\mathrm{chosenGroupOrder}\). This exact class price
+is not automatically small on the native scale. In particular the
+source HasLogUpper instance for \(\log A_{\rm cl}\) with parameter
+\(32\log D.x\) means \(\log A_{\rm cl}\le D.x^{32}\), not
+\(\log A_{\rm cl}\le32\log D.x\): Magnitudes.lean defines
+HasLogUpper by an exponential upper bound.
+
+Alternatively, the qualified source denominator theorem supplies a
+pairing determinant bound on the actual integral cut. If its parameter
+at this prime is \(\beta_\ell\), and \(r_O\) is the source index
+cardinality in the actual AuxPair, it gives
+\[
+           |\jmath(\mathfrak g_\vartheta)|
+                          \le e^{d r_O\beta_\ell}.
+                                                               \tag{20.9}
+\]
+Indeed every column of \(Z_\vartheta\) is integral at all these
+places and lies in \(L_\vartheta\), hence is automatically tested
+against \(L_\vartheta^\perp\). On the two sectors the normalized
+pairing determinant is therefore bounded by
+\(e^{2d r_O\beta_\ell}\), so another available choice is
+\(b_\ell=2d r_O\beta_\ell\). Integral changes of the chosen basis
+preserve that bound by the determinant identity. Equivalently, one
+can use the determinant-level variant in §3 of the common-range
+attachment note. This is an alternative allowance; it is not added
+on top of a proven zero-loss integral pairing. Nor is the class bill
+added again when a smaller valid denominator allowance is used.
+A determinant bound alone is not treated as entrywise integrality.
+
+If (20.8) is proved with \(\sum_\ell e_\ell\le\delta\), the
+resulting direct determinant allowance is
+\[
+ \alpha+2\delta+k g_\chi+\sum_\ell b_\ell,
+\]
+where \(g_\chi\) is the actual signed height allowance for
+\(|\chi|^{-2}\), and \(b_\ell=0\) when the actual paired lattice
+is already integral. The selected class or denominator sum and
+\(\delta\) still have to fit the prescribed native budget. This is the literal
+remaining estimate for this construction, not a budget assigned to
+the target.
+
+It is not necessary to prove an individual phase bound to use this
+paired determinant argument. Nevertheless (20.7) alone does not prove
+the original Data.IndexLe premise. That premise requires an integral
+recombination matrix on the **retained** family, uniformly in the
+stated twists and embeddings. In the coordinates (20.5), its actual
+preimage is
+\[
+ \{a\in\mathcal O_\jmath^n:
+          \mathcal P_{\vartheta,\mathrm{ret}}a
+                          \in\mathcal O_\jmath^{2d}\},       \tag{20.10}
+\]
+with the original retained columns and the original fixed sector
+change of coordinates. The inverse full matrix in (20.6) need not
+be integral. An integral retained index is determined by this
+preimage, not just by the full determinant. The already constructed
+source short-row inclusion controls its actual source family and
+integer combinations; it does not automatically control the inverse
+Gram factor in the second block of (20.5).
+
+### 20.5. The exact qualified test that would control the inverse Gram
+
+Inequality (20.9) is in the opposite direction from an upper bound
+for \(\lvert\jmath(\mathfrak g_\vartheta^{-1})\rvert\).
+The stronger useful consequence of DenominatorLe has an explicit
+evaluation determinant. Let \(F\) be a finite family of actual
+first tests integral at every place above the prime, and \(X\) a
+finite family of actual second tests integral at the selected place
+and tested against \(L_\vartheta^\perp\). Put
+\[
+             E_F=Z_\vartheta^*F,\qquad E_X=Z_\vartheta^*X.
+\]
+For any two choices of \(d\) columns, the projected pairing is
+\[
+ \det(F_I^*P_{L_\vartheta}X_J)
+       ={\overline{\det(E_F)_I}\det(E_X)_J
+                                      \over\mathfrak g_\vartheta}.
+                                                               \tag{20.11}
+\]
+Taking maximal minor absolute values in their **actual gauges** gives
+\[
+ |\jmath(\mathfrak g_\vartheta^{-1})|
+ \le {e^{d r_O\beta_\ell}\over
+          \Pi_{\jmath^c}(E_F)\Pi_\jmath(E_X)},               \tag{20.12}
+\]
+when both tables have rank \(d\). The finite paired Auerbach choice
+can select common maximizing tests while preserving their additive
+qualification. It does not set either displayed content to one.
+The genuine Fock-dual first tests retain their source hook, class
+and gauge factors, including at bad primes.
+
+The repaired source comparison supplies a concrete second family.
+With the normalized \(K_0\) of (16.7), let
+\(X_0=\mathrm{gl}_\vartheta K_0\). The actual source identity is
+\(B_\vartheta^*X_0=\gamma_\vartheta I\). Thus, if
+\(X=X_0W\) is its actual integral normalization from §16.2, then
+\[
+ E_X=\gamma_\vartheta C_\vartheta^{-*}W,
+ \qquad
+ \det E_X=
+       {\gamma_\vartheta^d\det W\over
+                                      \overline{\det C_\vartheta}}.
+                                                               \tag{20.13}
+\]
+Its rank and testedness are established. Its determinant valuation
+still contains the actual output-lattice normalization \(W\).
+Semilocal saturation makes that output integral and prices its exact
+minor content; it does not prove that the pairing map
+\(X\mapsto Z_\vartheta^*X\) has a primitive image in the dual
+of the saturated cut lattice. A quantitative lower bound for the
+mixed content in (20.12), or directly the weaker signed combination
+in (20.8), is the specific absent witness in this route.
+
+For the logical distinction alone, a primitive line in an integral
+positive ambient space suffices: take \(v=(1,t)\in\mathbb Z^2\)
+with \(5^K\mid1+t^2\), and suppose the tested subspace is exactly
+\(\mathbb Cv\). Every integral tested vector is a local integral
+multiple of \(v\), so pairing it with any integral first vector is
+integral and the rank-one denominator bound can have parameter zero.
+Nevertheless its saturated Gram is \(1+t^2\), whose inverse has
+arbitrarily large 5-adic norm. Such integers \(t\) exist by lifting
+the simple root of \(T^2+1\) modulo 5. This only shows that saturation
+and the denominator assertion do not imply the missing dual-test
+surjectivity. It is not a counterexample to the actual source
+comparison family or its additional arithmetic hypotheses.
+
+### 20.6. The source comparison scalar and the complete population
+
+The dual used in (20.1) is also explicitly
+\[
+ B_\vartheta M_\vartheta^{-1}H
+        =\gamma_\vartheta^{-1}
+                         P_{L_\vartheta}X_0H.
+\]
+If the division by \(\gamma_\vartheta\) is omitted, the full
+Gram determinant in (20.3) is instead multiplied by
+\((\overline{\gamma_\vartheta}\gamma_\vartheta)^d\), and
+the recombination determinant in (20.6) is multiplied by
+\(\gamma_\vartheta^{-d}\). These are exact signed factors.
+The source's reciprocal height can be used only with these actual
+factors and their arithmetic normalizations. One cannot remove the
+source scalar from the measured determinant while keeping its
+reciprocal gain for free, nor replace its exponent \(d\) by the
+original complement count \(k\) without a proved recombination
+identity. No claim of an unavoidable positive scalar cost is made.
+
+All formulas apply blockwise to the old complete population. Taking
+their product retains each block's original dimension, retained
+subset, complements, physical scalars and incidence multiplicity.
+Unserved-prime and rank-zero scalar factors are still separate
+original factors; an empty determinant does not account for them.
+The fixed coordinate-change factors at the prime 2 are retained in
+(20.10). No new source row-dimension quota is invoked by the direct
+determinant construction; invoking the literal source forward cut
+would still require its original quota and its stronger retained
+norm and IndexLe hypotheses.
+
+The result is a genuine cancellation of the previously explicit
+cross-twist \(\zeta_Y\) at the level needed for the complete
+one-determinant Archimedean input. It is accompanied by the exact
+actual-lattice calculation (20.5)--(20.13). The verified closed
+source forward producer does not identify these inverse-Gram
+retained preimages or pay the displayed mixed-test content merely
+by existing. Conversely, no impossibility of a common-table proof
+is asserted: either the joint allowance (20.8) or a suitable actual
+qualified evaluation bound in (20.12) would finish this specific
+finite-place step. The all-real source-backed scalar estimate of
+§19 remains proved independently of this further physical-map
+construction.

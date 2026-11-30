@@ -57,16 +57,35 @@ case "$phase" in
     # native production acceptance target.
     python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
     : > "$root/alpoge-source-forward-height.log"
-    # Check the closed producer before the independent attachment extensions.
-    # Every module still receives both elaboration and independent kernel checks.
-    for module in SourceForwardHeightConstruction SourceForwardHeightReturn NativePairedCoefficientChoice NativePairedDeterminantChoice NativePairedAuerbach SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan; do
-      lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
+    check_source_module() {
+      local source_module="$1"
+      # Never replay a stale object after a failed fresh compilation.
+      rm -f ".lake/build/lib/lean/$source_module.olean" "$source_module".*.closure.txt
+      if ! lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
         -DmaxSynthPendingDepth=3 --tstack=400000 \
-        -o ".lake/build/lib/lean/$module.olean" "src/$module.lean" \
+        -o ".lake/build/lib/lean/$source_module.olean" "src/$source_module.lean" \
+        2>&1 | tee -a "$root/alpoge-source-forward-height.log"; then
+        rm -f ".lake/build/lib/lean/$source_module.olean" "$source_module".*.closure.txt
+        return 1
+      fi
+      lake env leanchecker --verbose "$source_module" \
         2>&1 | tee -a "$root/alpoge-source-forward-height.log"
-      lake env leanchecker --verbose "$module" \
-        2>&1 | tee -a "$root/alpoge-source-forward-height.log"
+    }
+    # These modules form dependency chains; any failure stops the phase.
+    for module in SourceForwardHeightConstruction SourceForwardHeightReturn NativePairedCoefficientChoice NativePairedDeterminantChoice NativePairedAuerbach; do
+      check_source_module "$module"
     done
+    # These three extensions are independent. Collect each one's fresh
+    # diagnostics, while still failing the entire phase on ANY failure.
+    source_attachment_failed=0
+    for module in SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan; do
+      if check_source_module "$module"; then
+        :
+      else
+        source_attachment_failed=1
+      fi
+    done
+    if [[ "$source_attachment_failed" != 0 ]]; then exit 1; fi
     grep -F "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCES_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_THETA_JET_RECOVERY_CHECKED" "$root/alpoge-source-forward-height.log"

@@ -6,6 +6,16 @@ physical layers of the two split-factorial profiles already constructed
 in #1214. This is a new retained-family construction, not an extra RH
 criterion, a new conditional closure interface, or a proof of RH.
 
+Subsequent result: section 19 of the
+[arithmetic attachment](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md)
+proves the complete `R_full` scalar estimate at paper level from the now
+kernel-verified nonterminal source forward producer, the original native
+analytic return, and the existing calibrated-certificate identity. The
+[verification receipt](SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129.md)
+records the exact source-backed RH/#1205 closure. That later proof supplies
+arithmetic information beyond the lattice identities below; the independent
+physical Hasse-map identification remains open.
+
 ## 1. Same physical carrier, common integral intersection
 
 At one occupied site and original active row let d be the number of
@@ -214,7 +224,9 @@ signed exponents -4..4) checked 996 rational quotient ratios, 996
 independently computed Smith indices, 996 cyclic Smith quotients,
 1,916 rational-nullspace integer membership cases and 6,708 two-label
 minor divisibilities, 11,612 checks in total. The finite tests cover
-the model algebra, not asymptotic actual-window estimates. Existing
-Lean compiler is not available in this session. The signed quotient
-bound and unconditional native RH remain open. Preserve #1214's
-acceptance requirements.
+the model algebra, not asymptotic actual-window estimates.
+Lean verification is not claimed for the lattice calculations in this
+note. Their independent physical derivation of the signed estimate and
+the production native RH acceptance remain open; the later source-backed
+scalar estimate and auxiliary RH theorem have the separate status recorded
+above. Preserve #1214's acceptance requirements.

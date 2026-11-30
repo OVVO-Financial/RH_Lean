@@ -1,8 +1,15 @@
 # Explicit source forward construction and native analytic return
 
-Status at submission: proof text submitted for hosted verification. This is an
-auxiliary source-derived proof, not a claim that the physical Hasse attachment
-or the production native RH acceptance contract is complete.
+Status: the source-derived forward producer, the original complete native
+window bound, the literal Mathlib RH consequence, and the direct signed NNS
+and candidate-removal consequences passed warnings-fatal hosted Lean 4.35.0
+and independent kernel replay at
+`a877803373bf0052effa7ee113e1375eb782cbc7`. The theta recovery extension
+also passed at that revision. The exact receipts are below.
+This is an auxiliary source-derived proof; the physical Hasse attachment
+and the production native RH acceptance contract are not complete. The
+remaining paired-test and short-form integral-span extensions have separate
+verification statuses.
 
 ## Exact construction
 
@@ -42,8 +49,9 @@ The previously verified #1214 bridge sources are carried into this branch from
 `79256e4e967c9c32ed93b2c79982c3b99ca788eb`, without changing their conditional
 statements or dependency guards. The additional
 [return module](../scripts/alpoge_forward_height/SourceForwardHeightReturn.lean.in)
-applies the constructed forward theorem to that bridge. Its proposed closed
-declarations are:
+applies the constructed forward theorem to that bridge. Its closed
+declarations are listed below. All four declarations passed at the expanded
+verification revision recorded below.
 
 - `RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow`, with the
   original `SmallEpsilonWindowBound 1 (1/4)` and complete real windows;
@@ -64,13 +72,116 @@ The hosted replay compiles the new files with warnings fatal, records complete
 kernel type-and-body dependency closures, checks required arithmetic producer
 dependencies, rejects the deleted original forward theorem and imported
 terminal results, permits only the three standard axioms, and runs the
-independent Lean kernel checker. All these results must be reported from the
-actual run; the existence of this source text is not verification.
+independent Lean kernel checker. The core results below come from the actual
+run, rather than from the existence of the source text.
 
 The isolated source environment remains Lean 4.35.0 with the pinned Mathlib.
 The repository's production environment and its terminal acceptance target are
 unchanged. This source-derived return is deliberately not named or installed
 as the production `native_riemannHypothesis`.
+
+## Verified core receipt
+
+[Run 46355482347, compact job 141639037743](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46355482347/job/141639037743)
+checked these exact source blobs at head
+`af4c1b8a87e838d26a8b85835e6429253806e28a`:
+
+| Template | Verified Git blob |
+| --- | --- |
+| SourceForwardHeightConstruction.lean.in | `28777747f5460e66aa0a8d4708b05393bdb91870` |
+| SourceForwardHeightReturn.lean.in | `0755268bade8e43e145e91f86e783d872b6b77b6` |
+
+The construction compiled with warnings fatal and passed its independent
+`leanchecker` replay. The return then compiled with warnings fatal, emitted
+`SOURCE_FORWARD_HEIGHT_RETURN_CHECKED`, and passed its independent replay.
+The next native helper modules ran afterward under the exact revision's
+`set -euo pipefail` harness. Each of the following transitive axiom reports
+was exactly `propext`, `Classical.choice`, and `Quot.sound`:
+
+| Closed declaration | Checked type-and-body closure count |
+| --- | ---: |
+| SourceForwardHeightConstruction.forwardHeightComparison | 144351 |
+| RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow | 209864 |
+| RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis | 210014 |
+
+The guard checked the exact `ForwardHeightComparison` and `RiemannHypothesis`
+types, absence of remaining theorem premises, required actual arithmetic
+producers, and exclusion of the original forward theorem and imported
+terminal endpoints. The terminal proposition is the pinned
+[Mathlib Riemann hypothesis definition](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean),
+about zeros of its actual `riemannZeta`, excluding the negative even integers
+and the pole at one. The completed native handoff and independent replays
+are evidence for the source-derived route through the original #1205
+consumer. They do not certify an equality with the physical Hasse family.
+
+The overall job failed later, in SourceThetaJetRecovery, on two unused
+section-variable diagnostics. That failure occurred after both successful
+core replays. It is not a failure of either core theorem. The subsequent
+repair explicitly removes those unused helper assumptions and preserves the
+warning gate. No source core proof was changed for that repair.
+
+The [preserved artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46355482347/artifacts/15348163761)
+has ZIP SHA-256
+`ccdeb2b2c778b3dce0ed84a44f9f440b404f44efe940c326953ea282ed2d19f5`.
+Later additions to the return module, including the direct NNS and candidate
+removal roots, require their own exact-revision verification; this receipt
+does not retroactively cover them.
+
+## Expanded verified receipt
+
+[Run 46356845049, compact job 141643424878](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46356845049/job/141643424878)
+checked the expanded return at head
+`a877803373bf0052effa7ee113e1375eb782cbc7`. Its exact source blobs are:
+
+| Template | Verified Git blob |
+| --- | --- |
+| SourceForwardHeightConstruction.lean.in | `28777747f5460e66aa0a8d4708b05393bdb91870` |
+| SourceForwardHeightReturn.lean.in | `78f25ec6debe314fba7c1cb303b214d45571de0d` |
+| SourceThetaJetRecovery.lean.in | `dee0c4cb768bdcc539e5303538ea37152e1d405e` |
+
+The construction passed its independent replay. The expanded return then
+compiled with warnings fatal and printed the exact three standard axioms
+for each of its roots. The three previously recorded closure counts were
+unchanged. The two additional closures were:
+
+| Closed declaration | Checked type-and-body closure count |
+| --- | ---: |
+| RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS | 209967 |
+| RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval | 209883 |
+
+The exact-type guard compares each new declaration with the original
+conditional bridge after applying the closed forward producer. Thus the
+original epsilon range, shared constant, all-real and all-integer
+quantifiers, and complete prime-containing candidate-family hypotheses are
+preserved. Their dependency closures exclude the newly proved terminal RH
+theorem and the original #1205 RH consumer. The log printed
+`SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCES_CHECKED` and
+`SOURCE_FORWARD_HEIGHT_RETURN_CHECKED`, then independently replayed
+SourceForwardHeightReturn before advancing to the next module.
+
+The corrected theta module also compiled with warnings fatal, printed only
+`propext`, `Classical.choice` and `Quot.sound`, and passed its independent
+replay. Its exact recovery and injectivity closure counts are 67222 and
+67223. The previously checked native paired-choice, determinant-choice and
+Auerbach modules compiled and passed independent replay in this environment
+as well.
+
+The overall job failed afterward in SourcePairedTestSelection. Its first
+diagnostics were two universe mismatches: the pinned `AuxPair` and
+`LValueData` require index types in `Type`, while the candidate declared
+`Type*`. The later errors and heartbeat timeouts followed those mismatches.
+The repair changes those two declarations to the upstream-required universe;
+it changes no proof body, heartbeat limit or audit guard. That repaired
+module still requires its own successful replay. SourceShortFormIntegralSpan
+was not reached in this run and remains pending.
+
+The [expanded replay artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46356845049/artifacts/15349639146)
+has ZIP SHA-256
+`7b48dc060a362a915e6cdfdbe7f98912b8a68644e548b89a8f9be8547d0af043`.
+The two native prerequisite jobs on Lean 4.34.1 and 4.35.0 both succeeded.
+The later helper failure does not turn the completed core, native-consequence
+or theta replays into unverified claims, nor is the whole workflow called
+successful.
 
 ## Physical obligation preserved
 
@@ -81,6 +192,30 @@ actual coefficient evaluation, qualified projection, integral recovery,
 original retained rank, determinant reading and complete population. The
 source-derived closure supplies a concrete forward mechanism against which
 that attachment can be checked; it does not assert the missing equality.
+
+## The complete scalar certificate follows at paper level
+
+Section 19 of the
+[theta recovery attachment](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md)
+now derives the requested estimate for the literal original `R_full`.
+It combines the verified forward producer with the already compiled
+conditional principal-cyclic return, then uses the existing paper identity
+`G_z(x) + (6/c) log R_full(x) = O(sqrt(x) log x)`. For every positive
+epsilon this gives
+
+    |(6/c) log R_full(x)| <= C_epsilon x^(1/2+epsilon)
+
+at every sufficiently large real x, hence the original lower bound on
+the complete windows `[Y,Y^(3/2)]`, with the constant chosen before the
+window location. The product retains every original prime in `P*`,
+including restored pivots, unserved labels and rank-zero scalar factors.
+The literal fixed-six rounding contribution remains inside the existing
+calibration error; no recentered certificate is substituted.
+
+This closes the scalar estimate as a source-backed paper consequence.
+The certificate/calibration identity has not become a new Lean theorem,
+and the proof does not use a terminal RH theorem as an input. It also
+does not establish the independent physical operator identification.
 
 ## Common qualified coefficient test
 
@@ -249,3 +384,47 @@ physical Gram, with no `M log M` or additional Hasse loss. The source
 integral-span result covers those anchor columns with the same source
 index. Their actual retained rank and determinant must be stated; the
 fitted cross-twist source factor still remains in the comparison.
+
+## A paired construction cancels that cross-twist factor
+
+Section 20 of the theta recovery attachment gives a further paper
+improvement. On the two already present anchored sectors, let
+`H = J* J` be the original measured physical Gram, let `B_theta` be an
+actual source frame, and put `M_theta = B_theta* B_theta`. Use the maps
+`B_theta` and `B_theta M_theta^-1 H` on those same two sectors.
+Their complete Gram determinant is exactly `det(H)^2`, with the
+original physical metric scalars and amplitude determinants included.
+The restricted source volume factor cancels at every twist. No ambient
+isometry or separate dual-column norm bound is required.
+
+This identity supplies the direct `one_determinant` Archimedean premise:
+the baseline complete determinant is the original positive rational
+number and is fixed by every complex automorphism. It does not assert
+the stronger all-conjugate positive covolume bound on a retained
+subfamily required by the literal `ForwardHeightComparison` interface.
+The existing retained columns and complementary anchors keep their
+original counts; unserved and rank-zero scalar factors remain in the
+complete ledger.
+
+The finite-place calculation is also exact. In a common saturated
+integral output basis `Z_theta`, write `B_theta = Z_theta C_theta` and
+`G_sat = Z_theta* Z_theta`. The product of the two conjugate
+recombination determinant norms is exactly the local norm of
+`det(G_sat)^2 / D_theta`, where `D_theta` is the complete physical
+Gram determinant. The phase of `det C_theta` cancels in that product.
+The proof of `one_determinant` can use this paired product directly;
+an individual phase estimate or an integral coefficient inverse is
+not mandatory for that route.
+
+The remaining quantitative comparison concerns the actual qualified
+mixed-test content. Source `DenominatorLe` bounds the projected
+pairing, and section 20 writes its determinant as the product of
+the actual two evaluation determinants divided by `det(G_sat)`.
+The repaired comparison family supplies tested full-rank evaluations,
+but its integral normalization has an actual minor content; it has
+not been shown to be a unit or to fit the prescribed joint native
+allowance. Neither the scalar proof in section 19 nor the successful
+source replay asserts that last identification. This is a narrower,
+explicit remaining arithmetic obligation after an exact determinant
+cancellation, rather than an assertion that a common-table route
+is impossible.

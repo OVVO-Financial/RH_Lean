@@ -26,7 +26,7 @@ namespace SourcePairedTestSelection
 
 section Tests
 
-variable {E r n : Type*} [Field E] [CMType E] [WeilData E]
+variable {E r n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [Fintype n] {O : AuxPair E r n}
 
 theorem isTested_add
@@ -67,7 +67,7 @@ rank-one projection, with the selected test in BOTH slots. The scale `s`
 may be the source's `N^2 / q₂.ratio` and both readings are on its literal
 `trivialLift`. The denominator allowance remains exactly `β`. -/
 theorem common_rank_one_test {P : Parameters} {D : Data P}
-    {n : Type*} [Fintype n] (Y : LValueData D.E n)
+    {n : Type} [Fintype n] (Y : LValueData D.E n)
     {l : PrimePadicIso} {β : ℝ}
     (hDen : DenominatorLe l.2 Y.auxPair (tupleIdem _ fun _ => .X - 1)
       (ℂ ∙ Y.trivialLift) β)

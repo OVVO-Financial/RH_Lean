@@ -1,6 +1,14 @@
 # Native retained forward-height comparison — exclusive proof contract
 
-Status: OPEN mathematical supplier. This branch is a stacked follow-up to #1214, forked at ed5a930c0af61f23bc60cb4ae687c169869420bc. It neither claims RH nor changes the existing proof acceptance gate.
+Status: the primary physical Hasse attachment in this contract remains OPEN.
+The auxiliary source-derived forward supplier, original native window bound,
+and literal Mathlib RH consequence have separately passed hosted Lean and
+independent kernel replay; see the exact
+[source proof receipt](SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129.md).
+That proof is on the pinned source's actual arithmetic rows. It does not
+assert the physical identification required below or change the existing
+production proof acceptance gate. This branch is a stacked follow-up to
+#1214, forked at ed5a930c0af61f23bc60cb4ae687c169869420bc.
 
 ## 1. Sole objective
 
@@ -37,6 +45,11 @@ Use the exact quantifiers and objects of `ForwardHeightComparison` in [ForwardHe
 - [ ] Exact-head hosted cut replay and native compatibility/replay; preserve all existing native acceptance gates, complete-window quantifiers and human mathematical review.
 - [ ] Report separately whether the forward supplier, native transport, analytic return and literal Mathlib RH theorem have actually been kernel-verified. A green documentation or finite-regression job is not proof closure.
 
-The starting head's exact forward-cut workflow was cancelled; its native RH completion and Lean source audits failed. Do not treat the isolated cut as verified merely because the source exists. This contract commit contains no new mathematical proof.
+At the starting head, the exact forward-cut workflow was cancelled and its
+native RH completion and Lean source audits failed. Those were the initial
+statuses, not the later source-derived verification recorded above. The
+source proof receipt distinguishes the exact declarations actually replayed
+from the physical attachment and production acceptance obligations that
+remain open. The original contract commit itself contained no new proof.
 
 Out of scope: new low/high splits, alternative RH equivalences, generic positivity/Parseval estimates, unrelated tensor deconstructions, new interfaces that merely restate the missing inequality, speculative numerical evidence as a substitute for proof, or changes weakening #1214's completion gate. No changes to #1214 itself are authorized by this follow-up.
