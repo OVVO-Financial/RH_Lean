@@ -25,6 +25,17 @@ IMPORT = re.compile(
     r"^(?:public |meta )*import\s+(?:all )?(?:«([\w.]+)»|([\w.]+))\s*$",
     re.MULTILINE,
 )
+QUOTED_RESEARCH_IMPORT = re.compile(
+    r"^(import\s+)«(research\.[\w.]+)»([ \t]*)$", re.MULTILINE,
+)
+
+
+def lake_research_imports(text: str) -> str:
+    # The original research harness emits flat `research.X.olean` files for
+    # the single escaped name `«research.X»`. This isolated Lake library uses
+    # the hierarchical name `research.X` and emits `research/X.olean` instead.
+    # Change import spellings only; retain every declaration and proof body.
+    return QUOTED_RESEARCH_IMPORT.sub(r"\1\2\3", text)
 
 
 def original_range(text: str, start: str, stop: str) -> str:
@@ -57,6 +68,7 @@ def stage(project: Path) -> None:
                     original_range(source, "/-- Specialize the actual terminal upstream",
                                    "/-- The exact window normalization") +
                     "end RHLean.Analysis.AlpogeThin\n")
+        text = lake_research_imports(text)
         target = project / "src" / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text)
@@ -103,8 +115,9 @@ def stage(project: Path) -> None:
             if not text.startswith(old_import) or text.count(old_import) != 1:
                 raise ValueError(f"Native coefficient import boundary moved: {module}")
             text = text.replace(old_import, f"import {native_import}\n", 1)
+        text = lake_research_imports(text)
         (project / "src" / path).write_text(text)
-        if native_choice:
+        if native_choice or text != original:
             digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
             manifest[module] = {"source": digest(original), "staged": digest(text)}
         if "." not in module and f'name = "{module}"' not in config.read_text():
