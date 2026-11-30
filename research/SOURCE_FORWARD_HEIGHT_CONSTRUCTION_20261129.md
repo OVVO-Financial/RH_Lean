@@ -91,8 +91,52 @@ allowance `beta`. This is a substantive preservation statement for the
 original arithmetic projection, not a claim that the full physical Hasse
 projection has already been identified with it.
 
-These additions are submitted for hosted verification. Their replay retains
-the same warning, dependency and axiom guards and the independent kernel
-check. The complete paper derivation, including the original period and
+The native paired-choice file passed hosted Lean 4.34.1 with warnings fatal
+at `8eb60a8d02b856321d404d5f8750441a100c5dbe`,
+[run 46343833085 / job 141601664408](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46343833085/job/141601664408).
+The actual-source corollary remains submitted for isolated hosted verification.
+Its replay retains the same warning, dependency and axiom guards and the
+independent kernel check. The complete paper derivation, including the original period and
 factorial factors, is in sections 10--11 of the
 [theta recovery attachment](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md).
+
+## Actual short source images of the physical Hasse rows
+
+Section 12.5 of the theta recovery attachment constructs a controlled
+realization in the actual source row space. With the original incidence
+map `E`, Hasse map `T`, inverse `R`, and a decoder `P` selecting one
+existing address in each nonempty band, set `J = T E` and `L = P R`.
+Then `L J = I`, `L` is integral, and its squared norm is at most `U^4`.
+Choose independent actual short images `Y e_i = B_(s_i) phi_i`, with
+`phi_i` in the source's small integral ramified spanning set. Subject
+to the stated capacity condition, the common map `F = Y L` gives
+`F (T X_D) = Y A_D` on the same original integer amplitude columns.
+
+The primitive `IndexDvd.sup` used in `Data.short_forms` controls the
+whole valuation-ring span of the images. Thus integral recombinations
+retain the same uniform source allowance
+`delta_src = |t| dim(Column) budget`, independently of the amplitude
+sizes. The proposed
+[integral-span extension](../scripts/alpoge_forward_height/SourceShortFormIntegralSpan.lean.in)
+reconstructs that same source choice of `q`, `B`, and the small spanning
+set, and exposes this stronger conclusion for the actual maps. Its
+hosted compilation and dependency audit are pending.
+
+The all-conjugate upper Gram comparison has explicit extra allowance
+`n (Hshort + log m + 4 log U)`, where `m` is the physical band count
+and `Hshort = mainHeight - D.m remainder + logB budget` is the original
+cheap source bound. At each fixed twist, the full anchored physical
+`D/E` determinant ratio is preserved exactly. These are paper
+derivations on the constructed source images; they are not claimed as
+newly compiled declarations.
+
+Three comparisons remain explicit: the actual source index must fit
+the required physical allowance, the original retained `n` must
+satisfy the quota against the full source `rowDim`, and the native
+fitted twist reading must match the source twist action with all
+original scalar factors. A same-twist determinant identity does not
+remove the cross-twist volume factor. On a proper selected span it is
+the restricted ratio `zeta_Y`, not automatically the full source
+composite volume. Every source completion direction and every
+original physical pivot, unserved factor and rank-zero scalar stays
+in the stated ledger.

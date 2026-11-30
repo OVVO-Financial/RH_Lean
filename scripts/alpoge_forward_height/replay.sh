@@ -57,7 +57,7 @@ case "$phase" in
     # native production acceptance target.
     python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
     : > "$root/alpoge-source-forward-height.log"
-    for module in NativePairedCoefficientChoice SourceThetaJetRecovery SourcePairedTestSelection SourceForwardHeightConstruction SourceForwardHeightReturn; do
+    for module in NativePairedCoefficientChoice SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan SourceForwardHeightConstruction SourceForwardHeightReturn; do
       lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
         -DmaxSynthPendingDepth=3 --tstack=400000 \
         -o ".lake/build/lib/lean/$module.olean" "src/$module.lean" \
@@ -66,11 +66,13 @@ case "$phase" in
     grep -F "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_THETA_JET_RECOVERY_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_PAIRED_TEST_SELECTION_CHECKED" "$root/alpoge-source-forward-height.log"
+    grep -F "SOURCE_SHORT_FORM_INTEGRAL_SPAN_CHECKED" "$root/alpoge-source-forward-height.log"
     test -s SourcePairedTestSelection.common_rank_one_test.closure.txt
+    test -s SourceShortFormIntegralSpan.short_forms_integral_span.closure.txt
     test -s SourceForwardHeightConstruction.forwardHeightComparison.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis.closure.txt
-    for module in NativePairedCoefficientChoice SourceThetaJetRecovery SourcePairedTestSelection SourceForwardHeightConstruction SourceForwardHeightReturn; do
+    for module in NativePairedCoefficientChoice SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan SourceForwardHeightConstruction SourceForwardHeightReturn; do
       lake env leanchecker --verbose "$module" \
         2>&1 | tee -a "$root/alpoge-source-forward-height.log"
     done

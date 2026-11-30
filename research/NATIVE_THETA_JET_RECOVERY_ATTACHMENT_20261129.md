@@ -8,8 +8,13 @@ jet of its complete family of finite translates. The recovery uses one common
 scalar, not inverses to the individual translated theta values.
 
 This note proves the resulting coefficient and physical Hasse identities on
-paper. It does not report a new Lean verification. Its arithmetic theta input
-is the pinned compact source at
+paper. The native paired-choice lemmas used in section 11 are separately
+hosted-verified in `NativePairedCoefficientChoice.lean`, blob
+`589507aecffb96bdd878c2c1d32fea29e958fab2`, at branch commit
+`8eb60a8d02b856321d404d5f8750441a100c5dbe`:
+[warnings-fatal research job 141601664408](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46343833085/job/141601664408).
+This receipt does not certify the other paper constructions or the pending
+isolated source modules. The arithmetic theta input is the pinned compact source at
 `72fead102f663d5c7a407964a13dc0cf9d977207`:
 
 - `Lib/Shimura/GoodReduction/ThetaOrthogonality.lean`,
@@ -1051,3 +1056,446 @@ equality of the complete physical Hasse/table lattices, their full
 determinants, or the arithmetic maps required in sections 6 and 9.
 It neither changes the retained rank nor replaces the original
 complement exponent in the forward determinant theorem.
+
+## 12. Controlled inclusions suffice; the canonical inverse is optional
+
+Section 9 studies one construction for a prescribed smaller cut. Its
+table-intersection cost (9.8) is not a universal prerequisite for a
+forward determinant comparison. The full source proof uses a different
+construction which avoids that cost altogether.
+
+### 12.1. Keep the full comparison table and cancel its common determinant
+
+For the full good-form space \(U\), put \(d=\dim U\),
+\(L_\vartheta=\operatorname{range}(u_\vartheta)\), and
+
+\[
+ F_\vartheta=
+ \det\left(H P_{L_\vartheta}g_\vartheta
+                         g_\vartheta^*|_{L_\vartheta}\right),
+ \qquad H=\operatorname{smallHookNumber}(j).
+\]
+
+Use \(g_\vartheta\) on the original **full** Data.Tables, without
+restricting its domain to \(SK\). The actual common-map identity gives
+
+\[
+ \det(u_\vartheta^*u_\vartheta)F_\vartheta
+   =H^d|\gamma_\vartheta|^{2d}\det(AA^*),\qquad
+ \frac{\det(u_1^*u_1)}{\det(u_\vartheta^*u_\vartheta)}
+   =\left|\frac{\gamma_1}{\gamma_\vartheta}\right|^{2d}
+      \frac{F_\vartheta}{F_1}.                       \tag{12.1}
+\]
+
+LiftVolumeHeight.lean proves these determinant identities in
+det_compressedGramOp. Its norm_det_compressedGramOp_padic_le uses the
+full integral Fock-dual table family and a local Auerbach choice; its
+norm_det_compressedGramOp_arch_le supplies the conjugate bound. Together
+with ComparisonForms.lean, exists_comparison_forms, these are the
+actual inputs used by heightLe_liftVolume_ratio. They require neither
+a basis of \(\Lambda_{\mathcal T}\cap\operatorname{range}(A^*)\)
+nor an estimate for \(C^{-1}\). The common determinant in (12.1)
+cancels before either inequality. Thus exact equality with a physical
+lattice, a whole-space isometry, and payment of (9.8) are not necessary
+conditions for every possible attachment.
+
+### 12.2. An actual adjoint inclusion can replace lattice equality
+
+There is also a useful controlled inclusion when short vectors in a
+specific lifted range are available. Let \(v_1,\ldots,v_d\) be
+independent actual forms, integral at every finite embedding, with
+\(\|v_i\|_\sigma^2\le e^B\). Let \(a_{\rm cls}>0\) be an integer
+divisible by the relevant class-stabilizer orders, and put
+
+\[
+ z_i=a_{\rm cls}H g_1^*v_i.                         \tag{12.2}
+\]
+
+The local Fock-dual vectors in norm_det_compressedGramOp_padic_le
+read \(H\) times the actual translated table coordinates. Pairing
+their integral images under \(g_1\) with \(v_i\), and applying
+LevelForms.lean, norm_inner_le_one with \(a_{\rm cls}\), proves
+integrality of (12.2) in those same table lattices. The hook identity
+used here is weylGram_mul_fockPairing. If the \(v_i\) span
+\(L_1\), then \(g_1^*u_1=\overline{\gamma_1}A^*\) shows that
+the \(z_i\) span \(\operatorname{range}(A^*)\).
+For a smaller range \(L'\), they span \(g_1^*L'\); this need not
+be the canonical subspace \(SK\).
+
+The actual comparison-form operator bound gives
+
+\[
+ \|z_i\|_\sigma^2
+ \le a_{\rm cls}^2H\exp(2rB_0+B).                  \tag{12.3}
+\]
+
+For the all-conjugate assertion, use the finite class-value realization:
+its Weyl matrices and class weights are rational. Conjugating an
+adjoint by \(\sigma\) gives the adjoint of the operator conjugated
+by \(\mathrm{conj}\circ\sigma\circ\mathrm{conj}\); one does not
+assume that \(\sigma\) commutes with complex conjugation. The source
+bound holds for this automorphism too.
+
+This produces an integral frame inside the actual intersection lattice,
+which is sufficient for an upper determinant bound; equality of the
+lattices is unnecessary. In the rational realization of (9.4),
+Hadamard's inequality yields
+
+\[
+ \log q+\sum_\ell e_\ell-d\log H
+ \le d\bigl(2\log a_{\rm cls}+2rB_0+B\bigr),       \tag{12.4}
+\]
+
+with no further clearing for the displayed integral frame. The hook
+factor cancels. For algebraic coefficient realizations, retain the
+all-conjugate determinant bounds and local integral inclusions instead
+of silently treating \(q\) as rational. The class factor remains in
+(12.4); choosing it from card_classAut_dvd_chosenGroupOrder requires
+that declaration's actual rank hypotheses. This calculation does not
+assert the required short spanning family in every smaller lifted range.
+
+### 12.3. The source really pays its path and projection factors
+
+CrudeRows.lean supplies the onto, twist-independent path map and its
+period identity in exists_isTidy_integral_eq_gridPeriod. The same file
+supplies one \(N\le\exp(x^{99}b^2)\) in
+exists_mul_endPeriod_mem_embValRing and the archimedean estimate in
+endPeriod_le. DualWeights.lean, exists_dual_pairing_of_isHCParam,
+proves the integral dual identity \(CM_{\rm dual}=h_{\rm aux}I\)
+and the matching norm duality. Thus crude_rows obtains actual spanning
+forms with scalar-normalized integral twisted chains. Its common
+\(h_{\rm aux}N\) scaling is included in the archimedean estimate;
+the finite cancellation \(h_{\rm aux}\zeta_i\in
+h_{\rm aux}\mathcal O\Rightarrow\zeta_i\in\mathcal O\)
+is valid even at primes dividing \(h_{\rm aux}\).
+
+MonomialCoefficientVector.lean, goodProjTranslate_mem_integralForms
+and normSqAt_goodProjTranslate_le, then supplies the integral good
+projection with its stated norm cost. These are the inputs to
+SourceForwardHeightConstruction.exists_integral_completion. Writing
+
+\[
+ B_{\rm aux}=D.x^{99}+D.x_1^2D.b^2,\qquad
+ C_\gamma=(2D.m^2)(2D.tD.x^{999}),
+\]
+
+the original quota and budget pay precisely
+\(k(B_{\rm aux}+C_\gamma)\le D.\mathrm{rowDim}\,D.b\)
+for \(k=D.\mathrm{rowDim}-n\). The source proof therefore already
+has controlled spanning and integrality for its own completion; it
+does not depend on the canonical table construction in section 9.
+
+### 12.4. The weaker physical transfer still to establish
+
+For the original physical retained family, let \(y_i\) be its proposed
+actual images in \(D.\mathrm{rows}\). The forward application only
+needs an upper comparison and a retained arithmetic inclusion:
+
+\[
+ \operatorname{covolumeSq}(\Theta_1y)_\sigma
+       \le \exp(V_{\rm phys}+\varepsilon_\infty)
+       \quad\text{for every }\sigma,
+ \qquad
+ D.\mathrm{IndexLe}(y,\delta_{\rm phys}+\varepsilon_{\rm ind}).
+                                                               \tag{12.5}
+\]
+
+The second statement means the literal ShortAndEnough.lean contract:
+at every \(\ell,\iota\), and every twist \(\vartheta\) prime to
+\(\ell\), integral recombination matrices of the stated determinant
+lower bound must send these \(y_i\) to rows whose
+\(\Theta_\vartheta\)-images lie in integralForms. A controlled
+extra determinant loss is permitted and belongs in
+\(\varepsilon_{\rm ind}\). No lower-Gram estimate is required.
+With actual independence, \(d=D.\mathrm{rowDim}\),
+\(n\ge(1-4/D.b^2)d\), and the original \(k=d-n\), the source
+construction gives the allowance
+
+\[
+ V_{\rm phys}+2\delta_{\rm phys}
+       +\varepsilon_\infty+2\varepsilon_{\rm ind}+dD.b.
+                                                               \tag{12.6}
+\]
+
+These conditions suffice for that forward application on the actual
+source family. The attachment to the original physical certificate must
+also retain its determinant reading for the fitted family and its complete
+original population, including pivot, unserved and rank-zero factors.
+An untwisted Gram upper comparison does not identify two different
+twist-dependent determinant families. No such identification is silently
+included in (12.5).
+
+The integral Hasse inverse recovers physical coefficient coordinates;
+it does not yet prove the arithmetic inclusion in (12.5). A transplant
+using only the crude spanning family has a concrete larger cost. For
+\(d>0\), choose \(d\) independent crude source vectors, and let
+\(B\) send the coordinate basis to their untwisted lifts. Then
+\(\|B\|^2\le d e^{B_{\rm aux}}\), so for any rank-\(n\)
+coordinate matrix \(X\),
+
+\[
+ \det(X^*B^*BX)
+ \le \exp\bigl(n(B_{\rm aux}+\log d)\bigr)
+       \det(X^*X).                                  \tag{12.7}
+\]
+
+This coordinate comparison precedes any separately paid Hasse metric
+price. It charges the crude allowance on the retained \(n\) directions,
+whereas the original budget only pays it on \(k=d-n\). Further,
+crude_rows gives \(\gamma(\vartheta)\Theta_\vartheta z\) integral;
+its CostsSquares bound on the selected fit family does not itself give
+the uniform-in-all-twists retained IndexLe of (12.5).
+
+This is a limitation of the crude-path transplant, not of all source
+embeddings. ShortAndEnough.lean, Data.short_forms, supplies the actual
+maps \(B_s=q\,D.\mathrm{projectedPoincare}(s)\), with one positive
+rational \(q\), and a spanning subset
+\(S\subset D.\mathrm{integralRamified}\) for which
+
+\[
+ \|(\Theta_1B_s\phi)\|_\sigma^2
+ \le\exp(D.\mathrm{mainHeight}-D.mD.\mathrm{remainder}
+                         +D.\mathrm{logB}\,D.\mathrm{budget})
+ \quad(\phi\in S).
+\]
+
+For every finite \(t\subset D.G\), every finite family in
+\(\{B_s\phi:s\in t,\ \phi\in D.\mathrm{integralRamified}\}\)
+has IndexLe at most
+\(|t|\dim_{\mathbb C}(D.\mathrm{Column})D.\mathrm{budget}\).
+The norm assertion is for the displayed spanning subset; the index
+assertion applies to the larger integral image family. Identifying the
+original physical family with this actual projected-Poincare family,
+with its rank and determinant comparison, is therefore another
+concrete sufficient route to (12.5). It is distinct from applying the
+already source-derived analytic return without a physical attachment.
+
+Common full-frame determinants remain available: for invertible square
+\(X_D,X_E\), the factor \(\det(B^*B)\) cancels exactly from their
+Gram ratio. That cancellation requires no isometry. It does not alone
+establish the retained arithmetic inclusion or a comparison of the
+original \(n\)-column Grams. Establishing (12.5) with the original
+ranks and acceptable losses is a weaker, adequate target. This section
+adds a paper construction and corrects the scope of (9.8); it adds no
+conditional Lean interface or native closure claim.
+
+### 12.5. An actual short-image realization by integral Hasse recovery
+
+There is a constructive improvement to the last paragraph of 12.4:
+the physical integer amplitude columns can be realized in the actual
+short source span, with a proved upper Gram comparison and the source's
+uniform retained index. This uses a choice of actual short forms rather
+than an assertion that the physical coefficient coordinates already
+are the source's column coordinates.
+
+Keep the dimensions separate. Write \(d_{\rm src}=D.\mathrm{rowDim}\),
+\(M=|\Omega|\) for the original physical address count,
+\(m=|I|\) for the original nonempty physical bands, and \(n\) for
+the original retained rank. The following construction is for \(m>0\).
+Let \(E:\mathbb Z^I\to\mathbb Z^\Omega\) repeat a band coordinate
+on every address in that band. Let \(T\) and \(R\) be the existing
+integral physical Hasse translation and its inverse, and put \(J=TE\).
+Choose one existing address in each band and let \(P\) read those
+coordinates. Then
+
+\[
+ PE=I_m,\qquad L:=PR\in M_{m\times M}(\mathbb Z),\qquad
+ LJ=I_m,\qquad \|L\|^2\le U^4.                  \tag{12.8}
+\]
+
+Here \(\|P\|\le1\), and the last inequality is the original
+physical_energy bound for \(R\). NativePhysicalJetTransport.lean,
+physical_inverse and physical_decode, supply the inverse identity.
+Reading one representative is a coordinate decoder, not deletion of
+physical rows: the Gram on the right below still sums over **all**
+\(M\) original addresses. In particular this decoder introduces no
+count denominator. All original nonempty bands are retained.
+
+Choose the actual \(q,B,S\) from Data.short_forms and the actual
+finite \(t\) from Data.enough_forms. Define
+
+\[
+\begin{split}
+ H_{\rm short}&=D.\mathrm{mainHeight}-D.mD.\mathrm{remainder}
+                         +D.\mathrm{logB}\,D.\mathrm{budget},\\
+ W_t&=\sum_{s\in t}\operatorname{range}(B_s),\qquad
+ r_t=\dim_{\mathbb C}W_t,\\
+ \delta_{\rm src}&=|t|\dim_{\mathbb C}(D.\mathrm{Column})
+                                      D.\mathrm{budget}\\
+ &\le5d_{\rm src}\log(1+D.b^2)D.\mathrm{budget}.
+\end{split}                                                    \tag{12.9}
+\]
+
+Since \(S\) spans the ramified columns and \(q>0\), the actual
+vectors \(B_s\phi\), \(s\in t,\phi\in S\), span \(W_t\).
+If \(m\le r_t\), choose \(m\) independent such vectors
+\(y_i=B_{s_i}\phi_i\) and write \(Y e_i=y_i\). The same chosen
+\(Y\) is used for both signed profiles and for every twist. Put
+
+\[
+ \mathcal F=YL,\qquad X_D=EA_D,\qquad
+ \mathcal F(TX_D)=YA_D,\quad A_D\in M_{m\times n}(\mathbb Z).
+                                                               \tag{12.10}
+\]
+
+These are actual source rows. Explicitly, their \(j\)-th column is
+
+\[
+ (YA_D)_j=\sum_{s\in t}B_s
+       \left(\sum_{i:s_i=s}(A_D)_{ij}\phi_i\right),             \tag{12.11}
+\]
+
+and each parenthesized vector belongs to the actual
+integralRamified module. Formula (12.11) also applies to any other
+integer amplitude profile on these same bands, without changing
+\(Y,L,q,t\), or the source's arithmetic maps.
+
+**Uniform finite-place bound.** The index part of Data.short_forms is
+stated for individual members of the union of images, but its proof
+proves more: ModuleIndex.lean, IndexDvd.sup, controls the entire
+valuation-ring span of those images. Its target module is the inverse
+image of integralForms under the actual \(\Theta_\vartheta\).
+Every integer coefficient in (12.11) belongs to every valuation ring.
+Replacing the final subset_span step of the short_forms proof by
+closure under these finite integer sums therefore gives
+
+\[
+                D.\mathrm{IndexLe}(YA_D,\delta_{\rm src}).       \tag{12.12}
+\]
+
+This has the original quantifiers over every prime, every embedding,
+and every twist of level prime to that prime. It is independent of
+the sizes of the entries of \(A_D\); \(L\) adds no finite loss.
+It does **not** identify \(\delta_{\rm src}\) with the native
+physical index \(\delta_{\rm phys}\). For the notation of (12.5),
+one valid extra allowance is
+\(\varepsilon_{\rm ind}=(\delta_{\rm src}-\delta_{\rm phys})_+\).
+The upper bound in (12.9) is the original cheap source scale. A
+comparison with a particular physical allowance still requires the
+actual parameter and normalizer comparison; integer recombination
+alone proves no inequality between those two allowances.
+
+**All-conjugate upper Gram bound.** The actual short_forms bound and
+Cauchy--Schwarz give, for the conjugated operator at every \(\sigma\),
+\(\|(\Theta_1Y)_\sigma a\|^2\le
+m e^{H_{\rm short}}\|a\|^2\). All entries of \(L,A_D,J\)
+are integers, so they are unchanged by \(\sigma\). Thus
+
+\[
+ \operatorname{Gram}_\sigma(\Theta_1YA_D)
+ \ \preceq\ m e^{H_{\rm short}}A_D^*A_D
+ \ \preceq\ m e^{H_{\rm short}}U^4 A_D^*J^*JA_D,
+\]
+
+\[
+ \det\operatorname{Gram}_\sigma(\Theta_1YA_D)
+ \le e^{\,n(H_{\rm short}+\log m+4\log U)}
+                      \det(A_D^*J^*JA_D).                       \tag{12.13}
+\]
+
+Here \(\operatorname{Gram}_\sigma\) is the positive Gram of the
+coordinatewise \(\sigma\)-conjugated level-form values, with the
+source's rational Weyl metric and class weights: its determinant is
+the actual LevelForm.covolumeSq. It is not entrywise application of
+\(\sigma\) to the original Hermitian Gram. The source lemma
+norm_map_det_gram_le transfers the bound for every \(\sigma\) to
+the required \(|\sigma(\det G)|\) bound, using both \(\sigma\)
+and \(\mathrm{conj}\circ\sigma\circ\mathrm{conj}\). No
+commutation of an arbitrary automorphism with conjugation is assumed.
+
+For a full-column-rank \(A_D\), independence of \(Y\) preserves
+exactly the original retained rank \(n\). The source chain is
+injective, so its lifts preserve that rank too. No lower Gram bound
+or isometry is used. The factor \(nH_{\rm short}\) is the source's
+cheap retained allowance, not the crude complement allowance in
+(12.7). It is not an unpaid \(nB_{\rm aux}\) transplant.
+If the original positive native scalar gives
+\(G_{\rm native}=Q_{\rm phys}A_D^*J^*JA_D\), then (12.13),
+expressed relative to that Gram, has extra log determinant allowance
+\(n(H_{\rm short}+\log m+4\log U-\log Q_{\rm phys})\).
+The source rational \(q\) is already included in (12.9)--(12.13);
+it is not silently identified with \(Q_{\rm phys}\) or a nominal
+factorial normalizer.
+
+**What the determinant already reads.** For the original full anchored
+amplitude matrices \(\widehat A_D,\widehat A_E\in GL_m(\mathbb Q)\),
+at any one fixed source twist \(\vartheta\),
+
+\[
+ \frac{\det\operatorname{Gram}(\Theta_\vartheta Y\widehat A_D)}
+      {\det\operatorname{Gram}(\Theta_\vartheta Y\widehat A_E)}
+ =\left|\frac{\det\widehat A_D}{\det\widehat A_E}\right|^2
+ =\frac{\det(\widehat A_D^*J^*J\widehat A_D)}
+       {\det(\widehat A_E^*J^*J\widehat A_E)}.                   \tag{12.14}
+\]
+
+The common source Gram cancels exactly. The same cancellation holds
+for each conjugated realization. The original anchor determinants
+are those of NativeTrueZeroSchurFit.amplitude_det; they are not
+assigned new values. Applying (12.14) to the complete original list
+of nondegenerate blocks retains its actual pivots, anchors and count
+weights. Original unserved, rank-zero and scalar factors must still
+be carried separately with their original multiplicities. A common
+nonzero scalar cancels only between equal-rank matching factors.
+The construction neither manufactures extra blocks nor discards a
+zero scalar block. Empty retained determinants retain their value
+one and do not account for a separate scalar factor.
+
+Changing the twist is a different identity. On the selected span put
+
+\[
+ \zeta_Y(\vartheta)=
+  \frac{\det\operatorname{Gram}(\Theta_\vartheta Y)}
+       {\det\operatorname{Gram}(\Theta_1Y)}.
+\]
+
+Then the exact cross-twist ratio is
+
+\[
+ \frac{\det\operatorname{Gram}(\Theta_\vartheta Y\widehat A_E)}
+      {\det\operatorname{Gram}(\Theta_1Y\widehat A_D)}
+ =\zeta_Y(\vartheta)
+          \left|\frac{\det\widehat A_E}{\det\widehat A_D}\right|^2.
+                                                               \tag{12.15}
+\]
+
+If \(m=d_{\rm src}\), so \(Y\) spans all rows, then
+\(\zeta_Y(\vartheta)=D.\mathfrak z(\vartheta)/D.\mathfrak z(1)\).
+For a smaller span this identification does not follow. Completing
+to an actual source basis
+\(B=[Y,Z]\) and replacing \(\widehat A_D\) by
+\(\operatorname{diag}(\widehat A_D,I_{d_{\rm src}-m})\)
+gives the full source ratio in (12.15), with \(Y\) replaced by
+\(B\). Such a completion is inside the original source row space;
+every added direction is counted in the source complement. It is
+not a new physical population or an assertion that the source's
+complementary vectors are the original physical anchors.
+
+For the original forward contract one still needs the actual quota
+
+\[
+ (1-4/D.b^2)d_{\rm src}\le n\le m\le r_t\le d_{\rm src},
+ \qquad k_{\rm src}=d_{\rm src}-n,                              \tag{12.16}
+\]
+
+not merely the capacity \(m\le r_t\). The physical anchor count
+is \(m-n\); it cannot replace \(k_{\rm src}\) unless
+\(m=d_{\rm src}\). If (12.16) holds, (12.12)--(12.13) give a
+valid source forward allowance
+
+\[
+ \log\det(A_D^*J^*JA_D)
+ +n(H_{\rm short}+\log m+4\log U)
+ +2\delta_{\rm src}+d_{\rm src}D.b.                            \tag{12.17}
+\]
+
+The source construction pays its own original complement in this
+formula. What remains for the prescribed physical fitted determinant
+is an equality, or a sufficiently controlled determinant comparison,
+between this source twist action and the native fitted diagonal or
+\(U_\vartheta\) on the same complete amplitude family, with its
+actual scalar and factorial normalizers. Building the untwisted rows
+\(YA_D\) and proving (12.14) does not prove that intertwining.
+Equations (12.12)--(12.17) establish a concrete arithmetic realization
+and its price; they do not identify two twist families by their
+dimensions or by a common untwisted determinant.

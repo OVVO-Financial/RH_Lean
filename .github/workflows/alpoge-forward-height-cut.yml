@@ -136,6 +136,9 @@ jobs:
             compact-upstream/grh-compact/src/SourcePairedTestSelection.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourcePairedTestSelection.olean
             compact-upstream/grh-compact/SourcePairedTestSelection.*.closure.txt
+            compact-upstream/grh-compact/src/SourceShortFormIntegralSpan.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/SourceShortFormIntegralSpan.olean
+            compact-upstream/grh-compact/SourceShortFormIntegralSpan.*.closure.txt
             compact-upstream/grh-compact/src/SourceForwardHeightConstruction.lean
             compact-upstream/grh-compact/src/SourceForwardHeightReturn.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceForwardHeightConstruction.olean

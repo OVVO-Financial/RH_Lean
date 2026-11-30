@@ -70,7 +70,8 @@ def stage(project: Path) -> None:
     # native theorem an importable module and a standard Lake build target.
     for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
                    "NativePairedCoefficientChoice", "SourceThetaJetRecovery",
-                   "SourcePairedTestSelection", "SourceForwardHeightConstruction",
+                   "SourcePairedTestSelection", "SourceShortFormIntegralSpan",
+                   "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
         path = Path(*module.split(".")).with_suffix(".lean")
