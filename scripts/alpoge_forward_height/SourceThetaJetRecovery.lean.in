@@ -39,6 +39,7 @@ def evaluation (a : T → B.dualLattice)
     B.thetaSpace χ →ₗ[ℂ] (T → ℂ) :=
   LinearMap.pi fun s => ℓ.comp (hB.thetaShiftEnd (-a s))
 
+omit [IsFullRankLattice L] [IsPosRiemann B] [Fintype T] in
 @[simp] theorem evaluation_apply (a : T → B.dualLattice)
     (ℓ : B.thetaSpace χ →ₗ[ℂ] ℂ) (g : B.thetaSpace χ) (s : T) :
     evaluation a ℓ g s = ℓ (hB.thetaShiftEnd (-a s) g) := rfl
@@ -51,6 +52,7 @@ def synthesis (a : T → B.dualLattice) (f : B.thetaSpace χ) :
   exact ∑ s, (LinearMap.proj s : (T → ℂ) →ₗ[ℂ] ℂ).smulRight
     (hB.thetaShiftEnd (a s) f)
 
+omit [IsFullRankLattice L] [IsPosRiemann B] in
 @[simp] theorem synthesis_apply (a : T → B.dualLattice)
     (f : B.thetaSpace χ) (z : T → ℂ) :
     synthesis a f z = ∑ s, z s • hB.thetaShiftEnd (a s) f := by
