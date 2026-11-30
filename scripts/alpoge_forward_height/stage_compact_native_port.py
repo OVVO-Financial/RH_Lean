@@ -152,6 +152,10 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.ClassField.Places.AdeleNorm": (
         ("rw [coeIdeal_span_singleton, ← map_mul, inv_mul_eq_div]",
          "rw [coeIdeal_span_singleton, spanSingleton_mul_spanSingleton, inv_mul_eq_div]", 1),),
+    "Lib.ClassField.HeckeL.HeckeContinuation": (
+        ("(eventually_nhdsWithin_iff.2 (by grind))",
+         "(eventually_nhdsWithin_iff.2 "
+         "(e.mono fun s hs hs1 ↦ (hs hs1).trans (A hs1).1))", 1),),
 }
 
 
