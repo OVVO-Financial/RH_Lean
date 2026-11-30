@@ -8,6 +8,17 @@ cheap *signed* repair without requiring a cheap path in the complementary
 graph. No source replay success, native-only gain estimate, or production
 RH closure is claimed.
 
+**Subsequent verification, 30 November 2026.** The closed source producer
+and original native complete-window return were independently replayed at
+`b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`. The additional direct
+closed psi error bound passed at
+`930b8eac5a7dca8c828be05a2b74c26336a81586`. These later checks verify
+the source input used by this paper deduction; they do not claim a new
+Lean theorem for J^sharp or an independent native gain construction.
+See the [source verification record](SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129.md)
+and [direct Chebyshev/Li return](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md)
+for the current scope and exact receipts.
+
 ## 1. The signed integer repair exists without a flow assumption
 
 Keep the original x,m,c,J_new, h_p=v_p(J_new), and complete P* (served

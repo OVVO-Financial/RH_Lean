@@ -2,12 +2,23 @@
 
 ## Status and mathematical input
 
-This continues the existing #1216 frontier. The source-derived forward
-producer and original native return were verified at
-`b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`; the exact receipt is in
+This continues the existing #1216 frontier. The complete hosted workflow
+passed at `ecec9ebdae7e050dbdf556232de3dd617cdff981`:
+[run 46438045969](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46438045969),
+including native prerequisite jobs 141915239571 (Lean 4.34.1) and
+141915240381 (Lean 4.35.0), and compact replay job 141917096747.
+The closed direct psi wrapper and all four Chebyshev/Li roots passed
+warnings-fatal compilation, exact target and dependency checks,
+standard-axiom auditing and independent kernel replay. The full receipt
+and earlier failed attempts are preserved in
 [SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129](SOURCE_FORWARD_HEIGHT_CONSTRUCTION_20261129.md).
-The new direct Chebyshev and Li-fan Lean attachment is being checked
-separately. No new verification success is asserted by this initial note.
+
+The [complete replay artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46438045969/artifacts/15390775924)
+has ZIP SHA-256
+`ff1ea1e1240642e6cf36663c8d4faa88cad184e02e06c463cb08b2f71a6f33ec`.
+This verifies the source-derived arithmetic return in the isolated
+Lean 4.35.0 environment. The independent physical Hasse identification
+and production native acceptance remain open.
 
 The useful quantitative input already occurs before the smoothed principal
 return: the explicit formula and the zero exclusion obtained from the
@@ -30,6 +41,31 @@ In particular, this route does not attempt to differentiate the previously
 obtained bound on G_z. A finite-difference recovery of an unsmoothed
 prime sum from only an O(sqrt(x)) smoothed estimate would generally lose
 the needed scale. The existing direct psi estimate avoids that step.
+
+## Formal attachment and scope
+
+The [closed source return](../scripts/alpoge_forward_height/SourceForwardHeightReturn.lean.in)
+and [Chebyshev/Li attachment](../scripts/alpoge_forward_height/SourceChebyshevLiFanReturn.lean.in)
+contain the following five new closed declarations. Their hosted
+verification status is recorded above and in the source construction receipt.
+
+| Namespace and declaration | Literal target | Verified closure count |
+| --- | --- | ---: |
+| SourceForwardHeightReturn.nativePNTError_vonKoch | One nonnegative constant bounds the inclusive native psi error by sqrt(N)(1+log N)^2 for every natural N>=2. | 209205 |
+| SourceChebyshevLiFanReturn.chebyshevInteger_vonKoch | The same scale for log of the actual positive finite-product integer minus N. | 209222 |
+| SourceChebyshevLiFanReturn.squareEndpointVonKoch | The original VFMidSquareEndpointVonKochBoundedStatement. | 209353 |
+| SourceChebyshevLiFanReturn.primeLiVonKoch | The original PrimeLiVonKochBoundedStatement, for all real x>=4. | 209393 |
+| SourceChebyshevLiFanReturn.floorLiBacklog_vonKoch | One nonnegative constant bounds the actual integer prime/floor-Li backlog by R log R for every natural R>=2. | 209390 |
+
+Both namespaces above are under `RHLean.Analysis`. The guards check
+the exact targets, require the constructed source forward producer and
+the direct psi proof in the complete type-and-body dependency closures,
+and exclude terminal RH inputs and the separate classical von Koch
+criterion. The replay requires fresh warnings-fatal compilation,
+standard-axiom closure and independent kernel checking. The eventual
+outer-fan containment, tensor compensation order and calibrated signed
+repair are the paper deductions below; this attachment does not claim
+new Lean roots for those three deductions.
 
 ## 1. Two actual integers with different roles
 
@@ -150,6 +186,55 @@ The existing square-endpoint-to-prime-Li theorem then gives its original
 all-real von Koch proposition. The separate `ClassicalVonKochRHCriterion`
 is not needed to prove this estimate.
 
+### The classical analytic implication, with its premise visible
+
+For completeness, an arbitrary bound (8) gives the usual von Koch
+implication without any additional arithmetic hypothesis. Write
+E_pi(x)=pi(x)-Li_2(x). Reverse partial summation gives the exact identity
+
+\[
+ \theta(x)-x=E_\pi(x)\log x
+       -\int_2^x\frac{E_\pi(t)}t\,dt-2.
+\]
+
+Thus theta(x)-x=O(sqrt(x) log^2(x)); (4) gives the same estimate
+for psi(x)-x. For Re(s)>1, absolute convergence gives
+
+\[
+ -\frac{\zeta'}{\zeta}(s)-\frac{s}{s-1}
+   =s\int_1^\infty(\psi(x)-x)x^{-s-1}\,dx.
+\]
+
+The error estimate makes the integral holomorphic for Re(s)>1/2:
+on every compact subset of that half-plane its integrand and complex
+derivatives are dominated by an integrable power times a power of log x.
+Meromorphic continuation then identifies the two sides throughout the
+half-plane. A zeta zero there would give the logarithmic derivative
+a nonzero residue, contradicting holomorphy of the right side. The
+subtracted s/(s-1) accounts for the pole at one. The functional equation
+reflects any zero to the left of the critical line to one on its right,
+so every nontrivial zero lies on the critical line.
+
+This is a paper proof of the analytic implication. The new Lean
+attachment proves the original `PrimeLiVonKochBoundedStatement`; it
+does not manufacture or assume a `ClassicalVonKochRHCriterion` instance.
+The already verified source-derived formal RH consequence still uses
+the original #1205 complete-window consumer, as recorded in the source
+construction receipt.
+
+A separately formalized generic converse is available at the frozen
+Schoenfeld repository revision
+`0e52d7b1a83fb548f6395546828a923a2e3d9627`:
+[`riemannHypothesis_of_chebyshev_psi_sub_isBigO`](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/blob/0e52d7b1a83fb548f6395546828a923a2e3d9627/SchoenfeldRH/Converse/PsiBigO.lean)
+takes the Mathlib psi error bound O(x^(1/2+epsilon)) for every
+epsilon>0 and proves the literal Mathlib RH proposition. Its Mathlib-only
+imports and Mellin proof provide the analytic converse without using a
+closed RH theorem as input. It is an available external analytic
+resource; the present attachment retains the original #1205 return.
+The arbitrary prime-Li-to-psi reverse-Abel specialization is not already
+packaged as a theorem in this attachment, and the old two-direction
+`ClassicalVonKochRHCriterion` interface remains explicitly uninstantiated.
+
 ## 4. Literal Li backlog and canonical fan
 
 Keep exactly the original quantities
@@ -172,8 +257,9 @@ discrete-Li reference is not substituted for it. The square-root-two
 normalization of canonical VF changes a fixed base constant only; (8)
 and (9) retain the literal Li_2 reference.
 
-Here is the paper consequence for the actual outer fan. Let L_R(t) be
-the Li_2 chord from R^2 to (R+1)^2, 0<=t<=1. Since
+Here is the paper consequence for the actual outer fan. For an integer
+R>=2 and x in [R^2,(R+1)^2], set t=(x-R^2)/(2R+1). Let L_R(t) be
+the Li_2 chord from R^2 to (R+1)^2 at this same t in [0,1]. Since
 Li_2''(x)=-1/(x log^2x),
 
 \[
@@ -228,6 +314,9 @@ Telescoping the ceiling errors shows that at most J/4+1 gaps are
 j+1. At least 3J/4-1 gaps are odd, and each has an even endpoint.
 Each endpoint belongs to at most two transitions. These even arrivals
 occur beyond 2 and therefore are actual unmatched negative sites.
+In the original increment convention, an arrival at a=ceil(f(k))
+is the site n=a-1, with eta(n)=-1; n is in the original Ico 4 R^2
+population once the fixed initial endpoints are excluded.
 Cutting off initial and final endpoints changes only a fixed number.
 For all sufficiently large X one may take
 
@@ -303,7 +392,8 @@ unchanged. The existing complete comparison gives
  G_z(x)=-\frac6c\log R_{\rm new}(x)+O(\sqrt x).
 \]
 
-Consequently, with constants chosen before x,
+Consequently, with constants chosen before x, for all sufficiently
+large real x,
 
 \[
  \frac{|\log(A_{\rm rep}/B_{\rm rep})|}{c}
@@ -323,6 +413,24 @@ J^sharp is asserted. For every fixed epsilon>0 the displayed bound
 has the required O_epsilon(x^(1/2+epsilon)) scale on the original
 complete [Y,Y^(3/2)] windows.
 
+For the actual G_z window supplier, its constants can also be displayed
+before the window is chosen. If 0<epsilon<1/4, use
+1+log t <= (1+2/epsilon)t^(epsilon/2), for t>=2, directly in (1)
+and the exact tail identity. Then
+
+\[
+ |G_z(y)|\le C_\varepsilon y^{1/2+\varepsilon}\quad(y\ge2),
+ \qquad
+ C_\varepsilon=
+ \frac{C_\psi(1+2/\varepsilon)^2}{1/2-\varepsilon}.
+\]
+
+Given any Y_0 choose Y=max(Y_0,2). The same C_epsilon works at every
+real point of the entire interval [Y,Y^(3/2)]. If using the calibrated
+repair comparison as well, increase Y to its fixed initial threshold;
+the constant is still selected before Y_0. No subsequence or smaller
+population is substituted for the original window.
+
 ## 7. The remaining independent native estimate
 
 The positive integer and the exact factorization by themselves do
@@ -334,8 +442,8 @@ source producer, its derived zero exclusion, and the explicit formula.
 An independent native replacement must prove the small signed repair
 cost or its equivalent native quantitative estimate from the actual
 gain-bearing arithmetic operation. It cannot pay A_rep by merely
-adjoining its prime factors: that pays the whole negative part rather
-than the signed difference. Nor does A_rep | B_rep X give cheap
+adjoining its prime factors: that pays the full unsigned cost log A_rep
+rather than the signed difference. Nor does A_rep | B_rep X give cheap
 signed cancellation when A_rep and B_rep are coprime.
 
 The value of this route is that its arithmetic output is explicit:
@@ -343,3 +451,78 @@ the size of C_N, the actual Li backlog, and the signed cost of the
 complete calibrated integer. The physical lattice inclusion of
 section 22 of the theta recovery note has not been silently asserted,
 and the production native acceptance contract is unchanged.
+
+## 8. Where the source proof constructs a genuinely arithmetic integer
+
+The pinned source supplies a useful concrete model for a primitive
+translation. Its
+[Stickelberger integer construction](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/Voronoi/StickelbergerInteger.lean)
+starts from integral Bernoulli values, builds one finite integer matrix,
+proves its determinant nonzero, and obtains recovery through its
+adjugate. This is an actual arithmetic construction with its own
+proved cost.
+
+For N>=1 and e>=1, put
+
+\[
+ D_e=(e+3)!(e+2)N,\qquad
+ b_e(a)=D_eN^eB_{e+1}(a/N)\in\mathbb Z,
+\]
+
+and, on G=(Z/NZ)^*, put
+
+\[
+ g_e(a)=2b_e(a)+(-1)^e\mathbf1_{a=1}+\mathbf1_{a=-1},
+ \qquad T_e(s,t)=g_e(t/s).
+\]
+
+The source proves the integral polynomial lift before forming T_e.
+For a multiplicative character chi its eigenvalue is
+
+\[
+ \lambda_\chi=-2D_e(e+1)L(\chi,-e)+(-1)^e+\chi(-1).
+\]
+
+If chi(-1)=(-1)^e, the trivial-zero identity makes the first term zero
+and the correction gives 2(-1)^e. For opposite parity the correction
+is zero and the L-value is nonzero by the functional equation and
+classical nonvanishing to the right of one. Thus det T_e is nonzero
+without a terminal RH input. Define
+
+\[
+ u_e(c)=(c^e-1)(c^{e+1}-1),\qquad
+ X_e=u_e(N+1)u_e(2N+1)|\det T_e|.
+\]
+
+The source proves
+
+\[
+ 1\le X_e\le2^{(N+e+3)^6}
+\]
+
+and the common twisted Voronoi divisibility property
+`IsStickelbergerBound N e X_e`. The adjugate identity supplies the
+common integral recovery factor; a determinant size estimate pays it.
+These statements are upstream source results, not newly formalized
+native identifications in this attachment.
+
+The gain for the measured lift is supplied separately by
+[`Data.exists_indexDvd_Bmu_divisible`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean).
+For every admissible beta below
+1_{p in nonsplitPrimes} gain(p)-allowedLoss(p)+1 it constructs
+an actual column submodule whose index divides p^l, with
+l<=allowedLoss(p) dim(Column), and proves that p^(-beta) B_mu(phi)
+is integral for all the required qualified data and eligible twists.
+The companion
+[`sum_allowedLoss_mul_log_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean)
+pays the whole finite set of losses in the original budget.
+
+This identifies what a native substitute must transport: the same
+gain-bearing arithmetic map, its integral submodule, its index and
+the summable loss. The source kernel above is multiplicative on the
+unit group. An additive Ramanujan-shell table has no automatic
+intertwining with it. Likewise X_e does not by itself supply a cheap
+factorization of the unrelated native repair A_rep/B_rep. The new
+Chebyshev/Li return uses the source's proved producer, while the
+independent physical translation must still identify the actual
+operator and integral population at the stated cost.

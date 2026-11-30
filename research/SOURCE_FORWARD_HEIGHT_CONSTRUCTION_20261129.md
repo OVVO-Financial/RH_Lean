@@ -1,13 +1,14 @@
 # Explicit source forward construction and native analytic return
 
 Status: the complete hosted source workflow passed at
-`b30fbd9f5796e843641b31a7e0cb69b4c216aaa2`. The source-derived forward
+`ecec9ebdae7e050dbdf556232de3dd617cdff981`. The source-derived forward
 producer, original complete native window bound, literal Mathlib RH
 consequence, direct signed NNS and candidate-removal consequences, theta
 recovery, actual qualified paired-test selection, short-form integral span,
-and new paired-determinant primitive all passed warnings-fatal Lean 4.35.0
-compilation and independent kernel replay together. Both native prerequisite
-jobs passed. The exact current receipt and earlier receipts are below.
+paired-determinant primitive, closed direct psi bound and four new
+Chebyshev/Li consequences all passed warnings-fatal Lean 4.35.0 compilation
+and independent kernel replay together. Both native prerequisite jobs
+passed. The exact current receipt and earlier receipts are below.
 
 This is an auxiliary source-derived proof. The physical Hasse attachment
 and the production native RH acceptance contract are not complete. In
@@ -16,8 +17,10 @@ assert the remaining source/physical lattice inclusion.
 
 The subsequent [Chebyshev integer and Li-fan attachment](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md)
 exposes the direct psi bound before the smoothed return, then applies the
-existing square-theta Abel and floor-Li bridges. Its new code is pending a
-separate hosted replay; the b30 receipt below does not certify that addition.
+existing square-theta Abel and floor-Li bridges. The new closed psi wrapper
+first passed at `930b8eac5a7dca8c828be05a2b74c26336a81586`; the complete
+repaired Li helper then passed at the current verified code revision above.
+The older b30 receipt below predates this addition.
 
 ## Exact construction
 
@@ -88,6 +91,68 @@ The repository's production environment and its terminal acceptance target are
 unchanged. This source-derived return is deliberately not named or installed
 as the production `native_riemannHypothesis`.
 
+## Chebyshev and Li extension: complete verified receipt
+
+[Run 46438045969, compact job 141917096747](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46438045969/job/141917096747)
+completed successfully at code head
+`ecec9ebdae7e050dbdf556232de3dd617cdff981`. Native prerequisite jobs
+`141915239571` (Lean 4.34.1) and `141915240381` (Lean 4.35.0) also
+succeeded. All ten source-phase modules freshly compiled with warnings
+fatal and passed independent `leanchecker` replay. Every required final
+success marker and closure-file gate passed.
+
+The source and compiler pins remain `72fead102f663d5c7a407964a13dc0cf9d977207`,
+Lean 4.35.0, and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+The changed source blobs checked by this extension are:
+
+| Source | Verified Git blob |
+| --- | --- |
+| RHLean/Analysis/AlpogeThin/NativePrincipalSpectralReturn.lean | `0d794dc9d34259d04933de0db4965b5e79692d55` |
+| NativeForwardHeightCut.lean.in | `2b227414a516734a6938730894314160c946a794` |
+| SourceForwardHeightReturn.lean.in | `81ae13fb1fb84e76d88cb4c83f05e7331a4bc369` |
+| SourceChebyshevLiFanReturn.lean.in | `d1952b98e331a03127683dbd36d52bdb076e7e03` |
+| stage_native.py | `85acff3988ee27ac36a4b449b8b1a4c5c23a4cc0` |
+
+The templates and staging script are in `scripts/alpoge_forward_height`
+(the spectral source has its full path above). The staged research imports
+use hierarchical `research.X` module names in place of the original single
+escaped `«research.X»` names. Only import spellings change in those staged
+research sources and the final helper; their declaration and proof text is
+retained. The manifest records original and staged SHA-256 hashes.
+
+All five new closed roots below have exactly `propext`, `Classical.choice`
+and `Quot.sound` as transitive axioms. Their complete type-and-body closures
+require the actual constructed forward producer and the direct psi proof;
+the original exact target checks and exclusions of terminal RH inputs,
+geometric placeholders and the classical von Koch criterion all passed.
+
+| New checked declaration, under RHLean.Analysis | Closure count |
+| --- | ---: |
+| SourceForwardHeightReturn.nativePNTError_vonKoch | 209205 |
+| SourceChebyshevLiFanReturn.chebyshevInteger_vonKoch | 209222 |
+| SourceChebyshevLiFanReturn.squareEndpointVonKoch | 209353 |
+| SourceChebyshevLiFanReturn.primeLiVonKoch | 209393 |
+| SourceChebyshevLiFanReturn.floorLiBacklog_vonKoch | 209390 |
+
+All prior core and helper closure counts in the b30 receipt below were
+reproduced unchanged. The final helper emitted
+`SOURCE_CHEBYSHEV_LI_FAN_RETURN_CHECKED`, passed its independent replay,
+and then passed every final marker and required-file check.
+
+The [complete source replay artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46438045969/artifacts/15390775924)
+has ZIP SHA-256
+`ff1ea1e1240642e6cf36663c8d4faa88cad184e02e06c463cb08b2f71a6f33ec`.
+The [native port and staging manifest](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46438045969/artifacts/15389041168)
+have ZIP SHA-256
+`046ed130281d8c73974424d7cca8aeedd6f74eb2e94c022d5b7c108c0efa5265`.
+
+This is the current successful code receipt. Subsequent documentation-only
+updates preserve that exact checked code revision. The new roots prove the
+actual arithmetic bounds described in the companion Chebyshev note; they
+do not instantiate the old two-direction `ClassicalVonKochRHCriterion`
+interface, assert the physical Hasse/source-map identification, or install
+the production native RH root.
+
 ## Complete verified receipt
 
 [Run 46365150738, compact job 141669815364](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46365150738/job/141669815364)
@@ -141,10 +206,41 @@ conclusion or silently supplied as an instance.
 The [complete preserved artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46365150738/artifacts/15352114035)
 has ZIP SHA-256
 `2dfe86c68541764f5516753faa1606d2c0b30484aced3f8ef4e78ab358b6e3ef`.
-This is the current successful code receipt. Subsequent documentation-only
-updates do not change which code revision was independently replayed. The
+This is the complete receipt preceding the Chebyshev extension. Subsequent
+documentation-only updates do not change which code was replayed. The
 earlier receipts below preserve the development record and their exact
 limitations; their later-helper failures are resolved by this run.
+
+## Direct Chebyshev psi return verified; initial Li helper repair
+
+[Run 46433406496, compact job 141901640633](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46433406496/job/141901640633)
+ran at `930b8eac5a7dca8c828be05a2b74c26336a81586`. Both native
+prerequisites passed, as did the exact determinant cut and the original
+native windows. The source return then freshly compiled and independently
+replayed the new closed theorem
+`RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch`.
+Its exact target has one nonnegative constant for every natural N>=2;
+its type-and-body closure contains 209205 declarations and has only
+`propext`, `Classical.choice`, and `Quot.sound` as axioms. The original
+source forward, window, RH, NNS and candidate roots retained closure
+counts 144351, 209864, 210014, 209967 and 209883 respectively. Every
+existing source extension also freshly compiled and passed kernel replay.
+
+The final `SourceChebyshevLiFanReturn` module failed at three elementary
+inequality expressions: an implicit nonnegative multiplier and the side
+of addition were not elaborated as intended. Its Chebyshev-integer root
+elaborated with the standard three axioms and closure count 209222, but
+the failed module was not replayed and that root is not called verified
+by this receipt. The failed object was deleted by the existing harness.
+The repair at `ecec9ebdae7e050dbdf556232de3dd617cdff981` changes only
+those three expressions, preserving all statements, constants and guards.
+The new helper blob is `d1952b98e331a03127683dbd36d52bdb076e7e03`.
+
+The [partial-run artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46433406496/artifacts/15389110292)
+has ZIP SHA-256
+`70b4f7bf6dd08353ff43364d548347ad1c2b76264293ba151badb58e64d4261a`.
+This is a partial successful return inside an overall failed workflow,
+not a success receipt for the full Li attachment.
 
 ## First verified core receipt
 
