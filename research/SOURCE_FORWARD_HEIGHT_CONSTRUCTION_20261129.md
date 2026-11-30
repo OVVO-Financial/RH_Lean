@@ -71,3 +71,28 @@ actual coefficient evaluation, qualified projection, integral recovery,
 original retained rank, determinant reading and complete population. The
 source-derived closure supplies a concrete forward mechanism against which
 that attachment can be checked; it does not assert the missing equality.
+
+## Common qualified coefficient test
+
+The additional native file
+[NativePairedCoefficientChoice.lean](NativePairedCoefficientChoice.lean)
+constructs a single choice among `u`, `v`, and `u+v` that attains both
+nonarchimedean maxima. It also gives the two-stage choice of a common
+section and a common functional inside the existing biadditive coefficient
+pairing. It uses only coefficients zero and one, including at the prime two.
+
+[SourcePairedTestSelection.lean.in](../scripts/alpoge_forward_height/SourcePairedTestSelection.lean.in)
+applies that exact native file to the actual `AuxPair.IsTestForm`: its
+all-place integral condition and `IsTested` condition are additively closed.
+`common_rank_one_test` selects one actual qualified form for both conjugate
+readings on `Y.trivialLift`, then applies the original
+`DenominatorLe.rank_one_bound` with that form in both slots and the unchanged
+allowance `beta`. This is a substantive preservation statement for the
+original arithmetic projection, not a claim that the full physical Hasse
+projection has already been identified with it.
+
+These additions are submitted for hosted verification. Their replay retains
+the same warning, dependency and axiom guards and the independent kernel
+check. The complete paper derivation, including the original period and
+factorial factors, is in sections 10--11 of the
+[theta recovery attachment](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md).

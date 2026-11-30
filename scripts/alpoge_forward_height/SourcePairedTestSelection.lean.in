@@ -1,0 +1,112 @@
+import NativePairedCoefficientChoice
+import New.Selmer.RankOneDenominator
+import ForwardHeightAudit
+
+/-!
+One common qualified arithmetic test at the two conjugate places.
+
+The tests below are the actual `AuxPair.IsTestForm` of the pinned source,
+not a replacement coefficient datatype. Their all-place integral condition
+and their testedness condition are both preserved by addition. The native
+three-choice lemma therefore selects one test for both local readings, and
+the original rank-one denominator theorem applies to that same test twice.
+
+This removes a paired-selection issue on the actual projected arithmetic
+line. It does not identify a physical Hasse frame or its full determinant
+with the source's rows and lattices. Submitted for hosted verification.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+open LevelPlaces.LevelForm
+open RHLean.Analysis.NativePairedCoefficientChoice
+
+namespace SourcePairedTestSelection
+
+section Tests
+
+variable {E r n : Type*} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [Fintype n] {O : AuxPair E r n}
+
+theorem isTested_add
+    (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Submodule ℂ O.FormV)
+    {u v : O.FormV} (hu : O.IsTested e₀ Z u) (hv : O.IsTested e₀ Z v) :
+    O.IsTested e₀ Z (u + v) := by
+  intro w hw hS
+  exact Submodule.add_mem _ (hu w hw hS) (hv w hw hS)
+
+theorem isTestForm_add {p : ℕ} [Fact p.Prime]
+    {u v : O.FormV} (hu : O.IsTestForm p u) (hv : O.IsTestForm p v) :
+    O.IsTestForm p (u + v) := by
+  refine ⟨fun j => (integralForms j).add_mem (hu.1 j) (hv.1 j), ?_⟩
+  exact isTested_add _ _ hu.2 hv.2
+
+/-- Both readings use the same actual qualified form. No local lower bound
+is lost, and no new integral multiplier is introduced. -/
+theorem common_test_pairing {p : ℕ} [Fact p.Prime]
+    (ι₁ ι₂ : ℂ →+* PadicAlgCl p) (s : ℂ) (F : O.FormV)
+    (u v : O.FormV) (hu : O.IsTestForm p u) (hv : O.IsTestForm p v) :
+    ∃ w, O.IsTestForm p w ∧ (w = u ∨ w = v ∨ w = u + v) ∧
+      ‖ι₁ (s * inner ℂ w F)‖ =
+        max ‖ι₁ (s * inner ℂ u F)‖ ‖ι₁ (s * inner ℂ v F)‖ ∧
+      ‖ι₂ (s * inner ℂ w F)‖ =
+        max ‖ι₂ (s * inner ℂ u F)‖ ‖ι₂ (s * inner ℂ v F)‖ := by
+  let L : O.FormV →+ ℂ :=
+    { toFun := fun w => s * inner ℂ w F
+      map_zero' := by simp
+      map_add' := by intro a b; simp [inner_add_left, mul_add] }
+  exact two_place_norm_choice_of_add_closed
+    (ι₁.toAddMonoidHom.comp L) (ι₂.toAddMonoidHom.comp L)
+    (O.IsTestForm p) (fun _ _ ha hb => isTestForm_add ha hb) u v hu hv
+
+end Tests
+
+/-- The unchanged source finite-place estimate applies after the original
+rank-one projection, with the selected test in BOTH slots. The scale `s`
+may be the source's `N^2 / q₂.ratio` and both readings are on its literal
+`trivialLift`. The denominator allowance remains exactly `β`. -/
+theorem common_rank_one_test {P : Parameters} {D : Data P}
+    {n : Type*} [Fintype n] (Y : LValueData D.E n)
+    {l : PrimePadicIso} {β : ℝ}
+    (hDen : DenominatorLe l.2 Y.auxPair (tupleIdem _ fun _ => .X - 1)
+      (ℂ ∙ Y.trivialLift) β)
+    (hA : ∀ g, classAut stdRatPoints Y.chosenLevel g = ⊥)
+    (s : ℂ) (u v : Y.auxPair.FormV)
+    (hu : Y.auxPair.IsTestForm l.1 u) (hv : Y.auxPair.IsTestForm l.1 v) :
+    ∃ w, Y.auxPair.IsTestForm l.1 w ∧ (w = u ∨ w = v ∨ w = u + v) ∧
+      ‖l.2 (s * inner ℂ w Y.trivialLift)‖ =
+        max ‖l.2 (s * inner ℂ u Y.trivialLift)‖
+          ‖l.2 (s * inner ℂ v Y.trivialLift)‖ ∧
+      ‖l.2 (star (s * inner ℂ w Y.trivialLift))‖ =
+        max ‖l.2 (star (s * inner ℂ u Y.trivialLift))‖
+          ‖l.2 (star (s * inner ℂ v Y.trivialLift))‖ ∧
+      ‖l.2 (Nat.card (StdClasses Y.chosenLevel) *
+        inner ℂ w ((ℂ ∙ Y.trivialLift).starProjection w))‖ ≤ Real.exp β := by
+  obtain ⟨w, hw, hc, h₁, h₂⟩ := common_test_pairing l.2.toRingHom
+    (l.2.toRingHom.comp (starRingEnd ℂ)) s Y.trivialLift u v hu hv
+  exact ⟨w, hw, hc, h₁, h₂, hDen.rank_one_bound Y hA hw hw⟩
+
+end SourcePairedTestSelection
+
+#print axioms SourcePairedTestSelection.common_rank_one_test
+#print axioms RHLean.Analysis.NativePairedCoefficientChoice.paired_coefficient_choice
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let root := `SourcePairedTestSelection.common_rank_one_test
+  let count ← ForwardCutAudit.recordClosure env root
+    [`RHLean.Analysis.NativePairedCoefficientChoice.two_place_norm_choice_of_add_closed,
+      `AuxPair.IsTestForm, `DenominatorLe.rank_one_bound]
+    [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
+    (root.toString ++ ".closure.txt")
+  logInfo m!"SOURCE_PAIRED_TEST_SELECTION_CLOSURE {count}"
+  let paired := `RHLean.Analysis.NativePairedCoefficientChoice.paired_coefficient_choice
+  let pairedCount ← ForwardCutAudit.recordClosure env paired
+    [`RHLean.Analysis.NativePairedCoefficientChoice.two_place_three_choice]
+    [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
+    (paired.toString ++ ".closure.txt")
+  logInfo m!"NATIVE_PAIRED_COEFFICIENT_CLOSURE {pairedCount}"
+  logInfo "SOURCE_PAIRED_TEST_SELECTION_CHECKED"

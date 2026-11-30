@@ -1,10 +1,14 @@
 # Integral positive fits and full determinant recombination
 
-Status: paper constructions on the existing physical profiles. The new
-`NativePairedPositiveProfile.lean` submits the polynomial integral fit and
-its selected-place reading; its hosted verification is separate. The
-determinant and height calculations below are not a closed native
-forward-height supplier or a proof of the complete signed estimate.
+Status: the polynomial integral fit and its selected-place reading in
+`NativePairedPositiveProfile.lean` passed the hosted research Lean check
+with warnings fatal at commit
+`2371fa23c6c7d782e39d4cacbba5df3382e681c8`:
+[run 46340901989, job 141592249536](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46340901989/job/141592249536).
+The checked file has blob `695a1054701078f82d13428f3e5409876f15d4aa`.
+The determinant and height calculations below are paper proofs on the
+existing physical profiles; they are not a closed native forward-height
+supplier or a proof of the complete signed estimate.
 
 **The original physical forward determinant construction is obtained.**
 For the positive-capacity fit (2), retain the original D star rows, their
@@ -90,7 +94,7 @@ embedding j, not just at the selected embedding or its complex
 conjugate. The roots and the chosen fitted depths are positive real
 numbers, so complex conjugation fixes them.
 
-The submitted declarations `pairedDepth_reading`, `paired_capacity`,
+The hosted-checked declarations `pairedDepth_reading`, `paired_capacity`,
 `pairedDepth_integral`, `pairedDepth_norm_le_one` and
 `pairedDepth_selected_norm` in
 [NativePairedPositiveProfile.lean](NativePairedPositiveProfile.lean)

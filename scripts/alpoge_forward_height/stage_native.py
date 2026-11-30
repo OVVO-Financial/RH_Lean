@@ -69,12 +69,17 @@ def stage(project: Path) -> None:
     # These are the same source files used by the isolated replay. Give the
     # native theorem an importable module and a standard Lake build target.
     for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
-                   "SourceThetaJetRecovery", "SourceForwardHeightConstruction",
+                   "NativePairedCoefficientChoice", "SourceThetaJetRecovery",
+                   "SourcePairedTestSelection", "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
         path = Path(*module.split(".")).with_suffix(".lean")
-        source = Path(__file__).with_name(path.name + ".in")
+        source = (ROOT / "research" / path.name if module == "NativePairedCoefficientChoice"
+                  else Path(__file__).with_name(path.name + ".in"))
         (project / "src" / path).write_bytes(source.read_bytes())
+        if module == "NativePairedCoefficientChoice":
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()
+            manifest[module] = {"source": digest, "staged": digest}
         if "." not in module and f'name = "{module}"' not in config.read_text():
             with config.open("a") as f:
                 f.write(f'\n[[lean_lib]]\nname = "{module}"\n')

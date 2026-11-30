@@ -651,3 +651,403 @@ applies the finite determinant theorem to the **original source rows**,
 with their retained rank and full complement. This new restriction
 calculation changes neither that construction nor its verification
 status, and it is not a replacement for the physical Hasse attachment.
+
+## 10. Integral orbit homothety restricts without adding retained rank
+
+The next theorem in the same pinned ThetaOrthogonality file,
+IsAppellHumbert.exists_proportional_orbit_lattice, is stronger than
+complex irreducibility. Fix a valuation ring \(\mathcal O\subset\mathbb C\)
+with fraction field \(\mathbb C\). Its hypotheses are an integer \(N\)
+with \(NL^\vee\subset L\), \(N\in\mathcal O^\times\), and multipliers
+\(\eta(a)\) satisfying
+\(\eta(a)\eta(-a)\in\mathcal O^\times\) for every \(a\in L^\vee\).
+It compares submodules stable under the actual operators
+\(\eta(a)U_a\). For pure theta shifts one takes \(\eta=1\).
+At a \(p\)-adic place, additive valuations below are normalized by
+\(v(p)=1\).
+
+### 10.1. Exact restriction and the content bound
+
+Let \(\Lambda\subset W\) be an actual finite free, full-rank
+\(\mathcal O\)-lattice stable under these operators, and let
+\(0\ne f\in\Lambda\). Write \(\Lambda_f\) for the smallest stable
+\(\mathcal O\)-submodule containing \(f\). Then the cited theorem gives
+
+\[
+ \Lambda_f=a\Lambda,\qquad a\ne0.                    \tag{10.1}
+\]
+
+Indeed, apply it to a basis of \(\Lambda\) and the singleton \(f\).
+Its equivalence holds for every stable submodule. Taking that submodule
+first to be \(\Lambda_f\), and then \(a\Lambda\), gives both inclusions.
+Since \(f\in\Lambda\), \(a\Lambda\subseteq\Lambda\), so \(v(a)\ge0\).
+If \(\ell(\Lambda)\subseteq\mathcal O\) and \(c=\ell(f)\ne0\), then
+
+\[
+ 0\le v(a)\le v(c).                                  \tag{10.2}
+\]
+
+To see the upper bound, write \(f=ax\), \(x\in\Lambda\), and use
+\(c=a\ell(x)\). In particular \(c\Lambda\subseteq\Lambda_f\).
+For the original complete quotient orbit with its unit central
+multipliers, the stable module uses that same complete orbit; no new
+translation labels are required.
+
+Crucially, a fixed complex subspace \(K\subset W\) need not itself be
+translation-stable. Since multiplication by \(a\ne0\) preserves \(K\),
+
+\[
+ \Lambda_f\cap K=a(\Lambda\cap K).                    \tag{10.3}
+\]
+
+Thus, for an intersection lattice of rank \(d_K\), the relative local
+determinant valuation is exactly \(d_Kv(a)\), bounded by \(d_Kv(c)\);
+the logarithmic index price includes the factor \(\log p\).
+The exponent is the retained rank \(d_K\), not the ambient theta
+dimension. For the original injective physical column map
+\(Y=B_\Omega TX\) of section 6, this also reads
+\(Y^{-1}(\Lambda_f)=aY^{-1}(\Lambda)\), on its same retained
+coefficient domain. Also, for any one common complex-linear map \(F\),
+
+\[
+ F(\Lambda_f)=aF(\Lambda),\qquad
+ F(\Lambda_f)\cap K'=a\bigl(F(\Lambda)\cap K'\bigr).   \tag{10.4}
+\]
+
+No equivariance of \(F\) is required for (10.4) after (10.1) has been
+established. An identified common pushforward can therefore avoid
+constructing a separate inverse-table basis. The required equality
+with the *actual* arithmetic lattice must still be proved.
+
+### 10.2. The original level, jet factors and conjugate places
+
+The finite theta chart used in the source's
+Space.exists_entireTheta_eq and FrameSections has the displayed
+dual-lattice exponent \(N\). In the depth-indicator construction its
+choice is \(N=G:=D.gProd\), with \(\delta=\pi_G\) and
+\(\pi_G\overline{\pi_G}=G\). Its existing translation population has
+cardinality \(q_0=G^{24D.f}\) for the twelve-coordinate space.
+Consequently the unit hypothesis and unit level factor hold at
+\(p\nmid G\). This argument supplies no such conclusion at \(p\mid G\).
+
+The finite Weil phases have unit norm at every finite embedding:
+Parameters.norm_map_psi₀ and
+IsAppellHumbert.valuation_exp_riemannForm give the relevant unit
+statements. In the source's geometric section realization,
+exists_sections_of_translation_stable in
+ThetaGroup/ComplexComparison proves the more general
+\(\eta(a)\eta(-a)\)-unit condition from its actual translation lifts.
+That proof does not assert translation stability for Data.Tables.
+
+The jet normalization also has an explicit source check. Put
+\(M=\sum_\sigma m_\sigma\), let \(f_0\) be the indicator datum scaled
+by \(\kappa_0^{12}\), and let
+\(\ell_0=\bigl(\prod_\sigma m_\sigma!\bigr)[X^\alpha]T\) at the
+original scale \(\overline{\pi_G}\,\mathrm{jetScale}\). Thus
+\(\ell_0(f_0)=c\) is exactly section 3's numerator. The quotient
+\(\prod_\sigma m_\sigma!/\prod_{\sigma,i}\alpha(\sigma,i,())!\)
+is an integer, so changing from the normalized monomial derivative
+to this total-order factorial introduces no denominator.
+
+Use isAdmissibleComb_name with its actual algebraic generator
+\(g=D.\mathrm{piGBar}\), denominator parameter \(q=1\), and the
+indicator datum. Its denominator is
+\(\operatorname{absNorm}((\overline{\pi_G}))^{12}=G^{12D.f}\),
+by absNorm_piGBar. Its translations satisfy \(\pi_G x\) integral,
+so IsAdmissibleComb.smul_mem gives
+\(bf_0\in\mathrm{standardData}_{\pi_G}\) with \(b=G^{12D.f}\).
+This is sharper than substituting the natural generator \(G\) into
+smul_vacuumDatum_mem_standardData. Next,
+norm_jet_jetSeries_le_one makes the jet at scale
+\(\overline{\pi_G}\,P.d\,\mathrm{jetScale}\) integral on this module.
+By homogeneity, that functional is \(a_m\ell_0\), where
+
+\[
+ a_m=(P.d)^M,\quad b=G^{12D.f},\quad
+ c_{\rm int}=a_mbc,\quad t_{\rm int}=a_mbt.           \tag{10.5}
+\]
+
+These are stated source-module clearings. Applying (10.2) to a
+particular finite theta chart requires its lattice to contain
+\(bf_0\) and to lie in that standard-data module under the actual
+chart identification; membership in standard data alone does not
+identify an arbitrary chosen coefficient lattice.
+At \(p\nmid P.d\,G\), both displayed clearing factors are units.
+In general the depth-indicator estimate gives the exact safe bound
+
+\[
+ v_j(c_{\rm int}/t)
+ \le D.\mathrm{forcedPart}(p)
+    +12D.f\,v_p(G)+M v_p(P.d),\qquad
+ \frac{c_{\rm int}}{t_{\rm int}}=\frac ct.           \tag{10.6}
+\]
+
+The corrected \(t_{\rm int}\) is still independent of the local choice
+of \(\alpha,x_0\), since \(M\) is fixed by the prescribed total orders.
+Its additional all-conjugate log-size is exactly
+\(M\log(P.d)+12D.f\log G\). Keeping this term is necessary; the
+homothety theorem does not declare it to lie within a particular
+forward-height budget.
+
+The source proves finHeisOp_mem_standardData, so the necessary
+translation stability is available before the arithmetic projection.
+It does not erase (10.5). At \(p\mid G\), use the complete recovery
+(4.2), when its lattice-integrality hypotheses are met, with its
+additional \(v_p(q_0/h)\), rather than applying the unit-level
+homothety theorem. This keeps the original population.
+
+For a conjugate pairing, apply the lattice statement at both \(j\)
+and \(j\circ\mathrm{conj}\) using the actual conjugate identification.
+Its determinant clearing cost is the sum of the two local costs,
+not automatically twice either one. The explicit corrections are
+rational and satisfy
+
+\[
+ a_m\overline{a_m}=(P.d)^{2M},
+ \qquad b\overline b=G^{24D.f}.                     \tag{10.7}
+\]
+
+The jet value \(c\) need not be real. A single selected-place bound
+does not bound its conjugate at the same place; section 3's possibly
+different local choices must be checked against the original paired
+family. Equal-rank cancellation is valid when both profiles use the
+same established scalar and conjugate lattice identifications.
+
+### 10.3. What the actual period map supplies
+
+The exact source identity inner_adjoint_comparisonForm determines
+each component of \(A^*F\) through the periods
+
+\[
+ \int \overline{F(g)\,f^{\natural}_i(g)}
+                 \,\mathrm{tableTheta}(\zeta_i)(g)\,dg ,
+                                                               \tag{10.8}
+\]
+
+with its displayed congruence-group cardinality, \(G^{\mathrm{loss}}\),
+lineScale, glued-lattice Weil scalar and \(\kappa\) factors.
+The definition of tableTheta is the class sum with the fixed
+inclusion-matrix residue datum and the original Weyl polynomial.
+Equation (10.8) is an adjoint-period identity. It does not identify
+the table coefficient lattice, or its intersection with \(SK\), with
+the image of the complete translated-jet lattice.
+
+Likewise, tableTheta_adjoint_eq_zero gives the specific annihilation
+of unwanted Hecke-tested components used in exists_comparison_forms.
+It gives no integral surjectivity or lattice equality for (10.8).
+The missing applicability condition for (10.4) is therefore precise:
+one must identify the original table intersection
+\(\Lambda_{\mathcal T}\cap SK\) as the indicated common image or
+intersection of the stable theta lattices, in the original Weyl
+gauges, with the period factors in (10.8) included.
+
+Even an established (10.3) controls the *relative orbit content*.
+It leaves the inherited determinant of \(\Lambda\cap K\) itself
+in place. Thus it does not by itself pay the absolute signed
+lattice degree \(\log q+\sum_\ell e_\ell-d\log H\) in (9.8).
+It does remove the unnecessary demand that a retained subspace be
+Heisenberg-invariant when the ambient lattice identification is
+already available. This is a paper consequence of the cited
+source theorem, with no new Lean verification claimed.
+
+## 11. One integral choice serves a place and its conjugate
+
+The two local witnesses in section 10 can be combined without a field
+extension, including at the prime 2. More strongly, the same selection
+applies directly to the source's qualified rank-one test forms. It
+introduces no additional finite-place allowance in that application.
+
+### 11.1. The three-choice lemma
+
+Let an additive group carry two nonarchimedean magnitudes
+\(n_1,n_2\): they are unchanged by negation and satisfy
+\(n_i(u+v)\le\max(n_i(u),n_i(v))\). For any \(u,v\), one of
+
+\[
+ w\in\{u,v,u+v\}
+ \quad\text{satisfies}\quad
+ n_i(w)=\max(n_i(u),n_i(v))\quad(i=1,2).             \tag{11.1}
+\]
+
+For either magnitude, at least two of the three labeled candidates
+attain the maximum. If the two input magnitudes agree, the inputs
+themselves do; if they differ, the larger input and their sum do.
+The last assertion follows by applying the ultrametric inequality
+also to \(u=(u+v)-v\), or to \(v=(u+v)-u\).
+Two subsets of a three-element label set, each of size at least two,
+intersect. This proves (11.1), even when some candidates coincide.
+Only the integer coefficients 0 and 1 occur. In particular, there
+is no residue-field cardinality condition and no exception at 2.
+
+### 11.2. Apply it twice to the actual depth-indicator witnesses
+
+Fix the original totals \(m_\sigma\), modulus and prime, and the pair
+of embeddings \(j\) and \(j\circ\mathrm{conj}\). Section 3 supplies
+two witnesses \((\ell_1,f_1)\) and \((\ell_2,f_2)\), with the same
+nonzero \(t\), such that, writing \(F_p=D.\mathrm{forcedPart}(p)\),
+
+\[
+ |j(\ell_1(f_1)/t)|_p\ge p^{-F_p},\qquad
+ |j(\overline{\ell_2(f_2)/t})|_p\ge p^{-F_p}.        \tag{11.2}
+\]
+
+Here \(f_i\) is the actual indicator datum scaled by
+\(\kappa_0^{12}\), and \(\ell_i\) includes
+\(\prod_\sigma m_\sigma!\) and the original jet scale. Both chosen
+multiindices have precisely the same prescribed totals.
+
+First apply (11.1) on the datum space to the magnitudes
+\(|j(\ell_1(-)/t)|_p\) and
+\(|j(\overline{\ell_2(-)/t})|_p\). It selects
+\(f\in\{f_1,f_2,f_1+f_2\}\) preserving both lower bounds in
+(11.2). Next apply it on the functional space to
+\(|j((-)(f)/t)|_p\) and \(|j(\overline{(-)(f)/t})|_p\).
+It selects \(\ell\in\{\ell_1,\ell_2,\ell_1+\ell_2\}\).
+Thus, among at most nine pairs, one has \(c=\ell(f)\) with
+
+\[
+ |j(c/t)|_p\ge p^{-F_p},\qquad
+ |j(\overline{c/t})|_p\ge p^{-F_p},\qquad
+ \left|j\left(\frac{\overline c c}{\overline t t}\right)\right|_p
+       \ge p^{-2F_p}.                               \tag{11.3}
+\]
+
+The chosen pair may depend on \(p,j\); the original \(t\) remains
+uniform. This does not assert one coefficient good at every finite
+embedding simultaneously.
+
+The normalized maps \(bf\) and \(a_m\ell\) use exactly (10.5).
+The common factors work for both original witnesses and their sums:
+standard data is a module, the jet is additive, and every multiindex
+has the same total order \(M\). In particular
+\(c_{\rm int}=a_mbc\), \(t_{\rm int}=a_mbt\) still satisfy
+\(c_{\rm int}/t_{\rm int}=c/t\); no factor of 2 enters this local
+bound. The sum of the two monomial functionals is a polynomial jet
+with the same prescribed totals. The source's
+norm_jet_jetSeries_le_one permits arbitrary integral polynomial jets,
+so it does not require that sum to be a single monomial. Applicability
+to a specified coefficient lattice still has exactly the chart and
+lattice conditions stated in section 10.
+
+### 11.3. Keep the complete population and its actual metric
+
+Both indicators and both coefficient rows already belong to their
+original complete populations. Keep all of those entries; the chosen
+reading can simply be used as an auxiliary integer combination. If
+one wants it to be a displayed coordinate, a permutation or a single
+integral unimodular shear inserts the selected row or column. Duplicate
+witness labels need no extra coordinate. These operations preserve the
+complete coefficient lattice, rank, full square determinant up to sign,
+and all determinantal ideals in a rectangular presentation. They do not
+discard the other nominal coefficients or the other indicator data.
+
+There is a necessary metric qualification. Distinct multiindices with
+the same total orders can have different individual factorials
+\(\alpha!\). Their common \(\prod_\sigma m_\sigma!\) jet
+normalization does not make their Fock or Weyl weights equal.
+Under a coordinate shear \(y'=Py\), retain the original metric by
+\(W'=P^{-*}WP^{-1}\). Then \(\det W'=\det W\) for unimodular
+\(P\), so the full factorial metric determinant is unchanged.
+Keeping the old diagonal matrix after shearing would instead change
+the metric, and is not justified. Likewise, a selected sum cannot be
+assigned one of its summands' individual factorial weights.
+
+For a measured dual norm, the safe statement is
+\(\|\ell_1+\ell_2\|\le\|\ell_1\|+\|\ell_2\|\),
+with the actual two norms; the analogous statement holds for the
+sections. There is no asserted uniform bound relative to an arbitrarily
+chosen first factorial weight. For the unchanged complete translation
+frame, (5.1) applies to the selected functional itself:
+\(E_\ell^*E_\ell=\lambda_\ell I\). Its same scalar
+\(\lambda_\ell^r\) cancels between equal-rank profiles whenever
+the common-frame hypotheses of section 6 hold. This cancellation is
+an exact identity, not an estimate obtained by ignoring the weights.
+
+### 11.4. A direct application to the original qualified test forms
+
+There is also an actual-source application which does not require a
+new identification of a residue lattice with the table lattice.
+FitTwists.lean defines
+
+\[
+ \mathrm{IsTestForm}_p(\Xi)
+ \iff \bigl(\forall\text{ PadicPlace }v,
+                    \ \Xi\in\mathrm{integralForms}_v\bigr)
+       \ \land\ \mathrm{IsTested}(\Xi).             \tag{11.4}
+\]
+
+The first condition is membership in valuation-ring submodules; the
+second is membership in the specified orthogonal subspaces in
+AuxPair.IsTested. Both are closed under addition. Hence (11.1) preserves
+this literal qualification.
+
+In heightLe_inv_ratio, its local assertion \(K\) fixes
+\(\iota:\mathrm{PrimePadicIso}\) and the twist
+\(\vartheta=(\theta\iota)^j\), while allowing the PadicPlace
+instance to vary. Put
+
+\[
+ F=\mathrm{Pair.trivialLift}(H,\vartheta),\quad
+ \rho=q_2.\mathrm{ratio}(\vartheta),\quad
+ a(\Xi)=\frac{N^2\langle\Xi,F\rangle}{\rho},       \tag{11.5}
+\]
+
+where \(N\) is the source's U(1) class number. The original proof
+invokes this same \(K\) at an embedding \(\jmath\) and at
+\(\jmath\circ\mathrm{conj}\). Its two witnesses therefore have
+the same target \(F\), ratio \(\rho\), qualification and nonzero
+normalizer \(V\). The map \(a\) is additive, including with the
+source's conjugate-linear first inner-product argument. One use of
+(11.1) gives a single qualified
+\(\Xi\in\{\Xi_1,\Xi_2,\Xi_1+\Xi_2\}\) with
+
+\[
+ |\jmath(a(\Xi))|_p\ge|\jmath(V)|_p p^{-F_p},\qquad
+ |\jmath(\overline{a(\Xi)})|_p
+       \ge|\jmath(\overline V)|_p p^{-F_p}.          \tag{11.6}
+\]
+
+DenominatorLe.rank_one_bound allows these same two test forms to
+coincide. With \(P_F\) the projection onto \(\mathbb C F\), it gives
+
+\[
+ |\jmath(N\langle\Xi,P_F\Xi\rangle)|_p\le e^\beta.
+                                                               \tag{11.7}
+\]
+
+Using the nonzero original \(F\) and \(\rho\), the exact identity is
+
+\[
+ \overline{a(\Xi)}a(\Xi)
+ =\frac{N^4\|F\|^2}{\overline\rho\rho}
+       \langle\Xi,P_F\Xi\rangle.                  \tag{11.8}
+\]
+
+Consequently (11.6)--(11.7) retain precisely the original finite bill,
+
+\[
+ |\jmath(\overline VV)|_p p^{-2F_p}
+ \le e^\beta
+       \left|\jmath\left(
+          \frac{N^3\|F\|^2}{\overline\rho\rho}\right)\right|_p.
+                                                               \tag{11.9}
+\]
+
+The source proves \(\rho\) real, so its displayed \(\rho^2\)
+normalization is unchanged. The denominator contract requires
+integrality and testedness, not an additional archimedean bound on
+\(\Xi\); thus this selection adds no test-form norm price to that
+contract. The original conjugate bound for \(V\) is unchanged too.
+This establishes a common, quantitatively nonzero actual qualified
+test for the original rank-one projected line, at every prime.
+
+The source locations are FitTwists.lean, AuxPair.IsTested and
+AuxPair.IsTestForm; HeckeValueHeight.lean, the local \(K\) in
+heightLe_inv_ratio; RankOneDenominator.lean,
+DenominatorLe.rank_one_bound; and LevelForms.lean, integralForms.
+This is a paper consequence of those exact contracts. It resolves
+paired choice for that source test without proving the distinct
+equality of the complete physical Hasse/table lattices, their full
+determinants, or the arithmetic maps required in sections 6 and 9.
+It neither changes the retained rank nor replaces the original
+complement exponent in the forward determinant theorem.

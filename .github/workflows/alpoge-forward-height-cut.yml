@@ -127,9 +127,15 @@ jobs:
             compact-upstream/grh-compact/.lake/build/lib/lean/RHLean/Analysis/AlpogeThin/NativeForwardHeightCut.olean
             compact-upstream/grh-compact/RHLean.Analysis.ForwardHeightReturn.*.closure.txt
             alpoge-source-forward-height.log
+            compact-upstream/grh-compact/src/NativePairedCoefficientChoice.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/NativePairedCoefficientChoice.olean
+            compact-upstream/grh-compact/RHLean.Analysis.NativePairedCoefficientChoice.*.closure.txt
             compact-upstream/grh-compact/src/SourceThetaJetRecovery.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceThetaJetRecovery.olean
             compact-upstream/grh-compact/SourceThetaJetRecovery.*.closure.txt
+            compact-upstream/grh-compact/src/SourcePairedTestSelection.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/SourcePairedTestSelection.olean
+            compact-upstream/grh-compact/SourcePairedTestSelection.*.closure.txt
             compact-upstream/grh-compact/src/SourceForwardHeightConstruction.lean
             compact-upstream/grh-compact/src/SourceForwardHeightReturn.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceForwardHeightConstruction.olean
