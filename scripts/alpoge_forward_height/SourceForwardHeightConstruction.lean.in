@@ -31,7 +31,7 @@ lemma exists_integral_completion {P : Parameters} (D : Data P)
     ∃ c : D.MFoldTwist → ℂˣ,
       D.CostsSquares (2 * D.m * D.m) (c ·) ∧
       ∃ (k : ℕ) (z : Fin k → D.rows),
-        LinearIndependent ℂ (y ⊕ᵥ z) ∧ D.rowDim = n + k ∧
+        LinearIndependent ℂ (Sum.elim y z) ∧ D.rowDim = n + k ∧
         (∀ a ϑ l [Fact l.Prime] (j : PadicPlace l), l.Coprime ϑ.levelNorm →
           (c ϑ / c 1 : ℂ) • D.Θ ϑ (z a) ∈ integralForms j) ∧
         ∀ a σ, (D.Θ 1 (z a)).normSqAt σ ≤
