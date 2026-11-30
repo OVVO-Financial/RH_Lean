@@ -11,7 +11,8 @@ conjugating layer copying by the actual Hasse translation. It fixes every
 retained depth frame, preserves its full coefficient table under transpose
 retraction, preserves the original monotone clearing lattice without an
 additional index, and has squared real norm at most `U^9`. Its Lean proof
-source is submitted for hosted verification. A matched source-family indexing
+passed the production 4.34.1 hosted research check at `9f7dbb4`, with the
+exact receipt recorded in the note. A matched source-family indexing
 preserves testedness; its identification with the physical coefficient table,
 the original retained index, and the global allowance remain to be proved.
 
@@ -24,8 +25,11 @@ Gram traces required by the spectral route. The
 gives the exact cut criterion on all original complementary pairs. A symmetric
 sine-weight certificate proves every real-target cut, so the exact real
 targets and all ceiling targets are feasible on the full population. The
-original-scale obstruction to exact floor targets remains. The independent
-logarithmic size estimate for an exact-target flow is still open.
+original-scale obstruction to exact floor targets remains. A directed path
+construction also gives an exact-target flow with a strictly improved linear
+logarithmic allowance. Its exact optimization dual retains the original
+signed high-prime reading and the low-cofactor repair price. Their required
+square-root comparison and the original low-prime alignment remain open.
 
 The [November 30 Ramanujan-Petersson source audit](RAMANUJAN_PETERSSON_NATIVE_COMPARISON_20261130.md)
 records the user-supplied AxiomMath repository at its pinned head. Its

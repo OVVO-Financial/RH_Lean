@@ -2,10 +2,13 @@
 
 Date: 2026-11-30. Scope: the continuing #1216 physical attachment.
 
-Status: uniform mathematical argument and submitted Lean proof source in
+Status: uniform mathematical argument and hosted-verified Lean proof source in
 [NativePhysicalIntegralRetraction.lean](NativePhysicalIntegralRetraction.lean).
-The exact finite diagnostics below supplement that argument. Hosted Lean
-verification must be recorded separately; no local Lean was executed.
+The production Lean 4.34.1 research check passed at code commit
+`9f7dbb4ca9bf76d189798506ba0ebec816694679`; section 8 records the exact
+receipt. The finite diagnostics below supplement that proof. No local Lean
+was executed. The source-family comparison in section 6 remains a paper
+argument and is not included in this module's kernel-verification claim.
 The qualified arithmetic attachment and independent signed estimate remain
 open.
 
@@ -396,3 +399,33 @@ projection and the successful integral retraction on the same addresses.
 
 These finite checks do not prove an asymptotic signed bound, qualify a
 source test form, or replace hosted Lean verification.
+
+## 8. Hosted Lean receipt
+
+The unchanged production Lean 4.34.1 research workflow compiled
+`research.NativePhysicalIntegralRetraction` with warnings treated as
+errors at code commit
+[`9f7dbb4ca9bf76d189798506ba0ebec816694679`](https://github.com/OVVO-Financial/RH_Lean/commit/9f7dbb4ca9bf76d189798506ba0ebec816694679).
+The evidence is
+[run 46505088428, job 142153482763](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46505088428/job/142153482763).
+The compile step completed successfully at 15:24:55 EST (20:24:55 UTC) on
+November 30, 2026, with `compiled=1 cached=25`. The subsequent reuse check passed with
+`compiled=0 cached=26`.
+
+All four requested dependency printouts reported exactly
+`propext`, `Classical.choice`, and `Quot.sound`:
+
+- `retraction_cleared_range`;
+- `dual_retained_pairing`;
+- `retraction_energy`;
+- `paired_retraction_cleared`.
+
+The first hosted attempt exposed matrix simplification, universe, and
+local-cast elaboration errors. The passing revision fixes these explicitly
+using the proved matrix-vector identity, the source translation's universe,
+and the unfolded endpoint cast. No axiom, admitted proof, altered physical
+population, or new quantitative premise was added.
+
+This receipt covers the finite physical retraction and its stated
+specialization. It does not certify the separate source-form identification,
+the signed arithmetic estimate, or terminal RH acceptance.

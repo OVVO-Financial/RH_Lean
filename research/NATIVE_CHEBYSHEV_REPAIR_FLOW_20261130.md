@@ -7,10 +7,12 @@ original complementary allocations, then proves all the real-target cuts
 by one elementary sine-weight certificate on the complete address set.
 Thus the exact real ramp and all its ceiling targets are realizable.
 It also gives an obstruction to exact floor targets, even at a large
-original real-clock scale, and prices incidence rounding at both the
-large-prime and small-prime coordinates. The economical real norm of a
-target realization remains unproved. No new square-root bound for the
-signed arithmetic source or conditional RH endpoint is asserted.
+original real-clock scale, prices incidence rounding at both the
+large-prime and small-prime coordinates, and constructs a target flow
+with a strict improvement in the existing linear real-size allowance.
+The required square-root real-norm comparison remains unproved. No new
+square-root bound for the signed arithmetic source or conditional RH
+endpoint is asserted.
 The source-derived Chebyshev/Li return keeps its separate
 [existing verification receipt](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md).
 
@@ -283,11 +285,12 @@ complementary allocation realizing all `ceil(c(m/p-1))` at once.
 The exact floor targets still have the different condition (3.3).
 
 The sine weights are a simultaneous cut certificate; they usually
-underfill the high-prime targets and are not asserted to be the
-exact-target flow (3.9). The finite flow construction proves existence
-without controlling its signed real logarithm. In particular, (3.9)
-does not prove `L(B)-c M(m)=O(c sqrt(m))` or identify `B` with the
-independently norm-controlled calibrated allocation.
+underfill the high-prime targets and are not the exact-target flow
+(3.9). The finite flow theorem alone gives no real-size estimate.
+Section 5.1 constructs a particular exact-target flow with an explicit
+linear real-size improvement. Neither argument proves
+`L(B)-c M(m)=O(c sqrt(m))` or identifies `B` with the independently
+norm-controlled calibrated allocation.
 
 ## 4. An exact floor-target flow is sometimes impossible
 
@@ -387,11 +390,248 @@ integer need not be a complementary allocation, as section 4 proves.
 
 Equations (5.1)--(5.3) now give unconditional control of **rounding a
 feasible exact-ramp allocation**. They give no bound on `L(B)-c M(m)`.
-The newly established feasibility leaves that signed real-norm estimate open.
+The newly established feasibility leaves that signed real-norm estimate open;
+the following construction supplies a quantified linear upper allowance.
 Conversely, the calibrated allocation already has an independently
 priced real norm, but its prime response is the ramp plus the surviving
 signed residual. Conflating these two allocations would assume the
 missing arithmetic comparison.
+
+### 5.1. An exact-ramp flow with a strict linear real-size improvement
+
+Keep the original orientation from the label of `m-k` to the label of
+`k` on every upper address `m/2<k<m`. Consider the two complete profiles
+
+\[
+ B_k^{\rm lin}=2c(1-k/m),\qquad
+ B_k^{\sin}=c\omega(k/m),\qquad
+ F_k=B_k^{\rm lin}-B_k^{\sin}\ge0.
+\]
+
+Both have the same midpoint coefficient `c`. For `u>1`, write
+
+\[
+ \epsilon(u)=\frac{\{u\}(1-\{u\})}{u},\qquad
+ \delta(u)=(u-1)-\sum_{1\le j<u}\omega(j/u),\qquad
+ \sigma(u)=\epsilon(u)+\delta(u).
+\]
+
+At integral `u`, all three quantities are zero. For every original
+high prime, the complete fractional divisor readings proved above give
+
+\[
+ H_p(B^{\rm lin})=c(m/p-1+\epsilon(m/p)),\qquad
+ H_p(B^{\sin})=c(m/p-1-\delta(m/p)).                  \tag{5.4}
+\]
+
+Thus `F` is a nonnegative directed flow with incoming-minus-outgoing
+divergence `c sigma(m/p)>=0` at every high-prime vertex. Its only possible
+source is the original label `0`; its divergence is the negative sum of
+those high-prime divergences. Loops contribute zero divergence and may
+be discarded in the flow decomposition.
+
+There is a uniform elementary estimate
+
+\[
+ 0\le\delta(u)\le\frac23\sigma(u).                  \tag{5.5}
+\]
+
+It suffices to prove `sigma(u)<=3 epsilon(u)`. At nonintegral `u`,
+the finite sine sum in section 3 gives
+
+\[
+ \sigma(u)=\frac{\sin a\sin b}{\pi\sin(a+b)},\qquad
+ \epsilon(u)=\frac{ab}{\pi(a+b)},
+\]
+
+with the same positive `a,b` and `a+b=pi/u`. If `u>=2`, use
+`sin(a)<=a`, `sin(b)<=b`, and
+`sin(a+b)>=2(a+b)/pi` to obtain
+`sigma/epsilon<=pi/2<3`. If `1<u<2`, put `v=1-1/u`, so
+`0<v<1/2`. The formulas reduce to
+
+\[
+ \sigma(u)=\frac{\sin(2\pi v)}\pi,\qquad
+ \epsilon(u)=\frac{v(1-2v)}{1-v}.
+\]
+
+For `v<=1/4`, the estimate `sin(2 pi v)<=2 pi v` gives
+`sigma/epsilon<=2(1-v)/(1-2v)<=3`. For `v>=1/4`, use
+`sin(2 pi v)=sin(pi(1-2v))<=pi(1-2v)` to obtain
+`sigma/epsilon<=(1-v)/v<=3`. This proves (5.5), including the
+zero integral cases.
+
+Decompose the nonnegative flow `(2/3)F` into directed paths from `0`
+to its high-prime sinks and directed cycles. Such a decomposition
+exists for any finite real flow with only one source: repeatedly
+remove a directed cycle, or a positive-flow path from that source
+to a vertex with positive remaining divergence. Discard the cycles.
+The paths ending at `p` have total mass `(2/3)c sigma(m/p)`. Retain
+the fraction `3 delta(m/p)/(2 sigma(m/p))` of each such path, taking
+zero when `sigma=0`. Equation (5.5) puts these fractions in `[0,1]`.
+The resulting flow `f` has
+
+\[
+ 0\le f_k\le\tfrac23F_k,\qquad
+ \operatorname{div}_p f=c\delta(m/p).
+\]
+
+Consequently the actual complementary allocation
+`B=B^sin+f` realizes **every exact high-prime ramp target** and obeys
+the coordinatewise bounds
+
+\[
+ \boxed{\ B^{\sin}\le B\le
+                 \frac{B^{\sin}+2B^{\rm lin}}3.\ }    \tag{5.6}
+\]
+
+This uses all original edges and their capacities. It does not rely
+on the smaller descending-prime forest. Since the coefficient of
+`B_k` in the real log size is the positive number `log(k/(m-k))`,
+
+\[
+ L(B^{\sin})\le L(B)\le
+ L(B^{\rm lin})-\frac13\bigl(L(B^{\rm lin})-L(B^{\sin})\bigr).
+                                                               \tag{5.7}
+\]
+
+The improvement has an independently evaluated coefficient. Define
+
+\[
+ K=-\frac1\pi\int_{1/2}^1
+       \sin(2\pi t)\log\frac{t}{1-t}\,dt
+   =\frac1{2\pi^2}\int_0^1\frac{1-\cos(2\pi t)}t\,dt>0.
+\]
+
+The second identity follows by reflection and integration by parts;
+the endpoint terms vanish because `1-cos(2 pi t)` vanishes quadratically.
+The original finite sums give
+
+\[
+ \frac{L(B^{\rm lin})-L(B^{\sin})}{c}=mK+O(1).
+\]
+
+The integrand in the first expression for `K`, continuously extended
+at the endpoints, has bounded variation, so this Riemann-sum error
+is uniform. Combining it with the already established linear-profile
+size yields an exact-target allocation with
+
+\[
+ \boxed{\ \frac{L(B)}c\le
+   m\log m-\left(\frac32+\frac K3\right)m+O(\log m).\ } \tag{5.8}
+\]
+
+Relative to the original `M(m)=m log m-(1+gamma)m`, this is the explicit
+upper allowance `(gamma-1/2-K/3)m+O(log m)`. It improves the previous
+linear-profile coefficient by the fixed positive amount `K/3`.
+This argument supplies no square-root remainder. It also gives no
+small signed change at the low primes: the complete low-label
+contribution is present in `L`, and cannot be discarded when using
+a real-size comparison to constrain the calibrated signed source.
+The simultaneous rounding bounds above apply to this constructed
+flow, with their original `O(m/c)` normalized prices.
+
+Those rounding bounds compare the rounded integer with **this same
+profile `B`**. They do not compare its low-prime valuations with those
+of the calibrated `J_new` profile or the original integrated Chebyshev
+target. Even a stronger total real-size estimate requires that signed
+low-prime ledger to be aligned before it can supply the original
+`S-M` or complete `R_full` handoff. The exact optimization identity
+below retains that distinction.
+
+### 5.2. Exact minimum-size dual and the surviving signed low-prime price
+
+Let `B*` be the original calibrated real complementary profile, and
+write `H_p(B*)` for its complete fractional valuation. For an upper
+address `k`, put `a=m-k` and retain the orientation from `label(a)`
+to `label(k)`. Define the high-prime incidence matrix, edge cost and
+required change by
+
+\[
+ A_{p,k}=\mathbf1_{\operatorname{label}(k)=p}
+          -\mathbf1_{\operatorname{label}(a)=p},\quad
+ \ell_k=\log(k/a)>0,\quad
+ d_p=c(m/p-1)-H_p(B^*).
+\]
+
+The midpoint is unchanged. Changing the complementary profile by
+`u_k=B_k-B_k*` gives exactly the constraint `Au=d` and the cost
+`L(B)-L(B*)=sum_k ell_k u_k`. The now nonempty bounded feasible set
+therefore defines the actual minimum additional logarithmic size
+
+\[
+ \mathcal C_{\min}=
+ \min_{\substack{Au=d\\-B^*\le u\le2c-B^*}}
+                 \sum_k\ell_k u_k.                 \tag{5.9}
+\]
+
+For real vertex potentials `lambda_p`, set `lambda_0=0` and
+`Delta_k lambda=lambda_label(k)-lambda_label(a)`.
+Finite-dimensional linear-programming duality gives the exact formula
+
+\[
+ \boxed{\ \mathcal C_{\min}=
+ \max_\lambda\left\{
+ \sum_{p\in P}\lambda_p d_p
+ -\sum_k\left[
+    B_k^*(\ell_k-\Delta_k\lambda)_+
+   +(2c-B_k^*)(\Delta_k\lambda-\ell_k)_+
+                \right]\right\}.\ }               \tag{5.10}
+\]
+
+For the sign check, add `sum_p lambda_p(d_p-(Au)_p)` to the primal
+cost. The coefficient of `u_k` becomes `ell_k-Delta_k lambda`.
+Its minimum on `[-B_k*,2c-B_k*]` is precisely the negative bracket
+in (5.10). Strong duality applies because (5.9) is a feasible bounded
+finite linear program. Loops have zero incidence and remain in the
+cost sum; label `0` fixes the potential gauge and is not a zero-cost
+prime substitute.
+
+To expose that last point, define actual integer cofactors
+
+\[
+ P(a)=\begin{cases}\operatorname{label}(a),&
+                        \operatorname{label}(a)\ne0,\\
+                       1,&\operatorname{label}(a)=0,
+       \end{cases}
+ \qquad s(a)=a/P(a).
+\]
+
+Every prime factor of `s(a)` is at most `sqrt(m)`. In particular,
+an address labeled `0` retains its entire value `s(a)=a`.
+Put `kappa_k=log(s(k)/s(m-k))`. Substitution
+`lambda_p=log p+eta_p` into (5.10) changes each reduced cost to
+`kappa_k-Delta_k eta` and extracts the fixed term
+`sum_p d_p log p`. Equivalently, direct finite factorization gives
+
+\[
+ \boxed{\ \mathcal C_{\min}
+   =\sum_{p\in P}d_p\log p
+      +\min_{\substack{Au=d\\-B^*\le u\le2c-B^*}}
+                          \sum_k\kappa_k u_k.\ }    \tag{5.11}
+\]
+
+The second term is exactly the optimized **signed low-prime change**;
+it has not been dropped or replaced by a graph label count. For the
+original sufficiently large calibrated `m`, the complete divisor
+identity in
+[the calibrated split-factorial construction](SIGNED_MOBIUS_SPLIT_COMPENSATION_20261127.md)
+and its
+[simultaneous rounding continuation](NATIVE_CHEBYSHEV_COMPLEMENTARY_ROUNDING_20261129.md)
+is `H_p(B*)=c(m/p-1+E(p/m))` on these high primes. Thus the first
+term in (5.11) is the unchanged signed arithmetic reading
+
+\[
+ -c\sum_{p\in P}E(p/m)\log p.
+\]
+
+The sine certificate proves feasibility, and section 5.1 controls
+the total real cost with an improved linear allowance. Neither result
+bounds the low-prime term in (5.11) at the required scale. A small
+total cost could include a compensating low-prime change; it cannot
+alone constrain the original high-prime signed reading. Equations
+(5.9)--(5.11) are identities for this finite original optimization
+problem, not a new assumed closure interface.
 
 ## 6. The descending-prime forest does not prove the cut bound
 
