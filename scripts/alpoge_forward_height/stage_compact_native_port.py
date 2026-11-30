@@ -48,16 +48,40 @@ MARKER = "-- BEGIN TEMPORARY PINNED NONTERMINAL SOURCE PORT"
 # the rational integrality lemma at the sole use has base ring Z.
 # Each tuple is (source token, production token, exact occurrence count).
 SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
+    "Lib.Adelic.Adeles.LocalComponents": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.Adelic.CuspForms.CuspStep": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
     "Lib.Cohomology.Duality.Contraction": (
         ("HasUniqueDiv", "IsAddTorsionFree", 1),),
     "Lib.Cohomology.ProjectiveLine.LineChernClass": (
         ("HasUniqueDiv", "IsAddTorsionFree", 1),),
     "Lib.Cohomology.ProjectiveLine.NormalizationPullback": (
         ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.Cohomology.ProperBaseChange.ProperBaseChange": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.Cohomology.ProperBaseChange.ValuativeDensity": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.DiscreteSeries.Bruhat.FloorGroups": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.DiscreteSeries.Theta.FischerDecomposition": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.GaloisRep.LocalGlobal.LocalTranslates": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.GaloisRep.Main.AttachedDeterminant": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.General.Algebra.FittingDuality": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.General.Geometry.Lefschetz": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.LocalGL.Iwahori.HeckeCounts": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
     "Lib.PadicHodge.Comparison.CrystallineLimit": (
         ("HasUniqueDiv", "IsAddTorsionFree", 1),),
     "Lib.PadicComparison.Crystalline.TestGenericFibre": (
         ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.PadicComparison.Crystalline.PeriodLifting": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
     "Lib.General.LinearAlgebra.Base": (
         ("IsAffineAddMonoid.toHasUniqueDiv", "IsAffineAddMonoid.toIsAddTorsionFree", 1),
         ("IsAffineAddMonoid.toIsAddFG", "IsAffineAddMonoid.toFG", 1)),
@@ -72,7 +96,22 @@ SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.Cohomology.PointClass.GaloisRep": (
         ("baseChange_eq_lTensor", "baseChange_eq_ltensor", 1),),
     "Lib.Shimura.IntegralModel.NeatLevel": (
-        ("isIntegral_ratCast_iff", "IsIntegral.ratCast_iff", 1),),
+        ("isIntegral_ratCast_iff", "IsIntegral.ratCast_iff", 1),
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1)),
+    "Lib.SiegelWeil.Formula.ZeroTermHeight": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "Lib.Weil.Construction.FiniteMultiplier": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 2),),
+    "Lib.Weil.Unramified.SphericalHecke": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "New.Filling.GlobalSieve": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "New.Lift.FewLowJumps": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "New.Selmer.TwistTheorem": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 1),),
+    "New.TwistedHecke.ElementaryDivisors": (
+        ("IsConcreteLE.le_iff", "SetLike.le_def", 2),),
 }
 # The old valuation API takes a homomorphism and separate monotonicity proof;
 # the source bundles them. The old indicator lemma takes MeasurableSet, which

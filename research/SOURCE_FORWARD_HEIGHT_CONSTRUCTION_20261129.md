@@ -868,3 +868,41 @@ test qualification. The current source trace has not established those
 statements. This is a relative projected-lattice requirement; it imposes
 neither an ambient isometry nor a separate absolute bound on every entry
 of an inverse matrix.
+
+## Verified closed native entry on the isolated compiler (2026-11-30)
+
+Code commit `94d2eb5a8d60303e49a0bbf38cdfb042b3ec0798` passed the new
+native-entry phase in [run 46452333288, job 141967608081](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46452333288/job/141967608081).
+This is a verified closed construction, using the proved nonterminal
+forward supplier and the original native #1205 consumer.
+
+The two actual closed declarations are:
+
+- `RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion.completeWindow`:
+  `∃ K ε₁ : ℝ, 0 < K ∧ 0 < ε₁ ∧ SmallEpsilonWindowBound K ε₁`;
+  its checked dependency closure contains **209,864** declarations.
+- `native_riemannHypothesis : RiemannHypothesis`;
+  its checked dependency closure contains **210,014** declarations.
+
+Both roots use only `propext`, `Classical.choice`, and `Quot.sound`.
+The module built at 16:03:44 UTC, passed warnings-fatal compilation at
+16:06:08 UTC, and passed independent `leanchecker` replay beginning at
+16:06:19 UTC. The unchanged `scripts/lean/NativeRHCompletion.lean` audit
+then scanned **869,061** imported kernel declarations for external
+terminal proofs and **61,420** declarations in the original #1205
+conditional handoff. At 16:10:30 UTC it printed `NATIVE_RH_KERNEL_PASS`
+for `native_riemannHypothesis`, with the closed `completeWindow` as its
+window supplier and the same three axioms and 210,014-declaration closure.
+The compact job finished successfully.
+
+Artifact `alpoge-forward-height-research-cut`, ID **15397033361**, preserves
+the proof and audit evidence; its SHA256 is
+`e50db06daf96c1c25f625355aa16c6d6cd3f2084b2f22ae11ef967f7f398b29e`.
+The arithmetic source remains pinned to
+`72fead102f663d5c7a407964a13dc0cf9d977207`.
+
+This receipt certifies the native-form closed endpoint and unchanged
+auditor in the isolated **Lean 4.35.0** environment. Installation and
+acceptance in the full production **Lean 4.34.1** environment remain
+pending; this receipt does not change their status. The independent
+identification with the original physical Hasse family remains **OPEN**.
