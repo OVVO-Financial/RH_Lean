@@ -65,6 +65,8 @@ SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
         ("linearIndependent_col_iff_isUnit", "linearIndependent_cols_iff_isUnit", 1),),
     "Lib.General.LinearAlgebra.ValuedMatrix": (
         ("linearIndependent_col_iff_isUnit", "linearIndependent_cols_iff_isUnit", 1),),
+    "Lib.General.LinearAlgebra.SmoothMatrices": (
+        ("IsConcreteLE.not_le_iff_exists", "SetLike.not_le_iff_exists", 1),),
     "Lib.PadicHodge.Crystalline.NonUnitalUnits": (
         ("linearIndependent_col_iff_isUnit", "linearIndependent_cols_iff_isUnit", 1),),
     "Lib.Cohomology.PointClass.GaloisRep": (
