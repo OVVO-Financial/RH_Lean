@@ -106,11 +106,22 @@ coefficient table. It chooses both maximizing original row families internally
 and constructs one square matrix attaining both nonarchimedean maxima. Each
 row is an original row or the sum of two original rows; the row count and every
 additively closed qualification are preserved. A second row induction gives
-the original upper bound without a factor of two per row. The paper Auerbach
-normalization in section 12.6 then makes every original coefficient at most
-one at both places by Cramer's rule. The determinant selection is new Lean
-proof source submitted for hosted verification; it is not yet a checked
-declaration or a proof that the physical and source arithmetic families agree.
+the original upper bound without a factor of two per row. This determinant
+selection passed warnings-fatal hosted Lean 4.34.1 at
+`fee495b436e6781f3198d91d51d3f5261a8567d3`,
+[run 46351236833 / job 141625172323](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46351236833/job/141625172323).
+Both printed transitive axiom reports are exactly `propext`, `Classical.choice`
+and `Quot.sound`. Its verified source blob is
+`866a1778d5df4b21040eef215e7de8ee7f457aef`.
+
+The new [paired Auerbach recovery](NativePairedAuerbach.lean) implements the next
+paper step from section 12.6: a nonzero minor of the actual complete table
+produces a common invertible selected matrix `C`, both inverse identities, and
+the bound at most one for every original row coordinate in `table * C^-1` at
+both places. It uses the literal Cramer replacement-row determinant formula
+and the verified complete-table upper bound. This extension is submitted for
+hosted verification. It does not assign an index bound to the prescribed
+original lattice or assert that the physical and source arithmetic maps agree.
 
 The isolated replay changes only this new file's module import path and
 records separate hashes of its original and staged text. It checks the

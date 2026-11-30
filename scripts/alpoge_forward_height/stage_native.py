@@ -70,22 +70,26 @@ def stage(project: Path) -> None:
     # native theorem an importable module and a standard Lake build target.
     for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
                    "NativePairedCoefficientChoice", "NativePairedDeterminantChoice",
+                   "NativePairedAuerbach",
                    "SourceThetaJetRecovery",
                    "SourcePairedTestSelection", "SourceShortFormIntegralSpan",
                    "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
         path = Path(*module.split(".")).with_suffix(".lean")
-        native_choice = module in {"NativePairedCoefficientChoice", "NativePairedDeterminantChoice"}
+        native_choice = module in {"NativePairedCoefficientChoice", "NativePairedDeterminantChoice",
+                                   "NativePairedAuerbach"}
         source = (ROOT / "research" / path.name if native_choice
                   else Path(__file__).with_name(path.name + ".in"))
         original = source.read_text()
         text = original
-        if module == "NativePairedDeterminantChoice":
-            old_import = "import «research.NativePairedCoefficientChoice»\n"
+        native_import = {"NativePairedDeterminantChoice": "NativePairedCoefficientChoice",
+                         "NativePairedAuerbach": "NativePairedDeterminantChoice"}.get(module)
+        if native_import is not None:
+            old_import = f"import «research.{native_import}»\n"
             if not text.startswith(old_import) or text.count(old_import) != 1:
-                raise ValueError("Paired determinant import boundary moved")
-            text = text.replace(old_import, "import NativePairedCoefficientChoice\n", 1)
+                raise ValueError(f"Native coefficient import boundary moved: {module}")
+            text = text.replace(old_import, f"import {native_import}\n", 1)
         (project / "src" / path).write_text(text)
         if native_choice:
             digest = lambda s: hashlib.sha256(s.encode()).hexdigest()

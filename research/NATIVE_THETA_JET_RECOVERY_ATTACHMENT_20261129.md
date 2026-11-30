@@ -2245,3 +2245,385 @@ against (14.1), controlled Gram comparisons, or common-table
 determinant cancellation. All original physical population,
 nominal-order and scalar factors still have to be preserved in
 any of those routes.
+
+## 15. Repairing testedness and pricing the actual relative table
+
+There is a constructive way to remove condition (14.7). It uses the
+actual comparison maps, keeps the chosen number of columns, and admits
+a fixed normalized preconditioner on one eligible Hecke component.
+The finite estimate then involves a relative minor content, rather
+than an absolute lower bound for either table. This section is a paper
+proof. NativePairedDeterminantChoice.lean has the hosted verification
+recorded with fee495b; NativePairedAuerbach.lean, which implements the
+common inverse and all-coordinate conclusion of section 12.6, is
+submitted and uncompiled at the time of this addition. The source
+specialization below has not been compiled in a new module.
+
+### 15.1. An actual preconditioner repairs the smaller-cut tests
+
+Keep the source maps and inner products of section 14.2, and put
+\[
+ G_\vartheta=u_\vartheta^*u_\vartheta,\qquad
+ \mathcal C=\mathcal A\mathcal A^*,\qquad
+ \mathcal S=\mathcal A^*\mathcal C^{-1}.
+\]
+Surjectivity of \(\mathcal A\) gives
+\(\mathcal A\mathcal S=I\). Let \(Y\) be injective with \(m\)
+columns and set \(L_\vartheta=\operatorname{range}(u_\vartheta Y)\).
+The number \(m\) may be the specified physical cut rank; no additional
+column, source row or physical address is introduced. For the arithmetic
+estimate assume this actual cut has the apt-label, lift, row and Selmer
+witnesses of denominatorLe_rowBudget, as in section 14.4.
+
+Define the actual table input and comparison map
+\[
+ K_\vartheta=\mathcal S G_\vartheta Y,\qquad
+ \widehat g_\vartheta=\mathrm{gl}_\vartheta K_\vartheta.
+\]
+The adjoint identity gives
+\[
+ u_\vartheta^*\widehat g_\vartheta
+       =\gamma_\vartheta G_\vartheta Y,\qquad
+ P_{\operatorname{range}u_\vartheta}\widehat g_\vartheta
+       =\gamma_\vartheta u_\vartheta Y.                       \tag{15.1}
+\]
+Every column of \(\widehat g_\vartheta\) is an original
+\(\mathrm{gl}_\vartheta\mathcal A^*\) vector and therefore has
+the source's full-range testedness. Its projection in (15.1) lies
+in \(L_\vartheta\). Decomposing each relevant test-kernel vector
+into its full-range projection and orthogonal component, exactly
+as in section 14.2, proves testedness against \(L_\vartheta^\perp\).
+Thus this construction really supplies the missing smaller-cut
+testedness; it does not assume that \(\mathcal C\) preserves
+\(\operatorname{range}Y\).
+
+With the standard metric on the \(m\) input coordinates and
+\(h=\operatorname{smallHookNumber}(j)\), (15.1) also gives
+\[
+ \det\!\left(hP_{L_\vartheta}
+        \widehat g_\vartheta\widehat g_\vartheta^*|_{L_\vartheta}\right)
+   =h^m(\overline{\gamma_\vartheta}\gamma_\vartheta)^m
+                         \det(Y^*G_\vartheta Y).              \tag{15.2}
+\]
+Right-multiplying \(\widehat g_\vartheta\) by
+\((Y^*G_\vartheta Y)^{-1}\) changes the last factor to
+\(\det(Y^*G_\vartheta Y)^{-1}\). This normalization is explicit;
+its arithmetic lattice is not declared integral merely because
+the complex formula holds.
+
+### 15.2. On one eligible eigensystem the normalized table is fixed
+
+On a subspace of one actual Hecke eigensystem the source Rallis
+operator gives
+\[
+             G_\vartheta Y=\lambda_\vartheta Y,
+             \qquad \lambda_\vartheta>0.
+\]
+Here the scalar statement concerns \(G_\vartheta\), not
+\(\mathcal C\). It follows that
+\[
+ \mathcal S G_\vartheta Y(Y^*G_\vartheta Y)^{-1}
+       =\mathcal S Y(Y^*Y)^{-1}=:K_0.                        \tag{15.3}
+\]
+The normalized preconditioner is independent of the twist.
+For arithmetic coordinates it is convenient to use the fixed
+unnormalized frames
+\[
+       \mathsf P=\mathcal A^*Y,\qquad
+       \mathsf Q=\mathcal S Y.
+\]
+Both have rank \(m\). Their projections and mixed pairings will
+retain precisely the factor
+\(\overline{\gamma_\vartheta}\gamma_\vartheta/\lambda_\vartheta\).
+Changing from \(\mathsf Q\) to \(K_0\) is a common domain change;
+the relative minor content below is unchanged.
+
+### 15.3. Mixed Fock-dual tests give the exact finite bound
+
+Fix a prime and the source's actual adjusted representatives
+\(\delta_c\) from norm_det_compressedGramOp_padic_le. Use the
+same representatives at \(\iota\) and
+\(\iota^\dagger=\iota\circ\mathrm{conj}\). Write \(\mathsf E\)
+for the resulting linear coordinate map on Tables. The literal
+Fock-dual identity in that proof is
+\[
+ \langle f_a,\zeta\rangle=h(\mathsf E\zeta)_a,\qquad
+ (\mathsf E\zeta)_a
+   =\overline{\mathrm{weightRep}(\delta_{a.1.2})
+                                   (\overline{\zeta_{a.1}})_{a.2}}.
+                                                               \tag{15.4}
+\]
+The weights and representations here are the original source ones.
+In particular the \(f_a\) are its actual integral Fock-dual tests,
+not a replacement Euclidean dual basis.
+
+For a full-column-rank matrix \(B\), let
+\(\Pi_\iota(B)\) be the maximum \(\iota\)-norm of its \(m\)-minors.
+Apply the paired Auerbach construction to \(\mathsf E\mathsf Q\).
+It gives one invertible \(B_\iota\) such that every coordinate
+of \(\mathsf E\mathsf Q B_\iota\) is integral at both places and
+\[
+       |\iota(\det B_\iota)|
+                        =\Pi_\iota(\mathsf E\mathsf Q)^{-1}.
+\]
+Consequently \(\mathrm{gl}_\vartheta\mathsf Q B_\iota\)
+is integral at the selected place and its conjugate, whenever
+the source comparison-form integrality hypothesis holds.
+Its columns have the repaired smaller-cut testedness.
+
+Independently select the maximizing paired row family of
+\(\mathsf E\mathsf P\). Its rows are represented by integer
+sums of the original \(f_a\); the first comparison-form tests
+remain integral at every embedding above the prime, as required
+by DenominatorLe. The first tests do not need to have the second
+family's testedness. The exact mixed pairing is
+\[
+ \left\langle\mathrm{gl}_\vartheta f_a,\,
+       P_{L_\vartheta}\mathrm{gl}_\vartheta\mathsf Q z\right\rangle
+   ={h\,\overline{\gamma_\vartheta}\gamma_\vartheta
+            \over\lambda_\vartheta}
+                                  (\mathsf E\mathsf Pz)_a.
+                                                               \tag{15.5}
+\]
+Taking its determinant and applying the direct cut denominator
+bound therefore proves
+\[
+ \boxed{\quad
+ \left|\iota\!\left(
+       {h\,\overline{\gamma_\vartheta}\gamma_\vartheta
+            \over\lambda_\vartheta}\right)\right|^m
+       {\Pi_\iota(\mathsf E\mathcal A^*Y)
+        \over\Pi_\iota(\mathsf E\mathcal S Y)}
+       \ \le\ \exp(mD.r\,\beta_\ell).
+       \quad}                                                \tag{15.6}
+\]
+The hook \(h\), adjusted class gauges and source rank \(D.r\)
+have not been divided away. In particular
+\(|\iota(\overline\gamma\gamma)|\) is not silently replaced
+by \(|\iota\gamma|^2\). This assertion is made only at places
+where the actual cut's DenominatorLe and integrality hypotheses
+hold, including their conductor exclusions.
+
+Before the eigensystem specialization the same proof gives
+\[
+ |\,\iota(h\overline{\gamma_\vartheta}\gamma_\vartheta)\,|^m
+   {\Pi_\iota(\mathsf E\mathcal A^*Y)
+    \over\Pi_\iota(\mathsf E\mathcal S G_\vartheta Y)}
+       \le \exp(mD.r\,\beta_\ell).                            \tag{15.7}
+\]
+These are basis-invariant ratios: replacing \(Y\) by \(YD\)
+multiplies numerator and denominator by the same
+\(|\iota\det D|\). There is no separate absolute Pluecker
+allowance. If \(Y\) spans all source rows, then
+\(\mathcal A^*Y=\mathcal S Y(Y^{-1}\mathcal C Y)\);
+the ratio in (15.6) is exactly \(|\iota\det\mathcal C|\).
+At smaller rank it is the actual relative content of two fixed
+table subspaces. The same common-table cancellation remains
+available wherever those subspaces and their integral structures
+permit it.
+
+### 15.4. A rational specialization has a signed relative contribution
+
+The following simplification requires a rational realization with
+the ordinary coefficient lattice and ordinary table metric.
+It is not an identification of the actual source class gauges
+with that lattice. In particular \(\mathsf P,\mathsf Q,H_Y\)
+have rational entries in the fixed coordinates, and the displayed
+coefficient norm is the actual table norm. Let
+\(c_{\mathsf P},c_{\mathsf Q}>0\) be the
+rational contents of the maximal minors of the two frames, and put
+\[
+ r_0={c_{\mathsf P}\over c_{\mathsf Q}},\qquad
+ H_Y=Y^*Y,\qquad D_Q=Y^*\mathcal C^{-1}Y=\mathsf Q^*\mathsf Q.
+\]
+Then the finite ratio is \(|\iota r_0|\). With the actual
+all-conjugate projection estimate and comparison-form size bound
+\[
+ h\|\mathrm{gl}_1\zeta\|_\sigma^2
+          \le e^{\beta_\infty}\|\zeta\|_\sigma^2,
+\]
+the projected pairing of \(\mathrm{gl}_1\mathsf Q\) gives, at
+every conjugate, the determinant estimate
+\[
+ \left|\sigma\!\left(
+        {h\,\overline{\gamma_1}\gamma_1\over\lambda_1}
+                       \right)\right|^m
+       \le e^{m\beta_\infty}{\det D_Q\over\det H_Y}.            \tag{15.8}
+\]
+Here is the exact conjugate argument. The leaf
+AuxPair.normSqAt_starProjection_le in FitTwists.lean applies to
+any \(Z'\) contained in the range of the central idempotent and
+the relevant Hecke-polynomial kernel, provided its input is tested
+against \(Z'^\perp\). It does not require \(Z'\) to be the full
+good-lift range. For \(Z'=L_1\), its range/kernel hypothesis is
+the restriction of range_goodLift_le; (15.1) supplies testedness.
+Choose one split place off the source levels as in the source
+proof, and put
+\(\sigma^\dagger=\mathrm{conj}\circ\sigma\circ\mathrm{conj}\).
+For rational \(a\), set \(F_a=\mathrm{gl}_1\mathsf Q a\).
+The source norm_map_inner_le and the projection inequality give
+\[
+ \begin{split}
+ |\sigma\langle F_a,P_{L_1}F_a\rangle|
+ &\le
+ \sqrt{\|P_{L_1}F_a\|_\sigma^2
+                     \|F_a\|_{\sigma^\dagger}^2}\\
+ &\le {e^{\beta_\infty}\over h}\,a^{\mathsf T}D_Qa .
+ \end{split}
+\]
+The final step uses the original comparison-form bound at both
+\(\sigma\) and \(\sigma^\dagger\), and rationality of
+\(\mathsf Q a\). On the other hand the actual complex pairing is
+\(\langle F_a,P_{L_1}F_a\rangle
+=\rho_1 a^{\mathsf T}H_Ya\), where
+\(\rho_1=\overline{\gamma_1}\gamma_1/\lambda_1\).
+Its rational quadratic-form factor is fixed by \(\sigma\).
+Thus
+\[
+      |\sigma(h\rho_1)|\,H_Y
+                       \preceq e^{\beta_\infty}D_Q,
+\]
+first on rational vectors and then by continuity on all real
+vectors. Taking determinants proves (15.8). No commutation of
+\(\sigma\) with complex conjugation is assumed, and no
+identity-embedding bound is substituted for the two actual
+conjugate bounds.
+
+Set \(\rho_\vartheta=
+\overline{\gamma_\vartheta}\gamma_\vartheta/\lambda_\vartheta\).
+For the family
+\((\rho_{\vartheta_\iota}/\rho_1)^m\), the fixed multiplier
+\(r_0(h\rho_1)^m\) combines (15.6) and (15.8). Its extra
+contribution beyond \(m\beta_\infty+
+mD.r\sum_\ell\beta_\ell\) is exactly
+\[
+              \log\kappa_Y,\qquad
+ \kappa_Y=r_0\,{\det(Y^*\mathcal C^{-1}Y)\over\det(Y^*Y)}.
+                                                               \tag{15.9}
+\]
+This is a signed relative contribution, not an unavoidable
+nonnegative loss. For example,
+\(\mathcal A=\operatorname{diag}(2,3,5)\) and
+\(Y=(1,1,1)^{\mathsf T}\) give
+\[
+ \mathsf P=(2,3,5)^{\mathsf T},\quad
+ \mathsf Q=(1/2,1/3,1/5)^{\mathsf T},\quad
+ c_{\mathsf P}=1,\quad c_{\mathsf Q}=1/30,\quad
+ \kappa_Y=361/90>1.
+\]
+In contrast \(\mathcal A=\operatorname{diag}(2,1)\) and
+\(Y=(2,1)^{\mathsf T}\) give
+\[
+ \mathsf P=(4,1)^{\mathsf T},\quad
+ \mathsf Q=(1,1)^{\mathsf T},\quad
+ c_{\mathsf P}=c_{\mathsf Q}=1,\quad
+ D_Q=2,\quad H_Y=5,\quad \kappa_Y=2/5<1.
+\]
+These examples establish the sign possibilities of the exact
+coefficient-lattice expression. They are not counterexamples
+to the actual source hypotheses. For the source itself,
+(15.6), with its actual gauges, is the default statement;
+the corresponding arithmetic degree must be computed in
+those lattices. No identity in this calculation identifies it
+with the original physical projector discriminant \(\Delta\).
+
+### 15.5. Actual output integrality can improve the coefficient inference
+
+Poles in \(\mathsf Q\) are not by themselves an obstruction.
+The source's forward integrality theorem proves the inclusion
+\[
+ \{z:\mathsf Qz\text{ is in the source coefficient lattice}\}
+ \ \subseteq\
+ \{z:\mathrm{gl}_\vartheta\mathsf Qz
+                         \in\mathrm{integralForms}_\iota\}.
+                                                               \tag{15.10}
+\]
+It need not be equality. For example an integral diagonal
+output map can cancel poles of its input frame.
+
+Write the actual finite class-value and gauge conditions on the
+right of (15.10) as the output coordinate matrix
+\(\mathcal O_{\vartheta,\ell}\). Its gauges and any required
+clearing scalars are retained in that matrix. Use the complete
+finite class table, with representatives adjusted above the
+rational prime so that the same coordinate tests characterize
+the original integralForms conditions at both places. This is a
+qualification on the chosen output table, not permission to use
+an arbitrary partial evaluation. The table separates forms, and
+\[
+       u_\vartheta^*\mathrm{gl}_\vartheta\mathsf Q
+                             =\gamma_\vartheta Y
+\]
+proves \(\mathrm{gl}_\vartheta\mathsf Q\) injective. Consequently
+\(\mathcal O_{\vartheta,\ell}\) has full column rank \(m\), as
+required for paired Auerbach. All its resulting second-form
+combinations retain the repaired testedness. Their integrality
+is needed only at the selected place; the unchanged Fock-dual
+first family still satisfies the separate all-place requirement.
+Paired Auerbach
+applied to this actual output table supplies integral second
+forms directly. The numerator of (15.6) is unchanged; its
+denominator becomes
+\(\Pi_\iota(\mathcal O_{\vartheta,\ell})\).
+Inclusion (15.10) implies this output content is at most the
+coefficient content: evaluate the output table on the normalized
+coefficient basis and use integral Cauchy--Binet. This refinement
+can therefore strengthen the finite bound without changing rank.
+It does not assert that the output lattice or its degree is
+independent of the twist.
+
+The decomposition behind this possible improvement is
+\[
+ \mathrm{gl}_\vartheta\mathcal S Y
+      ={\gamma_\vartheta\over\lambda_\vartheta}u_\vartheta Y
+            +e_\vartheta,\qquad
+                 e_\vartheta\perp\operatorname{range}u_\vartheta.
+                                                               \tag{15.11}
+\]
+The source proves the orthogonality and testedness used here.
+Its comparisonForm_mem_integralForms theorem proves the forward
+inclusion (15.10), not an equality describing cancellation between
+the two terms in (15.11). Thus a sharper actual output-lattice
+calculation remains a legitimate constructive route; no
+coefficient-pole impossibility is claimed.
+
+### 15.6. Completing the local theta frame leaves the global period map
+
+There are two precise frame identities. Appending unitary input
+translations \(\mathcal A U_a\) gives
+\[
+       \sum_a(\mathcal A U_a)(\mathcal A U_a)^*
+                        =|Q|\,\mathcal C.                    \tag{15.12}
+\]
+It multiplies the existing operator by the charged group scalar.
+For an actual complete local theta coefficient frame
+\(E_\ell^*E_\ell=\lambda_\ell I\), followed by a global period
+map \(P_{\rm per}\), the corresponding identity is
+\[
+ (P_{\rm per}E_\ell^*)(P_{\rm per}E_\ell^*)^*
+                  =\lambda_\ell P_{\rm per}P_{\rm per}^*.
+                                                               \tag{15.13}
+\]
+All hook, group and class factors belong to the actual
+\(\lambda_\ell\); none is declared a unit at a bad prime.
+
+In inner_adjoint_comparisonForm the relevant period map is given
+by the integrals of
+\(\overline{F(g)f_i^\natural(g)}\,\mathrm{tableTheta}(\zeta_i)(g)\),
+with the source congruence cardinality, \(G^{\mathrm{loss}}\),
+lineScale and glued Weil scalars. That identity, the surjectivity
+argument and the comparison-form upper bound do not state that
+\(P_{\rm per}P_{\rm per}^*\) is scalar on the selected row span.
+Local theta tightness alone therefore gives (15.13), not an
+additional global period isometry.
+
+Equations (15.1)--(15.7) are concrete constructions on actual
+source maps at the chosen rank. They remove the earlier
+restricted-testedness condition and isolate a potentially
+cancellable signed relative table contribution. They do not
+identify the chosen source eigencomponent with the complete
+native nominal coefficient family, identify
+\((\rho_\vartheta/\rho_1)^m\) with its native fitted determinant,
+or prove the required final budget. Any physical application
+retains the original \(d,n,k=d-n\), the full old population,
+and its pivot, unserved-prime, rank-zero and scalar factors.

@@ -1,4 +1,4 @@
-import NativePairedDeterminantChoice
+import NativePairedAuerbach
 import New.Selmer.RankOneDenominator
 import ForwardHeightAudit
 
@@ -119,4 +119,14 @@ run_cmd do
     (determinant.toString ++ ".closure.txt")
   logInfo m!"NATIVE_PAIRED_DETERMINANT_CLOSURE {determinantCount}"
   logInfo "NATIVE_PAIRED_DETERMINANT_CHECKED"
+  let auerbach := `RHLean.Analysis.NativePairedAuerbach.finite_table_paired_auerbach_qualified
+  let auerbachCount ← ForwardCutAudit.recordClosure env auerbach
+    [`RHLean.Analysis.NativePairedAuerbach.finite_table_paired_auerbach,
+      `RHLean.Analysis.NativePairedAuerbach.row_inverse_entry_eq_det_ratio,
+      `RHLean.Analysis.NativePairedDeterminantChoice.finite_table_paired_maxima,
+      `RHLean.Analysis.NativePairedDeterminantChoice.norm_det_le_table]
+    [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
+    (auerbach.toString ++ ".closure.txt")
+  logInfo m!"NATIVE_PAIRED_AUERBACH_CLOSURE {auerbachCount}"
+  logInfo "NATIVE_PAIRED_AUERBACH_CHECKED"
   logInfo "SOURCE_PAIRED_TEST_SELECTION_CHECKED"
