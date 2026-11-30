@@ -72,6 +72,16 @@ SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.Shimura.IntegralModel.NeatLevel": (
         ("isIntegral_ratCast_iff", "IsIntegral.ratCast_iff", 1),),
 }
+# d13's valuation_liesOver uses ramificationIdx', while the source version
+# uses ramificationIdx. Apply the old theorem and its proved index equality;
+# the surrounding theorem statement and its existential witness are unchanged.
+SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
+    "Lib.Adelic.Adeles.CoprimeValuation": (
+        ("by simp [valuation_liesOver L]; tauto",
+         "by\n                intro a\n"
+         "                simpa [Ideal.ramificationIdx'_eq_ramificationIdx u.1 w.1 u.ne_bot]\n"
+         "                  using (valuation_liesOver L u w a).symm", 1),),
+}
 
 
 def sha(data: bytes) -> str:
@@ -99,14 +109,16 @@ def imports(text: str) -> list[str]:
 
 def compatible_source(module: str, data: bytes) -> tuple[bytes, list[dict]]:
     edits = []
-    for old, new, expected in SOURCE_COMPATIBILITY.get(module, ()):
-        actual = data.count(old.encode())
-        if actual != expected:
-            raise ValueError(f"Compatibility count drift: {module}: {old}: "
-                             f"expected {expected}, found {actual}")
-        data = data.replace(old.encode(), new.encode())
-        edits.append({"old": old, "new": new, "expected_count": expected,
-                      "actual_count": actual})
+    for kind, rules in (("api_name", SOURCE_COMPATIBILITY),
+                        ("proof_fragment", SOURCE_PROOF_COMPATIBILITY)):
+        for old, new, expected in rules.get(module, ()):
+            actual = data.count(old.encode())
+            if actual != expected:
+                raise ValueError(f"Compatibility count drift: {module}: {old}: "
+                                 f"expected {expected}, found {actual}")
+            data = data.replace(old.encode(), new.encode())
+            edits.append({"kind": kind, "old": old, "new": new,
+                          "expected_count": expected, "actual_count": actual})
     return data, edits
 
 
@@ -171,7 +183,7 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
                            "source_sha256": sha(data), "staged_sha256": sha(staged),
                            "bytes": len(data), "staged_bytes": len(staged), "imports": deps,
                            "compatibility_edits": edits}
-    missing_rules = SOURCE_COMPATIBILITY.keys() - records.keys()
+    missing_rules = (SOURCE_COMPATIBILITY.keys() | SOURCE_PROOF_COMPATIBILITY.keys()) - records.keys()
     if missing_rules:
         raise ValueError(f"Compatibility modules absent from closure: {sorted(missing_rules)}")
 
@@ -188,10 +200,17 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         template_records[module] = {"source": str(path.relative_to(ROOT)), "target": str(target),
                                     "source_sha256": sha(data), "staged_sha256": sha(data)}
 
-    for name in ("LICENSE", "NOTICE", "ATTRIBUTION.md"):
-        path = upstream / name
-        if path.is_file():
-            outputs[VENDOR / name] = path.read_bytes()
+    provenance = {}
+    for name in ("LICENSE", "grh-compact/NOTICE", "grh-compact/ATTRIBUTION.md"):
+        data = (upstream / name).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if git(upstream, "rev-parse", f"{PIN}:{name}") != blob:
+            raise ValueError(f"Provenance bytes differ from the pinned Git object: {name}")
+        target = VENDOR / Path(name).name
+        outputs[target] = data
+        provenance[name] = {"source": name, "target": str(target), "git_blob": blob,
+                            "source_sha256": sha(data), "staged_sha256": sha(data),
+                            "bytes": len(data)}
     options = """  leanOptions := #[
     ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
     ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
@@ -232,6 +251,7 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         "source_prefix_counts": {p: sum(m.startswith(p + ".") for m in records)
                                  for p in ("Lib", "New")},
         "source_modules": dict(sorted(records.items())),
+        "provenance": provenance,
         "templates": dict(sorted(template_records.items())),
         "native_original_modules": native_before,
         "unchanged_files": {p: sha(data) for p, data in immutable.items()},
