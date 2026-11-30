@@ -81,7 +81,7 @@ theorem finite_table_paired_auerbach {T : Type*} [Fintype T]
       (∀ t i, ‖j₁ (Matrix.vecMul (table t) C⁻¹ i)‖ ≤ 1 ∧
         ‖j₂ (Matrix.vecMul (table t) C⁻¹ i)‖ ≤ 1) := by
   obtain ⟨d, hd⟩ := hfull
-  letI : Nonempty (I → T) := ⟨d⟩
+  let : Nonempty (I → T) := ⟨d⟩
   obtain ⟨a, b, C, hrows, _, _, hmax₁, hmax₂⟩ :=
     finite_table_paired_maxima j₁ j₂ table
   have hC : C.det ≠ 0 := by
