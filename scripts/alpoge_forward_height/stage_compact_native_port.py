@@ -72,6 +72,18 @@ SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.Shimura.IntegralModel.NeatLevel": (
         ("isIntegral_ratCast_iff", "IsIntegral.ratCast_iff", 1),),
 }
+# The old valuation API takes a homomorphism and separate monotonicity proof;
+# the source bundles them. The old indicator lemma takes MeasurableSet, which
+# is exactly the existing hs hypothesis at the sole retained use.
+SOURCE_APPLICATION_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
+    "Lib.Shimura.ThetaNormality.NormalGeneration": (
+        (".map ⟨g, k.monotone⟩ (valuation ℂ)", ".map g k.monotone (valuation ℂ)", 1),
+        ("isEquiv_map_self_of_strictMono ⟨g, k.monotone⟩ k.injective",
+         "isEquiv_map_self_of_strictMono g k", 1)),
+    "New.RealPlace.BandLimits": (
+        ("memLp_indicator_iff_restrict hs.nullMeasurableSet",
+         "memLp_indicator_iff_restrict hs", 1),),
+}
 # d13's valuation_liesOver uses ramificationIdx', while the source version
 # uses ramificationIdx. Apply the old theorem and its proved index equality;
 # the surrounding theorem statement and its existential witness are unchanged.
@@ -79,7 +91,8 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.Adelic.Adeles.CoprimeValuation": (
         ("by simp [valuation_liesOver L]; tauto",
          "by\n                intro a\n"
-         "                simpa [Ideal.ramificationIdx'_eq_ramificationIdx u.1 w.1 u.ne_bot]\n"
+         "                simpa [RingHom.algebraMap_toAlgebra,\n"
+         "                  Ideal.ramificationIdx'_eq_ramificationIdx u.1 w.1 u.ne_bot]\n"
          "                  using (valuation_liesOver L u w a).symm", 1),),
 }
 
@@ -110,6 +123,7 @@ def imports(text: str) -> list[str]:
 def compatible_source(module: str, data: bytes) -> tuple[bytes, list[dict]]:
     edits = []
     for kind, rules in (("api_name", SOURCE_COMPATIBILITY),
+                        ("api_signature", SOURCE_APPLICATION_COMPATIBILITY),
                         ("proof_fragment", SOURCE_PROOF_COMPATIBILITY)):
         for old, new, expected in rules.get(module, ()):
             actual = data.count(old.encode())
@@ -183,7 +197,9 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
                            "source_sha256": sha(data), "staged_sha256": sha(staged),
                            "bytes": len(data), "staged_bytes": len(staged), "imports": deps,
                            "compatibility_edits": edits}
-    missing_rules = (SOURCE_COMPATIBILITY.keys() | SOURCE_PROOF_COMPATIBILITY.keys()) - records.keys()
+    rule_modules = (SOURCE_COMPATIBILITY.keys() | SOURCE_APPLICATION_COMPATIBILITY.keys()
+                    | SOURCE_PROOF_COMPATIBILITY.keys())
+    missing_rules = rule_modules - records.keys()
     if missing_rules:
         raise ValueError(f"Compatibility modules absent from closure: {sorted(missing_rules)}")
 
