@@ -20,7 +20,7 @@ env:
 jobs:
   kernel:
     name: Build and audit the production terminal theorem
-    if: github.event.pull_request.number == 1214
+    if: github.event.pull_request.number == 1216
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -50,7 +50,7 @@ jobs:
 
   checkers:
     name: Build and exercise the independent checker
-    if: github.event.pull_request.number == 1214
+    if: github.event.pull_request.number == 1216
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -148,7 +148,7 @@ jobs:
 
   acceptance:
     name: Native RH proof acceptance
-    if: always() && github.event.pull_request.number == 1214
+    if: always() && github.event.pull_request.number == 1216
     needs: [kernel, replay]
     runs-on: ubuntu-latest
     timeout-minutes: 5

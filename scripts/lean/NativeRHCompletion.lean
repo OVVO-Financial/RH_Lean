@@ -1,7 +1,8 @@
 import RHLean
 import Lean.Util.CollectAxioms
 
-/-! Terminal verification for #1214. Import only the production library.
+/-! Terminal verification for #1216 (the PR supplying the premise of #1214's bridge).
+Import only the production library.
 The two definitional checks keep the original arithmetic and binder order
 independent of the implementation of the candidate. -/
 open Lean Elab Command Meta RHLean.Analysis.AlpogeNativeBoundHandoff
