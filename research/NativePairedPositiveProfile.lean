@@ -29,7 +29,7 @@ theorem pairedDepth_reading {R : Type*} [CommSemiring R]
     (hcap : alpha ≤ 2 * beta) :
     pairedDepth N a b alpha beta * a ^ alpha = N ^ alpha * a ^ beta := by
   by_cases h : alpha ≤ beta
-  · rw [pairedDepth, if_pos h, mul_assoc, ← pow_add, Nat.sub_add_cancel h]
+  · rw [pairedDepth, ite_eq_left h, mul_assoc, ← pow_add, Nat.sub_add_cancel h]
   · have he : (2 * beta - alpha) + 2 * (alpha - beta) = alpha := by omega
     have hs : (alpha - beta) + beta = alpha := by omega
     have hr : b ^ (alpha - beta) * a ^ alpha =
@@ -41,7 +41,7 @@ theorem pairedDepth_reading {R : Type*} [CommSemiring R]
           rw [mul_pow]
           ring
         _ = _ := by rw [mul_comm b a, hp]
-    rw [pairedDepth, if_neg h, mul_assoc, hr, ← mul_assoc,
+    rw [pairedDepth, ite_eq_right h, mul_assoc, hr, ← mul_assoc,
       ← pow_mul, ← pow_add, he]
 
 /-- Both original profiles in the same half-capacity interval meet the
@@ -87,7 +87,7 @@ theorem pairedDepth_selected_norm {K : Type*} [NormedField K]
   by_cases h : alpha ≤ beta
   · simp [pairedDepth, h, norm_mul, norm_pow, ha]
   · have he : (2 * beta - alpha) + 2 * (alpha - beta) = alpha := by omega
-    rw [pairedDepth, if_neg h, norm_mul, norm_pow, norm_pow, hb,
+    rw [pairedDepth, ite_eq_right h, norm_mul, norm_pow, norm_pow, hb,
       ← pow_mul, ← pow_add, he]
 
 end RHLean.Analysis.NativePositiveTwist
