@@ -107,7 +107,8 @@ private theorem squareThetaEnvelope :
       exact add_le_add hpsi hpp
     _ ≤ 9 * A * (R : ℝ) * Real.log (R : ℝ) ^ 2 +
         2 * (R : ℝ) * Real.log (R : ℝ) ^ 2 :=
-      add_le_add_left (mul_le_mul_of_nonneg_left hlogSq (by positivity)) _
+      add_le_add le_rfl
+        (mul_le_mul_of_nonneg_left hlogSq (by positivity : 0 ≤ 2 * (R : ℝ)))
     _ = _ := by ring
 
 /-- A uniform square-endpoint prime/VF bound. The theta constant is selected
@@ -153,7 +154,7 @@ theorem squareEndpointVonKoch : VFMidSquareEndpointVonKochBoundedStatement := by
       _ ≤ C * (R : ℝ) * Real.log (R : ℝ) +
           (4 * C + 9 / Real.log 4) * (R : ℝ) * Real.log (R : ℝ) +
           B * ((R : ℝ) * Real.log (R : ℝ)) :=
-        add_le_add (add_le_add_left hlinear _) hbase
+        add_le_add (add_le_add le_rfl hlinear) hbase
       _ = D * (R : ℝ) * Real.log (R : ℝ) := by dsimp [D]; ring
       _ ≤ (D + E) * (R : ℝ) * Real.log (R : ℝ) :=
         mul_le_mul_of_nonneg_right
@@ -191,7 +192,7 @@ theorem floorLiBacklog_vonKoch :
     _ ≤ C * (R : ℝ) * Real.log (R : ℝ) + (1 + B * (R : ℝ)) :=
       add_le_add (bound R hR) (bridge R hR)
     _ ≤ C * (R : ℝ) * Real.log (R : ℝ) +
-        ((B + 1) / Real.log 2) * (R : ℝ) * Real.log (R : ℝ) := add_le_add_left hround _
+        ((B + 1) / Real.log 2) * (R : ℝ) * Real.log (R : ℝ) := add_le_add le_rfl hround
     _ = _ := by ring
 
 end RHLean.Analysis.SourceChebyshevLiFanReturn
