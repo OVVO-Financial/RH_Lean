@@ -37,7 +37,7 @@ NATIVE = {
 }
 COMPLETION = "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion"
 IMPORT = re.compile(r"^(?:(?:public|meta|private) )*import\s+(?:all )?([\w.]+)\s*$", re.M)
-MARKER = "-- BEGIN TEMPORARY PINNED NONTERMINAL SOURCE PORT"
+MARKER = "-- BEGIN PINNED NONTERMINAL ARITHMETIC SOURCE"
 COMPATIBILITY_NOTICE = (
     "/-\n"
     "RH_Lean compatibility adaptation of lsernau/grh-lean at\n"
@@ -149,6 +149,9 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
          "                simpa [RingHom.algebraMap_toAlgebra,\n"
          "                  Ideal.ramificationIdx'_eq_ramificationIdx u.1 w.1 u.ne_bot]\n"
          "                  using (valuation_liesOver L u w a).symm", 1),),
+    "Lib.ClassField.Places.AdeleNorm": (
+        ("rw [coeIdeal_span_singleton, ← map_mul, inv_mul_eq_div]",
+         "rw [coeIdeal_span_singleton, spanSingleton_mul_spanSingleton, inv_mul_eq_div]", 1),),
 }
 
 
@@ -297,7 +300,7 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         if name in {"Lib", "New"}:
             addition += f"  globs := #[.submodules `{name}]\n"
         addition += options + "\n"
-    addition += "-- END TEMPORARY PINNED NONTERMINAL SOURCE PORT\n"
+    addition += "-- END PINNED NONTERMINAL ARITHMETIC SOURCE\n"
     new_config = config + addition.encode()
     original_imports = imports(root.decode())
     if any(line.strip() and not line.startswith("import ") for line in root.decode().splitlines()):

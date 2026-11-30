@@ -4,6 +4,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'RHLean/**/*.lean'
+      - 'vendor/alpoge_forward_height/**'
       - 'scripts/alpoge_forward_height/**'
       - 'research/VF_MID_*.lean'
       - 'research/LI_FLOOR_PRIME_COUNT_FANTASY.lean'
@@ -253,12 +254,21 @@ jobs:
             .lake/build/ir/New
           key: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-${{ hashFiles('scripts/alpoge_forward_height/stage_compact_native_port.py') }}
       - name: Check the unchanged production root and terminal audit in the staged project
+        id: full_native
         if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        shell: bash
         run: |
+          set -euo pipefail
           python3 scripts/check_root_manifest.py
           python3 scripts/lake_build_fail_fast.py RHLean
           lake env lean -DwarningAsError=true scripts/lean/NativeRHCompletion.lean
           lake env leanchecker --fresh RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion
+      - name: Preserve fully audited staged production build
+        if: ${{ !cancelled() && steps.full_native.outcome == 'success' }}
+        uses: actions/cache/save@v5
+        with:
+          path: .lake/build
+          key: rhlean-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'RHLean.lean', 'RHLean/**/*.lean', 'vendor/alpoge_forward_height/**/*.lean') }}
       - name: Preserve exact compatibility results
         if: always()
         uses: actions/upload-artifact@v4
