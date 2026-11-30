@@ -1,0 +1,263 @@
+import SourceForwardHeightReturn
+import RHLean.Analysis.NativePNTTransfer
+import «research.VF_MID_DIRECT_DISCREPANCY_ABEL»
+import «research.VF_MID_FLOOR_LI_DISCRETE_BACKLOG»
+
+/-!
+Closed Chebyshev-integer and actual prime/Li returns from the source arithmetic.
+
+The inclusive prime-power sum is the logarithm of an actual positive integer.
+The existing square-theta Abel consumer preserves one constant for every
+endpoint, then the existing VF/Li and floor-Li identities retain the actual
+prime staircase. No terminal RH theorem or classical von-Koch criterion is an
+input. Hosted verification is recorded in the companion source-return note.
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxHeartbeats 4000000
+
+noncomputable section
+open scoped BigOperators
+
+namespace RHLean.Analysis.SourceChebyshevLiFanReturn
+
+/-- The positive integer carrying every prime power through `N` in its
+valuation. Its logarithm, rather than an assigned real height, is `psi(N)`. -/
+def chebyshevInteger (N : ℕ) : ℕ :=
+  ∏ p ∈ nativePrimeSet N, p ^ (p.log N)
+
+theorem chebyshevInteger_pos (N : ℕ) : 0 < chebyshevInteger N := by
+  unfold chebyshevInteger
+  exact Finset.prod_pos fun p hp ↦
+    pow_pos ((Finset.mem_filter.mp hp).2.pos) _
+
+theorem log_chebyshevInteger (N : ℕ) :
+    Real.log (chebyshevInteger N : ℝ) = nativePsi N := by
+  unfold chebyshevInteger
+  rw [Nat.cast_prod, Real.log_prod]
+  · simpa only [Nat.cast_pow, Real.log_pow] using
+      (nativePsi_eq_sum_mul_log_prime N).symm
+  · intro p hp
+    exact_mod_cast pow_ne_zero (p.log N) (Finset.mem_filter.mp hp).2.ne_zero
+
+/-- The actual positive Chebyshev integer satisfies the closed logarithmic
+estimate, with one constant for all natural endpoints. -/
+theorem chebyshevInteger_vonKoch :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 2 ≤ N →
+      |Real.log (chebyshevInteger N : ℝ) - (N : ℝ)| ≤
+        A * Real.sqrt (N : ℝ) * (1 + Real.log (N : ℝ)) ^ 2 := by
+  obtain ⟨A, hA, bound⟩ := SourceForwardHeightReturn.nativePNTError_vonKoch
+  refine ⟨A, hA, fun N hN ↦ ?_⟩
+  simpa only [log_chebyshevInteger, nativePNTError] using bound N hN
+
+private theorem log_ge_one {R : ℕ} (hR : 3 ≤ R) :
+    1 ≤ Real.log (R : ℝ) := by
+  have h3 : (1 : ℝ) < Real.log 3 := by
+    rw [show (1 : ℝ) = Real.log (Real.exp 1) by rw [Real.log_exp]]
+    exact Real.log_lt_log (Real.exp_pos 1)
+      (Real.exp_one_lt_d9.trans (by norm_num))
+  exact h3.le.trans (Real.log_le_log (by norm_num) (by exact_mod_cast hR))
+
+private theorem squareThetaEnvelope :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ R : ℕ, 3 ≤ R →
+      |vfMidDirectThetaEndpointError R| ≤
+        C * (R : ℝ) * Real.log (R : ℝ) ^ 2 := by
+  obtain ⟨A, hA, bound⟩ := SourceForwardHeightReturn.nativePNTError_vonKoch
+  refine ⟨9 * A + 2, by positivity, fun R hR ↦ ?_⟩
+  have hlog1 := log_ge_one hR
+  have hlog0 : 0 ≤ Real.log (R : ℝ) := by linarith
+  have hroot : Real.sqrt ((R ^ 2 : ℕ) : ℝ) = (R : ℝ) := by
+    rw [Nat.cast_pow, Real.sqrt_sq_eq_abs, abs_of_nonneg (Nat.cast_nonneg R)]
+  have hlog : Real.log ((R ^ 2 : ℕ) : ℝ) = 2 * Real.log (R : ℝ) := by
+    rw [Nat.cast_pow, Real.log_pow]
+    norm_num
+  have hfactor : (1 + 2 * Real.log (R : ℝ)) ^ 2 ≤
+      9 * Real.log (R : ℝ) ^ 2 := by
+    have h := pow_le_pow_left₀ (by linarith : 0 ≤ 1 + 2 * Real.log (R : ℝ))
+      (by linarith : 1 + 2 * Real.log (R : ℝ) ≤ 3 * Real.log (R : ℝ)) 2
+    nlinarith only [h]
+  have hpsi : |nativePNTError (R ^ 2)| ≤
+      9 * A * (R : ℝ) * Real.log (R : ℝ) ^ 2 := by
+    calc
+      _ ≤ A * (R : ℝ) * (1 + 2 * Real.log (R : ℝ)) ^ 2 := by
+        simpa only [hroot, hlog] using bound (R ^ 2) (by nlinarith : 2 ≤ R ^ 2)
+      _ ≤ A * (R : ℝ) * (9 * Real.log (R : ℝ) ^ 2) :=
+        mul_le_mul_of_nonneg_left hfactor (by positivity)
+      _ = _ := by ring
+  have hpp0 : 0 ≤ nativePsi (R ^ 2) - nativeTheta (R ^ 2) :=
+    sub_nonneg.mpr (nativeTheta_le_psi (R ^ 2))
+  have hpp : nativePsi (R ^ 2) - nativeTheta (R ^ 2) ≤
+      2 * (R : ℝ) * Real.log (R : ℝ) := by
+    have h := nativePsi_le_theta_add_sqrt_log (R ^ 2) (by nlinarith : 1 ≤ R ^ 2)
+    rw [Nat.sqrt_eq', hlog] at h
+    linarith
+  have hid : vfMidDirectThetaEndpointError R = nativePNTError (R ^ 2) -
+      (nativePsi (R ^ 2) - nativeTheta (R ^ 2)) := by
+    unfold vfMidDirectThetaEndpointError nativePNTError
+    push_cast
+    ring
+  have hlogSq : Real.log (R : ℝ) ≤ Real.log (R : ℝ) ^ 2 := by nlinarith
+  calc
+    _ ≤ |nativePNTError (R ^ 2)| +
+        |nativePsi (R ^ 2) - nativeTheta (R ^ 2)| := by rw [hid]; exact abs_sub _ _
+    _ ≤ 9 * A * (R : ℝ) * Real.log (R : ℝ) ^ 2 +
+        2 * (R : ℝ) * Real.log (R : ℝ) := by
+      rw [abs_of_nonneg hpp0]
+      exact add_le_add hpsi hpp
+    _ ≤ 9 * A * (R : ℝ) * Real.log (R : ℝ) ^ 2 +
+        2 * (R : ℝ) * Real.log (R : ℝ) ^ 2 :=
+      add_le_add_left (mul_le_mul_of_nonneg_left hlogSq (by positivity)) _
+    _ = _ := by ring
+
+/-- A uniform square-endpoint prime/VF bound. The theta constant is selected
+before the endpoint, so the finite Abel consumer does not exchange quantifiers. -/
+theorem squareEndpointVonKoch : VFMidSquareEndpointVonKochBoundedStatement := by
+  obtain ⟨C, hC, bound⟩ := squareThetaEnvelope
+  let B := |vfMidDirectSquareEndpointError 2 -
+    vfMidDirectThetaEndpointError 2 * vfMidDirectThetaAbelWeight 2|
+  let D := 5 * C + 9 / Real.log 4 + B
+  let E := |vfMidDirectSquareEndpointError 2| / (2 * Real.log 2)
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hlog4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
+  have hB : 0 ≤ B := abs_nonneg _
+  have hD : 0 ≤ D := by dsimp [D]; positivity
+  have hE : 0 ≤ E := by dsimp [E]; positivity
+  refine ⟨D + E, add_nonneg hD hE, fun R hR ↦ ?_⟩
+  rw [← vfMidDirectSquareEndpointError_eq_vfMidPrimeError hR]
+  by_cases htwo : R = 2
+  · subst R
+    have he : |vfMidDirectSquareEndpointError 2| = E * 2 * Real.log 2 := by
+      dsimp [E]
+      field_simp
+    calc
+      _ = E * 2 * Real.log 2 := he
+      _ ≤ (D + E) * 2 * Real.log 2 :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hD) (by norm_num)) hlog2.le
+      _ = _ := by norm_num
+  · have hR3 : 3 ≤ R := by omega
+    have hR1 : (1 : ℝ) ≤ R := by exact_mod_cast (by omega : 1 ≤ R)
+    have hlog1 := log_ge_one hR3
+    have hweight : 1 ≤ (R : ℝ) * Real.log (R : ℝ) := by nlinarith
+    have hlinear : (4 * C + 9 / Real.log 4) * (R : ℝ) ≤
+        (4 * C + 9 / Real.log 4) * (R : ℝ) * Real.log (R : ℝ) :=
+      le_mul_of_one_le_right (by positivity) hlog1
+    have hbase : B ≤ B * ((R : ℝ) * Real.log (R : ℝ)) :=
+      le_mul_of_one_le_right hB hweight
+    have h := abs_vfMidDirectSquareEndpointError_le_of_thetaEnvelope
+      R hR3 C hC (fun r hr _ ↦ bound r hr)
+    calc
+      _ ≤ C * (R : ℝ) * Real.log (R : ℝ) +
+          (4 * C + 9 / Real.log 4) * (R : ℝ) + B := h
+      _ ≤ C * (R : ℝ) * Real.log (R : ℝ) +
+          (4 * C + 9 / Real.log 4) * (R : ℝ) * Real.log (R : ℝ) +
+          B * ((R : ℝ) * Real.log (R : ℝ)) :=
+        add_le_add (add_le_add_left hlinear _) hbase
+      _ = D * (R : ℝ) * Real.log (R : ℝ) := by dsimp [D]; ring
+      _ ≤ (D + E) * (R : ℝ) * Real.log (R : ℝ) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hE) (Nat.cast_nonneg R))
+          (by linarith)
+
+/-- The original real prime-count staircase satisfies the classical
+von-Koch scale against the original integral from two, for every real x≥4. -/
+theorem primeLiVonKoch : PrimeLiVonKochBoundedStatement :=
+  primeLiVonKochBounded_of_vfMidSquareEndpoint squareEndpointVonKoch
+
+/-- The integer Li channel remains coupled to the actual prime population.
+One constant bounds every square endpoint; flooring and quadrature are paid
+by their existing uniform deterministic estimates. -/
+theorem floorLiBacklog_vonKoch :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ R : ℕ, 2 ≤ R →
+      |(vfMidPrimeFloorLiBacklog R : ℝ)| ≤ C * (R : ℝ) * Real.log (R : ℝ) := by
+  obtain ⟨C, hC, bound⟩ := squareEndpointVonKoch
+  obtain ⟨B, hB, bridge⟩ := vfMidFloorLiVFBridge_root_bounded
+  have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine ⟨C + (B + 1) / Real.log 2, by positivity, fun R hR ↦ ?_⟩
+  have hR1 : (1 : ℝ) ≤ R := by exact_mod_cast (by omega : 1 ≤ R)
+  have hlog : Real.log 2 ≤ Real.log (R : ℝ) :=
+    Real.log_le_log (by norm_num) (by exact_mod_cast hR)
+  have hround : 1 + B * (R : ℝ) ≤
+      ((B + 1) / Real.log 2) * (R : ℝ) * Real.log (R : ℝ) := by
+    calc
+      _ ≤ (B + 1) * (R : ℝ) := by nlinarith
+      _ = ((B + 1) / Real.log 2) * (R : ℝ) * Real.log 2 := by field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left hlog (by positivity)
+  calc
+    _ = |vfMidPrimeError ((R : ℝ) ^ 2) - vfMidFloorLiVFBridge R| := by
+      rw [vfMidPrimeError_sq_eq_floorLiBacklog_add_bridge, add_sub_cancel_right]
+    _ ≤ |vfMidPrimeError ((R : ℝ) ^ 2)| + |vfMidFloorLiVFBridge R| := abs_sub _ _
+    _ ≤ C * (R : ℝ) * Real.log (R : ℝ) + (1 + B * (R : ℝ)) :=
+      add_le_add (bound R hR) (bridge R hR)
+    _ ≤ C * (R : ℝ) * Real.log (R : ℝ) +
+        ((B + 1) / Real.log 2) * (R : ℝ) * Real.log (R : ℝ) := add_le_add_left hround _
+    _ = _ := by ring
+
+end RHLean.Analysis.SourceChebyshevLiFanReturn
+
+#print axioms RHLean.Analysis.SourceChebyshevLiFanReturn.chebyshevInteger_vonKoch
+#print axioms RHLean.Analysis.SourceChebyshevLiFanReturn.squareEndpointVonKoch
+#print axioms RHLean.Analysis.SourceChebyshevLiFanReturn.primeLiVonKoch
+#print axioms RHLean.Analysis.SourceChebyshevLiFanReturn.floorLiBacklog_vonKoch
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let forward := `SourceForwardHeightConstruction.forwardHeightComparison
+  let psi := `RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch
+  let integerType ← liftTermElabM do
+    let t ← Term.elabType (← `(∃ A : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 2 ≤ N →
+      |Real.log (RHLean.Analysis.SourceChebyshevLiFanReturn.chebyshevInteger N : ℝ) -
+        (N : ℝ)| ≤ A * Real.sqrt (N : ℝ) * (1 + Real.log (N : ℝ)) ^ 2))
+    Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars t
+  let backlogType ← liftTermElabM do
+    let t ← Term.elabType (← `(∃ C : ℝ, 0 ≤ C ∧ ∀ R : ℕ, 2 ≤ R →
+      |(RHLean.Analysis.vfMidPrimeFloorLiBacklog R : ℝ)| ≤
+        C * (R : ℝ) * Real.log (R : ℝ)))
+    Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars t
+  let forbidden := [`Data.heightLe_volume_rows, `Data.integral_forms_long,
+    `New.grh, `riemannHypothesis,
+    `RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis,
+    `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison,
+    `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound,
+    `RHLean.Analysis.ClassicalVonKochRHCriterion,
+    `RHLean.Analysis.riemannHypothesis_of_vfMidVonKoch,
+    `RHLean.Analysis.riemannHypothesis_of_vfMidSquareEndpoint]
+  for (root, expected, required) in [
+      (`RHLean.Analysis.SourceChebyshevLiFanReturn.chebyshevInteger_vonKoch,
+        integerType,
+        [`RHLean.Analysis.SourceChebyshevLiFanReturn.log_chebyshevInteger,
+         `RHLean.Analysis.nativePsi_eq_sum_mul_log_prime]),
+      (`RHLean.Analysis.SourceChebyshevLiFanReturn.squareEndpointVonKoch,
+        mkConst `RHLean.Analysis.VFMidSquareEndpointVonKochBoundedStatement,
+        [`RHLean.Analysis.abs_vfMidDirectSquareEndpointError_le_of_thetaEnvelope,
+         `RHLean.Analysis.nativeTheta_le_psi,
+         `RHLean.Analysis.nativePsi_le_theta_add_sqrt_log]),
+      (`RHLean.Analysis.SourceChebyshevLiFanReturn.primeLiVonKoch,
+        mkConst `RHLean.Analysis.PrimeLiVonKochBoundedStatement,
+        [`RHLean.Analysis.primeLiVonKochBounded_of_vfMidSquareEndpoint]),
+      (`RHLean.Analysis.SourceChebyshevLiFanReturn.floorLiBacklog_vonKoch,
+        backlogType,
+        [`RHLean.Analysis.vfMidPrimeError_sq_eq_floorLiBacklog_add_bridge,
+         `RHLean.Analysis.vfMidFloorLiVFBridge_root_bounded])] do
+    let some (.thmInfo thm) := env.checked.get.find? root |
+      throwError "Missing closed Chebyshev/Li theorem: {root}"
+    unless thm.levelParams.isEmpty do
+      throwError "Unexpected Chebyshev/Li universe parameters: {root}"
+    unless thm.type == expected do
+      throwError "Changed original Chebyshev/Li quantifiers or target: {root}"
+    if thm.type.isForall then throwError "Unexpected remaining Chebyshev/Li premise: {root}"
+    let count ← ForwardCutAudit.recordClosure env root (forward :: psi :: required) forbidden
+      (root.toString ++ ".closure.txt")
+    let .ok names := ForwardCutAudit.closure env [root] |
+      throwError "Incomplete Chebyshev/Li dependency closure: {root}"
+    for n in names.toArray do
+      let s := n.toString.toLower.replace "_" ""
+      if s.contains "anygeometry" || s.contains "geocl" then
+        throwError "Forbidden geometric placeholder supplier: {n}"
+    logInfo m!"SOURCE_CHEBYSHEV_LI_FAN_CLOSURE {root} {count}"
+  logInfo "SOURCE_CHEBYSHEV_LI_FAN_RETURN_CHECKED"

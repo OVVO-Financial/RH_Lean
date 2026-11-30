@@ -23,6 +23,16 @@ theorem smallEpsilonWindow : SmallEpsilonWindowBound 1 (1 / 4) :=
   ForwardHeightReturn.smallEpsilonWindow_of_forward
     SourceForwardHeightConstruction.forwardHeightComparison
 
+/-- A closed bound on the complete native prime-power error at every
+integer endpoint. This uses the source arithmetic and the native explicit
+formula before the centered-tail estimate loses its logarithmic scale. -/
+theorem nativePNTError_vonKoch :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 2 ≤ N →
+      |nativePNTError N| ≤
+        A * Real.sqrt (N : ℝ) * (1 + Real.log (N : ℝ)) ^ 2 :=
+  ForwardHeightReturn.nativePNTError_vonKoch_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison
+
 /-- The original principal cyclic source and signed NNS endpoints, with
 one actual constant for every real point and every integer endpoint.
 This consequence uses the arithmetic forward producer directly. -/
@@ -59,6 +69,7 @@ end RHLean.Analysis.SourceForwardHeightReturn
 
 #print axioms SourceForwardHeightConstruction.forwardHeightComparison
 #print axioms RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch
 #print axioms RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS
 #print axioms RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval
 #print axioms RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis
@@ -109,6 +120,8 @@ run_cmd do
         throwError "Forbidden geometric placeholder supplier: {n}"
     logInfo m!"SOURCE_FORWARD_HEIGHT_CLOSURE {r} {count}"
   for (r, bridge) in [
+      (`RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch,
+        `RHLean.Analysis.ForwardHeightReturn.nativePNTError_vonKoch_of_forward),
       (`RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS,
         `RHLean.Analysis.ForwardHeightReturn.principalCyclic_and_NNS_of_forward),
       (`RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval,
@@ -124,7 +137,17 @@ run_cmd do
     unless dom == mkConst `ForwardHeightComparison &&
         thm.type == target.instantiate1 (mkConst forward) do
       throwError "Changed original consequence quantifiers or target: {r}"
-    let count ← ForwardCutAudit.recordClosure env r [forward, bridge]
+    let psi := `RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch
+    let required := if r == psi then
+        [forward, bridge,
+         `RHLean.Analysis.AlpogeThin.principalPsi_bound_of_zero_exclusion,
+         `RHLean.Analysis.AlpogeThin.principalPsi_natCast_eq_nativePNTError,
+         `RHLean.Analysis.AlpogeThin.explicitFormula_closed,
+         `RHLean.Analysis.AlpogeThin.zerosWindow_closed]
+      else [forward, bridge]
+    if r == psi && thm.type.isForall then
+      throwError "Unexpected remaining Chebyshev premise: {r}"
+    let count ← ForwardCutAudit.recordClosure env r required
       (root :: `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison ::
         `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound ::
         forbidden)

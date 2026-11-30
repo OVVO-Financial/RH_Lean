@@ -1,6 +1,7 @@
 import RHLean.Analysis.AlpogeThin.Development.AutomorphicArithmetic.MeanSquareBounds.PsiThin
 import RHLean.Analysis.AlpogeThin.Development.AutomorphicArithmetic.MeanSquareBounds.GIntegral
 import RHLean.Analysis.AlpogeNativeBoundHandoff
+import RHLean.Analysis.NativePNTErrorMass
 
 /-! The principal explicit formula at height `T = u`, followed by the exact
 Euler-centered tail integral. The spectral input is used only on the actual
@@ -47,10 +48,14 @@ theorem principal_level_preserves_zeta_order (M : ℕ) [NeZero M] {ρ : ℂ}
       (isOpen_ne.mem_nhds h1)), (hU.analyticAt _).analyticOrderAt_eq_zero.mpr hu, zero_add]
   rfl
 
-private theorem principalPsi_bound
+/-- The complete inclusive principal prime-power sum at the exact
+square-root times log-squared scale, before the logarithms are absorbed
+into a positive power in the centered-tail return. -/
+theorem principalPsi_bound_of_zero_exclusion
     (hz : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ u : ℝ, 2 ≤ u →
-      ‖PI.psi0 principal u‖ ≤ A * (u ^ (1 / 2 : ℝ) * (1 + Real.log u) ^ 2) := by
+      ‖PI.psi0 (1 : DirichletCharacter ℂ 1) u‖ ≤
+        A * (u ^ (1 / 2 : ℝ) * (1 + Real.log u) ^ 2) := by
   classical
   have hp : principal.IsPrimitive := DirichletCharacter.isPrimitive_one_level_one
   obtain ⟨F, hF, formula⟩ := explicitFormula_closed
@@ -119,6 +124,19 @@ private theorem principalPsi_bound
         ∑ᶠ ρ ∈ PI.ZerosBelow principal u, z ρ‖ := by rw [add_sub_cancel_right]
     _ ≤ _ := (norm_sub_le _ _).trans ((add_le_add herr sum_bound).trans_eq (by ring))
 
+/-- At a natural endpoint the principal explicit-formula source is exactly
+the native Chebyshev error. Both sums include every prime power through `N`;
+there is no half-weight endpoint or omitted proper-power correction. -/
+theorem principalPsi_natCast_eq_nativePNTError (N : ℕ) :
+    PI.psi0 (1 : DirichletCharacter ℂ 1) (N : ℝ) =
+      (nativePNTError N : ℂ) := by
+  classical
+  have hprincipal (n : ℕ) :
+      (1 : DirichletCharacter ℂ 1) (n : ZMod 1) = 1 := by
+    rw [Subsingleton.elim (n : ZMod 1) 1, map_one]
+  simp only [PI.psi0, Nat.floor_natCast, hprincipal, mul_one, ite_true,
+    nativePNTError, nativePsi, Complex.ofReal_sub, Complex.ofReal_sum]
+
 /-- Absolute critical-power bound at each real argument of the original
 principal ramp. The constant is chosen before the argument. -/
 theorem principalGz_abs_le_of_zero_exclusion
@@ -126,7 +144,7 @@ theorem principalGz_abs_le_of_zero_exclusion
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 4) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y : ℝ, 2 ≤ y →
       |AlpogeNativeBoundHandoff.statementOCGz y| ≤ C * y ^ (1 / 2 + ε) := by
-  obtain ⟨A, hA, ha⟩ := principalPsi_bound hz
+  obtain ⟨A, hA, ha⟩ := principalPsi_bound_of_zero_exclusion hz
   let α := 1 / 2 + ε
   let t := ε / 2
   let B := A * (1 + 1 / t) ^ 2

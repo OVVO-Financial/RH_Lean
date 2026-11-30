@@ -17,8 +17,14 @@ CYCLIC_DATA = (
     "TotientGaloisClasses.ExplicitFormulaErrorOfHostConditions"
 )
 ROOTS = [CYCLIC, "RHLean.Analysis.AlpogeNativeBoundConsequences",
-         "RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn"]
-IMPORT = re.compile(r"^(?:public |meta )*import\s+(?:all )?([\w.]+)\s*$", re.MULTILINE)
+         "RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn",
+         "RHLean.Analysis.NativePNTTransfer",
+         "research.VF_MID_DIRECT_DISCREPANCY_ABEL",
+         "research.VF_MID_FLOOR_LI_DISCRETE_BACKLOG"]
+IMPORT = re.compile(
+    r"^(?:public |meta )*import\s+(?:all )?(?:«([\w.]+)»|([\w.]+))\s*$",
+    re.MULTILINE,
+)
 
 
 def original_range(text: str, start: str, stop: str) -> str:
@@ -56,8 +62,9 @@ def stage(project: Path) -> None:
         target.write_text(text)
         digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
         manifest[module] = {"source": digest(source), "staged": digest(text)}
-        for dep in IMPORT.findall(text):
-            if dep.startswith("RHLean."):
+        for quoted, plain in IMPORT.findall(text):
+            dep = quoted or plain
+            if dep.startswith(("RHLean.", "research.")):
                 pending.append(dep)
             elif dep.split(".")[0] not in {"Mathlib", "Lean", "Batteries", "Init"}:
                 raise ValueError(f"Unexpected external import in {module}: {dep}")
@@ -65,6 +72,10 @@ def stage(project: Path) -> None:
     if 'name = "RHLean"' not in config.read_text():
         with config.open("a") as f:
             f.write('\n[[lean_lib]]\nname = "RHLean"\n'
+                    'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+    if 'name = "research"' not in config.read_text():
+        with config.open("a") as f:
+            f.write('\n[[lean_lib]]\nname = "research"\n'
                     'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
     # These are the same source files used by the isolated replay. Give the
     # native theorem an importable module and a standard Lake build target.
@@ -76,6 +87,7 @@ def stage(project: Path) -> None:
                    "SourcePairedOneDeterminant",
                    "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
+                   "SourceChebyshevLiFanReturn",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
         path = Path(*module.split(".")).with_suffix(".lean")
         native_choice = module in {"NativePairedCoefficientChoice", "NativePairedDeterminantChoice",

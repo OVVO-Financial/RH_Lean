@@ -14,6 +14,11 @@ and the production native RH acceptance contract are not complete. In
 particular, the verified generic paired-determinant primitive does not
 assert the remaining source/physical lattice inclusion.
 
+The subsequent [Chebyshev integer and Li-fan attachment](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md)
+exposes the direct psi bound before the smoothed return, then applies the
+existing square-theta Abel and floor-Li bridges. Its new code is pending a
+separate hosted replay; the b30 receipt below does not certify that addition.
+
 ## Exact construction
 
 The new [construction](../scripts/alpoge_forward_height/SourceForwardHeightConstruction.lean.in)

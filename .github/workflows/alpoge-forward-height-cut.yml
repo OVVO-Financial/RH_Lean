@@ -5,6 +5,8 @@ on:
     paths:
       - 'RHLean/**/*.lean'
       - 'scripts/alpoge_forward_height/**'
+      - 'research/VF_MID_*.lean'
+      - 'research/LI_FLOOR_PRIME_COUNT_FANTASY.lean'
       - '.github/workflows/alpoge-forward-height-cut.yml'
   workflow_dispatch:
 permissions:
@@ -154,6 +156,10 @@ jobs:
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceForwardHeightReturn.olean
             compact-upstream/grh-compact/SourceForwardHeightConstruction.*.closure.txt
             compact-upstream/grh-compact/RHLean.Analysis.SourceForwardHeightReturn.*.closure.txt
+            compact-upstream/grh-compact/src/SourceChebyshevLiFanReturn.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/SourceChebyshevLiFanReturn.olean
+            compact-upstream/grh-compact/RHLean.Analysis.SourceChebyshevLiFanReturn.*.closure.txt
+            compact-upstream/grh-compact/src/research/
   native-port:
     name: Native spectral return and original consumer on Lean 4.35.0
     runs-on: ubuntu-latest
@@ -184,7 +190,8 @@ jobs:
       - name: Pack native modules with their kernel bodies
         run: |
           tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build \
-            lib/lean/RHLean ir/RHLean lib/lean/FixedTwistResidue.olean lib/lean/ForwardHeightAudit.olean
+            lib/lean/RHLean ir/RHLean lib/lean/research ir/research \
+            lib/lean/FixedTwistResidue.olean lib/lean/ForwardHeightAudit.olean
           cp compact-upstream/grh-compact/native-source-manifest.json native-source-manifest.json
       - uses: actions/upload-artifact@v4
         with:

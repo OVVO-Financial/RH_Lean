@@ -35,7 +35,10 @@ case "$phase" in
     python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
     lake build RHLean.Analysis.AlpogeNativeBoundConsequences \
       RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment \
-      RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn New.Endgame.OneSidedCriterion ForwardHeightAudit
+      RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn \
+      RHLean.Analysis.NativePNTTransfer \
+      research.VF_MID_DIRECT_DISCREPANCY_ABEL research.VF_MID_FLOOR_LI_DISCRETE_BACKLOG \
+      New.Endgame.OneSidedCriterion ForwardHeightAudit
     lake env lean --root=src -DmaxHeartbeats=4000000 --tstack=400000 \
       -o .lake/build/lib/lean/FixedTwistResidue.olean src/FixedTwistResidue.lean
     test -s fixed-twist-kernel-closure.txt
@@ -78,7 +81,7 @@ case "$phase" in
     # These extensions are independent. Collect each one's fresh
     # diagnostics, while still failing the entire phase on ANY failure.
     source_attachment_failed=0
-    for module in SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan SourcePairedOneDeterminant; do
+    for module in SourceThetaJetRecovery SourcePairedTestSelection SourceShortFormIntegralSpan SourcePairedOneDeterminant SourceChebyshevLiFanReturn; do
       if check_source_module "$module"; then
         :
       else
@@ -94,6 +97,7 @@ case "$phase" in
     grep -F "NATIVE_PAIRED_AUERBACH_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_SHORT_FORM_INTEGRAL_SPAN_CHECKED" "$root/alpoge-source-forward-height.log"
     grep -F "SOURCE_PAIRED_ONE_DETERMINANT_CHECKED" "$root/alpoge-source-forward-height.log"
+    grep -F "SOURCE_CHEBYSHEV_LI_FAN_RETURN_CHECKED" "$root/alpoge-source-forward-height.log"
     test -s SourcePairedTestSelection.common_rank_one_test.closure.txt
     test -s SourceShortFormIntegralSpan.short_forms_integral_span.closure.txt
     test -s SourcePairedOneDeterminant.one_determinant_paired.closure.txt
@@ -101,6 +105,11 @@ case "$phase" in
     test -s RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval.closure.txt
+    test -s RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch.closure.txt
+    test -s RHLean.Analysis.SourceChebyshevLiFanReturn.chebyshevInteger_vonKoch.closure.txt
+    test -s RHLean.Analysis.SourceChebyshevLiFanReturn.squareEndpointVonKoch.closure.txt
+    test -s RHLean.Analysis.SourceChebyshevLiFanReturn.primeLiVonKoch.closure.txt
+    test -s RHLean.Analysis.SourceChebyshevLiFanReturn.floorLiBacklog_vonKoch.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis.closure.txt
     ;;
   compile)

@@ -36,6 +36,21 @@ private theorem principal_ne_zero (forward : ForwardHeightComparison) (ρ : ℂ)
     (fun d e ↦ (H d e).1)
   exact detect (H d e).2
 
+/-- The actual inclusive native Chebyshev error at the von-Koch
+square-root times log-squared scale. The source arithmetic excludes the
+off-line zeros directly; no terminal RH theorem supplies this estimate. -/
+theorem nativePNTError_vonKoch_of_forward (forward : ForwardHeightComparison) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 2 ≤ N →
+      |nativePNTError N| ≤
+        A * Real.sqrt (N : ℝ) * (1 + Real.log (N : ℝ)) ^ 2 := by
+  obtain ⟨A, hA, bound⟩ :=
+    AlpogeThin.principalPsi_bound_of_zero_exclusion (principal_ne_zero forward)
+  refine ⟨A, hA, fun N hN ↦ ?_⟩
+  have h := bound (N : ℝ) (by exact_mod_cast hN)
+  rw [AlpogeThin.principalPsi_natCast_eq_nativePNTError,
+    Complex.norm_real, Real.norm_eq_abs] at h
+  simpa only [Real.sqrt_eq_rpow, mul_assoc] using h
+
 /-- The same real source at every location in every requested window. -/
 theorem smallEpsilonWindow_of_forward (forward : ForwardHeightComparison) :
     SmallEpsilonWindowBound 1 (1 / 4) := by
@@ -128,6 +143,12 @@ run_cmd do
         `zeta_zeros_on_line_from_nonvanishing] (r.toString ++ ".closure.txt")
     logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {count}"
   for (r, required) in [
+      (`RHLean.Analysis.ForwardHeightReturn.nativePNTError_vonKoch_of_forward,
+        [`RHLean.Analysis.AlpogeThin.principalPsi_bound_of_zero_exclusion,
+         `RHLean.Analysis.AlpogeThin.principalPsi_natCast_eq_nativePNTError,
+         `RHLean.Analysis.AlpogeThin.explicitFormula_closed,
+         `RHLean.Analysis.AlpogeThin.zerosWindow_closed,
+         `Data.integral_forms_long_of_forward, `Data.heightLe_inv_ratio]),
       (`RHLean.Analysis.ForwardHeightReturn.principalCyclic_and_NNS_of_forward,
         [`RHLean.Analysis.AlpogeThin.nativePrincipalCyclicGm_eq_statementOCGz,
          `RHLean.Analysis.nativeAlpogeGz_eq_NNSHistory,
@@ -137,7 +158,9 @@ run_cmd do
         [`RHLean.Analysis.nativeAlpogeGz_eventual_rpow_iff_candidateRemoval,
          `RHLean.Analysis.AlpogeThin.principalGz_abs_le_of_zero_exclusion])] do
     let count ← ForwardCutAudit.recordClosure env r required
-      [`RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound]
+      [root,
+       `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound,
+       `New.grh, `riemannHypothesis, `riemannHypothesis_of_forwardHeightComparison]
       (r.toString ++ ".closure.txt")
     logInfo m!"NATIVE_FORWARD_HEIGHT_CLOSURE {r} {count}"
   logInfo "NATIVE_FORWARD_HEIGHT_HANDOFF_CHECKED"
