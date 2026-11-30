@@ -119,9 +119,15 @@ paper step from section 12.6: a nonzero minor of the actual complete table
 produces a common invertible selected matrix `C`, both inverse identities, and
 the bound at most one for every original row coordinate in `table * C^-1` at
 both places. It uses the literal Cramer replacement-row determinant formula
-and the verified complete-table upper bound. This extension is submitted for
-hosted verification. It does not assign an index bound to the prescribed
-original lattice or assert that the physical and source arithmetic maps agree.
+and the verified complete-table upper bound. This extension passed
+warnings-fatal hosted Lean 4.34.1 at
+`834563f6f2415304f92891dfb546e6138bb85945`,
+[run 46353623011 / job 141632745707](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46353623011/job/141632745707).
+Its verified source blob is `dc77c481bf477b48e95766a55cd7640e07a5d55d`.
+Both final transitive axiom reports are exactly `propext`, `Classical.choice`
+and `Quot.sound`; the repeat check reused all 25 checked research modules.
+It does not assign an index bound to the prescribed original lattice or
+assert that the physical and source arithmetic maps agree.
 
 The isolated replay changes only this new file's module import path and
 records separate hashes of its original and staged text. It checks the
@@ -169,3 +175,50 @@ the restricted ratio `zeta_Y`, not automatically the full source
 composite volume. Every source completion direction and every
 original physical pivot, unserved factor and rank-zero scalar stays
 in the stated ledger.
+
+## Actual comparison tests and the output lattice
+
+Sections 15--17 of the theta recovery attachment give additional paper
+constructions on the actual source maps. Write
+`G_theta = u_theta* u_theta`, `C = A A*`, and `S = A* C^-1`, where
+`u_theta* gl_theta = gamma_theta A` is the literal source comparison.
+For an injective retained frame `Y`, the map
+`gl_theta S G_theta Y` has projection `gamma_theta u_theta Y`.
+Its source full-range testedness therefore becomes testedness on the
+smaller retained range. If that range is invariant under the relevant
+Rallis Hecke operators, its normalized coefficient map is the common
+`K0 = S Y (Y* Y)^-1`, independent of the twist. Eligible direct sums
+can be used; the rank need not fit in one eigensystem component.
+
+The determinant of the projected pairing of `gl_theta K0` is exactly
+`(conj(gamma_theta) gamma_theta)^m / det(Y* G_theta Y)`.
+Normalizing its actual output table at every place above a prime by
+Chinese remainders supplies an all-place integral first test family
+and an integral tested second family, with precisely the output
+minor-content determinant valuations. This does not charge an
+absolute coefficient-table minor bound. It also does not discard the
+saturated output Gram when passing from a pairing determinant to an
+endomorphism determinant.
+
+The number-field model needed here has a concrete source construction.
+The signed theta kernel has fixed positive and negative degrees; the
+CM-jet integrality theorems give a common nonzero clearing for its
+finite-part evaluations. Weak approximation makes these evaluations
+separate principal forms. A finite subsystem of their algebraic
+equations describes the kernel of the adjoint lift, and orthogonal
+complementation in the actual definite class/Weyl metric gives an
+algebraic basis of the single-lift range. The normalized comparison
+formula cancels the indefinite change of basis. This is a paper
+composition of the identified source declarations, not a new hosted
+Lean result. Its eligibility statements retain the actual Hecke,
+label, row and Selmer witnesses.
+
+These constructions supply actual source tests and their projected
+finite determinant estimate on the specified eligible cuts. To finish
+the independent physical attachment, that cut and its saturated output
+lattice must still be compared with the original physical family at
+its original determinant reading, index and paid norm. Algebraic field
+descent does not supply the quantitative comparison. In particular the
+source's genuine divisibility of `B_mu` before normalization, its loss
+index, and its nearly full rank must not be replaced by an assigned
+scalar gain on a primitive physical frame.

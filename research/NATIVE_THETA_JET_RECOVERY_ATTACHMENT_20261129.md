@@ -2255,9 +2255,14 @@ The finite estimate then involves a relative minor content, rather
 than an absolute lower bound for either table. This section is a paper
 proof. NativePairedDeterminantChoice.lean has the hosted verification
 recorded with fee495b; NativePairedAuerbach.lean, which implements the
-common inverse and all-coordinate conclusion of section 12.6, is
-submitted and uncompiled at the time of this addition. The source
-specialization below has not been compiled in a new module.
+common inverse and all-coordinate conclusion of section 12.6, passed
+warnings-fatal hosted Lean 4.34.1 at
+`834563f6f2415304f92891dfb546e6138bb85945`,
+[run 46353623011 / job 141632745707](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46353623011/job/141632745707).
+The verified blob is `dc77c481bf477b48e95766a55cd7640e07a5d55d`;
+both final axiom lists contain only `propext`, `Classical.choice` and
+`Quot.sound`. The source specialization below has not been compiled
+in a new module.
 
 ### 15.1. An actual preconditioner repairs the smaller-cut tests
 
@@ -2627,3 +2632,634 @@ native nominal coefficient family, identify
 or prove the required final budget. Any physical application
 retains the original \(d,n,k=d-n\), the full old population,
 and its pivot, unserved-prime, rank-zero and scalar factors.
+
+## 16. Saturating the actual output lattice on both sides
+
+The following finite-dimensional arguments strengthen the output-lattice
+route of §15.5. They are paper proofs, separate from the hosted checks of
+the finite paired-selection lemmas. All adjoints below use the actual
+source metrics. A transpose replaces an adjoint only in the explicitly
+rational, ordinary-metric examples.
+
+### 16.1. The two-output-family determinant has no coefficient inverse
+
+Keep an eligible cut \(Y\) of rank \(m\) on which
+\(G_\vartheta Y=\lambda_\vartheta Y\), and put
+\[
+ F_\vartheta=\mathrm{gl}_\vartheta\mathsf Q,
+ \qquad \mathsf Q=\mathcal A^*\mathcal C^{-1}Y,
+ \qquad H_Y=Y^*Y,
+ \qquad \rho_\vartheta=
+       \overline{\gamma_\vartheta}\gamma_\vartheta/
+                                      \lambda_\vartheta.
+\]
+The repair in §15.1 gives smaller-cut testedness for every vector in
+\(\operatorname{range}F_\vartheta\), and gives exactly
+\[
+ F_\vartheta^*P_{L_\vartheta}F_\vartheta
+                  =\rho_\vartheta H_Y.                       \tag{16.1}
+\]
+Indeed \(P_{L_\vartheta}F_\vartheta
+=(\gamma_\vartheta/\lambda_\vartheta)u_\vartheta Y\) and
+\(Y^*G_\vartheta Y=\lambda_\vartheta H_Y\).
+
+Suppose an invertible matrix \(B\) makes every column of
+\(F_\vartheta B\) integral at **every** place above the chosen prime.
+Use this same family as both arguments of the actual DenominatorLe
+pairing. Its first-family integrality and second-family testedness now
+hold, and its determinant is
+\[
+ \det\bigl((F_\vartheta B)^*P_{L_\vartheta}
+                         (F_\vartheta B)\bigr)
+   =\rho_\vartheta^m\det H_Y\,
+                          \overline{\det B}\det B.           \tag{16.2}
+\]
+There is no factor involving \(\mathcal C^{-1}\) in this identity.
+No new hook factor is inserted into this integral pairing. The source
+hook and class factors remain in the construction and any norm bound
+used for the actual forms.
+
+If one common adjusted output table \(\mathcal O_\vartheta\) defines
+integrality and \(B\) saturates it as in §16.2, let
+\(\Pi_v(\mathcal O_\vartheta)\) be the largest absolute value of its
+full-size minors at \(v\). At a place \(v\) and its conjugate \(\bar v\),
+the absolute value of (16.2) is
+\[
+ { |\rho_\vartheta|_v^m |\det H_Y|_v \over
+       \Pi_v(\mathcal O_\vartheta)
+       \Pi_{\bar v}(\mathcal O_\vartheta)}.
+                                                               \tag{16.3}
+\]
+The two denominator factors agree in a rational realization; generally
+they must both be retained. The eligible-cut denominator theorem bounds
+(16.3) by \(\exp(mD.r\,\beta_\ell)\).
+Here the source quantities in the numerator are read through the chosen
+full field identification inducing \(v\). Formula (16.3) does not need
+an independent assertion that \(\rho_\vartheta\) lies in \(K\).
+
+This is a pairing determinant. Passing to an endomorphism determinant
+by dividing by the Gram determinant of the saturated output basis
+retains that Gram determinant. Thus (16.2) replaces the coefficient
+inverse by the actual output-lattice covolume; it does not declare that
+covolume, or its archimedean degree, to be one.
+
+### 16.2. A Chinese remainder construction supplies all-place integrality
+
+Let \(K\subset\mathbb C\) be a conjugation-stable number field. Assume
+that all entries of the output frame and one finite adjusted coordinate
+table \(\mathcal O\in M_{N,m}(K)\) lie in \(K\), that
+\(\operatorname{rank}\mathcal O=m\), and that, for every \(v\mid\ell\),
+output integrality is exactly
+\(\mathcal O z\in\mathcal O_v^N\). This common-table assumption includes
+the actual class representatives and Weyl gauge adjustments; bare
+unadjusted values cannot be substituted for it.
+
+Put \(R=\{a\in K:v(a)\ge0\text{ for all }v\mid\ell\}\).
+For each of these finitely many places choose an \(m\)-row minor
+matrix \(C_v\) with largest determinant absolute value. Cramer's rule
+on a replacement row proves
+\(\mathcal O C_v^{-1}\in M_{N,m}(\mathcal O_v)\).
+Choose \(e_v\in R\) by the Chinese remainder theorem, with
+\(e_v\equiv1\pmod v\) and \(e_v\equiv0\pmod w\) for \(w\ne v\).
+Define the same \(m\)-row matrix at every place by
+\[
+                    C=\sum_{v\mid\ell}e_v C_v.
+\]
+Every \(C_wC_v^{-1}\) is integral at \(v\), because its rows are rows
+of \(\mathcal O C_v^{-1}\). Consequently
+\(CC_v^{-1}\equiv I\pmod v\). It is invertible over
+\(\mathcal O_v\), so, with \(B=C^{-1}\),
+\[
+ \mathcal O B\in M_{N,m}(R),\qquad
+ v(\det B)=-\min_I v(\det\mathcal O_I),\qquad
+ |\det B|_v=\Pi_v(\mathcal O)^{-1}.                           \tag{16.4}
+\]
+In fact
+\(\{z:\mathcal O z\in R^N\}=BR^m\): one inclusion follows from
+\(\mathcal O B\) integral, and the other from each row of \(C\)
+being an \(R\)-linear combination of the original rows of
+\(\mathcal O\). No original coordinate test is discarded. The output
+rank and the number of selected basis columns remain \(m\).
+
+Every embedding of \(K\) into the chosen algebraically closed
+\(\ell\)-adic field induces one of these places. Therefore the
+normalized output forms are integral for every PadicPlace above
+\(\ell\), which is the first-family requirement in DenominatorLe.
+The inverse \(B\) need not itself have integral entries; it is the
+actual output \(F B\) that is integral. The CRT introduces no extra
+determinant valuation beyond the actual minor contents in (16.4).
+
+If the adjusted gauge tables differ with \(v\), the single displayed
+row sum is not asserted to work. Instead take a local normalizer
+\(B_v\in\mathrm{GL}_m(K)\) for each actual table and approximate
+these finitely many matrices simultaneously closely enough that
+\(B_v^{-1}B\in\mathrm{GL}_m(\mathcal O_v)\). Ordinary CRT after a
+common denominator and sufficiently high powers of the primes gives
+such a \(B\). Its local lattice and determinant valuation are exactly
+those of \(B_v\). This version retains each actual gauge and its
+clearings. Neither version bounds the archimedean size of the resulting
+saturated lattice or identifies the lattices at different twists.
+
+### 16.3. The normalized preconditioner cancels the indefinite periods
+
+There is a useful finite-output expression for the normalized map in
+(15.3). Suppose an algebraic basis matrix \(B_0\) of
+\(L_0=\operatorname{range}u_1\) in the definite output space has been
+supplied. Set
+\[
+ H_0=B_0^*B_0,\qquad
+ D_0=B_0^*\mathrm{gl}_1\mathrm{gl}_1^*B_0.
+\]
+Let \(J\) give the coordinates of the chosen output cut in that basis.
+Write \(u_1=B_0M\) and \(Y=M^{-1}J\), using any orthonormal coordinates
+on the source. The surjectivity of \(\mathcal A\) makes \(D_0\)
+invertible. Since the actual constructor has \(\gamma_1=1\),
+\(\mathcal A=M^*B_0^*\mathrm{gl}_1\) and
+\(\mathcal C=M^*D_0M\). Direct substitution gives
+\[
+ \begin{aligned}
+ K_0
+  &=\mathcal A^*\mathcal C^{-1}G_1Y
+                                      (Y^*G_1Y)^{-1}\\
+  &=\mathrm{gl}_1^*B_0D_0^{-1}H_0J
+                                      (J^*H_0J)^{-1}.
+ \end{aligned}                                                \tag{16.5}
+\]
+The possibly transcendental change-of-basis matrix \(M\) cancels.
+On the eligible component this is the twist-independent \(K_0\) of
+(15.3). If \(B_0,J,\mathrm{gl}_1\) and the actual finite metrics are
+defined over one conjugation-stable number field, so is \(K_0\), and
+so are the finite output tables of \(\mathrm{gl}_\vartheta K_0\)
+whenever those of \(\mathrm{gl}_\vartheta\) are algebraic. Formula
+(16.5) requires an algebraic basis of the actual lift range and actual
+cut; it does not infer these from finite dimensionality alone.
+
+### 16.4. Exact examples distinguish the two normalizations
+
+In the rational ordinary-metric model take
+\(u_1=I\), \(\gamma_1=1\), \(\mathrm{gl}_1=\mathcal A\) invertible.
+Then \(\mathsf Q=\mathcal A^{-1}Y\), while its actual output is
+\(F_1=Y\). For
+\[
+ \mathcal A=\begin{pmatrix}1&7\\0&1\end{pmatrix},\qquad Y=e_2,
+\]
+the coefficient vector is \((-7,1)^{\mathsf T}\). Both the coefficient
+expression (15.9) and its mixed-output variant using only a denominator
+improvement equal 50. Yet \(F_1=e_2\) is already a primitive integral
+output, and its projected self-pairing is exactly 1. Thus that positive
+coefficient expression is not an intrinsic price of the actual output
+construction.
+
+For \(\mathcal A=\operatorname{diag}(2,3,5)\) and
+\(Y=(1,1,1)^{\mathsf T}\), the coefficient expression is \(361/90\),
+the mixed-output expression is \(361/2700\), and the actual primitive
+output is \(Y\), with projected Gram 3. These are exact rational
+calculations.
+
+Actual projection denominators remain visible: with
+\(u=(1,7)^{\mathsf T}\) and integral output \(F=(1,0)^{\mathsf T}\),
+the projected pairing is \(1/50\) and \(u^{\mathsf T}u=50\).
+More generally, for an integral full-rank physical frame \(J_0\) of
+rank \(m\) in the ordinary metric and an integral \(m\)-column output
+frame \(F_0\),
+\[
+ \det(F_0^{\mathsf T}P_{\operatorname{range}J_0}F_0)
+       ={\det(J_0^{\mathsf T}F_0)^2\over
+                                      \det(J_0^{\mathsf T}J_0)}.
+                                                               \tag{16.6}
+\]
+The actual physical discriminant clears this determinant once. Applying
+that statement to the source requires identification with this actual
+physical frame and its metric. The original archimedean norm allowance
+also requires the corresponding output frame or a proved comparison;
+it is not supplied by (16.6) alone.
+
+### 16.5. Source algebraicity is available on the actual chain images
+
+There are positive source ingredients for the field hypothesis, without
+declaring all period integrals algebraic. The leaf
+Lib/CM/Genus/QuadraticZeta.lean::isAlgebraic_of_padic proves that a complex
+number uniformly bounded under every 2-adic field identification is
+algebraic over \(\mathbb Q\). Its field-extension argument works at any
+fixed prime. The other-prime version used in this paragraph is a paper
+argument, not an additional hosted Lean result.
+
+For the comparison map itself, use a full algebraic Fock-dual table basis
+with the source class adjustments at one prime off the conductor.
+comparisonForm_mem_integralForms makes every output basis vector
+integral at every PadicPlace above that prime. Read it at the common
+representatives supplied by exists_reps_integralAbove, and use
+weylGauge_le_one_iff. Each fixed finite coordinate is uniformly bounded
+at all these identifications, hence algebraic. The table basis change
+is algebraic and invertible, so the finite class-value matrix of
+\(\mathrm{gl}_\vartheta\) is algebraic. This is an inference from the
+actual all-place integrality theorem, not from the terminology
+"algebraic modular form."
+
+The actual complete-chain short images have another direct witness.
+For a finite family \(y\) supplied by short_forms, IndexLe provides, at
+each good prime and every place, an integral matrix \(U\) with
+\(|\det U|\ge\exp(-e_\ell)\), such that every column of
+\(\Theta_\vartheta(Uy)\) is integral. On any fixed adjusted output
+coordinate, Cramer's rule bounds all coordinates of
+\(\Theta_\vartheta y\) by \(\exp(e_\ell)\): the adjugate entries of
+\(U\) have norm at most one. This bound is uniform over the field
+identifications. The preceding algebraicity argument therefore applies
+to the actual complete-chain short images. A finite selection of their
+coordinates, conjugates and gauge matrices lies in a number field.
+No assertion is made that the raw indefinite forms \(y\) have algebraic
+values.
+
+The remaining source identification is specific. short_forms supplies
+\(y\) in \(D.rows=\mathrm{goodForms}(\mathrm{spaceY}\,0)\), whereas
+(16.5) uses the single-lift range from
+\(\mathrm{goodForms}(\mathrm{spaceW}\,j)\). The inspected
+GoodFormTransfer declarations compare dimensions, traces, determinants
+and eigensystems. They do not furnish an algebraic map carrying this
+selected short cut into the required single-lift range. Thus the actual
+chain images have the number-field witness needed for all-place
+saturation, while applying (16.5) still requires that precise range/cut
+identification or an independent descent of the single-lift kernel.
+The intrinsic output covolume and the original physical paid norm must
+then be compared on that same identification, with the complete old
+population and original retained-rank/index witness.
+
+### 16.6. An invariant cut can use several eligible components
+
+The scalar-eigenvalue assumption in §16.1 is unnecessary for the common
+normalized preconditioner. Let \(Y\) be injective of rank \(m\), put
+\(H=Y^*Y\), and suppose its range is invariant under every relevant
+\(G_\vartheta\). Write
+\[
+ G_\vartheta Y=Y\Lambda_\vartheta,\qquad
+ M_\vartheta=Y^*G_\vartheta Y=H\Lambda_\vartheta.
+\]
+The positive definiteness of \(G_\vartheta\) makes
+\(\Lambda_\vartheta\) and \(M_\vartheta\) invertible. With
+\(\mathcal S=\mathcal A^*\mathcal C^{-1}\), ordinary matrix
+multiplication, without a commutation assumption, gives
+\[
+ \mathcal S G_\vartheta Y M_\vartheta^{-1}
+   =\mathcal S Y\Lambda_\vartheta
+                         (H\Lambda_\vartheta)^{-1}
+   =\mathcal S YH^{-1}=:K_0.                                \tag{16.7}
+\]
+Thus the repaired output \(\widehat F_\vartheta
+=\mathrm{gl}_\vartheta K_0\) uses one fixed coefficient map.
+The same adjoint identity and smaller-cut testedness proof give
+\[
+ P_{L_\vartheta}\widehat F_\vartheta
+       =\gamma_\vartheta u_\vartheta Y M_\vartheta^{-1},
+ \qquad
+ \widehat F_\vartheta^*P_{L_\vartheta}\widehat F_\vartheta
+       =\overline{\gamma_\vartheta}\gamma_\vartheta
+                                           M_\vartheta^{-1}.
+                                                               \tag{16.8}
+\]
+For any all-place integral output normalizer \(B\) from §16.2 the
+resulting pairing determinant is exactly
+\[
+ { (\overline{\gamma_\vartheta}\gamma_\vartheta)^m\over
+                                   \det M_\vartheta}
+                    \overline{\det B}\det B.                 \tag{16.9}
+\]
+Consequently the actual eligible-cut DenominatorLe bound applies to
+\[
+ { |\overline{\gamma_\vartheta}\gamma_\vartheta|_v^m\over
+   |\det M_\vartheta|_v\,
+   \Pi_v(\mathcal O_\vartheta)
+   \Pi_{\bar v}(\mathcal O_\vartheta)}
+       \le \exp(mD.r\,\beta_\ell),                           \tag{16.10}
+\]
+with the same full-field interpretation of the numerator as in (16.3).
+The period cancellation (16.5) is unchanged: it computes (16.7) using
+the actual algebraic baseline output range and cut.
+
+The source supplies eligible pieces across all occurring eigensystems.
+In FitTwistsExist.lean, exists_isFitFamily chooses the row witnesses
+for every member of finite_eigenPart, and its single twist construction
+supplies the corresponding SelmerLengthLe witnesses simultaneously.
+denominatorLe_rowBudget asks for a span of individually eligible
+vectors; it does not require one common eigensystem or tuple label for
+the whole span. Hence a direct sum of selected subspaces of the actual
+eligible Hecke/label pieces receives the bound at its own dimension
+\(m\). The Rallis Hecke operators preserve these pieces, so such a cut
+satisfies the invariance used in (16.7).
+
+One therefore need not find an individual component of dimension
+\(m\): enough eligible vectors may be selected from several components,
+up to the dimension actually available. This does not identify the
+selected span with the original physical rows. The required physical
+rank, complete population, original determinant reading, source index
+and paid norm still have to hold for that same chosen span. In
+particular (16.10) retains the actual cut determinant
+\(\det M_\vartheta\), rather than assigning it a native fitted value.
+
+## 17. The actual single-lift range descends through its CM evaluations
+
+The independent range-descent alternative in §16.5 can be supplied
+for the actual source single lift. The construction below uses its
+signed theta kernel, the existing CM-jet integrality, and weak
+approximation. It proves that the lift range has a basis over a
+number field in the actual definite class-value coordinates.
+Together with (16.5), this supplies the field hypothesis for
+algebraically selected eligible cuts. It is a paper construction;
+this composition of source declarations has not been compiled.
+
+### 17.1. The signed kernel has fixed positive and negative degrees
+
+Fix an actual \(j\in D.\mathrm{LiftIndex}\), and first take the
+untwisted auxiliary pair \(O=D.\mathrm{auxPair}(1,j)\).
+Its source is the literal signedSpace \(W_j\), with identity
+adelic frame, and its target is \(I_n\). Reindex the source
+coordinates by their signs:
+\[
+ W_j=I_{r_+}\mathbin{\oplus}(-I_{r_-}),\qquad
+ N_+=nr_+,\quad N_-=nr_-,\quad N=N_++N_-.
+\]
+These are source signature and kernel-variable counts, not an
+identification with the physical retained rank \(m\).
+
+In New/Rows/StackedDeterminants.lean, AuxPair.harmonicPoly is
+AuxPair.tensorPoly composed with the integer mixedCartan matrix.
+The definition of tensorPoly is a sum of products of letterPoly
+in the positive and negative Fock variables. Every such product
+has the same two degrees
+\[
+ d_+=\operatorname{boxes}(O.\mathrm{colsPlus},n),\qquad
+ d_-=\operatorname{boxes}(O.\mathrm{colsMinus},n).              \tag{17.1}
+\]
+Indeed a tableau polynomial is a product of minors of size \(h\),
+so its degree is \(\sum_{\tau,h<n}h\,\mathrm{cols}_{\pm}(\tau,h)\).
+Linear combinations in the Weyl basis and mixedCartan preserve
+that degree; fockLetters substitutes linear forms within the
+specified sign block. Thus (17.1) holds for every input coefficient
+vector, not just a highest vector.
+
+Put
+\[
+ \kappa_0=P.\mathrm{vacuumScale}(D.s),\qquad
+ s_0=P.d\,P.\mathrm{jetScale}(D.s).
+\]
+Let \(c_-\) be the actual phase in
+exists_theta_negSource for \((I_{r_-},I_n)\):
+\[
+ \theta_-\!\left(c_-\,\mathrm{negSource.map}(f)\right)
+                      =\overline{\theta_+(f)},\qquad |c_-|=1.
+\]
+The relevant nonzero raw-kernel clearing is
+\[
+ C_O=c_-\,\kappa_0^{N_+}\overline{\kappa_0}^{\,N_-}
+                     s_0^{d_+}\overline{s_0}^{\,d_-}.          \tag{17.2}
+\]
+For an empty negative block use its empty product and phase one.
+No assertion that \(c_-\), \(\kappa_0\), or \(s_0\) is a
+nonarchimedean unit is needed. They remain in (17.2).
+
+The phase identity is in
+Lib/Weil/DualPair/PairSumNegation.lean; its concrete kernel
+version is exists_modKernel_neg_left in TwoLineTerms.lean.
+That identity holds for every datum and polynomial, and its
+phase does not depend on the finite points or input vector.
+Std.map_vacElem and Std.map_integrated in
+Lib/Weil/MixedModel/NameWeilAction.lean identify the vacuum and
+Fock transport. The negative finite coordinate change is
+multiplication by normNegOne or its inverse, an integral unit.
+It preserves integrality above the chosen prime. There is no
+additional degree-dependent phase.
+
+### 17.2. The signed standard-data calculation keeps the exact scalar
+
+Write \(\Theta_P(f)\) for the theta functional of the integrated
+Fock polynomial \(P\) and finite datum \(f\) on the mixed-sign
+Hom space. At a prime \(p\), standardData is generated over
+the chosen valuation ring by
+\(\kappa_0^N\,\mathrm{finHeisOp}(x)\mathrm{vac}\), with \(x\)
+integral above \(p\). For a polynomial of the two degrees
+(17.1), integral coefficients give
+\[
+ f\in\operatorname{standardData}(V_{\rm mix},1)
+ \quad\Longrightarrow\quad
+ \left|\iota\!\left(
+       {C_O\over\kappa_0^N}\,\Theta_P(f)\right)\right|\le1.
+                                                               \tag{17.3}
+\]
+Here the polynomial's coefficients are required integral at the
+place used in the bound. For the finite algebraic input family
+below this will hold at every place above one good prime.
+
+To prove (17.3), it suffices to check each standard-data generator
+and each product of positive and negative polynomial monomials.
+The actual boxProd_rho, boxProd_vacElem and theta_boxProd_source
+identities split that generator into its two sign blocks.
+On the positive block apply norm_jet_jetSeries_le_one with
+\(\delta=1\), so its scale is exactly \(s_0\).
+On the negative block first use the displayed \(c_-\) identity,
+then apply the same positive-standard-space theorem at
+\(\iota\circ\mathrm{conj}\).
+
+The scaling in this step is literal:
+Space.jet_jetSeries_eq_theta in
+Lib/Weil/Construction/DataProduct.lean identifies the jet along
+\(P\) at scale \(s\) with the theta functional along
+\(P(sX)\). A homogeneous polynomial of degree \(d\) therefore
+contributes \(s^d\). Its factorial conventions are already in
+that identity. The negative block contributes
+\(c_-\,\overline{\kappa_0}^{\,N_-}
+\overline{s_0}^{\,d_-}\), rather than a second positive copy.
+Since the original signed standard-data generator contains
+\(\kappa_0^{N_++N_-}\), the functional in (17.3) has the
+factor \(C_O/\kappa_0^N\). This accounts for the distinction
+between \(\kappa_0^{N_-}\) and
+\(\overline{\kappa_0}^{\,N_-}\).
+Linearity and the ultrametric inequality extend the generator
+bound to the entire standard-data module.
+
+For each fixed finite point and finite algebraic input family,
+choose a rational prime outside the finitely many denominators
+of the datum, the point matrices and their inverses, and the
+input polynomial coefficients. Such a prime may depend on the
+finite point. The actual auxDatum has finite residue data whose
+values are zero or products of finite-order characters.
+isAdmissibleComb_name in New/Curve/IntegralVacuum.lean puts
+\(\kappa_0^N\) times this datum in signed standardData at every
+embedding above that prime: its explicit integer denominator
+is a unit there.
+
+The finite action preserves this assertion. The lemma
+omega_mem_standardData in New/Curve/ConjugatesOfJets.lean is
+already stated for arbitrary signs. The Hom action of the
+chosen finite pair is integral above the good prime, and its
+character scalar is a unit by
+AutChar.HasWeight.norm_padic_det in
+New/Seesaw/IntegralAway.lean. This is the same factorization
+used by pairWeil_mem_standardData, with the signed Hom space
+and the generic omega lemma. Thus (17.3), applied to
+\(\kappa_0^N\) times the moved datum, bounds \(C_O\) times
+the actual raw kernel at every embedding above that prime.
+The scalar (17.2) is independent of the input family and
+the finite point, even though the convenient good prime is not.
+
+### 17.3. The actual finite evaluation rows are algebraic after this clearing
+
+The definite space \(O.\mathrm{FormV}\) itself has an algebraic
+finite coordinate model. At its finitely many level classes,
+the consistency conditions are the stabilizer relations on
+Weyl-coordinate values. Stabilizer matrices are algebraic and
+the finite level-character values are roots of unity, as in
+LevelForm.isOfFinOrder_level_char. Consequently these are
+linear equations over \(\overline{\mathbb Q}\), and an
+algebraic basis of their solution space spans the original
+complex form space. The class-value inner product uses the
+integer Weyl Gram matrix and the original rational
+class/stabilizer weights. It is algebraic in that basis.
+This argument concerns the coordinate model; it does not
+assign algebraic values to arbitrary complex linear combinations
+of its basis forms.
+
+Let \(D_{\rm cls}>0\) be the least common multiple of the actual
+class-stabilizer orders at this definite level, or any specified
+source multiple of all of them. It clears precisely the
+denominators of the source class sum. Keep it distinct from
+the number of classes. Let
+\(M_{\mathscr G}=|D.G|\); multiplying the actual finite
+central good projector by \(M_{\mathscr G}\) makes its
+coefficients algebraic integers by its finite-character
+idempotent formula. Neither number is silently identified with
+a different chosen-group or class scalar.
+
+AuxPair.conjKernel conjugates the raw theta kernel at the
+conjugate input polynomial, and AuxPair.θ is its class sum.
+Therefore (17.2) contributes \(\overline{C_O}\) to the
+descent, and the uniform clearing for the good projected
+descent may be taken as
+\[
+                  a_O=M_{\mathscr G}D_{\rm cls}\,
+                                             \overline{C_O}\ne0.
+                                                               \tag{17.4}
+\]
+The equivariance theta_mul_eq_theta_formAction transfers the
+finite good projector to the definite input table. For an
+algebraic basis \((\Xi_b)\), and for each finite \(g_f\),
+the preceding good-prime argument thus gives
+\[
+ \left|\iota\!\left(
+      a_O\,(\Pi_{\rm good}\theta\Xi_b)(1,g_f)
+                         \right)\right|\le1
+       \quad\hbox{for every identification above that prime}.
+                                                               \tag{17.5}
+\]
+Any denominators in the chosen algebraic basis or the finitely
+many representative matrices are excluded in the same choice
+of good prime. All stabilizer, group, phase, vacuum and jet
+factors are retained in (17.4). Using the class-sum definition
+of AuxPair.θ introduces no new Weyl-dimension factor; if one
+instead rewrites it as an integral lift, the
+card(WeylIndex) times stdLevelIndex in
+theta_eq_smul_star_lift_swap is part of that exact rewrite.
+
+The proof of isAlgebraic_of_padic in
+Lib/CM/Genus/QuadraticZeta.lean works at this chosen prime,
+by the same field-extension argument used there at 2.
+It follows that each entry of each row in (17.5) is algebraic.
+This other-prime application and the signed calculation
+above are paper consequences of the cited declarations,
+not new compiled source theorems. The conclusion uses
+all-embedding bounds, not numerical values of periods.
+
+### 17.4. Weak approximation turns these rows into the exact kernel
+
+The relevant source separation theorem is
+Space.weak_approximation in
+Lib/Adelic/Landherr/WeakApprox.lean:
+\[
+ (\gamma,h)\longmapsto\gamma(1,h),\qquad
+ \gamma\in W_j.\Gamma,\quad
+ h\in\operatorname{trivialOn}(\varnothing),
+\]
+has dense image when its finite-place set is empty.
+If a continuous left-automorphic scalar form vanishes at every
+\((1,g_f)\), it vanishes on this dense image by automorphy,
+and hence everywhere. This applies to the principal forms
+produced by exists_theta_to_principalForms.
+
+Let \(u_1\) be the actual goodLift. Its adjoint is the theta
+map followed by the orthogonal good projection. Thus
+\[
+ \ker u_1^*
+   =\bigcap_{g_f}
+      \ker\!\left[\Xi\longmapsto
+             a_O(\Pi_{\rm good}\theta\Xi)(1,g_f)\right].
+                                                               \tag{17.6}
+\]
+Nonvanishing of \(a_O\) is all that is needed for this kernel
+identity. No size estimate for that scalar is used to alter
+a lattice or a metric.
+
+In the algebraic basis of §17.3, every equation in (17.6)
+has algebraic coefficients. Finite dimensionality selects a
+finite subset with the same common kernel: take a basis of
+the span of the evaluation rows. A number field contains
+these finitely many coefficients and those of the actual
+ambient Gram matrix. Adjoin their complex conjugates to
+make the field conjugation-stable. Gaussian elimination
+then gives a basis of \(\ker u_1^*\) over that field.
+Orthogonal complementation in the same algebraic positive
+metric gives
+\[
+             L_0=\operatorname{range}u_1
+                          =(\ker u_1^*)^\perp                \tag{17.7}
+\]
+over the same field, enlarged finitely if needed. This
+constructs the algebraic \(B_0\) required in (16.5).
+The indefinite source inner product, and the individual
+period entries of \(u_1\), were not asserted algebraic.
+
+### 17.5. Which cuts and outputs this now supplies
+
+In the definite class-value model, finite-group operators
+and the canonical finite-coset Hecke operators have algebraic
+matrices. Their occurring eigenvalues are algebraic. Thus
+cuts of \(L_0\) specified by those actual definite Hecke
+eigenvalue and label equations descend, again by a finite
+subsystem. This statement concerns the canonical arithmetic
+operators, not arbitrary complex linear combinations in
+the full complex Hecke algebra.
+
+Identifying such a cut with a particular input eigensystem
+piece requires the actual Lifts identification. That reverse
+identification is not supplied merely by the range-descent
+argument. For an algebraically selected cut with the actual
+individual apt-label, lift, row and Selmer witnesses, the
+direct denominator theorem applies as before. When those
+pieces have the invariance of §16.6, their selected eligible
+direct sum also has the fixed normalized preconditioner.
+Its coordinate matrix \(J\) is algebraic.
+
+For a cut with these qualifications, \(B_0,J\), the finite metric and the
+comparison-form matrices are all algebraic. Formula (16.5)
+therefore gives an algebraic normalized \(K_0\), with the
+indefinite change-of-basis matrix canceled exactly.
+For each fixed twist, the actual finite output table of
+\(\mathrm{gl}_\vartheta K_0\) and its conjugates lie in a
+finite number field. The field can be enlarged to include
+the actual gauge adjustments at the prime. A single field
+for an infinite twist family is unnecessary.
+Consequently the construction of §16.2 supplies the
+all-place integral first family as well as the integral,
+tested second family for these actual cuts, with the same
+number of columns. The resulting determinant is still
+(16.9), including its actual output minor contents.
+
+This proves the independent single-lift range descent
+mentioned in §16.5. It does not identify a particular
+selected short family on \(Y_0\), or the prescribed native
+physical family, with one of these algebraically selected
+cuts. Nor does field descent bound the saturated output
+lattice's archimedean degree, identify its fitted twist
+determinant, or supply the native divisibility that precedes
+normalization. Those comparisons must hold on the same
+original rows with their paid norm and retained index.
+No ambient isometry is required by this argument, and none
+is asserted. The original physical \(d,n,k=d-n\), complete
+nominal population and scalar ledger remain unchanged.
