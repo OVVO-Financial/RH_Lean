@@ -69,18 +69,27 @@ def stage(project: Path) -> None:
     # These are the same source files used by the isolated replay. Give the
     # native theorem an importable module and a standard Lake build target.
     for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
-                   "NativePairedCoefficientChoice", "SourceThetaJetRecovery",
+                   "NativePairedCoefficientChoice", "NativePairedDeterminantChoice",
+                   "SourceThetaJetRecovery",
                    "SourcePairedTestSelection", "SourceShortFormIntegralSpan",
                    "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
                    "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
         path = Path(*module.split(".")).with_suffix(".lean")
-        source = (ROOT / "research" / path.name if module == "NativePairedCoefficientChoice"
+        native_choice = module in {"NativePairedCoefficientChoice", "NativePairedDeterminantChoice"}
+        source = (ROOT / "research" / path.name if native_choice
                   else Path(__file__).with_name(path.name + ".in"))
-        (project / "src" / path).write_bytes(source.read_bytes())
-        if module == "NativePairedCoefficientChoice":
-            digest = hashlib.sha256(source.read_bytes()).hexdigest()
-            manifest[module] = {"source": digest, "staged": digest}
+        original = source.read_text()
+        text = original
+        if module == "NativePairedDeterminantChoice":
+            old_import = "import «research.NativePairedCoefficientChoice»\n"
+            if not text.startswith(old_import) or text.count(old_import) != 1:
+                raise ValueError("Paired determinant import boundary moved")
+            text = text.replace(old_import, "import NativePairedCoefficientChoice\n", 1)
+        (project / "src" / path).write_text(text)
+        if native_choice:
+            digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
+            manifest[module] = {"source": digest(original), "staged": digest(text)}
         if "." not in module and f'name = "{module}"' not in config.read_text():
             with config.open("a") as f:
                 f.write(f'\n[[lean_lib]]\nname = "{module}"\n')

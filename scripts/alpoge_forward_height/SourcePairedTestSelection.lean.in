@@ -1,4 +1,4 @@
-import NativePairedCoefficientChoice
+import NativePairedDeterminantChoice
 import New.Selmer.RankOneDenominator
 import ForwardHeightAudit
 
@@ -109,4 +109,14 @@ run_cmd do
     [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
     (paired.toString ++ ".closure.txt")
   logInfo m!"NATIVE_PAIRED_COEFFICIENT_CLOSURE {pairedCount}"
+  let determinant := `RHLean.Analysis.NativePairedDeterminantChoice.finite_table_paired_maxima_qualified
+  let determinantCount ← ForwardCutAudit.recordClosure env determinant
+    [`RHLean.Analysis.NativePairedDeterminantChoice.finite_table_paired_maxima,
+      `RHLean.Analysis.NativePairedDeterminantChoice.paired_rows,
+      `RHLean.Analysis.NativePairedDeterminantChoice.norm_det_le_table,
+      `RHLean.Analysis.NativePairedCoefficientChoice.two_place_norm_choice]
+    [`Data.heightLe_volume_rows, `New.grh, `riemannHypothesis]
+    (determinant.toString ++ ".closure.txt")
+  logInfo m!"NATIVE_PAIRED_DETERMINANT_CLOSURE {determinantCount}"
+  logInfo "NATIVE_PAIRED_DETERMINANT_CHECKED"
   logInfo "SOURCE_PAIRED_TEST_SELECTION_CHECKED"

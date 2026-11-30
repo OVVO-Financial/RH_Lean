@@ -130,6 +130,9 @@ jobs:
             compact-upstream/grh-compact/src/NativePairedCoefficientChoice.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/NativePairedCoefficientChoice.olean
             compact-upstream/grh-compact/RHLean.Analysis.NativePairedCoefficientChoice.*.closure.txt
+            compact-upstream/grh-compact/src/NativePairedDeterminantChoice.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/NativePairedDeterminantChoice.olean
+            compact-upstream/grh-compact/RHLean.Analysis.NativePairedDeterminantChoice.*.closure.txt
             compact-upstream/grh-compact/src/SourceThetaJetRecovery.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/SourceThetaJetRecovery.olean
             compact-upstream/grh-compact/SourceThetaJetRecovery.*.closure.txt

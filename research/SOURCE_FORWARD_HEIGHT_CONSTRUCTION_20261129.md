@@ -100,6 +100,24 @@ independent kernel check. The complete paper derivation, including the original 
 factorial factors, is in sections 10--11 of the
 [theta recovery attachment](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md).
 
+The additional [paired determinant selection](NativePairedDeterminantChoice.lean)
+extends this construction to the literal determinant of an entire finite
+coefficient table. It chooses both maximizing original row families internally
+and constructs one square matrix attaining both nonarchimedean maxima. Each
+row is an original row or the sum of two original rows; the row count and every
+additively closed qualification are preserved. A second row induction gives
+the original upper bound without a factor of two per row. The paper Auerbach
+normalization in section 12.6 then makes every original coefficient at most
+one at both places by Cramer's rule. The determinant selection is new Lean
+proof source submitted for hosted verification; it is not yet a checked
+declaration or a proof that the physical and source arithmetic families agree.
+
+The isolated replay changes only this new file's module import path and
+records separate hashes of its original and staged text. It checks the
+transitive proof closure and the standard-axiom restriction before the
+independent kernel replay. The previously verified scalar choice file is
+staged byte-for-byte.
+
 ## Actual short source images of the physical Hasse rows
 
 Section 12.5 of the theta recovery attachment constructs a controlled

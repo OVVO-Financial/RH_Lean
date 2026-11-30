@@ -1499,3 +1499,749 @@ actual scalar and factorial normalizers. Building the untwisted rows
 Equations (12.12)--(12.17) establish a concrete arithmetic realization
 and its price; they do not identify two twist families by their
 dimensions or by a common untwisted determinant.
+
+### 12.6. One paired Auerbach basis for the actual finite table
+
+The two-place selection extends to determinants and gives a useful
+strengthening of the source's local Auerbach construction. This is a
+paper proof. The additive three-choice lemma in
+NativePairedCoefficientChoice.lean has the hosted receipt in section 1;
+the determinant induction and this full source specialization have not
+been compiled in a new Lean module.
+In the finite lemma below \(n=\dim L\); this is not an identification
+with the physical retained rank in 12.5.
+
+**Finite determinant selection.** Let \(L\) be an \(n\)-dimensional
+complex vector space, let \(Y:\mathbb C^n\to L\) be a basis, and let
+\((\ell_a)_{a\in A}\) be a finite separating family of complex-linear
+functionals. Fix two embeddings \(j_1,j_2\) into nonarchimedean fields
+whose absolute values are at most one on integers. For each \(\nu=1,2\),
+put
+
+\[
+ P_\nu=\max_{(a_1,\ldots,a_n)\in A^n}
+       \left|j_\nu\det\bigl(\ell_{a_i}(Ye_k)\bigr)_{i,k}\right|.
+                                                               \tag{12.18}
+\]
+
+Separation gives \(P_\nu>0\). Choose maximizing row families
+\((a_i)\) and \((b_i)\) at the two places. Construct rows
+\(\phi_i\in\{\ell_{a_i},\ell_{b_i},
+\ell_{a_i}+\ell_{b_i}\}\) successively. At step \(i\), keep
+the common already selected prefix. In the first determinant keep
+the remaining \(a\)-suffix; in the second keep the remaining
+\(b\)-suffix. Each determinant is additive in the current row.
+Applying (11.1) to these two additive readings chooses \(\phi_i\)
+without decreasing either current determinant norm. Induction gives
+
+\[
+ \left|j_\nu\det(\Phi Y)\right|\ge P_\nu,
+ \qquad \Phi v=(\phi_i(v))_i.                       \tag{12.19}
+\]
+
+Each row of \(\Phi\) is an integer combination of the original
+finite family. Multilinear determinant expansion, equivalently
+integral Cauchy--Binet, expresses \(\det(\Phi Y)\) as an integer
+combination of the original minors. The ultrametric inequality gives
+the reverse inequality in (12.19). Thus one and the same row family
+satisfies
+
+\[
+              \left|j_\nu\det(\Phi Y)\right|=P_\nu
+              \quad(\nu=1,2).                       \tag{12.20}
+\]
+
+This includes residue characteristic two. Any qualification of the
+witness rows closed under addition is preserved. The rank remains
+\(n\). The integer row combinations need not extend to a unimodular
+basis of the entire table; no such assertion is used. They are test
+vectors inside the original complete table, whose other coordinates
+and nominal factors are retained. For \(n=0\) the assertion is the
+empty determinant identity with value one.
+
+**A common normalized basis and all coordinate bounds.** Set
+
+\[
+                 Z=Y(\Phi Y)^{-1},\qquad \Phi Z=I_n.             \tag{12.21}
+\]
+
+For every original \(a\in A\) and every \(k\), Cramer's rule
+expresses \(\ell_a(Ze_k)\) as the determinant obtained from
+\(\Phi Y\) by replacing row \(k\) by \(\ell_aY\), divided
+by \(\det(\Phi Y)\). That numerator is again an integer
+combination of the original minors, so its norm at place \(\nu\)
+is at most \(P_\nu\). Equation (12.20) proves
+
+\[
+               |j_\nu(\ell_a(Ze_k))|\le1
+               \quad\text{for every }a,k,\nu.                  \tag{12.22}
+\]
+
+Both the selected coordinate identities and the bounds for **all**
+original coordinates therefore hold in a single basis at the two
+places. No numerical lower bound for \(P_\nu\) was needed. In a
+basis-independent endomorphism determinant, changing from \(Y\)
+to \(Z\) is conjugation, and its two determinant factors cancel.
+This route has no separate absolute Pluecker-content allowance.
+For the determinant of a prescribed frame itself, those factors do
+not automatically cancel; (12.21) is not an unpriced change of its
+original lattice or its original IndexLe.
+
+**The literal source specialization.** In
+LiftVolumeHeight.lean, norm_det_compressedGramOp_padic_le, the
+finite functionals are
+
+\[
+ \ell_a(v)=\langle f_a,g_\vartheta^*v\rangle,
+ \qquad v\in L,\qquad H=\operatorname{smallHookNumber}(j).
+                                                               \tag{12.23}
+\]
+
+The \(f_a\) are precisely the source's Fock-dual table vectors,
+with its chosen integral adjustments \(\delta_c\) of every
+SmallClasses representative. The local identity called \(Y\) in
+that proof reads \(H\) times the actual Weyl-gauge coordinate,
+using weylGram_mul_fockPairing. Injectivity of \(g_\vartheta^*|_L\)
+is exactly its hypothesis sep and supplies separation. The choices
+\(\delta_c\) depend on the prime and can be kept fixed for
+\(j_1=j_p\) and \(j_2=j_p\circ\mathrm{conj}\).
+
+Apply (12.18)--(12.22) to this finite family. Since integer scalars
+are real, the selected \(\phi_i\) are represented by the same
+integer combinations \(f'_i\) of the \(f_a\). The original
+integrality argument proves \(g_\vartheta f'_i\) integral at
+every embedding above that prime. The bounds (12.22), through the
+unchanged Weyl-gauge identity, prove that
+
+\[
+              g_\vartheta g_\vartheta^*(HZe_k)
+\]
+
+is integral at both selected places. The testedness hypothesis tst
+in the source lemma gives the required IsTested condition for these
+vectors, using \(HZe_k\in L\). This does not assert that every
+Fock-dual first test is itself tested: the two families retain the
+different roles required by DenominatorLe.
+
+The projected pairing matrix of the first family
+\(g_\vartheta f'_i\) with this second family is exactly the matrix
+in basis \(Z\) of
+
+\[
+                H P_Lg_\vartheta g_\vartheta^*|_L.              \tag{12.24}
+\]
+
+Indeed, move \(g_\vartheta\) across the pairing and use
+\(\phi_i(Ze_k)=\delta_{ik}\). Consequently, wherever the
+original DenominatorLe hypothesis with allowance \(\beta\) holds,
+its bound remains exactly
+\(\exp(nD.r\beta)\), with \(n=\dim L\). The common basis
+does not supply a DenominatorLe hypothesis at a second place where
+one was not already known. The source's archimedean estimate is for
+the same operator (12.24), independently of this basis, so it also
+retains its original allowance. There is no additional factor for
+adding test rows. All hook, class, Weyl-gauge and rank factors remain
+those of the original proof; \(H\) has not been divided out at a
+prime dividing \(H\).
+
+For \(L=\operatorname{range}(\mathrm{goodLift}_\vartheta)\),
+exists_comparison_forms and the argument in heightLe_liftVolume_ratio
+provide sep, tst and the actual integral comparison map. The source
+fit family supplies its stated DenominatorLe. The paired construction
+therefore applies to that actual source situation. For a smaller
+physical cut, it requires the same hypotheses for that cut: in
+particular \(g_\vartheta g_\vartheta^*L\) must be tested against
+\(L^\perp\), and the cut must have the appropriate DenominatorLe.
+Full-lift testedness does not establish these smaller-cut conditions.
+
+**What an integral theta recovery adds.** At any place where the
+actually cleared matrices \(C,E\) are integral and satisfy
+\(CE=sI\), let \(\mathcal P_j(Y)\) denote the largest norm of
+an \(n\)-minor of a full-column-rank matrix \(Y\). Integral
+Cauchy--Binet gives the two bounds
+
+\[
+ |j(s)|^n\mathcal P_j(Y)
+       \le\mathcal P_j(EY)\le\mathcal P_j(Y).                  \tag{12.25}
+\]
+
+Thus the recovery adds at most \(n v_j(s)\) to the minimum
+minor valuation, relative to the original \(Y\). The scalar may
+be specialized to \((|Q|/h)a_mbc\) only when the synthesis
+\(S_{bf_0}\) itself and the scaled evaluation are proved integral
+in the relevant lattices. If only \(hS_{bf_0}\) is known integral,
+retain \(|Q|a_mbc\); if further clearings are used, retain their
+product in \(s\). This distinction remains at bad primes.
+No division by \(h\), a class factor or a clearing scalar is
+justified merely by the complex recovery identity. The paired
+selection preserves whatever witness bounds (12.25) actually gives;
+it does not improve the original frame's minor content.
+
+Finally, this common paired basis changes neither the fixed-twist
+anchored cancellation (12.14) nor the cross-twist identity (12.15).
+The factor \(\zeta_Y(\vartheta)\) remains the volume ratio on
+the specified span. It is the full source \(\mathfrak z\)-ratio
+when that span is all source rows; it is not thereby the native
+fitted diagonal. The result removes a simultaneous-basis-choice
+condition for an already eligible arithmetic cut. It does not
+replace the physical rank quota, alter the original complement
+\(d_{\rm src}-n_{\rm ret}\), where \(n_{\rm ret}\) is the original
+retained rank, or prove the remaining fitted determinant
+comparison.
+
+## 13. An actual source line at the original physical rank
+
+There is a native-rank construction that does not embed the physical
+bands into the source's entire row space. It places one fixed actual
+source lift in each existing physical address. The resulting determinant
+theorem keeps the original \(d,n,k=d-n\); its exact scalar and retained
+prices are computed below. This is a paper construction. It does not
+identify the fitted physical determinant with the source L-value ratio.
+
+### 13.1. The actual line, class factor and unchanged addresses
+
+Fix source data \(\mathscr D\), a source lift index \(j_0\), a pair
+\(p_0=(\nu,z)\) with \(p_0.\mathrm{IsRankOne}(j_0)\), and an actual
+IsFitFamily \(\theta\). Write \(\vartheta_\iota=(\theta\iota)^{j_0}\).
+Use the normalized form in Data.Pair.trivialLift:
+
+\[
+ F_\vartheta
+ =\kappa_0^{2z}(\overline{\pi_G}\,\mathrm{per})^{\deg}
+     Y_\vartheta.\mathrm{trivialLift},
+ \qquad
+ \deg=\sum_\tau(c_\tau-z),\qquad Q_\vartheta=\|F_\vartheta\|^2>0.
+                                                               \tag{13.1}
+\]
+
+The fixed gauge and factorial conventions of that source form have
+not been removed. Let
+
+\[
+ b=p_0.\mathrm{denomBound}
+   =G^{4fz}(G\,P.d)^{\deg},\quad
+ M=\mathscr D.\mathrm{chosenGroupOrder},\quad C=b\sqrt M.
+                                                               \tag{13.2}
+\]
+
+These are the definitions in AlgebraicPartDefs.lean. The declarations
+trivialLift_apply, weylGauge_pointKernel_le_one and
+isIntegralMeasure_intAlgPart in TriangleLevelExponent.lean prove that
+\(C^2Q_\vartheta\) is integral at every embedding above a prime coprime
+to \(\vartheta.\mathrm{levelNorm}\). The fit supplies that coprimality
+at the prime indexing \(\vartheta_\iota\). In particular the conclusion
+holds for every \(j\) above that prime, including \(j\circ\mathrm{conj}\).
+The positive real \(\sqrt M\) is the actual class normalization, not a
+replacement of \(M\) by one.
+
+In one original physical block retain \(\Omega,T,E,J=TE\) and a
+completed baseline \(JA_D\) of rank \(d\), with \(n\) retained columns
+and the original \(k=d-n\) complementary columns. Let
+\(q\in\mathbb Q_{>0}\) be the actual established physical Gram scalar
+on this fixed nominal row: its physical coefficient pairing is
+\(q\sum_a\overline{v_a}w_a\). A class multiplier belongs in \(q\)
+only if it is actually in this metric. A mixed tested reading such as
+\(h\rho z\overline{z'}/F\) is not automatically this positive scalar.
+
+Tensor that physical map with the same \(F_\vartheta\) at every
+existing address. Denote the resulting map by \(\Phi_\vartheta\).
+At the address level it is \(v\mapsto(v_aF_\vartheta)_a\), and
+
+\[
+ \Phi_\vartheta T=(T\otimes 1)\Phi_\vartheta,\qquad
+ \operatorname{Gram}(\Phi_\vartheta X)
+       =qQ_\vartheta X^*X.                                    \tag{13.3}
+\]
+
+This uses one common line; different address-dependent multipliers
+would not generally commute with \(T\). No address or retained
+direction has been added. For fitted amplitude matrices \(A_\vartheta\)
+on this same completed basis,
+
+\[
+ \frac{\det\operatorname{Gram}(\Phi_\vartheta JA_\vartheta)}
+      {\det\operatorname{Gram}(\Phi_1 JA_D)}
+ =\left(\frac{Q_\vartheta}{Q_1}\right)^d
+      \left|\frac{\det A_\vartheta}{\det A_D}\right|^2.
+                                                               \tag{13.4}
+\]
+
+The original \(q\), Hasse range determinant and address counts cancel
+in this relative identity. At a fixed twist, the same identity
+cancels \(Q_\vartheta\) between the D and E profiles.
+
+### 13.2. Full recombination with the original complement exponent
+
+Assume the fitted physical columns \(JA_{\vartheta_\iota}\) are
+integral at every embedding above the indexed prime. The positive
+capacity fit in NATIVE_POSITIVE_TWIST_FULL_RECOMBINATION_20261129.md
+has this property. Its alternative gain fit has selected-place poles
+and needs its additional retained correction; that correction is not
+included in the following integral-column calculation.
+
+Put \(s=C^2/q\), \(K=\sqrt{s}>0\), and use the actual paired sets
+
+\[
+       \Lambda_{\iota,j}
+            =K\Phi_{\vartheta_\iota}(\mathcal O_j^\Omega).
+                                                               \tag{13.5}
+\]
+
+Their cross pairing at \(j\circ\mathrm{conj}\) and \(j\) is integral:
+its scalar is \(K^2qQ_{\vartheta_\iota}=C^2Q_{\vartheta_\iota}\).
+Thus they satisfy the all-embedding paired-integrality hypothesis of
+one_determinant. Take the full recombination matrix \(K I_d\), but
+keep its actual complementary exponent \(k=d-n\). With
+\(v_\ell(\ell)=1\), set
+
+\[
+ e_\ell=n(v_\ell K)_+\log\ell,\qquad
+ \delta=\frac n2\log\operatorname{num}(s),\qquad
+ \gamma_\iota=K,\qquad g=\log s.                              \tag{13.6}
+\]
+
+Here numerator and denominator are in lowest positive terms.
+Then every finite sum of \(e_\ell\) is at most \(\delta\), and
+\[
+ |\det(KI_d)|_j\ge
+      \exp(-e_\ell)|jK|^{\,k}.
+\]
+Also HeightLe \(g\) of the constant family \(|K|^{-2}\) follows
+with the rational multiplier \(s\). For \(q=1\) this is exactly
+\(\delta=n\log C\), \(g=\log C^2\). The \(n\) retained directions
+are therefore paid; the argument does not replace \(k\) by \(d\).
+These are explicit native lattice allowances, not an identification
+with Data.IndexLe or a claim that they fit an already specified
+smaller native budget.
+
+Let
+\[
+ V_{\rm count}=\log\det\operatorname{Gram}(JA_D),\qquad
+          |\sigma Q_1|\le\exp(A_F)\quad
+          \text{for every }\sigma\in\operatorname{Aut}(\mathbb C).
+                                                               \tag{13.7}
+\]
+The second bound is a required genuine all-conjugate upper bound.
+The signed lemma heightLe_norm_trivialLift_sq does not supply
+\(A_F\): its height witness uses a nontrivial multiplier.
+
+The baseline allowance is
+\(\alpha=V_{\rm count}+d(\log q+A_F)\). Applying one_determinant
+to (13.4) gives the exact allowance
+
+\[
+ \begin{aligned}
+ \alpha+2\delta+kg
+  &=V_{\rm count}+d(\log q+A_F)
+        +n\log\operatorname{num}(s)+k\log s\\
+  &=V_{\rm count}+d(A_F+\log C^2)
+        +n\log\operatorname{den}(C^2/q).
+ \end{aligned}                                                \tag{13.8}
+\]
+
+Thus the old positive physical scalar, including its nominal
+factorial, is retained in the calculation. The displayed simplified
+denominator is the result of its cancellation, not an assumption
+that \(q=1\).
+
+\(V_{\rm count}\) includes the actual completed physical basis.
+If only a retained allowance \(V_{\rm ret}\) is supplied, use
+\(V_{\rm count}\le V_{\rm ret}+\sum_{\rm complement}\log\|z_i\|^2\).
+For an existing sparse anchor \(Je_a\), the paid norm is at most
+\(4\log U+\log|\Omega_a|\); a restored anchor \(D_aJe_a\)
+also contributes \(2\log D_a\). These old complement costs remain.
+
+### 13.3. The source reciprocal and the literal scalar residual
+
+The actual source identity ratio_eq_intAlgPart_div gives
+
+\[
+ \frac{Q_\vartheta}{Q_1}
+   =\vartheta.\mathrm{levelNorm}^{\,2z-1}\rho_{p_0}(\vartheta).
+                                                               \tag{13.9}
+\]
+
+The conductor power is a unit at each indexed place. Therefore
+heightLe_inv_ratio and IsFitFamily.heightLe_of_eq_zpow_mul give
+HeightLe \(g_{\rm inv}\) of \(Q_1/Q_{\vartheta_\iota}\), where
+\[
+             g_{\rm inv}=6\mathscr D.B_0-\mathscr D.\mathrm{dirCost}.
+\]
+Combining its \(d\)-th power with (13.8) leaves HeightLe
+
+\[
+ V_{\rm count}+dC_F+n\log\operatorname{den}(C^2/q)
+ \quad\text{of}\quad
+ \left|\frac{\det A_{\vartheta_\iota}}{\det A_D}\right|^2,
+ \qquad C_F=A_F+\log C^2+g_{\rm inv}.                          \tag{13.10}
+\]
+
+For every valid bound (13.7), \(C_F\ge0\). Indeed the scalar line
+alone has HeightLe \(A_F+\log C^2\) of \(Q_{\vartheta_\iota}/Q_1\):
+take multiplier \(C^2Q_1\), using its all-conjugate bound and the
+integrality of \(C^2Q_{\vartheta_\iota}\). Multiply by the actual
+inverse height. This gives HeightLe \(C_F\) of the constant family
+one, and Heights.lean::HeightLe.nonneg proves the assertion.
+Thus this uniform-line construction cannot spend the negative
+inverse height as an independent physical gain while omitting its
+corresponding scalar forward price.
+
+For example, with fixed \(A_\vartheta=A_E\), put
+\(a_D=\det A_D>0\), \(a_E=\det A_E>0\), and
+\(\Delta=\det(J^*J)\). Since
+\(V_{\rm count}=\log\Delta+2\log a_D\), applying the product
+formula to the constant determinant family in (13.10) gives
+
+\[
+ 0\le\log\Delta+2\log a_E+dC_F
+                      +n\log\operatorname{den}(C^2/q).         \tag{13.11}
+\]
+
+The D baseline has canceled. This is an absolute volume inequality,
+not a small signed D/E estimate. With a genuine native fitted
+family, (13.10) instead retains that family's exact native
+determinant reading. In particular the capacity fit still has the
+signed reciprocal calculated in the positive-fit note.
+
+A further uniform normalization \(c_\vartheta F_\vartheta\)
+changes (13.4) by
+\(|c_\vartheta/c_1|^{2d}\). Its actual normalization theorem and
+finite corrections must accompany that \(d\)-th power. The source
+identity cosetKernelSum_eq_fNatural concerns its specified kernel
+sum and does not identify an arbitrary copied lift with a native
+fitted diagonal.
+
+### 13.4. What the common paired test does transfer
+
+There is also an exact projected-test bound at the original
+physical rank. Let \(P_J=J(J^*J)^{-1}J^*\), and let \(P_F\)
+project onto the actual source line. The orthogonal projector
+on the copied physical range is \(P_J\otimes P_F\), also for
+the common positive metric scalar \(q\).
+
+Take integral physical test matrices \(A,B\) with \(h\) columns,
+and the same actual qualified source tests \(\Xi,\Xi'\) at every
+address. Their projected pairing matrix is
+\[
+       \mathcal M
+       =q\langle\Xi,P_F\Xi'\rangle\,A^*P_JB.
+\]
+The common-range block determinant identity proves
+\(\Delta\det(A^*P_JB)\in\mathbb Z\). Hence the actual
+DenominatorLe.rank_one_bound, with allowance \(\beta\), implies
+
+\[
+ |\iota(\det\mathcal M)|
+   \le \exp(h\beta)\,
+       |\iota(q/N_{\rm cls})|^h\,|\iota\Delta|^{-1},
+ \quad
+ N_{\rm cls}=|\mathrm{StdClasses}(Y_\vartheta.\mathrm{chosenLevel})|.
+                                                               \tag{13.12}
+\]
+
+The physical determinant pays \(\Delta\) once; the source class
+factor occurs \(h\) times. \(N_{\rm cls}\) is not silently
+identified with \(M\). The common-test selection of section 11
+preserves the actual tests' all-place integrality and their two
+local nonvanishing readings. Formula (13.12) holds at a place
+with the stated source DenominatorLe; selection does not create
+that hypothesis at every other embedding.
+
+This proves a projected-test determinant bound, not a retained
+primal inclusion. Recovering \(F_\vartheta\) from a projected
+test divides by its actual coefficient
+\(\langle F_\vartheta,\Xi\rangle/Q_\vartheta\).
+The source inverse-height proof already retains the jet, flat-ratio
+and class normalizers in that calculation. Neither the nonzero
+test nor the once-only \(\Delta\) supplies them for free in the
+paired sets (13.5).
+
+Finally these constructions may be multiplied only over the original
+blocks, with their original \(d,n,k,q\) and incidence multiplicities.
+They leave the old pivot, unserved-prime and rank-zero scalar ledger
+in place. The source row-space dimension never enters this
+native-rank construction, but summing (13.10) likewise does not
+remove its nonnegative scalar residual or supply the remaining
+native fitted determinant estimate.
+
+## 14. Nonconstant source kernels and direct arithmetic cuts
+
+The uniform-line calculation does not prohibit nonconstant kernels.
+There is an explicit construction using different actual source lines
+and the existing integral inverse Hasse map. There is also a direct
+source denominator theorem for suitable proper cuts. The following
+calculations separate these valid constructions from two incorrect
+inferences about operator compatibility.
+
+### 14.1. Different actual lines, without changing the physical addresses
+
+Keep the same source data \(\mathscr D\) and one actual fit family.
+For each original band \(i\), choose an eligible source pair \(p_i\)
+and lift index \(j_i\), with \(p_i.\mathrm{IsRankOne}(j_i)\).
+Repetitions are allowed. Let \(F_{i,\vartheta}\) be its normalized
+Pair.trivialLift at the corresponding power of the twist, and
+\(Q_{i,\vartheta}=\|F_{i,\vartheta}\|^2>0\). Retain their original
+gauges, characters, factorials, denominator \(b_i\) and common
+class integer \(M=\mathscr D.\mathrm{chosenGroupOrder}\).
+
+On the original physical address space define
+
+\[
+ \Psi_\vartheta(v)_a=(Rv)_aF_{i(a),\vartheta},
+ \qquad R=T^{-1}\in M_\Omega(\mathbb Z).
+                                                               \tag{14.1}
+\]
+
+Thus the different source form spaces occupy the already existing
+address summands; no new address or retained column is introduced.
+With the same actual positive physical scalar \(q\) as in section 13,
+the pulled-back kernel is
+
+\[
+       qR^*\operatorname{diag}
+                  (Q_{i(a),\vartheta})R.
+\]
+
+It is generally nonconstant. The existing physical_inverse and
+physical_decode identities give, for the original full anchored
+amplitude matrix \(A_\vartheta\),
+
+\[
+ \operatorname{Gram}(\Psi_\vartheta JA_\vartheta)
+       =qA_\vartheta^*
+                \operatorname{diag}(n_iQ_{i,\vartheta})A_\vartheta,
+ \qquad n_i=|\Omega_i|.
+                                                               \tag{14.2}
+\]
+
+Consequently the exact cross-twist ratio is
+
+\[
+ \frac{\det\operatorname{Gram}(\Psi_\vartheta JA_\vartheta)}
+      {\det\operatorname{Gram}(\Psi_1 JA_D)}
+   =\prod_{i=1}^{d}\frac{Q_{i,\vartheta}}{Q_{i,1}}
+           \left|\frac{\det A_\vartheta}{\det A_D}\right|^2.
+                                                               \tag{14.3}
+\]
+
+Each original band occurs once in the source norm product, not
+\(n_i\) times. All \(n_i\) remain in the baseline determinant.
+No commutation of a nonuniform diagonal with \(T\) was used.
+Both paid Hasse energy bounds imply
+
+\[
+ U^{-4}\operatorname{diag}(n_i)
+       \preceq J^*J\preceq U^4\operatorname{diag}(n_i).
+                                                               \tag{14.4}
+\]
+
+Hence replacing the full counting Gram \(J^*J\) by
+\(\operatorname{diag}(n_i)\) changes its log determinant by at
+most \(4d\log U\). This is a controlled comparison with the old
+metric, not an unpriced change of metric.
+
+Here is one explicit finite price; it is not claimed optimal.
+Take \(b_*=\operatorname{lcm}_i b_i\),
+\(C_*=\sqrt M\,b_*\), and \(s_*=C_*^2/q\). Then every
+\(C_*^2Q_{i,\vartheta}\) is integral at every required embedding.
+For integral fitted amplitude columns, the construction of
+(13.5)--(13.8) works with this common clearing and the unchanged
+\(k=d-n\). If the genuine bounds
+\(|\sigma Q_{i,1}|\le e^{A_i}\) are supplied, its forward allowance
+is at most
+
+\[
+ V_{\rm count}+4d\log U
+   +\sum_i(A_i+\log C_*^2)
+   +n\log\operatorname{den}(s_*).
+                                                               \tag{14.5}
+\]
+
+The individual source inverse heights remove exactly the product
+of norm ratios in (14.3). Each remaining scalar
+\(A_i+\log C_*^2+g_{{\rm inv},i}\) is nonnegative by the same
+scalar product-formula argument as in section 13. Thus this
+particular factorized construction gives a real nonconstant
+kernel and an explicit price, but no independent native gain
+from the source norm product alone.
+
+These \(p_i\) are actual source choices, not arbitrary new forms.
+Nevertheless choosing them does not identify their jet orders
+and characters with the prescribed native coefficient family.
+In particular a native block with one fixed nominal multiindex
+\(\alpha\) has not thereby acquired different \(\alpha_i\) in
+different bands. Formula (14.3) still contains the source norm
+product and the native fitted amplitude determinant as separate
+factors. Its source norm factors are the L-value/conductor ratios
+of (13.9); no cited identity identifies them with the native
+quadratic-root capacity multipliers.
+
+### 14.2. Separation restricts automatically; testedness has an exact condition
+
+For the actual comparison forms put
+\[
+ u=u_\vartheta,\quad G_\vartheta=u^*u,\quad
+ u^*\mathrm{gl}_\vartheta=\gamma_\vartheta\mathcal A,\quad
+ \mathcal C=\mathcal A\mathcal A^*,
+\]
+where \(\mathcal A\) is the fixed surjection returned by
+exists_comparison_forms. For any injective \(Y\) into the source
+row space, \(\mathrm{gl}_\vartheta^*uY
+=\overline{\gamma_\vartheta}\mathcal A^*Y\). This proves
+separation on \(L_\vartheta=\operatorname{range}(uY)\) directly.
+No new isometry or lower Gram estimate is needed for that step.
+
+Let \(L_0=\operatorname{range}u\) and \(W=\operatorname{range}Y\).
+The same identities give
+
+\[
+ P_{L_0}\mathrm{gl}_\vartheta\mathrm{gl}_\vartheta^*uY
+       =|\gamma_\vartheta|^2uG_\vartheta^{-1}\mathcal C Y.
+                                                               \tag{14.6}
+\]
+
+The source supplies testedness against \(L_0^\perp\).
+Its range_goodLift_le and the lifted Hecke-polynomial identity
+put \(L_0\) in each relevant test-kernel space. Testedness against
+the larger space \(L_\vartheta^\perp\) therefore additionally
+requires
+
+\[
+        G_\vartheta^{-1}\mathcal C W\subseteq W,
+        \quad\text{equivalently }\mathcal C W\subseteq G_\vartheta W.
+                                                               \tag{14.7}
+\]
+
+Together with the existing full-range testedness, this condition
+also suffices: decompose a vector in a relevant test kernel and
+\(L_\vartheta^\perp\) into its \(L_0\) projection and its
+\(L_0^\perp\) component. The first is annihilated by (14.7),
+and the second by the original testedness.
+
+The condition is not implied by the adjoint identity. For a
+two-dimensional linear-algebra example take
+\[
+ u=\operatorname{diag}(1,\sqrt2),\quad
+ \mathrm{gl}=\operatorname{diag}(1,1/\sqrt2),\quad
+ \mathcal A=I,\quad Y=(1,1)^{\mathsf T}.
+\]
+Then \(u^*\mathrm{gl}=I\), but
+\(G^{-1}\mathcal CY=(1,1/2)^{\mathsf T}\notin\mathbb CY\).
+Explicitly \(z=u(2,-1)^{\mathsf T}\) is orthogonal to \(uY\),
+while \(\langle z,\mathrm{gl}\mathrm{gl}^*uY\rangle=1\).
+This refutes that inference; it is not a counterexample to a
+proved property of the actual source maps.
+
+### 14.3. The exact price of restriction by an integral completion
+
+Suppose the smaller tests really are eligible. For their second
+family \(y'\), the stronger testedness gives
+\(P_{L_0}y'=P_Ly'\). Complete the test pairing to the full
+source dimension \(d_{\rm src}\), using an integral first
+complement orthogonal to \(L\) and an eligible integral second
+complement whose projections are in \(L_0\cap L^\perp\).
+The full pairing matrix is block triangular, with diagonal
+blocks the desired pairing \(B_L\) and the actual complementary
+pairing \(B_c\). Hence the full DenominatorLe bound gives exactly
+
+\[
+ |\iota\det B_L|
+       \le \exp(d_{\rm src}\,r\beta)\,
+                                    |\iota\det B_c|^{-1}.
+                                                               \tag{14.8}
+\]
+
+This retains the full exponent and the signed additional term
+\(-\log|\iota\det B_c|\). To see the Gram that occurs, write
+an actual source completion as \([uY,uZ]\), with Gram
+\[
+ \begin{pmatrix}G_{11}&G_{12}\\G_{12}^*&G_{22}\end{pmatrix}.
+\]
+The orthogonal complement vectors have Gram
+\[
+ S_c=G_{22}-G_{12}^*G_{11}^{-1}G_{12},\qquad
+      \det S_c=\frac{\det G_{\rm full}}{\det G_{11}}.
+                                                               \tag{14.9}
+\]
+If the actual first and second clearing matrices are \(C_L,C_R\),
+then \(B_c=C_L^*S_cC_R\). Their determinants, as well as every
+class, hook and metric factor already in \(S_c\), remain in
+(14.8). Integral completion by itself supplies no upper bound on
+the positive valuation of this complementary determinant.
+The original physical \(\Delta=\det(J^*J)\) does not bound it
+without a comparison with this actual source Gram.
+
+This distinction persists even with an integral positive ambient
+Gram. At the prime 5 take the metric
+\(\operatorname{diag}(5,1,1)\), integral lattice \(\mathbb Z^3\),
+\(L_0=\operatorname{span}(e_1,v)\), \(v=(0,1,2)\), and let the
+tested Hecke-kernel space be \(L_0\). All rank-two minors of
+the full projected pairing are integral, so its full determinant
+bound has allowance zero. For \(L=\mathbb Cv\), the correctly
+tested second vectors are orthogonal to \(e_1\); thus \(e_2\)
+is eligible. Its projected self-pairing is \(1/5\).
+The missing complementary pairing is exactly
+\(\langle e_1,e_1\rangle=5\). Here \(v\)'s own counting Gram is
+also 5; an actually identified physical projector would retain
+that discriminant. The example only disproves automatic
+restriction of the full determinant contract. It does not
+invalidate the once-only physical-\(\Delta\) lemma.
+
+### 14.4. The stronger direct source supplier bypasses that Schur division
+
+The preceding completion price is not a universal requirement for
+proper cuts. DenominatorBound.lean::denominatorLe_rowBudget
+already applies to any \(Z\) spanned by vectors in \(Z\) with the
+actual apt-label, lift, HasRow and SelmerLengthLe witnesses.
+Its conclusion uses \(\dim Z\), not the dimension of a larger
+space containing \(Z\).
+
+For the specific twist family constructed in FitTwistsExist.lean,
+the proof chooses the row and Selmer witnesses simultaneously
+for every occurring good Hecke eigensystem. Fix such a system
+\(\eta\) and one good tuple of labels \(c\). On
+\[
+ W_{\eta,c}
+   =\mathrm{goodForms}\cap\mathrm{eigenPart}(\eta)
+                         \cap\operatorname{range}(\mathrm{tupleIdem}(c)),
+                                                               \tag{14.10}
+\]
+every vector has the same eligible label and lifted system.
+The exact inputs are RowsExist.exists_hasRow_auxPair,
+CharacterLiftNorm.lifts_auxLift, RowVolume.groupAlgAction_auxLift,
+and the witnesses used in FitTwistsExist's application of
+denominatorLe_rowBudget. Thus the lift of any subspace of
+\(W_{\eta,c}\) satisfies that theorem's spanning hypothesis.
+It receives the smaller-dimensional denominator bound directly,
+without (14.8) or an inverse complementary Gram.
+
+This strengthening uses the concrete constructed family and its
+witnesses. It is not an additional field already present in the
+abstract IsFitFamily record. For the physical construction one
+must still choose enough actual vectors in such eligible
+components with the required norm/index allowance, and verify
+(14.7) for the comparison tests on their span.
+
+The source Rallis results do identify \(G_\vartheta\) with a
+scalar times an actual Hecke-algebra operator:
+auxLift_injective_and_hasSum_inner and
+exists_common_hecke_rallis supply this, while
+auxLift_principalRep supplies equivariance at the chosen finite
+group. They do not assert that the fixed comparison operator
+\(\mathcal C=\mathcal A\mathcal A^*\) is scalar on
+\(W_{\eta,c}\), or that it preserves this component. An isotypic
+label alone does not justify Schur's lemma on a space with
+multiplicity. No such scalar or preservation assertion is used
+in the construction above.
+
+Finally, direct identification of a nontrivial Hasse operator with
+a finite theta translation would be a stronger and different
+claim. If \(FT=U_aF\) with \(F\) injective and \(U_a^m=\lambda I\),
+unipotence forces \(T^m=\lambda I\), hence \(\lambda=1\) and
+\(T=I\) in characteristic zero. A unitary \(U_a\) on the
+finite-dimensional image gives the same conclusion. This only
+rules out that operator identity when \(T\ne I\); it says nothing
+against (14.1), controlled Gram comparisons, or common-table
+determinant cancellation. All original physical population,
+nominal-order and scalar factors still have to be preserved in
+any of those routes.
