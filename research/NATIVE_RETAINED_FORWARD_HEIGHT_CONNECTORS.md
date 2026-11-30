@@ -4,6 +4,15 @@ Scope: #1216 only. Baseline #1214 ed5a930c0af61f23bc60cb4ae687c169869420bc; upst
 
 ## Inbound connectors and exact handoff
 
+The [November 30 Ramanujan-Petersson source audit](RAMANUJAN_PETERSSON_NATIVE_COMPARISON_20261130.md)
+records the user-supplied AxiomMath repository at its pinned head. Its
+actual common arithmetic trace comparison supplies a useful method for
+avoiding an ambient isometry. The note distinguishes that method from
+an unproved identification with the native retained family, proves the
+complete-site Li-fan spectral diagnostic, and keeps the character
+projector's finite-place denominator and original determinant rank.
+It adds no assumed comparison interface or Lean completion claim.
+
 | Native source and declarations | Alpöge compact analogue | Required attachment |
 |---|---|---|
 | RHLean/Analysis/AlpogeNativeBoundHandoff.lean: statementOCSz_eq_nativePrincipalPrimeSum, statementOCGz_eq_native, statementOCGz_natCast; nativeAlpogeGz_eq_NNSHistory (see spectral tether) | New/Endgame/PrimeError.lean: lambdaClass, remainder_eq in ShortAndEnough | Preserve all prime powers, actual residue/Legendre multiplier, centering; fixed quadratic parameters must remain fixed. This is not equality of twisted primeError with untwisted G_z. |
