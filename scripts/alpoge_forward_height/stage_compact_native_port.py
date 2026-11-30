@@ -39,6 +39,40 @@ COMPLETION = "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion"
 IMPORT = re.compile(r"^(?:(?:public|meta|private) )*import\s+(?:all )?([\w.]+)\s*$", re.M)
 MARKER = "-- BEGIN TEMPORARY PINNED NONTERMINAL SOURCE PORT"
 
+# Exact API-name compatibility with production Mathlib d13f23b7. These rules
+# apply only after the original pinned Git blob has been verified below.
+# HasUniqueDiv and IsAddTorsionFree have the same nsmul_right_injective field;
+# the two IsAffineAddMonoid names are its actual old parent projections.
+# The old matrix lemma has the same field specialization used at all three
+# sites. The tensor lemma is the old spelling of the same rfl identity, and
+# the rational integrality lemma at the sole use has base ring Z.
+# Each tuple is (source token, production token, exact occurrence count).
+SOURCE_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
+    "Lib.Cohomology.Duality.Contraction": (
+        ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.Cohomology.ProjectiveLine.LineChernClass": (
+        ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.Cohomology.ProjectiveLine.NormalizationPullback": (
+        ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.PadicHodge.Comparison.CrystallineLimit": (
+        ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.PadicComparison.Crystalline.TestGenericFibre": (
+        ("HasUniqueDiv", "IsAddTorsionFree", 1),),
+    "Lib.General.LinearAlgebra.Base": (
+        ("IsAffineAddMonoid.toHasUniqueDiv", "IsAffineAddMonoid.toIsAddTorsionFree", 1),
+        ("IsAffineAddMonoid.toIsAddFG", "IsAffineAddMonoid.toFG", 1)),
+    "Lib.General.Groups.ResidualIrreducibility": (
+        ("linearIndependent_col_iff_isUnit", "linearIndependent_cols_iff_isUnit", 1),),
+    "Lib.General.LinearAlgebra.ValuedMatrix": (
+        ("linearIndependent_col_iff_isUnit", "linearIndependent_cols_iff_isUnit", 1),),
+    "Lib.PadicHodge.Crystalline.NonUnitalUnits": (
+        ("linearIndependent_col_iff_isUnit", "linearIndependent_cols_iff_isUnit", 1),),
+    "Lib.Cohomology.PointClass.GaloisRep": (
+        ("baseChange_eq_lTensor", "baseChange_eq_ltensor", 1),),
+    "Lib.Shimura.IntegralModel.NeatLevel": (
+        ("isIntegral_ratCast_iff", "IsIntegral.ratCast_iff", 1),),
+}
+
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -61,6 +95,19 @@ def imports(text: str) -> list[str]:
     if len(result) != len(raw):
         raise ValueError("Unsupported import syntax in pinned source")
     return result
+
+
+def compatible_source(module: str, data: bytes) -> tuple[bytes, list[dict]]:
+    edits = []
+    for old, new, expected in SOURCE_COMPATIBILITY.get(module, ()):
+        actual = data.count(old.encode())
+        if actual != expected:
+            raise ValueError(f"Compatibility count drift: {module}: {old}: "
+                             f"expected {expected}, found {actual}")
+        data = data.replace(old.encode(), new.encode())
+        edits.append({"old": old, "new": new, "expected_count": expected,
+                      "actual_count": actual})
+    return data, edits
 
 
 def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -> dict:
@@ -110,16 +157,23 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         if pinned.get(tree_path) != blob:
             raise ValueError(f"Source bytes differ from the pinned Git object: {tree_path}")
         deps = imports(data.decode())
+        staged, edits = compatible_source(module, data)
+        if imports(staged.decode()) != deps:
+            raise ValueError(f"Compatibility edits changed imports: {module}")
         for dep in deps:
             if dep.startswith(("Lib.", "New.")) or dep in FORBIDDEN:
                 pending.append(dep)
             elif dep.split(".")[0] not in {"Mathlib", "Lean", "Batteries", "Init"}:
                 raise ValueError(f"Unexpected source dependency: {module} -> {dep}")
         target = VENDOR / rel
-        outputs[target] = data
+        outputs[target] = staged
         records[module] = {"source": tree_path, "target": str(target), "git_blob": blob,
-                           "source_sha256": sha(data), "staged_sha256": sha(data),
-                           "bytes": len(data), "imports": deps}
+                           "source_sha256": sha(data), "staged_sha256": sha(staged),
+                           "bytes": len(data), "staged_bytes": len(staged), "imports": deps,
+                           "compatibility_edits": edits}
+    missing_rules = SOURCE_COMPATIBILITY.keys() - records.keys()
+    if missing_rules:
+        raise ValueError(f"Compatibility modules absent from closure: {sorted(missing_rules)}")
 
     template_records = {}
     for module, template in [(m, m) for m in HELPERS] + list(NATIVE.items()):
@@ -170,6 +224,11 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
         "native_mathlib": MATHLIB, "native_pnt": PNT,
         "source_roots": list(SOURCE_ROOTS), "source_module_count": len(records),
         "source_bytes": sum(r["bytes"] for r in records.values()),
+        "staged_source_bytes": sum(r["staged_bytes"] for r in records.values()),
+        "compatibility_module_count": sum(bool(r["compatibility_edits"])
+                                          for r in records.values()),
+        "compatibility_replacement_count": sum(e["actual_count"] for r in records.values()
+                                                for e in r["compatibility_edits"]),
         "source_prefix_counts": {p: sum(m.startswith(p + ".") for m in records)
                                  for p in ("Lib", "New")},
         "source_modules": dict(sorted(records.items())),
@@ -215,6 +274,9 @@ def main() -> None:
                       "source_module_count": result["source_module_count"],
                       "source_prefix_counts": result["source_prefix_counts"],
                       "source_bytes": result["source_bytes"],
+                      "staged_source_bytes": result["staged_source_bytes"],
+                      "compatibility_module_count": result["compatibility_module_count"],
+                      "compatibility_replacement_count": result["compatibility_replacement_count"],
                       "preserved_native_modules": len(result["native_original_modules"]),
                       "template_count": len(result["templates"]),
                       "target": COMPLETION}, sort_keys=True))
