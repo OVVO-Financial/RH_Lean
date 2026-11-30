@@ -5,6 +5,15 @@ Status: concrete native coefficient identities, with Lean proof source in
 Hosted verification is recorded below. The literal forward-height cut and
 its identification with the qualified arithmetic theta family remain OPEN.
 
+The follow-up [common-range arithmetic attachment](NATIVE_COMMON_RANGE_ARITHMETIC_ATTACHMENT_20261129.md)
+proves a stronger relative comparison using the existing anchored frames:
+any common nondegenerate coefficient kernel preserves their determinant
+ratio, one physical Gram discriminant clears each projected determinant,
+and the Hasse map preserves the monotone degree-clearing lattice exactly.
+It also gives a local completion retaining one complementary direction
+per anchor. These paper derivations narrow the bare-star projection
+issue discussed below; they are not additional Lean verification claims.
+
 This note corrects an overbroad obstruction in the previous discussion:
 the size of the nominal factorial is not, by itself, an obstruction to
 the comparison. A common factor cancels at equal retained rank. It can
@@ -434,6 +443,13 @@ arbitrary diagnostic depths do not disprove the intended arithmetic
 estimate; they show the additional price introduced by the actual
 retained-range projection. The nominal componentwise projector in
 sections 2--4 and this physical range projector are distinct.
+
+This calculation concerns the unanchored r-column range. The already
+constructed anchor-plus-star frames instead have the common range T E,
+independent of depth, with projector J(J^T J)^(-1)J^T. The follow-up note
+proves its depth-independent determinant bill and preserves the original
+anchor correction. Thus (19) is not a general obstruction to a native
+common-table comparison.
 
 Tensoring one qualified seed pair does not automatically supply the
 missing common map. Explicitly, take a seed u_theta:C->H_theta,
