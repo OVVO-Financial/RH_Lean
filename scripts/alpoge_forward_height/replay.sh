@@ -112,6 +112,30 @@ case "$phase" in
     test -s RHLean.Analysis.SourceChebyshevLiFanReturn.floorLiBacklog_vonKoch.closure.txt
     test -s RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis.closure.txt
     ;;
+  native-completion)
+    # Exercise the unchanged production theorem/closure audit against the
+    # staged native entry point. This remains an isolated 4.35 check: it does
+    # not substitute for the full production root on its pinned 4.34 compiler.
+    python3 "$root/scripts/alpoge_forward_height/stage_native.py" "$PWD"
+    completion=RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion
+    lake build "$completion" 2>&1 | tee "$root/alpoge-native-completion.log"
+    lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
+      --tstack=400000 \
+      -o .lake/build/lib/lean/RHLean/Analysis/AlpogeThin/NativeSourceForwardCompletion.olean \
+      src/RHLean/Analysis/AlpogeThin/NativeSourceForwardCompletion.lean \
+      2>&1 | tee -a "$root/alpoge-native-completion.log"
+    lake env leanchecker --verbose "$completion" \
+      2>&1 | tee -a "$root/alpoge-native-completion.log"
+    printf 'import %s\n' "$completion" > src/RHLean.lean
+    lake env lean --root=src -DwarningAsError=true \
+      -o .lake/build/lib/lean/RHLean.olean src/RHLean.lean
+    lake env lean -DwarningAsError=true "$root/scripts/lean/NativeRHCompletion.lean" \
+      2>&1 | tee -a "$root/alpoge-native-completion.log"
+    grep -F "NATIVE_SOURCE_FORWARD_COMPLETION_CHECKED" "$root/alpoge-native-completion.log"
+    grep -F "NATIVE_RH_KERNEL_PASS" "$root/alpoge-native-completion.log"
+    test -s native-rh-cone.jsonl
+    test -s native-rh-module.txt
+    ;;
   compile)
     cp "$root/scripts/alpoge_forward_height/ForwardHeightAudit.lean.in" ForwardHeightAudit.lean
     lake env lean -o .lake/build/lib/lean/ForwardHeightAudit.olean ForwardHeightAudit.lean

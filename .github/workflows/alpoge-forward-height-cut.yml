@@ -110,6 +110,9 @@ jobs:
       - name: "Check source-derived forward construction through original native windows"
         if: ${{ !cancelled() && steps.native_modules.outcome == 'success' }}
         run: bash scripts/alpoge_forward_height/replay.sh compact-upstream source-construction
+      - name: "Audit the closed native entry point on the isolated compiler"
+        if: ${{ !cancelled() && steps.native_modules.outcome == 'success' }}
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream native-completion
       - name: Preserve research replay evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -129,6 +132,13 @@ jobs:
             compact-upstream/grh-compact/.lake/build/lib/lean/RHLean/Analysis/AlpogeThin/NativeForwardHeightCut.olean
             compact-upstream/grh-compact/RHLean.Analysis.ForwardHeightReturn.*.closure.txt
             alpoge-source-forward-height.log
+            alpoge-native-completion.log
+            compact-upstream/grh-compact/native-rh-cone.jsonl
+            compact-upstream/grh-compact/native-rh-module.txt
+            compact-upstream/grh-compact/src/RHLean/Analysis/AlpogeThin/NativeSourceForwardCompletion.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/RHLean/Analysis/AlpogeThin/NativeSourceForwardCompletion.olean
+            compact-upstream/grh-compact/RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion.*.closure.txt
+            compact-upstream/grh-compact/native_riemannHypothesis.closure.txt
             compact-upstream/grh-compact/src/NativePairedCoefficientChoice.lean
             compact-upstream/grh-compact/.lake/build/lib/lean/NativePairedCoefficientChoice.olean
             compact-upstream/grh-compact/RHLean.Analysis.NativePairedCoefficientChoice.*.closure.txt
@@ -200,3 +210,63 @@ jobs:
             native-port.tar
             native-source-manifest.json
             compact-upstream/grh-compact/fixed-twist-kernel-closure.txt
+  source-native-port:
+    name: Nonterminal source compatibility on production Lean 4.34.1
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: alpoge-source-native-port-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - *project-checkout
+      - *compact-checkout
+      - uses: ./.github/actions/lean-setup
+      - uses: ./.github/actions/lean-compiled-cache
+      - name: Restore compatible partial nonterminal source compilation
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .lake/build/lib/lean/Lib
+            .lake/build/lib/lean/New
+            .lake/build/ir/Lib
+            .lake/build/ir/New
+          key: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-${{ hashFiles('scripts/alpoge_forward_height/stage_compact_native_port.py') }}
+          restore-keys: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-
+      - name: Stage the exact nonterminal closure without changing production pins
+        run: python3 scripts/alpoge_forward_height/stage_compact_native_port.py --upstream compact-upstream --project . --ci-ephemeral
+      - name: Build the source-derived native entry point on the production compiler
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s unlimited
+          python3 scripts/lake_build_fail_fast.py RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion \
+            2>&1 | tee alpoge-source-native34.log
+      - name: Preserve compatible nonterminal source progress
+        if: ${{ !cancelled() && hashFiles('.lake/build/lib/lean/Lib/**/*.olean') != '' }}
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            .lake/build/lib/lean/Lib
+            .lake/build/lib/lean/New
+            .lake/build/ir/Lib
+            .lake/build/ir/New
+          key: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-${{ hashFiles('scripts/alpoge_forward_height/stage_compact_native_port.py') }}
+      - name: Check the unchanged production root and terminal audit in the staged project
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        run: |
+          python3 scripts/check_root_manifest.py
+          python3 scripts/lake_build_fail_fast.py RHLean
+          lake env lean -DwarningAsError=true scripts/lean/NativeRHCompletion.lean
+          lake env leanchecker --fresh RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion
+      - name: Preserve exact compatibility results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-native34-source-${{ github.event.pull_request.head.sha || github.sha }}
+          if-no-files-found: warn
+          path: |
+            alpoge-source-native34.log
+            native-source-port-manifest.json
+            native-rh-cone.jsonl
+            native-rh-module.txt

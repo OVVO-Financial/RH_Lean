@@ -100,7 +100,8 @@ def stage(project: Path) -> None:
                    "SourceForwardHeightConstruction",
                    "SourceForwardHeightReturn",
                    "SourceChebyshevLiFanReturn",
-                   "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
+                   "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut",
+                   "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion"):
         path = Path(*module.split(".")).with_suffix(".lean")
         native_choice = module in {"NativePairedCoefficientChoice", "NativePairedDeterminantChoice",
                                    "NativePairedAuerbach"}
