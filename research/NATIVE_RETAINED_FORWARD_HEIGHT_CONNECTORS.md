@@ -4,6 +4,27 @@ Scope: #1216 only. Baseline #1214 ed5a930c0af61f23bc60cb4ae687c169869420bc; upst
 
 ## Inbound connectors and exact handoff
 
+The [November 30 integral physical retraction](NATIVE_PHYSICAL_INTEGRAL_RETRACTION_20261130.md)
+constructs an integral idempotent on the original address population by
+selecting an attained maximal clearing degree in each existing layer and
+conjugating layer copying by the actual Hasse translation. It fixes every
+retained depth frame, preserves its full coefficient table under transpose
+retraction, preserves the original monotone clearing lattice without an
+additional index, and has squared real norm at most `U^9`. Its Lean proof
+source is submitted for hosted verification. Source testedness, the original
+retained index, and the complete global allowance remain separate obligations.
+
+The [anchored relative spectrum](NATIVE_ANCHORED_RELATIVE_SPECTRUM_20261130.md)
+derives the actual native relative operator and all its power and exterior
+traces on the complete physical range. A literal Hasse example shows why
+these transition traces cannot be substituted for the positive relative
+Gram traces required by the spectral route. The
+[Chebyshev repair-flow analysis](NATIVE_CHEBYSHEV_REPAIR_FLOW_20261130.md)
+gives the exact cut criterion on all original complementary pairs and an
+original-scale obstruction to exact floor targets. Feasibility of the real
+target and the independent logarithmic size estimate are not inferred from
+finite diagnostics or from the existing rounding theorem.
+
 The [November 30 Ramanujan-Petersson source audit](RAMANUJAN_PETERSSON_NATIVE_COMPARISON_20261130.md)
 records the user-supplied AxiomMath repository at its pinned head. Its
 actual common arithmetic trace comparison supplies a useful method for
