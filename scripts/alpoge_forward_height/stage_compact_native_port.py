@@ -190,6 +190,16 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
         ("simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card]",
          "simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card]\n"
          "    exact fun _ _ _ ↦ rfl", 1),),
+    "Lib.SiegelWeil.OneVector.OneVector": (
+        ("  let P z := (∏ v, dcomp @G (fst z) v) * F z.2\n"
+         "  have e := IsAddFundamentalDomain.mk' (μ := volume.prod volume)",
+         "  let P z := (∏ v, dcomp @G (fst z) v) * F z.2\n"
+         "  letI : SecondCountableTopology (selfAdjoint (𝔸f E)) :=\n"
+         "    TopologicalSpace.Subtype.secondCountableTopology _\n"
+         "  letI := MeasureTheory.Measure.prod.instIsAddHaarMeasure\n"
+         "    (volume : Measure (InfinitePlace E → ℝ))\n"
+         "    (volume : Measure (selfAdjoint (𝔸f E)))\n"
+         "  have e := IsAddFundamentalDomain.mk' (μ := volume.prod volume)", 1),),
 }
 
 

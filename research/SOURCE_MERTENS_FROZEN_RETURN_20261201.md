@@ -271,20 +271,27 @@ The stager places the new template at
 `RHLean/Analysis/AlpogeThin/SourceMertensFrozenReturn.lean` in its temporary
 project and includes the existing Mertens-converse research closure.
 
-At commit `4375660da94a6d2e0402be24079043941c75133b`, the recorded status is:
+At commit `5cba77e9758f560060905d09d0b81d9ccf3ddf41`, the recorded status is:
 
 | Hosted check | Observed result | Scope |
 | --- | --- | --- |
-| [Isolated 4.35 job 142820839225](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142820839225) | Passed `NATIVE_RH_KERNEL_PASS` and the three-axiom audit | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
-| [Native source/#1205 job 142818969993](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142818969993) | Passed | Existing native source and original complete-window handoff checks. |
-| [Production 4.34 job 142818970945](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142818970945) | **Failed upstream port** | Compiled all 14 Mertens-converse modules and the repaired `DepthVanishing`; stopped in `NormalizationPullback` before reaching the new Mertens/frozen bridge. |
+| [Isolated 4.35 job 142864958825](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777/job/142864958825) | Passed `NATIVE_RH_KERNEL_PASS` and the three-axiom audit | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
+| [Native source/#1205 job 142863083583](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777/job/142863083583) | Passed | Existing native source and original complete-window handoff checks. |
+| [Production 4.34 job 142863084569](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777/job/142863084569) | **Failed upstream port** | Stopped at missing product-measure translation-invariance instances in `OneVector`; the final Mertens/frozen bridge has not yet been certified. |
 
-All three belong to [run 46696810410](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410).
-The production diagnostic was an obsolete `exact ψ.1.hom.map_one` after
+All three belong to [run 46709029777](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777).
+The earlier [production run at `4375660`](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142818970945)
+compiled all 14 Mertens-converse modules and the repaired `DepthVanishing`.
+Its diagnostic was an obsolete `exact ψ.1.hom.map_one` after
 simplification had already solved that side goal. The compatibility stager
 now removes only that tactic, in one counted occurrence; the theorem
 statement, imports, and remaining negative-range construction are unchanged.
-That repair and the final Mertens/frozen return await the next hosted result.
+For the current `OneVector` diagnostic, the stager adds two local proved
+witnesses: second countability of the actual self-adjoint finite-adele space,
+and additive Haar invariance of the same original product measure. These
+restore the existing full-group and subgroup translation-invariance instances
+without adding a theorem hypothesis or re-enabling any global instance.
+This repair and the final Mertens/frozen return await the next hosted result.
 The three standard axioms in the passed isolated audit are `propext`,
 `Classical.choice`, and `Quot.sound`. No local Lean execution was used for
 this note. Production acceptance of the new bridge must follow its actual
