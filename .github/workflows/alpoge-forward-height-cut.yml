@@ -7,6 +7,7 @@ on:
       - 'vendor/alpoge_forward_height/**'
       - 'scripts/alpoge_forward_height/**'
       - 'research/VF_MID_*.lean'
+      - 'research/MERTENS_*.lean'
       - 'research/LI_FLOOR_PRIME_COUNT_FANTASY.lean'
       - '.github/workflows/alpoge-forward-height-cut.yml'
   workflow_dispatch:
@@ -242,7 +243,22 @@ jobs:
           set -euo pipefail
           ulimit -s unlimited
           python3 scripts/lake_build_fail_fast.py RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion \
+            RHLean.Analysis.AlpogeThin.SourceMertensFrozenReturn \
             2>&1 | tee alpoge-source-native34.log
+      - name: Check the closed original Mertens and frozen-residual return
+        id: mertens_return
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true \
+            RHLean/Analysis/AlpogeThin/SourceMertensFrozenReturn.lean \
+            2>&1 | tee alpoge-source-mertens-frozen34.log
+          lake env leanchecker --fresh RHLean.Analysis.AlpogeThin.SourceMertensFrozenReturn \
+            2>&1 | tee -a alpoge-source-mertens-frozen34.log
+          test -s RHLean.Analysis.SourceMertensFrozenReturn.mertensHalfGrowth.closure.txt
+          test -s RHLean.Analysis.SourceMertensFrozenReturn.frozenTopFarResidualEpsilon.closure.txt
+          grep -F SOURCE_MERTENS_FROZEN_RETURN_CHECKED alpoge-source-mertens-frozen34.log
       - name: Preserve compatible nonterminal source progress
         if: ${{ !cancelled() && hashFiles('.lake/build/lib/lean/Lib/**/*.olean') != '' }}
         uses: actions/cache/save@v5
@@ -255,7 +271,7 @@ jobs:
           key: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-${{ hashFiles('scripts/alpoge_forward_height/stage_compact_native_port.py') }}
       - name: Check the unchanged production root and terminal audit in the staged project
         id: full_native
-        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.source.outcome == 'success' && steps.mertens_return.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -277,6 +293,9 @@ jobs:
           if-no-files-found: warn
           path: |
             alpoge-source-native34.log
+            alpoge-source-mertens-frozen34.log
+            RHLean/Analysis/AlpogeThin/SourceMertensFrozenReturn.lean
+            RHLean.Analysis.SourceMertensFrozenReturn.*.closure.txt
             native-source-port-manifest.json
             native-rh-cone.jsonl
             native-rh-module.txt

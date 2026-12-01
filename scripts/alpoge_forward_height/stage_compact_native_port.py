@@ -34,9 +34,13 @@ HELPERS = ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
 NATIVE = {
     "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut": "NativeForwardHeightCut",
     "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion": "NativeSourceForwardCompletion",
+    "RHLean.Analysis.AlpogeThin.SourceMertensFrozenReturn": "SourceMertensFrozenReturn",
 }
+RESEARCH_ROOTS = ("research.MERTENS_CONVERSE_IDENTIFICATION",)
 COMPLETION = "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion"
 IMPORT = re.compile(r"^(?:(?:public|meta|private) )*import\s+(?:all )?([\w.]+)\s*$", re.M)
+QUOTED_RESEARCH_IMPORT = re.compile(
+    r"^(import\s+)«(research\.[\w.]+)»([ \t]*)$", re.M)
 MARKER = "-- BEGIN PINNED NONTERMINAL ARITHMETIC SOURCE"
 COMPATIBILITY_NOTICE = (
     "/-\n"
@@ -152,6 +156,18 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
     "Lib.ClassField.Places.AdeleNorm": (
         ("rw [coeIdeal_span_singleton, ← map_mul, inv_mul_eq_div]",
          "rw [coeIdeal_span_singleton, spanSingleton_mul_spanSingleton, inv_mul_eq_div]", 1),),
+    "Lib.Cohomology.Hodge.DepthVanishing": (
+        ("show {r | r ∈ _} = X '' castAdd d '' {j | j < i} by\n"
+         "    grind [List.mem_take_iff_getElem]",
+         "show {r | r ∈ _} = X '' castAdd d '' {j | j < i} by\n"
+         "    ext r\n"
+         "    simp only [Set.mem_setOf_eq, Set.mem_image, List.mem_take_iff_getElem,\n"
+         "      List.length_ofFn, List.getElem_ofFn, Function.comp_apply]\n"
+         "    constructor\n"
+         "    · rintro ⟨j, hj, rfl⟩\n"
+         "      exact ⟨_, ⟨⟨j, (Nat.lt_min.mp hj).2⟩, (Nat.lt_min.mp hj).1, rfl⟩, rfl⟩\n"
+         "    · rintro ⟨_, ⟨j, hj, rfl⟩, rfl⟩\n"
+         "      exact ⟨j, Nat.lt_min.mpr ⟨hj, j.isLt⟩, rfl⟩", 1),),
     "Lib.ClassField.HeckeL.HeckeContinuation": (
         ("(eventually_nhdsWithin_iff.2 (by grind))",
          "(eventually_nhdsWithin_iff.2 "
@@ -194,6 +210,13 @@ def imports(text: str) -> list[str]:
     if len(result) != len(raw):
         raise ValueError("Unsupported import syntax in pinned source")
     return result
+
+
+def lake_research_imports(data: bytes) -> bytes:
+    # Existing research harnesses use one escaped, dotted module name. Lake
+    # uses the corresponding hierarchical path. Only import spelling changes;
+    # every native research declaration and proof body remains unchanged.
+    return QUOTED_RESEARCH_IMPORT.sub(r"\1\2\3", data.decode()).encode()
 
 
 def compatible_source(module: str, data: bytes) -> tuple[bytes, list[dict]]:
@@ -284,7 +307,8 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
     template_records = {}
     for module, template in [(m, m) for m in HELPERS] + list(NATIVE.items()):
         path = ROOT / "scripts/alpoge_forward_height" / (template + ".lean.in")
-        data = path.read_bytes()
+        source_data = path.read_bytes()
+        data = lake_research_imports(source_data)
         if "SourceForwardHeightReturn" in imports(data.decode()):
             raise ValueError("A terminal auxiliary return must not be imported")
         target = module_path(module)
@@ -292,7 +316,47 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
             target = VENDOR / target
         outputs[target] = data
         template_records[module] = {"source": str(path.relative_to(ROOT)), "target": str(target),
-                                    "source_sha256": sha(data), "staged_sha256": sha(data)}
+                                    "source_sha256": sha(source_data), "staged_sha256": sha(data),
+                                    "research_import_normalization": data != source_data}
+
+    # Put the already proved Mertens converse in this same production
+    # environment. Preserve the original research files; record the exact
+    # source and staged hashes for the import-spelling-only copies.
+    research_records = {}
+    pending = list(RESEARCH_ROOTS)
+    while pending:
+        module = pending.pop()
+        if module in research_records:
+            continue
+        if not module.startswith("research."):
+            raise ValueError(f"Unexpected native research module: {module}")
+        rel = module_path(module)
+        source_data = (ROOT / rel).read_bytes()
+        if (project / rel).read_bytes() != source_data:
+            raise ValueError(f"Native research source differs from this checkout: {rel}")
+        data = lake_research_imports(source_data)
+        deps = imports(data.decode())
+        for dep in deps:
+            if dep.startswith("research."):
+                pending.append(dep)
+            elif dep.startswith("RHLean."):
+                if not (project / module_path(dep)).is_file():
+                    raise ValueError(f"Missing unchanged native research dependency: {dep}")
+            elif dep.split(".")[0] not in {
+                "Mathlib", "Lean", "Batteries", "Init", "PrimeNumberTheoremAnd"
+            }:
+                raise ValueError(f"Unexpected native research dependency: {module} -> {dep}")
+        target = VENDOR / rel
+        outputs[target] = data
+        research_records[module] = {
+            "source": str(rel), "target": str(target),
+            "source_sha256": sha(source_data), "staged_sha256": sha(data),
+            "research_import_normalization": data != source_data, "imports": deps,
+        }
+    for module, record in template_records.items():
+        for dep in imports(outputs[Path(record["target"])].decode()):
+            if dep.startswith("research.") and dep not in research_records:
+                raise ValueError(f"Unstaged native research dependency: {module} -> {dep}")
 
     provenance = {}
     for name in ("LICENSE", "grh-compact/NOTICE", "grh-compact/ATTRIBUTION.md"):
@@ -311,13 +375,17 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
   moreLeanArgs := #["--tstack=400000"]
 """
     addition = "\n" + MARKER + "\n"
-    for name in ("Lib", "New", *HELPERS):
+    for name in ("Lib", "New", *HELPERS, "research"):
         if re.search(r"^lean_lib\s+(?:«)?" + re.escape(name) + r"(?:»)?\s", config.decode(), re.M):
             raise ValueError(f"Native Lake library already uses reserved source name {name}")
         addition += f'lean_lib {name} where\n  srcDir := "{VENDOR}"\n'
-        if name in {"Lib", "New"}:
+        if name in {"Lib", "New", "research"}:
             addition += f"  globs := #[.submodules `{name}]\n"
-        addition += options + "\n"
+        if name == "research":
+            addition += options.replace("⟨`autoImplicit, false⟩", "⟨`autoImplicit, true⟩").replace(
+                "⟨`relaxedAutoImplicit, false⟩", "⟨`relaxedAutoImplicit, true⟩") + "\n"
+        else:
+            addition += options + "\n"
     addition += "-- END PINNED NONTERMINAL ARITHMETIC SOURCE\n"
     new_config = config + addition.encode()
     original_imports = imports(root.decode())
@@ -349,13 +417,15 @@ def stage(upstream: Path, project: Path, check_only: bool, ci_ephemeral: bool) -
                                  "sha256": sha(COMPATIBILITY_NOTICE.encode())},
         "provenance": provenance,
         "templates": dict(sorted(template_records.items())),
+        "native_research_roots": list(RESEARCH_ROOTS),
+        "native_research_modules": dict(sorted(research_records.items())),
         "native_original_modules": native_before,
         "unchanged_files": {p: sha(data) for p, data in immutable.items()},
         "project_changes": {
             "lakefile.lean": {"source_sha256": sha(config), "staged_sha256": sha(new_config),
                               "change": "append source libraries only"},
             "RHLean.lean": {"source_sha256": sha(root), "staged_sha256": sha(new_root),
-                            "change": "sorted original imports plus both new native modules",
+                            "change": "sorted original imports plus the new native modules",
                             "original_imports_retained": set(original_imports) <= set(new_imports)}},
     }
     if not check_only:
@@ -395,6 +465,7 @@ def main() -> None:
                       "compatibility_replacement_count": result["compatibility_replacement_count"],
                       "preserved_native_modules": len(result["native_original_modules"]),
                       "template_count": len(result["templates"]),
+                      "native_research_module_count": len(result["native_research_modules"]),
                       "target": COMPLETION}, sort_keys=True))
 
 
