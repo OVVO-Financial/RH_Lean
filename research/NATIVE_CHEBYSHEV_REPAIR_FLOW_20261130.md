@@ -16,6 +16,15 @@ endpoint is asserted.
 The source-derived Chebyshev/Li return keeps its separate
 [existing verification receipt](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md).
 
+**Routing correction:** the original calibrated low-prime contribution is
+already paid, and the existing signed high-prime integer repair preserves
+it exactly. The unresolved independent estimate is the high component,
+with the signed cancellation retained in the original `S=A-T` work. A new
+complementary allocation may change low-prime valuations; controlling that
+change is a condition on this optional replacement construction, not a new
+gap in the original arithmetic source. Section 5.3 records the high-prime
+target and its one-sided sign explicitly.
+
 ## 1. Keep the literal addresses and capacities
 
 Let `m >= 8` be divisible by four, let `n=m/2`, and let `c` be a positive
@@ -532,14 +541,14 @@ The simultaneous rounding bounds above apply to this constructed
 flow, with their original `O(m/c)` normalized prices.
 
 Those rounding bounds compare the rounded integer with **this same
-profile `B`**. They do not compare its low-prime valuations with those
-of the calibrated `J_new` profile or the original integrated Chebyshev
-target. Even a stronger total real-size estimate requires that signed
-low-prime ledger to be aligned before it can supply the original
-`S-M` or complete `R_full` handoff. The exact optimization identity
-below retains that distinction.
+profile `B`**. If this optional profile replaces the calibrated one,
+its induced low-prime change must be justified before its total size
+can constrain the original high-prime residual. The original calibrated
+low-prime contribution itself is already controlled, and the existing
+signed repair preserves it exactly. The exact optimization identity
+below describes the additional cost of the proposed replacement.
 
-### 5.2. Exact minimum-size dual and the surviving signed low-prime price
+### 5.2. Exact minimum-size dual and the additional cost of a complementary repair
 
 Let `B*` be the original calibrated real complementary profile, and
 write `H_p(B*)` for its complete fractional valuation. For an upper
@@ -611,9 +620,18 @@ Put `kappa_k=log(s(k)/s(m-k))`. Substitution
                           \sum_k\kappa_k u_k.\ }    \tag{5.11}
 \]
 
-The second term is exactly the optimized **signed low-prime change**;
-it has not been dropped or replaced by a graph label count. For the
-original sufficiently large calibrated `m`, the complete divisor
+The second term is exactly the optimized **signed low-prime change
+introduced by this additional complementary reallocation**. It is not
+an unpaid term in the original calibrated certificate. The calibrated
+divisor response and simultaneous rounding already control the normalized
+low-prime contribution by `O(sqrt(x))`. Moreover, the existing
+[signed repair](NATIVE_CHEBYSHEV_SIGNED_REPAIR_SOURCE_ECONOMY_20261129.md#1-the-signed-integer-repair-exists-without-a-flow-assumption)
+`J^sharp=(J_new/B_rep) A_rep` has repair factors supported on the complete
+high-prime set `P*`. It preserves `v_q(J_new)` exactly at every prime
+`q` outside `P*`. A separate estimate for the second term in (5.11) is
+needed only if this new complementary flow is used to replace that repair.
+
+For the original sufficiently large calibrated `m`, the complete divisor
 identity in
 [the calibrated split-factorial construction](SIGNED_MOBIUS_SPLIT_COMPENSATION_20261127.md)
 and its
@@ -626,12 +644,70 @@ term in (5.11) is the unchanged signed arithmetic reading
 \]
 
 The sine certificate proves feasibility, and section 5.1 controls
-the total real cost with an improved linear allowance. Neither result
-bounds the low-prime term in (5.11) at the required scale. A small
-total cost could include a compensating low-prime change; it cannot
-alone constrain the original high-prime signed reading. Equations
-(5.9)--(5.11) are identities for this finite original optimization
-problem, not a new assumed closure interface.
+the total real cost with an improved linear allowance. These results
+do not yet bound the original high-prime signed reading. A small total
+cost of a replacement flow could include a compensating low-prime change;
+that is a limitation of this proposed strategy, not a reason to reopen
+the original low-prime estimate. Equations (5.9)--(5.11) are identities
+for this finite optimization problem, not a new assumed closure interface.
+
+### 5.3. The original outstanding high-prime comparison
+
+The [existing complete certificate](NATIVE_CHEBYSHEV_COMPLEMENTARY_ROUNDING_20261129.md#4-native-capacity-and-the-improved-complete-signed-certificate)
+already gives, on the original real clock and complete high set `P*`,
+
+\[
+ \frac6c\log R_{\rm new}
+   =\sum_{p\in P^*}E(p/m)\log p+O(\sqrt{x}),\qquad
+ G_z(x)=S(x)-M(x)=-\frac6c\log R_{\rm new}+O(\sqrt{x}).
+ \tag{5.12}
+\]
+
+The low-prime divisor response, proper powers and rounding errors entering
+this reduction are already paid. The independent estimate still required
+is a **lower bound on this signed high component**:
+
+\[
+ \frac6c\log R_{\rm new}
+     \ge -C_\varepsilon x^{1/2+K\varepsilon}
+ \tag{5.13}
+\]
+
+on the original complete windows, with the coefficient fixed before their
+locations. Every served and unserved factor, including the original
+rank-zero scalar factors, remains in `R_new`. Absorbing the existing
+`O(sqrt(x))` remainder then supplies the one-sided upper bound on `G_z`
+consumed by #1205. No separate absolute-value estimate is required by
+that consumer.
+
+This keeps the high-component comparison central, as in the original
+signed `S=A-T` source. In that square-prefix formulation,
+[`squarePrefixMertens_eq_squareRootSmooth_sub_transport`](../RHLean/Analysis/TwoABScaleTransfer.lean)
+preserves the signed smooth-minus-transport difference; the
+[prime-first realization](../RHLean/Analysis/SquareRootMatchedTransport.lean)
+retains its actual high-prime/cofactor transform. These source identities
+must retain their own cutoffs and meanings; the integrated-Chebyshev
+`S(x)` in (5.12) is not a renaming of the Mertens prefix. Neither taking
+absolute values of the two sides separately nor introducing a new
+low-prime repair substitutes for the high-component estimate.
+
+The existing
+[degree-one recovery](../RHLean/Analysis/SquareRootMatchedDegreeOneRecovery.lean)
+already reconnects the frozen high residual to the original signed prefix:
+`squareRootRecoveredMatchedTransport_eq_smooth_sub_transport` preserves
+`A_R-T_R`, and
+`norm_squareRootRecoveredMatchedTransport_add_frozenTopFar_le_ten_root`
+gives `|S_R+FrozenTopFarResidual_R|<=10R` for `R>=56`.
+Its conditional epsilon consumer keeps this complete signed difference.
+The open estimate concerns that high residual's cancellation; the exact
+source reconnection is already present. This does not assert that `A_R`,
+`T_R`, or the positive-orientation prime-Mertens transform is individually
+small, and it does not identify that Mertens residual termwise with the
+different calibrated Chebyshev sum in (5.12).
+
+The flow construction is an optional method for attacking (5.13). An
+independent direct proof of the same original window bound can use #1205
+without completing the separate forward-height attachment.
 
 ## 6. The descending-prime forest does not prove the cut bound
 
@@ -681,8 +757,9 @@ cycle direction and all feasibility and valuation checks are exact.
 
 The universal assertion (3.2) is proved by the sine-weight argument in
 section 3.1, independently of this experiment. The finite checks verify
-the concrete flow and rounding implementation. Neither establishes an
-economical real norm for a target flow or replaces the qualified
-gain-bearing operator and existing complete-window acceptance requirement.
+the concrete flow and rounding implementation. The remaining original
+quantitative task is (5.13), with the complete-window acceptance requirement.
+This optional construction has not yet proved that high-prime bound; it
+does not create an additional low-prime gap in the calibrated source.
 No Lean execution or new kernel receipt is claimed for this paper
 continuation.

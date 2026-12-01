@@ -14,7 +14,9 @@ additional index, and has squared real norm at most `U^9`. Its Lean proof
 passed the production 4.34.1 hosted research check at `9f7dbb4`, with the
 exact receipt recorded in the note. A matched source-family indexing
 preserves testedness; its identification with the physical coefficient table,
-the original retained index, and the global allowance remain to be proved.
+the original retained index, and the global allowance remain to be proved
+on the height-attachment route. That route is an alternative to an
+independent direct supplier of the original signed #1205 window bound.
 
 The [anchored relative spectrum](NATIVE_ANCHORED_RELATIVE_SPECTRUM_20261130.md)
 derives the actual native relative operator and all its power and exterior
@@ -27,9 +29,17 @@ sine-weight certificate proves every real-target cut, so the exact real
 targets and all ceiling targets are feasible on the full population. The
 original-scale obstruction to exact floor targets remains. A directed path
 construction also gives an exact-target flow with a strictly improved linear
-logarithmic allowance. Its exact optimization dual retains the original
-signed high-prime reading and the low-cofactor repair price. Their required
-square-root comparison and the original low-prime alignment remain open.
+logarithmic allowance. Its exact optimization dual separates the original
+signed high-prime reading from the additional low-prime change caused by
+a new complementary allocation. The original calibrated low-prime
+contribution is already paid, and the existing signed integer repair
+preserves it exactly. The outstanding independent native estimate is the
+lower bound on the high component in the complete `R_new/G_z` identity,
+with the original signed `S=A-T` comparison retained. Any use of the new
+flow must justify its own induced low-prime change; that is a condition
+on this optional strategy, not an additional obstruction in the original
+source. See section 5.3 of the repair-flow note for the exact sign and
+complete-window target.
 
 The [November 30 Ramanujan-Petersson source audit](RAMANUJAN_PETERSSON_NATIVE_COMPARISON_20261130.md)
 records the user-supplied AxiomMath repository at its pinned head. Its
