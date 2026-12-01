@@ -1,0 +1,85 @@
+"""Stage only the native source imports of the forward-height return under Lean 4.35."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PRINCIPAL = "RHLean.Analysis.AlpogeNativeFourCharacterArithmetic"
+CYCLIC = "RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment"
+CYCLIC_DATA = (
+    "RHLean.Analysis.AlpogeThin.Formalism.SharpRestriction.RamificationFrobenius."
+    "TotientGaloisClasses.ExplicitFormulaErrorOfHostConditions"
+)
+ROOTS = [CYCLIC, "RHLean.Analysis.AlpogeNativeBoundConsequences",
+         "RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn"]
+IMPORT = re.compile(r"^(?:public |meta )*import\s+(?:all )?([\w.]+)\s*$", re.MULTILINE)
+
+
+def original_range(text: str, start: str, stop: str) -> str:
+    if text.count(start) != 1 or text.count(stop) != 1:
+        raise ValueError(f"Native source boundary moved: {start!r} / {stop!r}")
+    a = text.index(start)
+    return text[a:text.index(stop, a)]
+
+
+def stage(project: Path) -> None:
+    manifest = {}
+    pending = ROOTS.copy()
+    while pending:
+        module = pending.pop()
+        if module in manifest:
+            continue
+        path = Path(*module.split(".")).with_suffix(".lean")
+        source = (ROOT / path).read_text()
+        text = source
+        # Preserve the source bodies and fully qualified names. The original
+        # modules also import unrelated second-Selberg and geometric suppliers.
+        if module == PRINCIPAL:
+            text = ("import Mathlib\nimport RHLean.Analysis.NativePNTSelberg\n\n" +
+                    original_range(source, "noncomputable section", "/-- The true arithmetic GPsi") +
+                    "end RHLean.Analysis\n")
+        if module == CYCLIC:
+            text = (f"import {CYCLIC_DATA}\nimport RHLean.Analysis.AlpogeNativeBoundHandoff\n\n"
+                    "noncomputable section\nopen scoped BigOperators Classical\n"
+                    "namespace RHLean.Analysis.AlpogeThin\n\n" +
+                    original_range(source, "/-- Specialize the actual terminal upstream",
+                                   "/-- The exact window normalization") +
+                    "end RHLean.Analysis.AlpogeThin\n")
+        target = project / "src" / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+        digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
+        manifest[module] = {"source": digest(source), "staged": digest(text)}
+        for dep in IMPORT.findall(text):
+            if dep.startswith("RHLean."):
+                pending.append(dep)
+            elif dep.split(".")[0] not in {"Mathlib", "Lean", "Batteries", "Init"}:
+                raise ValueError(f"Unexpected external import in {module}: {dep}")
+    config = project / "lakefile.toml"
+    if 'name = "RHLean"' not in config.read_text():
+        with config.open("a") as f:
+            f.write('\n[[lean_lib]]\nname = "RHLean"\n'
+                    'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+    # These are the same source files used by the isolated replay. Give the
+    # native theorem an importable module and a standard Lake build target.
+    for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
+                   "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
+        path = Path(*module.split(".")).with_suffix(".lean")
+        source = Path(__file__).with_name(path.name + ".in")
+        (project / "src" / path).write_bytes(source.read_bytes())
+        if "." not in module and f'name = "{module}"' not in config.read_text():
+            with config.open("a") as f:
+                f.write(f'\n[[lean_lib]]\nname = "{module}"\n')
+    (project / "native-source-manifest.json").write_text(
+        json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    print(f"Staged {len(manifest)} native source modules")
+
+
+if __name__ == "__main__":
+    stage(Path(sys.argv[1]).resolve())

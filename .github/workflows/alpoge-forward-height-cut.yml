@@ -1,0 +1,164 @@
+name: Alpoge exact forward-height research cut
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'RHLean/**/*.lean'
+      - 'scripts/alpoge_forward_height/**'
+      - '.github/workflows/alpoge-forward-height-cut.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-source:
+    name: "Native exact source and #1205 handoff (4.34.1)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/lean-setup
+      - uses: ./.github/actions/lean-compiled-cache
+      - name: Verify native source and existing consequences
+        run: |
+          lake build RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn RHLean.Analysis.AlpogeNativeBoundConsequences
+          lake env lean -DwarningAsError=true RHLean/Analysis/AlpogeThin/NativePrincipalSpectralReturn.lean
+  compact-cut:
+    needs: native-port
+    if: ${{ !cancelled() }}
+    concurrency:
+      group: alpoge-forward-height-cut-${{ github.ref }}
+      cancel-in-progress: false
+    name: Isolated compact forward-height cut (4.35.0, NOT native acceptance)
+    runs-on: ${{ vars.RHLEAN_ALPOGE_REPLAY_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - &project-checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - &compact-checkout
+        uses: actions/checkout@v4
+        with:
+          repository: lsernau/grh-lean
+          ref: 72fead102f663d5c7a407964a13dc0cf9d977207
+          path: compact-upstream
+          persist-credentials: false
+      - &restore-compiler
+        name: Restore isolated exact compact compiler
+        id: compiler
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.elan/toolchains
+          key: alpoge-compact-compiler-v1-${{ runner.os }}-${{ runner.arch }}-4.35.0
+      - &restore-packages
+        name: Restore exact compact Mathlib packages
+        id: packages
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/packages
+          key: alpoge-compact-packages-v1-${{ runner.os }}-${{ runner.arch }}-56a005855ea17e0b0958f73ec801ae140b0a1679
+      - &install-compact
+        name: Install pinned compact dependencies
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream fetch
+      - name: Save compact compiler before proof work
+        if: steps.compiler.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.elan/toolchains
+          key: ${{ steps.compiler.outputs.cache-primary-key }}
+      - name: Save compact Mathlib cache before proof work
+        if: steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/packages
+          key: ${{ steps.packages.outputs.cache-primary-key }}
+      - name: Restore exact compact nonterminal supplier build
+        id: suppliers
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: alpoge-compact-cut-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
+      - name: Build only the nonterminal suppliers
+        id: geometry
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream dependencies
+      - name: Save reusable nonterminal suppliers
+        if: steps.suppliers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: ${{ steps.suppliers.outputs.cache-primary-key }}
+      - name: Check exact one-argument cut and axioms
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream compile
+      - name: Retrieve native modules compiled on the same pin and revision
+        id: native_modules
+        if: ${{ !cancelled() && steps.geometry.outcome == 'success' && needs.native-port.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: native-port-${{ github.event.pull_request.head.sha || github.sha }}
+          path: native-port
+      - name: "Kernel-check original native windows and #1205 in the compact environment"
+        if: ${{ !cancelled() && steps.native_modules.outcome == 'success' }}
+        run: |
+          tar -xf native-port/native-port.tar -C compact-upstream/grh-compact/.lake/build
+          bash scripts/alpoge_forward_height/replay.sh compact-upstream joint
+      - name: Preserve research replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpoge-forward-height-research-cut
+          if-no-files-found: warn
+          include-hidden-files: true
+          path: |
+            alpoge-forward-height-cut.log
+            compact-upstream/grh-compact/ForwardHeightSpine.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/ForwardHeightSpine.olean
+            compact-upstream/grh-compact/ForwardHeightCut.lean
+            compact-upstream/grh-compact/ForwardHeightCut.olean
+            compact-upstream/grh-compact/forward-height-kernel-closure.txt
+            alpoge-native-forward-height.log
+            compact-upstream/grh-compact/src/RHLean/Analysis/AlpogeThin/NativeForwardHeightCut.lean
+            compact-upstream/grh-compact/.lake/build/lib/lean/RHLean/Analysis/AlpogeThin/NativeForwardHeightCut.olean
+            compact-upstream/grh-compact/RHLean.Analysis.ForwardHeightReturn.*.closure.txt
+  native-port:
+    name: Native spectral return and original consumer on Lean 4.35.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: alpoge-forward-native-port-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - *project-checkout
+      - *compact-checkout
+      - *restore-compiler
+      - *restore-packages
+      - *install-compact
+      - name: Restore source-checked native modules for this compiler and Mathlib
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: native-forward-port-v1-${{ runner.os }}-${{ runner.arch }}-72fead10-${{ github.event.pull_request.head.sha || github.sha }}
+          restore-keys: native-forward-port-v1-${{ runner.os }}-${{ runner.arch }}-72fead10-
+      - name: Rebuild the native source import closure on the compact toolchain
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream native-port
+      - name: Preserve reusable native compilation
+        if: ${{ !cancelled() && hashFiles('compact-upstream/grh-compact/.lake/build/lib/lean/RHLean/**/*.olean') != '' }}
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: native-forward-port-v1-${{ runner.os }}-${{ runner.arch }}-72fead10-${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Pack native modules with their kernel bodies
+        run: |
+          tar -cf native-port.tar -C compact-upstream/grh-compact/.lake/build \
+            lib/lean/RHLean ir/RHLean lib/lean/FixedTwistResidue.olean lib/lean/ForwardHeightAudit.olean
+          cp compact-upstream/grh-compact/native-source-manifest.json native-source-manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-port-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            native-port.tar
+            native-source-manifest.json
+            compact-upstream/grh-compact/fixed-twist-kernel-closure.txt

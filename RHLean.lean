@@ -514,6 +514,7 @@ import RHLean.Analysis.AlpogeThin.NativeIdealClassBound
 import RHLean.Analysis.AlpogeThin.NativePrimeExponentAncestry
 import RHLean.Analysis.AlpogeThin.NativePrimeTowerCentering
 import RHLean.Analysis.AlpogeThin.NativePrincipalEAtH
+import RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn
 import RHLean.Analysis.AlpogeThin.NativePrincipalThin
 import RHLean.Analysis.AlpogeThin.NativeRawHostDifferent
 import RHLean.Analysis.AlpogeThin.NativeRayAnalyticFamily
@@ -633,6 +634,7 @@ import RHLean.Analysis.MobiusRenewalSquareWheelSynthesis
 import RHLean.Analysis.MobiusRenewalTelescope
 import RHLean.Analysis.MobiusSynthesisBoundary
 import RHLean.Analysis.MobiusSynthesisBoundaryBridge
+import RHLean.Analysis.NNSCoDivDeterminant
 import RHLean.Analysis.NNSDiscreteResolventIntegral
 import RHLean.Analysis.NNSFiniteSelmerFourierIntegral
 import RHLean.Analysis.NativePNTAxer

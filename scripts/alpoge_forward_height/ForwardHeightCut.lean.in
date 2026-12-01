@@ -1,0 +1,97 @@
+import ForwardHeightSpine
+import ForwardHeightAudit
+import Statements
+
+/-! Conditional compact endpoint from the pinned Alpöge–Sernau endgame. -/
+
+open DirichletCharacter Real Finset Filter Data Parameters ZMod Module
+
+/-- Zero exclusion for the specified character and the specified point. -/
+lemma lFunction_ne_zero_at_of_forward (forward : ForwardHeightComparison)
+    (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (ρ : ℂ)
+    (hρ : 1 / 2 < ρ.re) (pole : χ ≠ 1 ∨ ρ ≠ 1) : DirichletCharacter.LFunction χ ρ ≠ 0 := by
+  intro zero
+  -- `51` gives `ε < 1 / 100` and `8 ε + 1 / 2 < re ρ`
+  set ε := (ρ.re ⊓ 1 - 2⁻¹) / 51
+  -- pass to the modulus `N₀ = 18480 q` and the class `N₀ / 2 - 1`, whose square is `1`
+  have induced : entireL (χ.changeLevel (dvd_mul_left q 18480)) ρ = 0 := by
+    rw [entireL]
+    grind [LFunction_changeLevel, changeLevel_eq_one_iff]
+  refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)
+    (.of_mul_eq_one (9240 * q - 1) (by grind [natCast_self (18480 * q)]) :
+    IsUnit (9240 * q - 1 : ZMod (_ * q))) (fun d h ↦ ?_) ρ (by grind) _ induced
+  -- each prime `d` of the class gives parameters, and `eventually_primeError_le_rpow` is the bound
+  -- that is asked for
+  let P := mk _ d ⟨q, rfl⟩ d.2 (by
+    simp [← natCast_eq_zero_iff, h]; norm_cast; simp [↓natCast_eq_zero_iff, ← mul_assoc,
+      mul_dvd_mul_iff_right])
+  exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
+    eventually_primeError_le_rpow_of_forward forward P (by grind)⟩
+
+
+lemma nonvanishing_of_forward (forward : ForwardHeightComparison) :
+    DirichletLNonvanishingRightOfHalf :=
+  fun q _ χ ρ hρ pole ↦ lFunction_ne_zero_at_of_forward forward q χ ρ hρ pole
+
+lemma zeta_zeros_on_line_from_nonvanishing (h : DirichletLNonvanishingRightOfHalf) :
+    RiemannZetaZerosOnLine := fun s ↦ by
+  obtain _ := h 1 1 s, h 1 1 (1 - s), @Nat.or_exists_add_one, riemannZeta_zero
+  simp_all
+  grind [riemannZeta_def_of_ne_zero, completedRiemannZeta_one_sub, Complex.Gammaℝ_eq_zero_iff]
+
+/-- Literal Mathlib RH in the isolated compact replay. Exactly one
+argument, the actual forward height comparison. NOT the native
+production theorem; its remaining mathematical argument is explicit. -/
+theorem riemannHypothesis_of_forwardHeightComparison
+    (forward : ForwardHeightComparison) : RiemannHypothesis :=
+  zeta_zeros_on_line_from_nonvanishing (nonvanishing_of_forward forward)
+
+#print axioms Data.heightLe_volume_ratio_sq
+#print axioms Data.exists_family_covolumeSq_le
+#print axioms Data.integral_forms_long_of_forward
+#print axioms star_inequality_of_forward
+#print axioms eventually_primeError_le_rpow_of_forward
+#print axioms riemannHypothesis_of_forwardHeightComparison
+
+namespace ForwardCutAudit
+
+open Lean Elab Command
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  -- The source cut imports neither LongForms nor either Main. The
+  -- original forward result must be ABSENT, not merely unused by name.
+  for n in [`Data.heightLe_volume_rows, `Data.integral_forms_long,
+      `star_inequality, `eventually_primeError_le_rpow, `New.grh,
+      `New.zeta_zeros_on_line, `New.zeros_on_line, `riemannHypothesis, `riemannZeta_eq_zero_re,
+      `LFunction_ne_zero_of_half_lt_re, `LFunction_eq_zero_re, `LFunction_eq_zero_re_of_isPrimitive] do
+    if (env.find? n).isSome then
+      throwError "Forbidden original supplier in isolated cut: {n}"
+  let root := `riemannHypothesis_of_forwardHeightComparison
+  let some info := env.find? root | throwError "Missing exact cut root"
+  let .forallE _ domain body _ := info.type |
+    throwError "Cut root must have exactly one argument"
+  unless domain == mkConst `ForwardHeightComparison &&
+      body == mkConst `RiemannHypothesis do
+    throwError "Unexpected cut root type: {info.type}"
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  for n in [`Data.heightLe_volume_ratio_sq, `Data.exists_family_covolumeSq_le,
+      `Data.integral_forms_long_of_forward, `star_inequality_of_forward,
+      `eventually_primeError_le_rpow_of_forward, root] do
+    let axioms ← liftCoreM (Lean.collectAxioms n)
+    for a in axioms do
+      unless allowed.contains a do
+        throwError "Unapproved axiom for {n}: {a}"
+    logInfo m!"FORWARD_CUT_AXIOMS {n} {axioms}"
+  let .thmInfo _ := info | throwError "Expected a kernel theorem for {root}"
+  let count ← recordClosure env root [`Data.heightLe_inv_ratio, `Data.heightLe_liftVolume_ratio,
+      `Data.heightLe_volume_ratio_sq, `Data.short_forms, `Data.enough_forms,
+      `Data.exists_family_covolumeSq_le, `exists_isFitFamily, `HeightLe.nonneg,
+      `Data.integral_forms_long_of_forward, `star_inequality_of_forward,
+      `eventually_primeError_le_rpow_of_forward, `exists_entireL_quadTwist_ne_zero,
+      `isPolar_primeError, `IsPolar.landau] [] "forward-height-kernel-closure.txt"
+  logInfo m!"FORWARD_HEIGHT_PROOF_CLOSURE {count}"
+  logInfo "FORWARD_HEIGHT_CUT_CHECKED: one explicit argument; no original forward or terminal theorem in environment"
+
+end ForwardCutAudit
