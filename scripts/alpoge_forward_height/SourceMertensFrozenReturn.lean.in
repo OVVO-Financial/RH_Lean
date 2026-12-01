@@ -102,9 +102,9 @@ theorem frozenTopFarResidualEpsilon :
     _ ≤ 10 * (R : ℝ) + C * (R : ℝ) ^ (1 + ε) :=
       add_le_add hboundary hendpoint
     _ ≤ 10 * (R : ℝ) ^ (1 + ε) + C * (R : ℝ) ^ (1 + ε) :=
-      add_le_add_right
+      add_le_add
         (mul_le_mul_of_nonneg_left hroot (by norm_num : (0 : ℝ) ≤ 10))
-        (C * (R : ℝ) ^ (1 + ε))
+        (le_refl (C * (R : ℝ) ^ (1 + ε)))
     _ = (C + 10) * (R : ℝ) ^ (1 + ε) := by ring
 
 end RHLean.Analysis.SourceMertensFrozenReturn

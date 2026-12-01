@@ -271,16 +271,16 @@ The stager places the new template at
 `RHLean/Analysis/AlpogeThin/SourceMertensFrozenReturn.lean` in its temporary
 project and includes the existing Mertens-converse research closure.
 
-At commit `3667976f27516bf68fbba457f4ff7975390bc764`, the recorded status is:
+At commit `f07b0674bc9c75760a2aa950ed6c3c4878654ab5`, the recorded status is:
 
 | Hosted check | Observed result | Scope |
 | --- | --- | --- |
-| [Isolated 4.35 job 142927387280](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46726530108/job/142927387280) | Pending at this snapshot | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
-| [Native source/#1205 job 142925944888](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46726530108/job/142925944888) | Passed | Existing native source and original complete-window handoff checks. |
-| [Native spectral return job 142925945524](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46726530108/job/142925945524) | Passed | Native spectral return and original consumer on the separate 4.35 toolchain. |
-| [Production 4.34 job 142925945519](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46726530108/job/142925945519) | **Source port compiled; new return failed** | Compiled `SphericalAllRanks`, the remaining source closure, `SourceForwardHeightConstruction`, and `NativeForwardHeightCut`. The new Mertens/frozen module stopped at two private-name references and one unresolved numeric type. |
+| [Isolated 4.35 job 142944814909](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142944814909) | Pending at this snapshot | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
+| [Native source/#1205 job 142943221714](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142943221714) | Passed | Existing native source and original complete-window handoff checks. |
+| [Native spectral return job 142943222537](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142943222537) | Passed | Native spectral return and original consumer on the separate 4.35 toolchain. |
+| [Production 4.34 job 142943222070](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142943222070) | **Mertens audit passed; frozen module still failed** | `mertensHalfGrowth` passed its 207,996-declaration dependency and standard-axiom audit. The frozen proof failed only at the order of the two addends in its final inequality, so the complete module and fresh check remain uncertified. |
 
-These checks belong to [run 46726530108](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46726530108).
+These checks belong to [run 46731342308](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308).
 The earlier [production run at `4375660`](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142818970945)
 compiled all 14 Mertens-converse modules and the repaired `DepthVanishing`.
 Its diagnostic was an obsolete `exact ψ.1.hom.map_one` after
@@ -289,15 +289,16 @@ now removes only that tactic, in one counted occurrence; the theorem
 statement, imports, and remaining negative-range construction are unchanged.
 The production port now compiles the repaired `NormalizationPullback`,
 `OneVector`, and `SphericalAllRanks`, followed by the actual closed source
-forward construction. The new return's first compilation exposed two
-elaboration issues. `open private` creates an alias under the exact name in
-its directive, so both calls now use the same fully qualified name. The final
-inequality now explicitly types the coefficient as `(10 : ℝ)` and supplies
-its addend. These changes preserve the theorem statements and proof inputs.
-The failed elaboration produced `sorryAx` in its diagnostic environment and
-the dependency audit rejected it; that run is not a proof receipt. The fixed
-Mertens/frozen return and the full production terminal audit await the next
-hosted result.
+forward construction. The private alias and explicit `(10 : ℝ)` coefficient
+corrections compiled. The resulting closed Mertens proof passed its exact-type,
+dependency and axiom audit. The last frozen-bound inequality still selected an
+addition lemma with the common term on the opposite side; it now uses
+`add_le_add` with an explicit reflexive inequality for that common term. This
+is the same addition operation already accepted earlier in the proof, and it
+preserves the constant `C + 10`. The failed frozen elaboration produced
+`sorryAx` in its diagnostic environment and the audit rejected it. Only the
+Mertens root's audit passed in that run; the complete module, fresh checks and
+full production terminal audit still await the next hosted result.
 The three standard axioms in the previously passed isolated audit are `propext`,
 `Classical.choice`, and `Quot.sound`. No local Lean execution was used for
 this note. Production acceptance of the new bridge must follow its actual
