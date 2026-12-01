@@ -190,6 +190,19 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
         ("simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card]",
          "simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card]\n"
          "    exact fun _ _ _ ↦ rfl", 1),),
+    "Lib.GaloisRep.Main.SphericalAllRanks": (
+        ("  grind [PolyKillsAt, IsKilledBy, eval₂_add, Polynomial.map_add, K 0 a, K 1 b]",
+         "  have h0 := K 0 a\n"
+         "  have h1 := K 1 b\n"
+         "  rw [show P * (a * R 0 w) + P * (b * R 1 w) =\n"
+         "      P * R 0 w * a + P * R 1 w * b by ring, Polynomial.map_add]\n"
+         "  constructor\n"
+         "  · intro hℓ\n"
+         "    rw [Polynomial.aeval_add, h0.1 hℓ, h1.1 hℓ, add_zero]\n"
+         "  · intro L hs k hk\n"
+         "    have k0 := h0.2 hk\n"
+         "    have k1 := h1.2 hk\n"
+         "    exact ⟨k0.1, by rw [Polynomial.eval₂_add, k0.2, k1.2, add_zero]⟩", 1),),
     "Lib.SiegelWeil.OneVector.OneVector": (
         ("  let P z := (∏ v, dcomp @G (fst z) v) * F z.2\n"
          "  have e := IsAddFundamentalDomain.mk' (μ := volume.prod volume)",
