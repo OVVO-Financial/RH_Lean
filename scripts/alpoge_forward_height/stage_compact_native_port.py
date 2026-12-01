@@ -168,6 +168,10 @@ SOURCE_PROOF_COMPATIBILITY: dict[str, tuple[tuple[str, str, int], ...]] = {
          "      exact ⟨_, ⟨⟨j, (Nat.lt_min.mp hj).2⟩, (Nat.lt_min.mp hj).1, rfl⟩, rfl⟩\n"
          "    · rintro ⟨_, ⟨j, hj, rfl⟩, rfl⟩\n"
          "      exact ⟨j, Nat.lt_min.mpr ⟨hj, j.isLt⟩, rfl⟩", 1),),
+    "Lib.Cohomology.ProjectiveLine.NormalizationPullback": (
+        ("    simp [multihomIdeal, ← MvPolynomial.eval₂_eq', testUnitLocus]\n"
+         "  exact ψ.1.hom.map_one",
+         "    simp [multihomIdeal, ← MvPolynomial.eval₂_eq', testUnitLocus]", 1),),
     "Lib.ClassField.HeckeL.HeckeContinuation": (
         ("(eventually_nhdsWithin_iff.2 (by grind))",
          "(eventually_nhdsWithin_iff.2 "

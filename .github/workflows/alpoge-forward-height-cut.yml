@@ -234,8 +234,17 @@ jobs:
             .lake/build/ir/New
           key: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-${{ hashFiles('scripts/alpoge_forward_height/stage_compact_native_port.py') }}
           restore-keys: compact-native34-source-v1-${{ runner.os }}-${{ runner.arch }}-d13f23b7-72fead10-
-      - name: Stage the exact nonterminal closure without changing production pins
-        run: python3 scripts/alpoge_forward_height/stage_compact_native_port.py --upstream compact-upstream --project . --ci-ephemeral
+      - name: Verify or stage the exact nonterminal closure without changing production pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f native-source-port-manifest.json ]]; then
+            python3 scripts/alpoge_forward_height/verify_compact_native_install.py \
+              --upstream compact-upstream --project .
+          else
+            python3 scripts/alpoge_forward_height/stage_compact_native_port.py \
+              --upstream compact-upstream --project . --ci-ephemeral
+          fi
       - name: Build the source-derived native entry point on the production compiler
         id: source
         shell: bash
