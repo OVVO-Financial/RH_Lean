@@ -37,11 +37,11 @@ theorem mertensHalfGrowth : MertensGrowthAtMost (1 / 2 : ℝ) := by
   apply growthAtMost_of_strip (by norm_num : (0 : ℝ) ≤ 1 / 2)
   intro ρ hρ
   have hright : ρ.re ≤ (1 / 2 : ℝ) :=
-    le_of_not_gt fun h ↦ ForwardHeightReturn.principal_ne_zero
+    le_of_not_gt fun h ↦ RHLean.Analysis.ForwardHeightReturn.principal_ne_zero
       SourceForwardHeightConstruction.forwardHeightComparison ρ h hρ.1
   have href := nontrivialZero_one_sub hρ
   have hleft : (1 - ρ).re ≤ (1 / 2 : ℝ) :=
-    le_of_not_gt fun h ↦ ForwardHeightReturn.principal_ne_zero
+    le_of_not_gt fun h ↦ RHLean.Analysis.ForwardHeightReturn.principal_ne_zero
       SourceForwardHeightConstruction.forwardHeightComparison (1 - ρ) h href.1
   rw [Complex.sub_re, Complex.one_re] at hleft
   exact ⟨by linarith, hright⟩
@@ -102,7 +102,9 @@ theorem frozenTopFarResidualEpsilon :
     _ ≤ 10 * (R : ℝ) + C * (R : ℝ) ^ (1 + ε) :=
       add_le_add hboundary hendpoint
     _ ≤ 10 * (R : ℝ) ^ (1 + ε) + C * (R : ℝ) ^ (1 + ε) :=
-      add_le_add_right (mul_le_mul_of_nonneg_left hroot (by norm_num)) _
+      add_le_add_right
+        (mul_le_mul_of_nonneg_left hroot (by norm_num : (0 : ℝ) ≤ 10))
+        (C * (R : ℝ) ^ (1 + ε))
     _ = (C + 10) * (R : ℝ) ^ (1 + ε) := by ring
 
 end RHLean.Analysis.SourceMertensFrozenReturn
