@@ -271,27 +271,30 @@ The stager places the new template at
 `RHLean/Analysis/AlpogeThin/SourceMertensFrozenReturn.lean` in its temporary
 project and includes the existing Mertens-converse research closure.
 
-At commit `5cba77e9758f560060905d09d0b81d9ccf3ddf41`, the recorded status is:
+At commit `2a76d04a5a6d5704cf6472cdb044715dc08980d2`, the recorded status is:
 
 | Hosted check | Observed result | Scope |
 | --- | --- | --- |
-| [Isolated 4.35 job 142864958825](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777/job/142864958825) | Passed `NATIVE_RH_KERNEL_PASS` and the three-axiom audit | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
-| [Native source/#1205 job 142863083583](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777/job/142863083583) | Passed | Existing native source and original complete-window handoff checks. |
-| [Production 4.34 job 142863084569](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777/job/142863084569) | **Failed upstream port** | Stopped at missing product-measure translation-invariance instances in `OneVector`; the final Mertens/frozen bridge has not yet been certified. |
+| [Isolated 4.35 job 142884442174](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46714505823/job/142884442174) | Passed `NATIVE_RH_KERNEL_PASS` and the three-axiom audit | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
+| [Native source/#1205 job 142882764757](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46714505823/job/142882764757) | Passed | Existing native source and original complete-window handoff checks. |
+| [Production 4.34 job 142882765429](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46714505823/job/142882765429) | **Failed upstream port** | Accepted the local topology and product-Haar witnesses, but still could not infer translation invariance in `OneVector`; the final Mertens/frozen bridge has not yet been certified. |
 
-All three belong to [run 46709029777](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46709029777).
+All three belong to [run 46714505823](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46714505823).
 The earlier [production run at `4375660`](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142818970945)
 compiled all 14 Mertens-converse modules and the repaired `DepthVanishing`.
 Its diagnostic was an obsolete `exact ψ.1.hom.map_one` after
 simplification had already solved that side goal. The compatibility stager
 now removes only that tactic, in one counted occurrence; the theorem
 statement, imports, and remaining negative-range construction are unchanged.
-For the current `OneVector` diagnostic, the stager adds two local proved
-witnesses: second countability of the actual self-adjoint finite-adele space,
-and additive Haar invariance of the same original product measure. These
-restore the existing full-group and subgroup translation-invariance instances
-without adding a theorem hypothesis or re-enabling any global instance.
-This repair and the final Mertens/frozen return await the next hosted result.
+The latest production run also compiled the repaired `NormalizationPullback`.
+For the current `OneVector` diagnostic, the stager retains the accepted local
+second-countability and product-Haar witnesses. It now proves translation
+measurability and invariance explicitly for both the actual ambient action and
+the `ι.range` action, using `measurable_const_add` and `measure_preimage_add`.
+These local field proofs use the same original product measure and add no
+theorem hypothesis or global instance change. The precise failed automatic
+instance-search path is not asserted. This further repair and the final
+Mertens/frozen return await the next hosted result.
 The three standard axioms in the passed isolated audit are `propext`,
 `Classical.choice`, and `Quot.sound`. No local Lean execution was used for
 this note. Production acceptance of the new bridge must follow its actual
