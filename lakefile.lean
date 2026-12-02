@@ -15,3 +15,58 @@ require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 lean_lib RHLean
+
+-- BEGIN PINNED NONTERMINAL ARITHMETIC SOURCE
+lean_lib Lib where
+  srcDir := "vendor/alpoge_forward_height"
+  globs := #[.submodules `Lib]
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+lean_lib New where
+  srcDir := "vendor/alpoge_forward_height"
+  globs := #[.submodules `New]
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+lean_lib ForwardHeightSpine where
+  srcDir := "vendor/alpoge_forward_height"
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+lean_lib ForwardHeightAudit where
+  srcDir := "vendor/alpoge_forward_height"
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+lean_lib FixedTwistResidue where
+  srcDir := "vendor/alpoge_forward_height"
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+lean_lib SourceForwardHeightConstruction where
+  srcDir := "vendor/alpoge_forward_height"
+  leanOptions := #[
+    ⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+lean_lib research where
+  srcDir := "vendor/alpoge_forward_height"
+  globs := #[.submodules `research]
+  leanOptions := #[
+    ⟨`autoImplicit, true⟩, ⟨`relaxedAutoImplicit, true⟩,
+    ⟨`maxSynthPendingDepth, 3⟩, ⟨`maxHeartbeats, 4000000⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+-- END PINNED NONTERMINAL ARITHMETIC SOURCE

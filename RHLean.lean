@@ -508,6 +508,7 @@ import RHLean.Analysis.AlpogeThin.NativeDyadicShiftedWidthRows
 import RHLean.Analysis.AlpogeThin.NativeDyadicThickCharacters
 import RHLean.Analysis.AlpogeThin.NativeDyadicUnramifiedPrefix
 import RHLean.Analysis.AlpogeThin.NativeExistingRecoveryPayment
+import RHLean.Analysis.AlpogeThin.NativeForwardHeightCut
 import RHLean.Analysis.AlpogeThin.NativeGeometricCostWindows
 import RHLean.Analysis.AlpogeThin.NativeHostThin
 import RHLean.Analysis.AlpogeThin.NativeIdealClassBound
@@ -559,6 +560,7 @@ import RHLean.Analysis.AlpogeThin.NativeRayTheta
 import RHLean.Analysis.AlpogeThin.NativeRayZeroFreeRegion
 import RHLean.Analysis.AlpogeThin.NativeScalarSupplierPayment
 import RHLean.Analysis.AlpogeThin.NativeSignedPrimeExponentAncestor
+import RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion
 import RHLean.Analysis.AlpogeThin.NativeSquareDefectSelection
 import RHLean.Analysis.AlpogeThin.ReciprocityTheory.GaloisValuations.ContinuousConstSMulQuotient
 import RHLean.Analysis.AlpogeThin.ReciprocityTheory.GaloisValuations.Global
@@ -567,6 +569,7 @@ import RHLean.Analysis.AlpogeThin.ReciprocityTheory.GaloisValuations.GlobalB
 import RHLean.Analysis.AlpogeThin.ReciprocityTheory.GaloisValuations.SeparatedDvrSecondCohomologyMem
 import RHLean.Analysis.AlpogeThin.ReciprocityTheory.Hypotheses.GalCoh
 import RHLean.Analysis.AlpogeThin.ReciprocityTheory.Hypotheses.GalCohDefs
+import RHLean.Analysis.AlpogeThin.SourceMertensFrozenReturn
 import RHLean.Analysis.AlpogeWidthExponentialDecay
 import RHLean.Analysis.AlpogeWindowLandauCriterion
 import RHLean.Analysis.BalancedPrimeBilinearCentering

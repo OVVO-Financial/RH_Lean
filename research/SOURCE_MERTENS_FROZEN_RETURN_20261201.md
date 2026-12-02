@@ -6,8 +6,10 @@ contains proof bodies for two closed conclusions:
 `RHLean.Analysis.SourceMertensFrozenReturn.frozenTopFarResidualEpsilon`.
 They return the constructed arithmetic source estimate to the existing
 Mertens and frozen/top/far statements. They do not assume either target.
-The new bridge's production compilation is still pending in the verification
-snapshot below; the passed source checks must not be read as its receipt.
+Both new conclusions have passed production compilation, their exact-type and
+full dependency audits, and fresh Lean-kernel replay in the staged production
+project. The full staged production root and terminal audit also passed. The
+committed installation still requires its own exact-head completion gates.
 
 ## 1. From the arithmetic producer to every Mertens endpoint
 
@@ -271,35 +273,73 @@ The stager places the new template at
 `RHLean/Analysis/AlpogeThin/SourceMertensFrozenReturn.lean` in its temporary
 project and includes the existing Mertens-converse research closure.
 
-At commit `f07b0674bc9c75760a2aa950ed6c3c4878654ab5`, the recorded status is:
+At source-template commit `2de5ecadc34cad88f911a0f4137d09feb6685b9f`,
+all four jobs in [run 46733720668](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46733720668)
+completed successfully. The production job finished on December 1, 2026 at
+22:27:57 UTC. Its actual checked results are:
 
 | Hosted check | Observed result | Scope |
 | --- | --- | --- |
-| [Isolated 4.35 job 142944814909](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142944814909) | Pending at this snapshot | Existing isolated source return; not a compilation receipt for the new Mertens/frozen bridge. |
-| [Native source/#1205 job 142943221714](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142943221714) | Passed | Existing native source and original complete-window handoff checks. |
-| [Native spectral return job 142943222537](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142943222537) | Passed | Native spectral return and original consumer on the separate 4.35 toolchain. |
-| [Production 4.34 job 142943222070](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308/job/142943222070) | **Mertens audit passed; frozen module still failed** | `mertensHalfGrowth` passed its 207,996-declaration dependency and standard-axiom audit. The frozen proof failed only at the order of the two addends in its final inequality, so the complete module and fresh check remain uncertified. |
+| [Native source/#1205 job 142951762382](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46733720668/job/142951762382) | **Passed** | Native source and original complete-window handoff on production Lean 4.34.1. |
+| [Production job 142951763194](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46733720668/job/142951763194) | **Passed** | Closed source producer and native entry; both new Mertens/frozen roots; warning-fatal direct check and fresh kernel replay of the new module; full production root; unchanged terminal audit; fresh replay of the terminal module. |
+| [Native spectral return job 142951763530](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46733720668/job/142951763530) | **Passed** | Native spectral return and original consumer on the separate 4.35 toolchain. |
+| [Isolated compact job 142953397604](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46733720668/job/142953397604) | **Passed** | Closed source construction, original native windows, native consequences, and isolated terminal audit on 4.35. This is separate reference evidence. |
 
-These checks belong to [run 46731342308](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46731342308).
-The earlier [production run at `4375660`](https://github.com/OVVO-Financial/RH_Lean/actions/runs/46696810410/job/142818970945)
-compiled all 14 Mertens-converse modules and the repaired `DepthVanishing`.
-Its diagnostic was an obsolete `exact ψ.1.hom.map_one` after
-simplification had already solved that side goal. The compatibility stager
-now removes only that tactic, in one counted occurrence; the theorem
-statement, imports, and remaining negative-range construction are unchanged.
-The production port now compiles the repaired `NormalizationPullback`,
-`OneVector`, and `SphericalAllRanks`, followed by the actual closed source
-forward construction. The private alias and explicit `(10 : ℝ)` coefficient
-corrections compiled. The resulting closed Mertens proof passed its exact-type,
-dependency and axiom audit. The last frozen-bound inequality still selected an
-addition lemma with the common term on the opposite side; it now uses
-`add_le_add` with an explicit reflexive inequality for that common term. This
-is the same addition operation already accepted earlier in the proof, and it
-preserves the constant `C + 10`. The failed frozen elaboration produced
-`sorryAx` in its diagnostic environment and the audit rejected it. Only the
-Mertens root's audit passed in that run; the complete module, fresh checks and
-full production terminal audit still await the next hosted result.
-The three standard axioms in the previously passed isolated audit are `propext`,
-`Classical.choice`, and `Quot.sound`. No local Lean execution was used for
-this note. Production acceptance of the new bridge must follow its actual
-hosted result, rather than the success of either preceding check.
+The production proof/type closures recorded by the in-module audits are:
+
+| Closed declaration | Kernel declarations traversed |
+| --- | ---: |
+| `SourceMertensFrozenReturn.mertensHalfGrowth` | 207,996 |
+| `SourceMertensFrozenReturn.frozenTopFarResidualEpsilon` | 208,541 |
+| `NativeSourceForwardCompletion.completeWindow` | 209,482 |
+| `native_riemannHypothesis` | 209,632 |
+
+The dedicated Mertens/frozen check emitted
+`SOURCE_MERTENS_FROZEN_RETURN_CHECKED` after the fresh replay completed.
+The full production build completed successfully with 11,598 Lake jobs.
+The unchanged terminal audit scanned 863,206 imported kernel declarations
+for external terminal suppliers and traversed 61,203 declarations in the
+original #1205 conditional handoff. It emitted `NATIVE_RH_KERNEL_PASS` for
+the literal closed root `native_riemannHypothesis`, with the actual closed
+`NativeSourceForwardCompletion.completeWindow` supplier. The permitted
+transitive axioms were exactly `propext`, `Classical.choice`, and `Quot.sound`.
+
+Both `leanchecker --fresh` commands completed successfully. They replay
+all safe, non-partial declarations in each target module's imported environment from
+an empty Lean environment; they are not merely re-elaboration or scans of
+the listed root cones. These are fresh checks by Lean's kernel. Independent
+Nanoda verification remains a distinct subsequent acceptance step.
+
+The earlier frozen proof's final addend-order elaboration failure is fixed
+by `add_le_add` with an explicit reflexive inequality for the common term.
+The full new module now passes, including the original constant `C + 10`.
+The earlier failed diagnostic environment was never accepted as a receipt.
+
+## 6. Authenticated production installation and remaining acceptance
+
+This revision installs the exact source tree generated by the passed staging
+recipe. The installation contains 790 authenticated upstream source modules,
+seven generated templates, fourteen normalized research modules, and three
+provenance files, plus the production root/Lake integration and manifest.
+All 1,836 pre-existing native modules are preserved byte-for-byte. Forty-two
+upstream modules contain forty-nine counted compiler-compatibility edits;
+the original source identities and every edited occurrence are recorded.
+The manifest SHA-256 is
+`49ac7199082ba96f2a53656a00cbb94704a12e75a42d4a5a1ed76cd887df9420`.
+
+The strict [installation verifier](../scripts/alpoge_forward_height/verify_compact_native_install.py)
+reconstructs the staging output from the authenticated upstream checkout,
+checks all 814 generated outputs and preserved native inputs, and rejects
+an installation that differs from the recipe. It passed immediately before
+this installation. The completed staged production cache is an optimization;
+all committed-head gates remain mandatory and unchanged.
+
+The next receipts must refer to the installed PR head: the full production
+kernel audit, a separate hosted source rebuild with an empty project build
+directory, fresh Lean-kernel replay, and the pinned independent Nanoda check
+of the exact terminal export. The final independent human mathematical
+review required by [CURRENT_PROOF_CONTRACT](../CURRENT_PROOF_CONTRACT.md#1216-unconditional-native-rh-acceptance)
+remains mandatory. The staged results above do not assert that these later
+gates have completed. This source-derived return does not close the separate
+physical Hasse/NNS reconstruction. No local Lean execution was used, no
+production toolchain pin was changed, and no merge is authorized by this note.
