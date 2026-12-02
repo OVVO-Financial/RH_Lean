@@ -18,9 +18,11 @@ and fresh kernel replay in `.github/workflows/native-star-quotient.yml`.
 Until that workflow passes on the exact revision, these declarations
 are submitted proof source, not a Lean verification receipt.
 
-This does not prove the full physical NNS replacement. In particular,
-the actual source twist has not been shown to change the native depth
-profile as required. The checked nonterminal source construction and
+This does not prove the full physical NNS replacement. The direct
+fitted-profile route still lacks the identification of the actual
+source twist with the prescribed native depth change. The alternative
+in section 7 does not require that particular identification. The
+checked nonterminal source construction and
 the previously established source-derived scalar bounds remain intact.
 No new assumed-bound endpoint or terminal RH import is used here.
 
@@ -117,6 +119,42 @@ capacity and near-full-source dimension inequalities still have to be
 met for that N. No free choice of N is made after fixing a population.
 Pivots, unserved labels and rank-zero scalar terms stay in their
 existing complete-population ledger.
+
+The domain here is the direct sum indexed by the original block and
+row labels. Distinct labels remain distinct summands even when their
+physical address values coincide. Independent source choices for those
+labels define a map on this direct sum. This does not establish one
+common operator on the overlapping physical-address ambient, or a
+factorization through the identification of coincident slots.
+
+### 2.1. Keep both sectors of the original doubled observation
+
+For the actual high-prime profiles D,E and their common maximum M,
+all depth amplitudes are odd once x>4. The two integer matrices K_M
+and K_D therefore agree modulo 2 entrywise: diagonal entries are even
+and off-diagonal entries are odd. Consequently the literal four-sector
+coefficient matrix
+
+\[
+O(K_M,K_D)=\frac12
+\begin{pmatrix}K_M+K_D&K_M-K_D\\K_M-K_D&K_M+K_D\end{pmatrix}
+\]
+
+is integral, and its determinant is Q_M Q_D. Apply the same decoder
+RL on both output sectors of the original observation matrix. Direct
+block multiplication gives
+
+\[
+\operatorname{diag}(RL,RL)O(JS_M,JS_D)=O(K_M,K_D).
+\]
+
+Thus a doubled original block uses 2r actual source rows and the
+integer coefficient matrix O(K_M,K_D). The unsigned profile M is
+retained; its cofactor Q_M is included in the determinant cost. No
+unpriced rational diagonalization or omitted factor of 2 is used for
+finite integrality. The determinant identity can be checked over the
+rationals by the usual plus/minus change of coordinates. This is a
+paper extension of the nine single-star Lean roots.
 
 ## 3. Exact relative volume and the original angular price
 
@@ -286,9 +324,14 @@ that theorem or an identification of its metric with the physical one.
 
 Write d for the source row dimension, m for its lift count, H for its
 main height, B for its budget, L=(log b)B, and rem for its actual
-prime remainder. Suppose the original retained rank n fits the literal
-source quota and capacity. Choose n independent actual short rows Y,
-and put K=direct_sum_b K_{D,b}, A_D=sum_b log Q_{D,b}.
+prime remainder. Let n_0 be the dimension of the selected actual
+short-image span. Suppose the unchanged retained rank satisfies
+(1-4/b^2)d<=n<=n_0. Choose n independent members Y of that actual
+short spanning family, and put K=direct_sum_b K_{D,b},
+A_D=sum_b log Q_{D,b}. For the doubled observation use the integral
+coefficient blocks in section 2.1 instead, count 2r per block, and
+include both log Q_M and log Q_D in A_D. The same calculation follows
+from their exact determinant product.
 
 The source upper bound and the integer-span index supplier give
 
@@ -341,8 +384,9 @@ for x>=2. The ratio 34/log b tends to zero, and
 8x^99/((log b)^2 B)<=8x^98 exp(-x^epsilon)/(log b)^5 also
 tends to zero. Each is eventually at most one half.
 
-This proves the same eventual remainder scale on the actual quotient
-images. The known m>=sqrt(x) normalization and the existing arithmetic
+For families satisfying these hypotheses, this proves the same eventual
+remainder scale on their actual quotient images. The known m>=sqrt(x)
+normalization and the existing arithmetic
 return can then be applied. The complete certificate calibration still
 includes all original unserved, pivot and rank-zero scalar terms.
 
@@ -352,7 +396,7 @@ The literal enough-forms theorem by itself gives no guaranteed room
 to round its attained rank to a multiple of a native block population.
 The following refinement uses the source's actual extra spreading slack.
 
-Let c_col=dim V, d=dim W, and assume IsSpread(B_s,eta/4), eta>0.
+Let c_col=dim V>0, d=dim W>0, and assume IsSpread(B_s,eta/4), eta>0.
 For F of codimension q, some translate enlarges F by dimension
 
 \[
@@ -422,8 +466,10 @@ least two partners; the exact incidence count gives the sufficient
 condition |Top||P|>|occupied|. Neither repetition nor this argument
 proves that condition for an arbitrary population.
 
-The selection refinement, its source instantiation, the source-valued
-complex covolume comparison, and the uniform matched native population
-construction are paper results or explicitly stated remaining checks.
-They are not included among the nine new native Lean roots. The full
+Sections 7 and 7.1 establish the displayed comparison and improved
+selection at paper level under their stated hypotheses. Section 7.2
+supplies a permitted rank choice once s>0 and the matched source/native
+parameter bounds hold. Those prerequisites have not been discharged
+here for every original population. None of these source-valued
+statements is included among the nine new native Lean roots. The full
 physical NNS replacement in the original nominal metric remains open.
