@@ -1,0 +1,163 @@
+import SourceForwardHeightConstruction
+import RHLean.Analysis.AlpogeThin.NativeForwardHeightCut
+
+/-!
+Auxiliary source-derived closure of the verified native analytic bridge.
+
+The forward producer below is reconstructed from the pinned source's actual
+arithmetic rows and determinant lemma. It does not identify the physical Hasse
+family with those rows. The original native production acceptance contract and
+the physical attachment obligation are unchanged.
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+open RHLean.Analysis.AlpogeNativeBoundHandoff
+
+namespace RHLean.Analysis.SourceForwardHeightReturn
+
+/-- A closed supplier for the original complete native windows, with the
+arithmetic provenance of `SourceForwardHeightConstruction` retained. -/
+theorem smallEpsilonWindow : SmallEpsilonWindowBound 1 (1 / 4) :=
+  ForwardHeightReturn.smallEpsilonWindow_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison
+
+/-- A closed bound on the complete native prime-power error at every
+integer endpoint. This uses the source arithmetic and the native explicit
+formula before the centered-tail estimate loses its logarithmic scale. -/
+theorem nativePNTError_vonKoch :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ N : ℕ, 2 ≤ N →
+      |nativePNTError N| ≤
+        A * Real.sqrt (N : ℝ) * (1 + Real.log (N : ℝ)) ^ 2 :=
+  ForwardHeightReturn.nativePNTError_vonKoch_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison
+
+/-- The original principal cyclic source and signed NNS endpoints, with
+one actual constant for every real point and every integer endpoint.
+This consequence uses the arithmetic forward producer directly. -/
+theorem principalCyclic_and_NNS
+    {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 4) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      (∀ x : ℝ, 2 ≤ x →
+        |(AlpogeThin.Formalism.HC.Level.cyc AlpogeThin.Formalism.HC.PChar.one).Gm x| ≤
+          C * x ^ (1 / 2 + ε)) ∧
+      ∀ N : ℕ, 2 ≤ N →
+        |(N : ℝ) * nativeAlpogeCenteredHistory N| ≤ C * (N : ℝ) ^ (1 / 2 + ε) ∧
+        alpogeGzNNSUpper N ≤ alpogeGzNNSLower N + Real.log N - (harmonic N : ℝ) -
+          Real.eulerMascheroniConstant + C * (N : ℝ) ^ (-1 / 2 + ε) :=
+  ForwardHeightReturn.principalCyclic_and_NNS_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison hε hsmall
+
+/-- The existing removal estimate on every complete prime-containing
+candidate family. No terminal RH theorem is used to supply this bound. -/
+theorem candidateRemoval
+    (candidates : ℕ → Finset ℕ) (hsub : ∀ N, candidates N ⊆ Finset.Icc 1 N)
+    (hprime : ∀ N p, p ∈ Finset.Icc 1 N → p.Prime → p ∈ candidates N) :
+    ∀ η : ℝ, 0 < η → ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 1 ≤ N →
+      nativeSquareCandidateCapacity (candidates N) N - C * (N : ℝ) ^ (1 / 2 + η) ≤
+        nativeSquareCompositeRemoval (candidates N) N :=
+  ForwardHeightReturn.candidateRemoval_of_forward
+    SourceForwardHeightConstruction.forwardHeightComparison candidates hsub hprime
+
+/-- The literal Mathlib proposition through the original #1205 consumer.
+This auxiliary declaration is not the production native acceptance root. -/
+theorem riemannHypothesis : RiemannHypothesis :=
+  riemannHypothesis_of_smallEpsilonWindowBound (by norm_num) smallEpsilonWindow
+
+end RHLean.Analysis.SourceForwardHeightReturn
+
+#print axioms SourceForwardHeightConstruction.forwardHeightComparison
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval
+#print axioms RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis
+
+open Lean Elab Command in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let forward := `SourceForwardHeightConstruction.forwardHeightComparison
+  let windows := `RHLean.Analysis.SourceForwardHeightReturn.smallEpsilonWindow
+  let root := `RHLean.Analysis.SourceForwardHeightReturn.riemannHypothesis
+  let forbidden := [`Data.heightLe_volume_rows, `Data.integral_forms_long,
+    `New.grh, `riemannHypothesis, `riemannHypothesis_of_forwardHeightComparison,
+    `nonvanishing_of_forward, `zeta_zeros_on_line_from_nonvanishing,
+    `lFunction_ne_zero_at_of_forward]
+  for n in forbidden do
+    if (env.find? n).isSome then
+      throwError "Forbidden imported endpoint or original forward result: {n}"
+  for (r, required) in [
+      (forward, [`Data.crude_rows, `one_determinant,
+        `exists_extend_basis_of_span_eq_top, `Data.normSqAt_goodProjTranslate_le,
+        `Data.goodProjTranslate_mem_integralForms, `LevelPlaces.LevelForm.norm_inner_le_one]),
+      (windows, [forward,
+        `RHLean.Analysis.ForwardHeightReturn.smallEpsilonWindow_of_forward,
+        `RHLean.Analysis.AlpogeThin.principalGz_abs_le_of_zero_exclusion,
+        `Data.heightLe_inv_ratio, `Data.integral_forms_long_of_forward]),
+      (root, [windows, forward,
+        `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound])] do
+    let some (.thmInfo thm) := env.checked.get.find? r |
+      throwError "Missing auxiliary source theorem: {r}"
+    unless thm.levelParams.isEmpty do
+      throwError "Unexpected universe parameters: {r}"
+    if thm.type.isForall then throwError "Unexpected remaining theorem premise: {r}"
+    if r == forward && thm.type != mkConst `ForwardHeightComparison then
+      throwError "Wrong forward comparison type: {thm.type}"
+    if r == root && thm.type != mkConst `RiemannHypothesis then
+      throwError "Wrong terminal proposition: {thm.type}"
+    if r == windows && !thm.type.getAppFn.isConstOf
+        `RHLean.Analysis.AlpogeNativeBoundHandoff.SmallEpsilonWindowBound then
+      throwError "Wrong native window proposition: {thm.type}"
+    let count ← ForwardCutAudit.recordClosure env r required forbidden
+      (r.toString ++ ".closure.txt")
+    let .ok names := ForwardCutAudit.closure env [r] |
+      throwError "Incomplete source-derived dependency closure: {r}"
+    for n in names.toArray do
+      let s := n.toString.toLower.replace "_" ""
+      if s.contains "anygeometry" || s.contains "geocl" then
+        throwError "Forbidden geometric placeholder supplier: {n}"
+    logInfo m!"SOURCE_FORWARD_HEIGHT_CLOSURE {r} {count}"
+  for (r, bridge) in [
+      (`RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch,
+        `RHLean.Analysis.ForwardHeightReturn.nativePNTError_vonKoch_of_forward),
+      (`RHLean.Analysis.SourceForwardHeightReturn.principalCyclic_and_NNS,
+        `RHLean.Analysis.ForwardHeightReturn.principalCyclic_and_NNS_of_forward),
+      (`RHLean.Analysis.SourceForwardHeightReturn.candidateRemoval,
+        `RHLean.Analysis.ForwardHeightReturn.candidateRemoval_of_forward)] do
+    let some (.thmInfo thm) := env.checked.get.find? r |
+      throwError "Missing closed native consequence: {r}"
+    let some (.thmInfo original) := env.checked.get.find? bridge |
+      throwError "Missing original native consequence bridge: {bridge}"
+    unless thm.levelParams.isEmpty && original.levelParams.isEmpty do
+      throwError "Unexpected consequence universe parameters: {r}"
+    let .forallE _ dom target _ := original.type |
+      throwError "Missing forward argument on original consequence: {bridge}"
+    unless dom == mkConst `ForwardHeightComparison &&
+        thm.type == target.instantiate1 (mkConst forward) do
+      throwError "Changed original consequence quantifiers or target: {r}"
+    let psi := `RHLean.Analysis.SourceForwardHeightReturn.nativePNTError_vonKoch
+    let required := if r == psi then
+        [forward, bridge,
+         `RHLean.Analysis.AlpogeThin.principalPsi_bound_of_zero_exclusion,
+         `RHLean.Analysis.AlpogeThin.principalPsi_natCast_eq_nativePNTError,
+         `RHLean.Analysis.AlpogeThin.explicitFormula_closed,
+         `RHLean.Analysis.AlpogeThin.zerosWindow_closed]
+      else [forward, bridge]
+    if r == psi && thm.type.isForall then
+      throwError "Unexpected remaining Chebyshev premise: {r}"
+    let count ← ForwardCutAudit.recordClosure env r required
+      (root :: `RHLean.Analysis.ForwardHeightReturn.riemannHypothesis_of_forwardHeightComparison ::
+        `RHLean.Analysis.AlpogeNativeBoundHandoff.riemannHypothesis_of_smallEpsilonWindowBound ::
+        forbidden)
+      (r.toString ++ ".closure.txt")
+    let .ok names := ForwardCutAudit.closure env [r] |
+      throwError "Incomplete native consequence dependency closure: {r}"
+    for n in names.toArray do
+      let s := n.toString.toLower.replace "_" ""
+      if s.contains "anygeometry" || s.contains "geocl" then
+        throwError "Forbidden geometric placeholder supplier: {n}"
+    logInfo m!"SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCE_CLOSURE {r} {count}"
+  logInfo "SOURCE_FORWARD_HEIGHT_NATIVE_CONSEQUENCES_CHECKED"
+  logInfo "SOURCE_FORWARD_HEIGHT_RETURN_CHECKED: closed source-derived producer and original native windows; physical attachment not asserted"

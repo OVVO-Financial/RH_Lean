@@ -17,8 +17,25 @@ CYCLIC_DATA = (
     "TotientGaloisClasses.ExplicitFormulaErrorOfHostConditions"
 )
 ROOTS = [CYCLIC, "RHLean.Analysis.AlpogeNativeBoundConsequences",
-         "RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn"]
-IMPORT = re.compile(r"^(?:public |meta )*import\s+(?:all )?([\w.]+)\s*$", re.MULTILINE)
+         "RHLean.Analysis.AlpogeThin.NativePrincipalSpectralReturn",
+         "RHLean.Analysis.NativePNTTransfer",
+         "research.VF_MID_DIRECT_DISCREPANCY_ABEL",
+         "research.VF_MID_FLOOR_LI_DISCRETE_BACKLOG"]
+IMPORT = re.compile(
+    r"^(?:public |meta )*import\s+(?:all )?(?:«([\w.]+)»|([\w.]+))\s*$",
+    re.MULTILINE,
+)
+QUOTED_RESEARCH_IMPORT = re.compile(
+    r"^(import\s+)«(research\.[\w.]+)»([ \t]*)$", re.MULTILINE,
+)
+
+
+def lake_research_imports(text: str) -> str:
+    # The original research harness emits flat `research.X.olean` files for
+    # the single escaped name `«research.X»`. This isolated Lake library uses
+    # the hierarchical name `research.X` and emits `research/X.olean` instead.
+    # Change import spellings only; retain every declaration and proof body.
+    return QUOTED_RESEARCH_IMPORT.sub(r"\1\2\3", text)
 
 
 def original_range(text: str, start: str, stop: str) -> str:
@@ -51,13 +68,15 @@ def stage(project: Path) -> None:
                     original_range(source, "/-- Specialize the actual terminal upstream",
                                    "/-- The exact window normalization") +
                     "end RHLean.Analysis.AlpogeThin\n")
+        text = lake_research_imports(text)
         target = project / "src" / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text)
         digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
         manifest[module] = {"source": digest(source), "staged": digest(text)}
-        for dep in IMPORT.findall(text):
-            if dep.startswith("RHLean."):
+        for quoted, plain in IMPORT.findall(text):
+            dep = quoted or plain
+            if dep.startswith(("RHLean.", "research.")):
                 pending.append(dep)
             elif dep.split(".")[0] not in {"Mathlib", "Lean", "Batteries", "Init"}:
                 raise ValueError(f"Unexpected external import in {module}: {dep}")
@@ -66,13 +85,42 @@ def stage(project: Path) -> None:
         with config.open("a") as f:
             f.write('\n[[lean_lib]]\nname = "RHLean"\n'
                     'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+    if 'name = "research"' not in config.read_text():
+        with config.open("a") as f:
+            f.write('\n[[lean_lib]]\nname = "research"\n'
+                    'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
     # These are the same source files used by the isolated replay. Give the
     # native theorem an importable module and a standard Lake build target.
     for module in ("ForwardHeightSpine", "ForwardHeightAudit", "FixedTwistResidue",
-                   "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut"):
+                   "NativePairedCoefficientChoice", "NativePairedDeterminantChoice",
+                   "NativePairedAuerbach",
+                   "SourceThetaJetRecovery",
+                   "SourcePairedTestSelection", "SourceShortFormIntegralSpan",
+                   "SourcePairedOneDeterminant",
+                   "SourceForwardHeightConstruction",
+                   "SourceForwardHeightReturn",
+                   "SourceChebyshevLiFanReturn",
+                   "RHLean.Analysis.AlpogeThin.NativeForwardHeightCut",
+                   "RHLean.Analysis.AlpogeThin.NativeSourceForwardCompletion"):
         path = Path(*module.split(".")).with_suffix(".lean")
-        source = Path(__file__).with_name(path.name + ".in")
-        (project / "src" / path).write_bytes(source.read_bytes())
+        native_choice = module in {"NativePairedCoefficientChoice", "NativePairedDeterminantChoice",
+                                   "NativePairedAuerbach"}
+        source = (ROOT / "research" / path.name if native_choice
+                  else Path(__file__).with_name(path.name + ".in"))
+        original = source.read_text()
+        text = original
+        native_import = {"NativePairedDeterminantChoice": "NativePairedCoefficientChoice",
+                         "NativePairedAuerbach": "NativePairedDeterminantChoice"}.get(module)
+        if native_import is not None:
+            old_import = f"import «research.{native_import}»\n"
+            if not text.startswith(old_import) or text.count(old_import) != 1:
+                raise ValueError(f"Native coefficient import boundary moved: {module}")
+            text = text.replace(old_import, f"import {native_import}\n", 1)
+        text = lake_research_imports(text)
+        (project / "src" / path).write_text(text)
+        if native_choice or text != original:
+            digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
+            manifest[module] = {"source": digest(original), "staged": digest(text)}
         if "." not in module and f'name = "{module}"' not in config.read_text():
             with config.open("a") as f:
                 f.write(f'\n[[lean_lib]]\nname = "{module}"\n')
