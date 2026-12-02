@@ -1,0 +1,85 @@
+name: NNS unchanged-index reduction
+
+on:
+  push:
+    branches: [research/nns-index-reduction-1216]
+    paths:
+      - scripts/alpoge_forward_height/SourceShortFormIntegralSpan.lean.in
+      - .github/workflows/nns-index-reduction.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Fresh check of the source integral-span replacement
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: nns-index-reduction-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lsernau/grh-lean
+          ref: 72fead102f663d5c7a407964a13dc0cf9d977207
+          path: compact-upstream
+          persist-credentials: false
+      - name: Restore the exact compact compiler
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.elan/toolchains
+          key: alpoge-compact-compiler-v1-${{ runner.os }}-${{ runner.arch }}-4.35.0
+      - name: Restore pinned compact Mathlib packages
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/packages
+          key: alpoge-compact-packages-v1-${{ runner.os }}-${{ runner.arch }}-56a005855ea17e0b0958f73ec801ae140b0a1679
+      - name: Install the pinned compiler and dependencies
+        run: bash scripts/alpoge_forward_height/replay.sh compact-upstream fetch
+      - name: Restore unchanged source suppliers
+        uses: actions/cache/restore@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: alpoge-compact-cut-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
+      - name: Compile the actual nonterminal short-form supplier
+        working-directory: compact-upstream/grh-compact
+        run: lake build New.Endgame.ShortAndEnough
+      - name: Freshly compile the replacement and audit its entire proof cone
+        run: |
+          set -euo pipefail
+          ulimit -s unlimited
+          cp scripts/alpoge_forward_height/ForwardHeightAudit.lean.in compact-upstream/grh-compact/src/ForwardHeightAudit.lean
+          cp scripts/alpoge_forward_height/SourceShortFormIntegralSpan.lean.in compact-upstream/grh-compact/src/SourceShortFormIntegralSpan.lean
+          cd compact-upstream/grh-compact
+          rm -f .lake/build/lib/lean/SourceShortFormIntegralSpan.olean SourceShortFormIntegralSpan.*.closure.txt
+          lake env lean --root=src -DwarningAsError=true \
+            -o .lake/build/lib/lean/ForwardHeightAudit.olean src/ForwardHeightAudit.lean
+          lake env lean --root=src -DwarningAsError=true -DmaxHeartbeats=4000000 \
+            -DmaxSynthPendingDepth=3 --tstack=400000 \
+            -o .lake/build/lib/lean/SourceShortFormIntegralSpan.olean src/SourceShortFormIntegralSpan.lean \
+            2>&1 | tee ../../nns-index-reduction.log
+          grep -F SOURCE_SHORT_FORM_INTEGRAL_SPAN_CHECKED ../../nns-index-reduction.log
+          test -s SourceShortFormIntegralSpan.short_forms_integral_span.closure.txt
+          test -s SourceShortFormIntegralSpan.short_forms_integer_recombination.closure.txt
+      - name: Replay the new proof with the fresh kernel checker
+        working-directory: compact-upstream/grh-compact
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh SourceShortFormIntegralSpan 2>&1 | tee ../../nns-index-reduction-replay.log
+      - name: Preserve exact-head proof and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nns-index-reduction-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            nns-index-reduction.log
+            nns-index-reduction-replay.log
+            compact-upstream/grh-compact/src/SourceShortFormIntegralSpan.lean
+            compact-upstream/grh-compact/SourceShortFormIntegralSpan.*.closure.txt
+            compact-upstream/grh-compact/.lake/build/lib/lean/SourceShortFormIntegralSpan.olean

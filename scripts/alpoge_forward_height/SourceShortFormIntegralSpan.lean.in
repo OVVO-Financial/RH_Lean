@@ -14,11 +14,13 @@ Source: Alpöge with Claude, Sernau compact edition, pinned at
 72fead102f663d5c7a407964a13dc0cf9d977207,
 New.Endgame.ShortAndEnough, `Data.short_forms`.
 
-This reconstructs that proof with the same rational normalizer, projected
-Poincaré maps, and short integral ramified columns. The sole change to the
-arithmetic argument is its final membership step: `IndexDvd.sup` already
-controls the entire valuation-ring span, so it also controls the integer
-span. The numerical index allowance is unchanged. No `IndexLe` conclusion
+This reuses the actual `Data.short_forms` producer, including its rational
+normalizer, projected Poincaré maps, and short integral ramified columns.
+A general determinant-divisibility argument extends any finite `IndexLe`
+certificate to the integer span of that same family. For a finite tuple in
+the span of the source images, one finite family of source generators is
+chosen before invoking the source producer and its existential allowance.
+The numerical index allowance is unchanged. No target `IndexLe` conclusion
 is assumed, and no forward-height or terminal RH/GRH theorem is used.
 
 The matrix corollary applies to any finite integer recombination, including
@@ -42,6 +44,89 @@ private lemma mem_of_mem_int_span {O V : Type*} [Ring O]
     (hS : S ⊆ N) {x : V} (hx : x ∈ span ℤ S) : x ∈ N := by
   exact (Submodule.span_le.mpr hS : span ℤ S ≤ N.restrictScalars ℤ) hx
 
+/-- An actual clearing matrix controls the whole span of its input family
+with the same determinant divisor. The transpose is necessary because
+`IndexDvd` clears rows while `mulVecLin` acts on column coefficients. -/
+theorem indexDvd_span_of_clearing_matrix {O V : Type*} [CommRing O]
+    [IsDomain O] [ValuationRing O] [AddCommGroup V] [Module O V]
+    {m : ℕ} {z : Fin m → V} (N : Submodule O V)
+    (u : Matrix (Fin m) (Fin m) O)
+    (hu : ∀ i, ∑ k, u i k • z k ∈ N) :
+    IndexDvd (span O (Set.range z)) N u.det := by
+  classical
+  let F := Fintype.linearCombination O z
+  have hmap : Submodule.map u.transpose.mulVecLin ⊤ ≤ N.comap F := by
+    rintro _ ⟨c, _, rfl⟩
+    change F (u.transpose.mulVec c) ∈ N
+    have heq : F (u.transpose.mulVec c) = ∑ i, c i • (∑ k, u i k • z k) := by
+      change (∑ k, (∑ i, u i k * c i) • z k) = _
+      simp only [Finset.sum_smul, Finset.smul_sum, smul_smul]
+      rw [Finset.sum_comm]
+      simp only [mul_comm]
+    rw [heq]
+    exact N.sum_mem fun i _ ↦ N.smul_mem _ (hu i)
+  have hindex : IndexDvd ⊤ (N.comap F) u.det :=
+    IndexDvd.of_det_dvd (A := u.transpose) (by simp) hmap
+  apply hindex.map F
+  · apply Submodule.span_le.mpr
+    rintro _ ⟨i, rfl⟩
+    exact (le_sup_left : Submodule.map F ⊤ ≤ Submodule.map F ⊤ ⊔ N)
+      ⟨Pi.single i 1, by simp, by simp [F, Fintype.linearCombination_apply]⟩
+  · rintro _ ⟨c, hc, rfl⟩
+    exact hc
+
+/-- Every finite family in the integer span of a certified family retains
+its exact all-place index allowance. The allowance `e` is reused before
+any prime, embedding, or eligible twist is introduced. -/
+theorem indexLe_of_mem_int_span {P : Parameters} {D : Data P}
+    {m n : ℕ} {z : Fin m → D.rows} {y : Fin n → D.rows} {δ : ℝ}
+    (h : D.IndexLe z δ) (hy : ∀ j, y j ∈ span ℤ (Set.range z)) :
+    D.IndexLe y δ := by
+  classical
+  obtain ⟨e, he, hclear⟩ := h
+  refine ⟨e, he, ?_⟩
+  intro l _ ι ϑ hc
+  obtain ⟨u, hu, hz⟩ := hclear l ι ϑ hc
+  let N := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)
+  have hindex := indexDvd_span_of_clearing_matrix (z := z) N u hz
+  obtain ⟨v, hv, hyv⟩ := hindex n y (fun j ↦
+    mem_of_mem_int_span _ (fun _ h ↦ Submodule.subset_span h) (hy j))
+  refine ⟨v, hu.trans ?_, hyv⟩
+  apply (Valuation.valuationSubring.integers _).le_of_dvd at hv
+  simpa [← NNReal.coe_le_coe] using hv
+
+/-- Arbitrary rectangular integer recombination retains the same index
+allowance; neither injectivity nor unimodularity is required. -/
+theorem indexLe_integer_recombination {P : Parameters} {D : Data P}
+    {m n : ℕ} {y : Fin m → D.rows} {δ : ℝ}
+    (h : D.IndexLe y δ) (A : Matrix (Fin m) (Fin n) ℤ) :
+    D.IndexLe (fun j ↦ ∑ i, A i j • y i) δ := by
+  apply indexLe_of_mem_int_span h
+  intro j
+  exact Submodule.sum_mem _ fun i _ ↦
+    Submodule.smul_mem _ (A i j) (Submodule.subset_span ⟨i, rfl⟩)
+
+/-- All generators needed by a finite tuple are selected together. This
+selection occurs before the source supplies its single global allowance. -/
+private lemma exists_finite_span_family {V : Type*} [AddCommGroup V]
+    {S : Set V} {n : ℕ} {y : Fin n → V}
+    (hy : ∀ j, y j ∈ span ℤ S) :
+    ∃ m (z : Fin m → V), (∀ i, z i ∈ S) ∧
+      ∀ j, y j ∈ span ℤ (Set.range z) := by
+  classical
+  choose m a z hz using fun j ↦ Submodule.mem_span_set'.mp (hy j)
+  let e := Fintype.equivFin (Σ j : Fin n, Fin (m j))
+  refine ⟨_, fun i ↦ (z (e.symm i).1 (e.symm i).2 : V), ?_, ?_⟩
+  · intro i
+    exact (z (e.symm i).1 (e.symm i).2).2
+  · intro j
+    rw [← hz j]
+    apply Submodule.sum_mem
+    intro i _
+    apply Submodule.smul_mem
+    apply Submodule.subset_span
+    exact ⟨e ⟨j, i⟩, by simp only [Equiv.symm_apply_apply]⟩
+
 /-- The same constructed `q`, actual maps `B`, and short spanning set as
 the source's `Data.short_forms`, with the exact same index allowance for
 every finite family in the INTEGER span of the original integral images.
@@ -55,45 +140,15 @@ theorem short_forms_integral_span {P : Parameters} (D : Data P) :
       ∀ (t : Finset D.G) n (y : Fin n → D.rows),
         (∀ i, y i ∈ span ℤ (Set.image2 (B ·) t D.integralRamified)) →
         D.IndexLe y (#t * finrank ℂ D.Column * D.budget) := by
-  -- Preserve the source's rational normalization, including its floors.
-  obtain ⟨q, q0, e, v⟩ := exists_rat_log_eq_and_padic_norm_eq (D.nonsplitPrimes ∪ {D.N})
-    (fun l ↦ ⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes)
-    (D.gain l) 0⌋) (by grind [N_prime]) (by grind [allowedLoss, Int.floor_zero])
-  choose Ψ G S using D.seesaw.choose_spec
-  refine ⟨q, q0, _, rfl, ⟨_, fun φ k l _ _ ↦ ⟨φ.1.2, k.1 l⟩,
-    D.span_short_ramifiedColumns,
-    fun φ k s σ ↦ (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
-    (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
-    (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
-    grw [e, heightPerRow_le, Int.floor_le]
-    simp [sub_mul, -mem_filter, -union_singleton]
-    grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)⟩,
-    fun t n y h ↦
-    ⟨fun l ↦ #t * finrank ℂ D.Column * (_ * log l),
-    fun U ↦ by grw [← mul_sum, sum_allowedLoss_mul_log_le], fun l _ ι ϑ c ↦
-    (exists_indexDvd_Bmu_divisible (Int.ceil_lt_add_one _)).elim fun n a ↦ a.2.elim fun _ b ↦
-    (IndexDvd.sup (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)) (f :=
-    ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
-    (D.ramifiedColumns.subtype.restrictScalars _) le_rfl fun φ _ h ↦
-    congr($((D.Θ ϑ).map_smul ..) ∈ integralForms ι).mpr
-    (goodProjTranslate_mem_integralForms ι (fun g ↦ by
-    erw [weylGauge_smul, congr($(S ..).1 g)]
-    simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
-    -- The original proof used `subset_span` on one image. The target of
-    -- `IndexDvd.sup` is a full O-module, so scalar restriction admits the
-    -- entire integer span with precisely the same determinant divisor.
-    fun k ↦ mem_of_mem_int_span _ (fun z hz ↦
-      subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) hz))) (h k)).imp
-    fun u ⟨k, h⟩ ↦ ⟨?_, h⟩⟩⟩
-  · apply (Valuation.valuationSubring.integers _).le_of_dvd at k
-    simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at k
-    grw [← k, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
-    linarith [mul_le_mul_of_nonneg_right a.1
-      (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+  obtain ⟨q, q0, B, hB, hS, hI⟩ := D.short_forms
+  refine ⟨q, q0, B, hB, hS, ?_⟩
+  intro t n y hy
+  obtain ⟨m, z, hz, hyz⟩ := exists_finite_span_family hy
+  exact indexLe_of_mem_int_span (hI t m z hz) hyz
 
 /-- Finite integer matrix recombination of the actual integral image
 family costs no additional index. The rational normalizer and short
-spanning set are still supplied by the same construction above. No
+spanning set are supplied by the original `Data.short_forms`. No
 unimodularity, rank assumption or bound on matrix entries is needed for
 this finite-place statement. -/
 theorem short_forms_integer_recombination {P : Parameters} (D : Data P) :
@@ -106,16 +161,17 @@ theorem short_forms_integer_recombination {P : Parameters} (D : Data P) :
         ∀ A : Matrix (Fin m) (Fin n) ℤ,
           D.IndexLe (fun j ↦ ∑ i, A i j • y i)
             (#t * finrank ℂ D.Column * D.budget) := by
-  obtain ⟨q, q0, B, hB, hS, hI⟩ := short_forms_integral_span D
-  refine ⟨q, q0, B, hB, hS, fun t m n y hy A ↦ hI t n _ ?_⟩
-  intro j
-  exact Submodule.sum_mem _ fun i _ ↦
-    Submodule.smul_mem _ (A i j) (Submodule.subset_span (hy i))
+  obtain ⟨q, q0, B, hB, hS, hI⟩ := D.short_forms
+  refine ⟨q, q0, B, hB, hS, ?_⟩
+  intro t m n y hy A
+  exact indexLe_integer_recombination (hI t m y hy) A
 
 end SourceShortFormIntegralSpan
 
 #print axioms SourceShortFormIntegralSpan.short_forms_integral_span
 #print axioms SourceShortFormIntegralSpan.short_forms_integer_recombination
+#print axioms SourceShortFormIntegralSpan.indexDvd_span_of_clearing_matrix
+#print axioms SourceShortFormIntegralSpan.indexLe_of_mem_int_span
 
 open Lean Elab Command in
 set_option maxHeartbeats 0 in
@@ -130,17 +186,23 @@ run_cmd do
     if (env.find? n).isSome then
       throwError "Forbidden imported endpoint or original forward result: {n}"
   let count ← ForwardCutAudit.recordClosure env root
-    [`IndexDvd.sup, `Data.exists_indexDvd_Bmu_divisible,
+    [`Data.short_forms, `SourceShortFormIntegralSpan.indexLe_of_mem_int_span,
+      `SourceShortFormIntegralSpan.indexDvd_span_of_clearing_matrix,
+      `IndexDvd.of_det_dvd, `IndexDvd.sup, `Data.exists_indexDvd_Bmu_divisible,
       `Data.span_short_ramifiedColumns, `Data.weylNormSq_Bmu_le,
       `Data.seesaw, `Data.normSqAt_goodProjTranslate_le,
       `Data.goodProjTranslate_mem_integralForms,
       `exists_rat_log_eq_and_padic_norm_eq, `Data.heightPerRow_le]
-    (`Data.short_forms :: forbidden)
+    forbidden
     (root.toString ++ ".closure.txt")
   logInfo m!"SOURCE_SHORT_FORM_INTEGRAL_SPAN_CLOSURE {count}"
   let matrixRoot := `SourceShortFormIntegralSpan.short_forms_integer_recombination
-  let matrixCount ← ForwardCutAudit.recordClosure env matrixRoot [root]
-    (`Data.short_forms :: forbidden)
+  let matrixCount ← ForwardCutAudit.recordClosure env matrixRoot
+    [`Data.short_forms, `SourceShortFormIntegralSpan.indexLe_integer_recombination,
+      `SourceShortFormIntegralSpan.indexLe_of_mem_int_span,
+      `SourceShortFormIntegralSpan.indexDvd_span_of_clearing_matrix,
+      `IndexDvd.of_det_dvd]
+    forbidden
     (matrixRoot.toString ++ ".closure.txt")
   logInfo m!"SOURCE_SHORT_FORM_INTEGER_RECOMBINATION_CLOSURE {matrixCount}"
   logInfo "SOURCE_SHORT_FORM_INTEGRAL_SPAN_CHECKED"
