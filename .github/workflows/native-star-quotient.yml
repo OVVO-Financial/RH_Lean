@@ -1,0 +1,57 @@
+name: Native star quotient
+
+on:
+  push:
+    branches: [research/nns-index-reduction-1216]
+    paths:
+      - research/NativeStarQuotientRealization.lean
+      - scripts/lean/NativeStarQuotientAudit.lean
+      - .github/workflows/native-star-quotient.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-star-quotient-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Original star quotient, dependency audit and fresh kernel replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/lean-setup
+      - uses: ./.github/actions/lean-compiled-cache
+      - name: Compile the original native import closure with warnings fatal
+        uses: ./.github/actions/research-compile
+        with:
+          targets: research/NativeStarQuotientRealization.lean
+      - name: Freshly compile the exact new proof and audit its dependencies
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/research.NativeStarQuotientRealization.olean research/NativeStarQuotientRealization.lean
+          cp scripts/alpoge_forward_height/ForwardHeightAudit.lean.in ForwardHeightAudit.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ForwardHeightAudit.olean ForwardHeightAudit.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/NativeStarQuotientAudit.olean scripts/lean/NativeStarQuotientAudit.lean 2>&1 | tee native-star-quotient-audit.log
+          grep -F NATIVE_STAR_QUOTIENT_KERNEL_PASS native-star-quotient-audit.log
+      - name: Replay the new proof in a fresh kernel process
+        run: lake env leanchecker --fresh NativeStarQuotientAudit
+      - name: Preserve proof revision and diagnostics
+        if: always()
+        run: git rev-parse HEAD > native-star-quotient-head.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-star-quotient-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            native-star-quotient-head.txt
+            native-star-quotient-audit.log
+            native-star-quotient-*.closure.txt
+            research/NativeStarQuotientRealization.lean
+            scripts/lean/NativeStarQuotientAudit.lean
