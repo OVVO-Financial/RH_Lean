@@ -15,7 +15,7 @@ jobs:
   check:
     name: Fresh check of the source integral-span replacement
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 360
     concurrency:
       group: nns-index-reduction-${{ github.ref }}
       cancel-in-progress: false
@@ -42,13 +42,36 @@ jobs:
       - name: Install the pinned compiler and dependencies
         run: bash scripts/alpoge_forward_height/replay.sh compact-upstream fetch
       - name: Restore unchanged source suppliers
+        id: suppliers
         uses: actions/cache/restore@v5
         with:
           path: compact-upstream/grh-compact/.lake/build
-          key: alpoge-compact-cut-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
+          key: nns-short-form-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
+          restore-keys: |
+            nns-short-form-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207-partial-
+            alpoge-compact-cut-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207
       - name: Compile the actual nonterminal short-form supplier
+        id: source
+        timeout-minutes: 240
         working-directory: compact-upstream/grh-compact
-        run: lake build New.Endgame.ShortAndEnough
+        run: |
+          set -euo pipefail
+          ulimit -s unlimited
+          lake build New.Endgame.ShortAndEnough 2>&1 | tee ../../nns-index-source-build.log
+      - name: Preserve the unchanged compiled supplier before checking the new proof
+        if: steps.source.outcome == 'success' && steps.suppliers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: ${{ steps.suppliers.outputs.cache-primary-key }}
+      - name: Preserve completed dependency stages if the source build fails
+        if: >-
+          failure() && !cancelled() && steps.source.outcome == 'failure' &&
+          hashFiles('compact-upstream/grh-compact/.lake/build/lib/lean/**/*.olean') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: compact-upstream/grh-compact/.lake/build
+          key: nns-short-form-suppliers-v1-${{ runner.os }}-${{ runner.arch }}-72fead102f663d5c7a407964a13dc0cf9d977207-partial-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Freshly compile the replacement and audit its entire proof cone
         run: |
           set -euo pipefail
@@ -78,6 +101,7 @@ jobs:
           name: nns-index-reduction-${{ github.sha }}
           if-no-files-found: warn
           path: |
+            nns-index-source-build.log
             nns-index-reduction.log
             nns-index-reduction-replay.log
             compact-upstream/grh-compact/src/SourceShortFormIntegralSpan.lean

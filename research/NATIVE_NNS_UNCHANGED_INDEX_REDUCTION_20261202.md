@@ -298,6 +298,53 @@ Once the Chebyshev estimate is supplied, this downstream NNS step needs no
 additional height construction. A proposal to remove height from the source
 producer itself must still replace the argument that supplied Chebyshev.
 
+### The original rounded certificate already suffices at the target exponent
+
+This shortcut is already recorded in the November 28--30 notes, particularly
+the uniform statement in §19.2 of the theta-jet attachment note and the
+Chebyshev return in the November 30 note. It is a baseline to reuse, not a
+new result of this refactor.
+
+For the original coordinatewise-rounded certificate, the existing paper
+comparison has the weaker, sufficient allowance
+
+\[
+ \left|G_z(x)+\frac6{c(x)}\log R_{\rm full}(x)\right|
+ \le K\sqrt{x}\log(2x)
+\]
+
+for all sufficiently large real \(x\), with one fixed \(K\). Keep its actual
+original exponents and population. Since \(x\ge2\), the sharp tail bound
+above gives
+
+\[
+ \left|\frac6{c(x)}\log R_{\rm full}(x)\right|
+ \le(26C_\psi+K)\sqrt{x}(1+\log x)^2.
+\]
+
+Here \((\log x)^2+6\log x+13\le13(1+\log x)^2\), and
+\(\log(2x)\le(1+\log x)^2\). For every \(\epsilon>0\), the elementary
+bound \((1+\log x)^2\le(1+2/\epsilon)^2x^\epsilon\) then supplies the
+original \(x^{1/2+\epsilon}\) window scale.
+
+Thus the stronger simultaneous rounding used to define \(J_{\rm new}\) and
+obtain an \(O(\sqrt{x})\) calibration error can be omitted when the objective
+is this exponent or the \(\sqrt{x}\log^2x\) bound. Its extra logarithmic
+saving is unnecessary for either conclusion. It remains a separate task if
+the requested object is specifically the new integer \(J_{\rm new}\) and its
+exact new exponents. This does not improve the old certificate's calibration
+error to \(O(\sqrt{x})\).
+
+This is a simplification of the downstream paper argument. Formalizing the
+old deterministic calibration remains necessary before claiming a new Lean
+theorem for this physical certificate. The existing `nativeRounded_total`
+rounds the log-weighted residual itself, and cannot be substituted for the
+integer-valued prime-exponent construction.
+
+References: [original complete population, §5](NATIVE_SPARSE_ANCHOR_GLOBAL_HEIGHT_20261128.md),
+[uniform real calibration and source return, §19](NATIVE_THETA_JET_RECOVERY_ATTACHMENT_20261129.md),
+and [the established Chebyshev return](NATIVE_CHEBYSHEV_LI_FAN_VON_KOCH_20261130.md).
+
 The original high residual has its separate exact return. At its unchanged
 threshold \(R\ge56\), put \(X_R=R^2-1\). Then
 
