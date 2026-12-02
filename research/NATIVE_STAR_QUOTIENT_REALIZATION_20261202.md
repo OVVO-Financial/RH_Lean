@@ -271,6 +271,159 @@ that it is the actual qualified source twist. Its determinant Q_E/Q_D
 must also remain in both its real and finite-place accounting.
 
 The new quotient removes a specific rank overhead and provides an
-improved measured comparison. A proof connecting the genuine source
-arithmetic action to the calibrated native amplitude change, with the
-original allowed costs and complete population, is still required.
+improved measured comparison. A fitted action is one possible route to
+the direct physical replacement. It is not a necessary condition for
+every source-derived argument: the next section applies the source
+comparison directly to the quotient images instead.
+
+## 7. Cancellation on the actual source images (paper proof)
+
+This is an alternative witness construction for the source comparison,
+not an invocation of its final scalar inequality. It retains the actual
+source theta maps and does not use K_E K_D^{-1}. It still relies on the
+source lower-volume theorem; it is not an independent native proof of
+that theorem or an identification of its metric with the physical one.
+
+Write d for the source row dimension, m for its lift count, H for its
+main height, B for its budget, L=(log b)B, and rem for its actual
+prime remainder. Suppose the original retained rank n fits the literal
+source quota and capacity. Choose n independent actual short rows Y,
+and put K=direct_sum_b K_{D,b}, A_D=sum_b log Q_{D,b}.
+
+The source upper bound and the integer-span index supplier give
+
+\[
+V_D\le n(H-m\,\mathrm{rem}+L)+2A_D,
+\qquad \delta\le5d\log(1+b^2)B.
+\]
+
+The actual quotient images YK are independent because K is invertible.
+The literal `Data.integral_forms_long` therefore applies to those same
+images:
+
+\[
+d(H-3L)\le V_D+2\delta.
+\]
+
+Set h=H-m rem+L. The source's independently proved crude estimate is
+-h<=b^2 x^99, and the quota gives d-n<=4d/b^2. Combining the two
+volume inequalities, with no change of family between them, yields
+
+\[
+\boxed{m\,\mathrm{rem}
+\le4L+4x^{99}+\frac{2A_D}{d}
+             +10\log(1+b^2)B.}
+\]
+
+The added term is paid directly from the actual depths. At p>=sqrt(x),
+c=floor(sqrt(x))<=p and
+beta_p<=d_p<=floor(cx/p)<=x. Since p<=x,
+log D_i<=x log x. For every r>=1, r+1<=2^r, so
+
+\[
+Q_D\le(r+1)e^{r x\log x},\qquad
+\log Q_D\le r(x\log x+\log2).
+\]
+
+The same bound is zero for r=0. Summing gives
+A_D<=n(x log x+log2)<=d(x log x+log2). Thus
+
+\[
+m\,\mathrm{rem}
+\le4L+4x^{99}+2x\log x+2\log2+10\log(1+b^2)B.
+\]
+
+For the actual source scales log b=x^epsilon and B=f a(log b)^3
+with f>=1 and a>=xb, this is eventually at most (log b)^2 B.
+Indeed log(1+b^2)<=3 log b for b>=2; the logarithmic terms are
+at most 34(log b)B, and the polynomial terms are at most 8x^99
+for x>=2. The ratio 34/log b tends to zero, and
+8x^99/((log b)^2 B)<=8x^98 exp(-x^epsilon)/(log b)^5 also
+tends to zero. Each is eventually at most one half.
+
+This proves the same eventual remainder scale on the actual quotient
+images. The known m>=sqrt(x) normalization and the existing arithmetic
+return can then be applied. The complete certificate calibration still
+includes all original unserved, pivot and rank-zero scalar terms.
+
+### 7.1. A stronger selection margin at the original source index budget
+
+The literal enough-forms theorem by itself gives no guaranteed room
+to round its attained rank to a multiple of a native block population.
+The following refinement uses the source's actual extra spreading slack.
+
+Let c_col=dim V, d=dim W, and assume IsSpread(B_s,eta/4), eta>0.
+For F of codimension q, some translate enlarges F by dimension
+
+\[
+\Delta\ge c_{\rm col}\left(\frac q{2d}-\frac\eta4\right).
+\]
+
+Use exactly the source's potential
+psi(F)=5d log(1+q/(eta d)), and choose a maximal span among finite
+t satisfying |t|c_col+psi(span t)<=5d log(1+eta^{-1}).
+The empty set is admissible with equality.
+
+If q>2eta d, write a=eta d and q'=q-Delta. Since log u<=u-1,
+
+\[
+\psi(F')-\psi(F)
+\le-\frac{5d\Delta}{q+a}
+\le-c_{\rm col}\frac{5(q/2-a/4)}{q+a}
+\le-c_{\rm col}.
+\]
+
+The last inequality already holds for q>=3a/2. The span grows
+strictly, and the cardinal cost rises by at most c_col, contradicting
+maximality. Thus one obtains, with the ORIGINAL cardinal budget,
+
+\[
+\boxed{\dim\operatorname{span}t\ge(1-2\eta)d,
+\qquad |t|c_{\rm col}\le5d\log(1+\eta^{-1}).}
+\]
+
+The pinned source's exact mixed-moment theorem in
+`New/Filling/Moments.lean` has error (19/2)b^{-4}.
+`ramifyingOp_finrank_comap_and_short` in
+`New/Columns/ChainValuation.lean` adds f/(N-1), using
+`card_piPlaces=f`. For the admissible scales, f<=b eventually and
+N-1>=b^9. For b>=7 their sum is at most (4b^2)^{-1}.
+Apply the preceding argument with eta=b^{-2}. It gives
+
+\[
+n_0\ge(1-2/b^2)d,\qquad
+|t|c_{\rm col}\le5d\log(1+b^2).
+\]
+
+There is no inflation to log(1+2b^2), and integer recombination
+preserves the same original source finite-index allowance.
+
+### 7.2. Exact scope of the native rank choice
+
+Let s>0 be the actual retained rank per original repetition. If
+s<=2d/b^2, choose the permitted original positive row parameter
+n_tr=floor(n_0/s). Then n=s n_tr<=n_0, n_0-n<s, and
+
+\[
+n\ge(1-4/b^2)d,
+\]
+
+which is the literal lower-volume quota. The existing exponential
+source dimension lower bound and polynomial native per-repetition
+bound give s<=2d/b^2 eventually, when their parameters are matched
+as stated in the earlier rank calculation.
+
+This is a construction using the original free repetition parameter.
+It does not change a previously fixed row count, and it uses the direct
+sum behind the original determinant product, not the overlapping
+shared-address rank. Positivity s>0 must also be established for the
+chosen original population. For stars, it requires a site with at
+least two partners; the exact incidence count gives the sufficient
+condition |Top||P|>|occupied|. Neither repetition nor this argument
+proves that condition for an arbitrary population.
+
+The selection refinement, its source instantiation, the source-valued
+complex covolume comparison, and the uniform matched native population
+construction are paper results or explicitly stated remaining checks.
+They are not included among the nine new native Lean roots. The full
+physical NNS replacement in the original nominal metric remains open.
