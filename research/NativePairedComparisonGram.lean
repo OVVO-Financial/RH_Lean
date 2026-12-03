@@ -57,12 +57,16 @@ def projectedFrame {I : Type*} [Fintype I] {d : ℕ}
 theorem gram_one {I : Type*} [Fintype I] [DecidableEq I] {d : ℕ}
     (B : Matrix I (Fin d) ℂ) :
     gram (1 : Matrix I I ℂ) B = matrixProduct B.conjTranspose B := by
-  rw [gram, Matrix.mul_one]
+  change ((B.conjTranspose * (1 : Matrix I I ℂ)) * B :
+    Matrix (Fin d) (Fin d) ℂ) = B.conjTranspose * B
+  rw [Matrix.mul_one]
 
 theorem gram_conjTranspose {I : Type*} [Fintype I] {d : ℕ}
     (G : Matrix I I ℂ) (B : Matrix I (Fin d) ℂ) (hG : G.conjTranspose = G) :
     (gram G B).conjTranspose = gram G B := by
-  simp only [gram, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+  change ((B.conjTranspose * G) * B : Matrix (Fin d) (Fin d) ℂ).conjTranspose =
+    (B.conjTranspose * G) * B
+  simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
     hG, Matrix.mul_assoc]
 
 /-- Right multiplication changes the actual Gram by congruence. -/
@@ -71,14 +75,20 @@ theorem gram_mul {I : Type*} [Fintype I] {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℂ) :
     gram G (matrixProduct B A) =
       matrixProduct (matrixProduct A.conjTranspose (gram G B)) A := by
-  simp only [gram, Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  change (((B * A : Matrix I (Fin d) ℂ).conjTranspose * G) *
+      (B * A : Matrix I (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ) =
+    (A.conjTranspose * ((B.conjTranspose * G) * B)) * A
+  simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
 
 theorem gram_mul_det {I : Type*} [Fintype I] {d : ℕ}
     (G : Matrix I I ℂ) (B : Matrix I (Fin d) ℂ)
     (A : Matrix (Fin d) (Fin d) ℂ) :
     (gram G (matrixProduct B A)).det =
       (gram G B).det * (star A.det * A.det) := by
-  rw [gram_mul, Matrix.det_mul, Matrix.det_mul, Matrix.det_conjTranspose]
+  rw [gram_mul G B A]
+  change ((A.conjTranspose * gram G B) * A : Matrix (Fin d) (Fin d) ℂ).det =
+    (gram G B).det * (star A.det * A.det)
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_conjTranspose]
   ring
 
 theorem gram_dualFrame {I : Type*} [Fintype I] {d : ℕ}
@@ -86,7 +96,10 @@ theorem gram_dualFrame {I : Type*} [Fintype I] {d : ℕ}
     (hG : G.conjTranspose = G) (hB : (gram G B).det ≠ 0) :
     gram G (dualFrame G B) = matrixInverse (gram G B) := by
   have hunit : IsUnit (gram G B).det := isUnit_iff_ne_zero.mpr hB
-  rw [dualFrame, gram_mul, Matrix.conjTranspose_nonsing_inv,
+  rw [dualFrame, gram_mul]
+  change ((((gram G B)⁻¹).conjTranspose * gram G B) * (gram G B)⁻¹ :
+    Matrix (Fin d) (Fin d) ℂ) = (gram G B)⁻¹
+  rw [Matrix.conjTranspose_nonsing_inv,
     gram_conjTranspose G B hG, Matrix.nonsing_inv_mul (gram G B) hunit, Matrix.one_mul]
 
 /-- The projected frame preserves the actual cross-comparison matrix. -/
@@ -95,8 +108,12 @@ theorem projectedFrame_cross {I : Type*} [Fintype I] {d : ℕ}
     (Γ : Matrix (Fin d) (Fin d) ℂ) (hB : (gram G B).det ≠ 0) :
     matrixProduct (matrixProduct B.conjTranspose G) (projectedFrame G B Γ) = Γ := by
   have hunit : IsUnit (gram G B).det := isUnit_iff_ne_zero.mpr hB
-  rw [projectedFrame, dualFrame, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
-    Matrix.mul_nonsing_inv (gram G B) hunit, Matrix.one_mul]
+  change ((B.conjTranspose * G) *
+      ((B * (gram G B)⁻¹ : Matrix I (Fin d) ℂ) * Γ) :
+    Matrix (Fin d) (Fin d) ℂ) = Γ
+  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc]
+  change ((gram G B * (gram G B)⁻¹) * Γ : Matrix (Fin d) (Fin d) ℂ) = Γ
+  rw [Matrix.mul_nonsing_inv (gram G B) hunit, Matrix.one_mul]
 
 theorem gram_projectedFrame {I : Type*} [Fintype I] {d : ℕ}
     (G : Matrix I I ℂ) (B : Matrix I (Fin d) ℂ)
@@ -114,10 +131,12 @@ theorem paired_gram_det {I : Type*} [Fintype I] {d : ℕ}
     (hG : G.conjTranspose = G) (hB : (gram G B).det ≠ 0) :
     (gram G B).det * (gram G (projectedFrame G B Γ)).det = star Γ.det * Γ.det := by
   have hunit : IsUnit (gram G B).det := isUnit_iff_ne_zero.mpr hB
-  have hcancel : (gram G B).det * (matrixInverse (gram G B)).det = 1 := by
+  have hcancel : (gram G B).det * ((gram G B)⁻¹).det = 1 := by
     rw [← Matrix.det_mul, Matrix.mul_nonsing_inv (gram G B) hunit, Matrix.det_one]
-  rw [projectedFrame, gram_mul_det, gram_dualFrame G B hG hB,
-    ← mul_assoc, hcancel, one_mul]
+  rw [projectedFrame, gram_mul_det, gram_dualFrame G B hG hB]
+  change (gram G B).det * (((gram G B)⁻¹).det * (star Γ.det * Γ.det)) =
+    star Γ.det * Γ.det
+  rw [← mul_assoc, hcancel, one_mul]
 
 /-- An actual source scalar in Γ survives with its full dimension. -/
 theorem paired_gram_det_smul {I : Type*} [Fintype I] {d : ℕ}

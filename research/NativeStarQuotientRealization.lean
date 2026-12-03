@@ -46,6 +46,8 @@ def amplitudeQuotient {r : ℕ} (D : Fin (r+1) → ℕ) : Matrix (Fin r) (Fin r)
 
 theorem difference_star {r : ℕ} (D : Fin (r+1) → ℕ) :
     matrixProduct (difference (r := r)) (star D) = amplitudeQuotient D := by
+  change (difference (r := r) * star D : Matrix (Fin r) (Fin r) ℤ) =
+    amplitudeQuotient D
   ext i j
   simp only [Matrix.mul_apply, difference, sub_mul, Finset.sum_sub_distrib]
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.sum_ite_eq',
@@ -93,6 +95,8 @@ def addressRead {r : ℕ} (S : Fin (r+1) → Finset ℕ)
 theorem addressRead_columns {r : ℕ} (S : Fin (r+1) → Finset ℕ)
     (hS : ∀ i, (S i).Nonempty) (D : Fin (r+1) → ℕ) :
     matrixProduct (addressRead S hS) (columns S D) = star D := by
+  change (addressRead S hS * columns S D : Matrix (Fin (r+1)) (Fin r) ℤ) =
+    star D
   ext i j
   simp only [Matrix.mul_apply, addressRead, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -110,8 +114,18 @@ theorem physicalQuotient_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     physicalQuotient h v hne *
       (translation (PhysicalJet.profile h v hne) 1 * columns (bands h v) D) =
         amplitudeQuotient D := by
-  rw [physicalQuotient, Matrix.mul_assoc, PhysicalJet.physical_decode,
-    Matrix.mul_assoc, addressRead_columns, difference_star]
+  have hread :
+      (addressRead (bands h v) hne * columns (bands h v) D :
+        Matrix (Fin (r+1)) (Fin r) ℤ) = star D :=
+    addressRead_columns (bands h v) hne D
+  have hstar :
+      (difference (r := r) * star D : Matrix (Fin r) (Fin r) ℤ) =
+        amplitudeQuotient D := difference_star D
+  change (((difference (r := r) * addressRead (bands h v) hne) *
+      translation (PhysicalJet.profile h v hne) (-1)) *
+      (translation (PhysicalJet.profile h v hne) 1 * columns (bands h v) D) :
+        Matrix (Fin r) (Fin r) ℤ) = amplitudeQuotient D
+  rw [Matrix.mul_assoc, PhysicalJet.physical_decode, Matrix.mul_assoc, hread, hstar]
 
 /-- On r actual source columns, the physical realization is precisely an
 integer recombination of those same columns. This also applies over ℂ. -/
