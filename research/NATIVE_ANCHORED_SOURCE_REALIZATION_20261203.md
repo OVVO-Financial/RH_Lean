@@ -433,3 +433,256 @@ with its prescribed costs. Literal identification of the source twist
 with a profile change is one possible route, not a proved necessary
 route or an impossibility barrier. This note does not claim that
 additional relation.
+
+## 7. A local comparison-output inclusion with its exact joint cost
+
+This section addresses equation (22.11) of the recovery attachment.
+It is a separate local proposition, conditional on an actual transfer
+of the short frame to the single-lift space. It constructs a
+determinant-priced inclusion. It does not prove a global integer-span
+statement, identify the fitted native amplitude reading, or bound its
+new cost by the original native allowance.
+
+### 7.1. Hypotheses and the two places
+
+Fix a prime p, a required embedding iota into the source's p-adic
+field, and its conjugate place iota^c=iota composed with complex
+conjugation. Write O_iota for the corresponding `embValRing` and
+
+\[
+ v_\iota(a)=-\log|\iota(a)|\quad(a\ne0).
+ \tag{7.1}
+\]
+
+This valuation already includes the factor log p: in particular
+v_iota(p)=log p under the standard normalization. No further log p
+is multiplied into any cost below.
+
+Keep one common full-column-rank cut of rank q>0 and assume the
+following actual data have been supplied:
+
+1. A fixed short frame Y has been transferred to the single-lift
+   domain by a justified lattice-preserving map. Put B=u_theta Y,
+   and assume B has column rank q. The common frame, the transfer,
+   and the source integer-span supplier are hypotheses here; a
+   determinant identity for the chain alone does not supply them.
+2. The unnormalized comparison output X_0 has q columns and satisfies
+   \(B^*X_0=\boldsymbol\Gamma\), with the actual invertible
+   comparison-scalar matrix \(\boldsymbol\Gamma\). Set
+   \(M=B^*B\), which is invertible. All blocks use these same
+   q coordinates; mixing blocks is allowed.
+3. The actual source index supplier for the fixed Y provides
+   nonsingular integralizers
+   \(U\in M_q(O_\iota)\) and
+   \(V\in M_q(O_{\iota^c})\), such that BU is integral at iota
+   and BV is integral at iota^c. If their determinant allowance is
+   e_p, retain
+   \(v_\iota(\det U)\le e_p\) and
+   \(v_{\iota^c}(\det V)\le e_p\).
+   One matrix is not assumed to remain integral after conjugation.
+   The source `IndexLe` writes its cleared tuple as
+   \(y'_i=\sum_k u_{ik}y_k\). Since B here is a column frame,
+   U is the transpose of that source clearing matrix u, and V is
+   the transpose of the corresponding matrix at iota^c. Their
+   determinant costs are unchanged; this is a transpose, not an
+   adjoint.
+4. A nonsingular comparison input matrix W_0 has been chosen such
+   that X_0 W_0 is genuinely integral at iota. Its columns belong to
+   the actual qualified-test module, with its closure under the
+   O_iota-linear combinations used below established. If a proposed
+   qualification is not such a module, that closure is an additional
+   hypothesis, not a consequence of output integrality. Its existing normalization and
+   determinant price are retained separately. Projected matching is
+   not substituted for this output-integrality hypothesis.
+5. The actual paired-integrality statement applies to these forms:
+   pairing the iota^c-integral columns BV with either BU or X_0 W_0
+   gives entries in O_iota. This hypothesis includes the actual
+   source class, gauge, and pairing normalization. It is not inferred
+   from positive definiteness of M.
+
+Algebraicity is not needed for the local valuation-ring elimination
+below. If this proposition is instead to be interpreted as a
+number-field lattice calculation, additionally assume that all
+entries of M, \(\boldsymbol\Gamma\), U,V,W_0 lie in one common
+conjugation-stable number field for this local instance. Then the
+finite elimination can be carried out in that field. This additional
+algebraicity hypothesis, and any uniform field or support assertion
+over the varying twists and places, is not supplied by the
+integer-span extension. The general source `embValRing` need not be
+a DVR; no ordinary module length or finite residue-field cardinality
+is used below.
+
+Define the two actual q by q matrices
+
+\[
+ G=V^*MU,\qquad H=V^*\boldsymbol\Gamma W_0.            \tag{7.2}
+\]
+
+The preceding paired-integrality hypothesis gives
+\(G,H\in M_q(O_\iota)\), and both are nonsingular. In particular
+the use of V at the conjugate place is essential: the entries of V^*
+are integral at iota.
+
+If the available pairing theorem instead gives integrality only
+after multiplication by an actual nonzero scalar kappa, use kappa G
+and kappa H in (7.2). Their quotient G^{-1}H is unchanged. All exact
+costs below are therefore unchanged, while the coarse upper bound
+using det G must include the additional q v_iota(kappa). No such
+normalizer is silently set to one.
+
+### 7.2. Explicit local inclusion
+
+Let
+
+\[
+ A=G^{-1}H
+   =U^{-1}M^{-1}\boldsymbol\Gamma W_0,\qquad
+ K=\{z\in O_\iota^q:Az\in O_\iota^q\}.              \tag{7.3}
+\]
+
+Equivalently, K is the exact preimage
+\(\{z\in O_\iota^q:Hz\in G O_\iota^q\}\).
+For z in this module, put
+
+\[
+ F_z=M^{-1}\boldsymbol\Gamma W_0z=U A z.
+\]
+
+Then \(F_z\in U O_\iota^q\subseteq O_\iota^q\). Thus YF_z
+lies in the local O_iota-span of the actual short frame, and BF_z
+is locally integral because it is an integral combination of the
+already integral columns BU. At the same time X_0 W_0 z remains an
+actual integral qualified output, and
+
+\[
+ \boldsymbol\Gamma W_0z=MF_z,\qquad
+ X_0W_0z-BF_z\in\operatorname{range}(B)^\perp.
+ \tag{7.4}
+\]
+
+The orthogonality is with respect to the actual complex inner product:
+applying B^* gives zero by the first equality. There is no assertion
+that the orthogonal projection itself preserves an integral lattice.
+
+This is local O_iota-span membership. The coefficients and the module
+K can depend on the place. In particular, (7.4) does not imply that
+YF_z is in the global Z-span of the original source family. The global
+integer-span extension may be used beforehand to supply the source
+index contract for the fixed global Y; it cannot be reapplied to
+F_z merely from the local membership just proved.
+
+### 7.3. Exact determinant loss without a DVR assumption
+
+Finite elimination over a valuation ring gives
+
+\[
+ A=P\,\operatorname{diag}(a_1,\ldots,a_q)\,Q,
+ \qquad P,Q\in\operatorname{GL}_q(O_\iota),\quad a_i\ne0.
+ \tag{7.5}
+\]
+
+Indeed at each step choose an entry of minimum valuation among the
+finitely many remaining nonzero entries. Every other entry divided
+by that pivot belongs to the valuation ring, so integral elementary
+row and column operations eliminate its row and column. Induction
+gives (7.5). This uses total divisibility of finitely generated ideals,
+not discreteness of the value group.
+
+Put
+
+\[
+ z_i=\begin{cases}1,&v_\iota(a_i)\ge0,\\
+                  a_i^{-1},&v_\iota(a_i)<0,
+       \end{cases}
+ \qquad Z=Q^{-1}\operatorname{diag}(z_1,\ldots,z_q).
+\]
+
+Then Z and AZ are integral at iota, and
+
+\[
+ K=Z O_\iota^q,\qquad
+ \tau_\iota:=v_\iota(\det Z)
+     =\sum_{i=1}^q\max\{0,-v_\iota(a_i)\},\qquad
+ |\iota(\det Z)|=e^{-\tau_\iota}.                      \tag{7.6}
+\]
+
+This is the exact additional determinant loss for the target
+U O_iota^q in (7.4). If an integral nonsingular Z' also satisfies
+AZ' integral, each of its columns lies in K, so Z'=Z R for an
+integral R. Consequently v_iota(det Z')>=tau_iota. In the source's
+index language, Z supplies a concrete `IndexDvd`-style determinant
+witness; it is not a claim about an ordinary module length.
+The sharpness is for these fixed U,W_0 and this target U O_iota^q;
+it is not an optimality claim over different integralizers or a
+larger admissible short module.
+
+Taking the columns of Z in (7.4) gives square matrices
+
+\[
+ W=W_0Z,\qquad F=UAZ\in M_q(O_\iota),\qquad
+ \boldsymbol\Gamma W=MF,
+\]
+
+with all columns of F actually in U O_iota^q. Thus the inclusion
+has been constructed, with the new multiplicative determinant
+factor precisely e^{-tau_iota} relative to the already priced W_0.
+This is a finite-place witness calculation. It supplies no independent
+Archimedean norm bound for the place-dependent matrices Z,W or F.
+If any of these matrices is used to change an Archimedean frame, its
+actual norm and determinant contribution must also be retained.
+
+### 7.4. The joint cost retains the comparison-scalar credits
+
+Let \(\mathcal J=G O_\iota^q+H O_\iota^q\). With P,Q,a_i
+from (7.5), put b_i=1 when v_iota(a_i)>=0 and b_i=a_i otherwise.
+Then
+
+\[
+ J=G P\operatorname{diag}(b_1,\ldots,b_q)
+\]
+
+is a basis matrix for this joint module: it follows from
+\(H=GA\) and
+\(O_\iota^q+A O_\iota^q
+  =P\operatorname{diag}(b_i)O_\iota^q\).
+Since G and H are integral, J is integral as well. Its determinant
+therefore has nonnegative valuation, and
+
+\[
+ \boxed{\tau_\iota
+       =v_\iota(\det G)-v_\iota(\det J)
+       \le v_\iota(\det G).}                              \tag{7.7}
+\]
+
+Equation (7.7) is a joint image/preimage computation. All blocks are
+combined before J is formed, and the actual
+\(\boldsymbol\Gamma W_0\) occurs in H. No per-block denominator
+sum replaces it. In particular the upper bound v_iota(det G) is not
+a necessary price: if H=G R with R integral, tau_iota=0 even when
+det G has large valuation.
+
+Without an additional pairing normalizer, the source integralizer
+allowances give only the coarse comparison
+
+\[
+ v_\iota(\det G)
+ =v_\iota(\det M)+v_\iota(\det U)
+                     +v_{\iota^c}(\det V)
+ \le v_\iota(\det M)+2e_p.                              \tag{7.8}
+\]
+
+They do not establish a bound for the exact loss tau_iota by the
+prescribed native allowance. To use this construction in the original
+global contract, one still needs an e'_p dominating these additional
+losses at every embedding required there, with its joint finite-subset
+sum, combined with the already charged normalizations, at most the
+available native budget. An eventual signed prime-prefix height
+bound is not that finite-subset estimate.
+
+Thus the remaining local term is explicit: it is (7.6), equivalently
+the determinant difference (7.7), for the actual G,H. This section
+proves neither its required uniform global bound nor the prerequisite
+lattice-preserving transfer from the full short-row chain to the
+single-lift comparison space. It does prove the claimed local
+inclusion with its exact joint determinant price, conditional on
+those stated actual inputs.

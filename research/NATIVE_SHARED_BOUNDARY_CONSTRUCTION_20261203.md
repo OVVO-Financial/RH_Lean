@@ -1,0 +1,296 @@
+# A common integral decoder on the original NNS address space
+
+## Claim and status
+
+This note proves the finite construction implemented in
+`NativeSharedBoundaryQuotient.lean`. One integer map on the original
+shared positive prefix recovers the layer coordinates for **every**
+admissible original width and every original depth profile. It has an
+integer right inverse, a bound in the actual counting metric, and an
+exact signed determinant reading with the existing angular price.
+
+This is a construction theorem, not the full native signed arithmetic
+completion. In particular, it does not identify the outside comparison
+vectors with a native integral module at its prescribed allowance.
+The separate already supplied complete source bounds remain established.
+They are not being presented as new consequences of this finite map.
+
+The implementation is submitted to the hosted native compiler, full
+type-and-proof dependency audit, and fresh kernel replay. This note's
+algebraic proof does not replace those receipts. No local Lean execution
+was performed.
+
+## 1. The original coordinates
+
+Fix the original heights h_0,...,h_r and put U=floor(h_0). For an
+admissible width v, the nonempty bands are
+
+\[
+ B_i(v)=(\lfloor h_{i+1}\rfloor,\lfloor h_i\rfloor]\cap\mathbb N
+ \quad(i<r),\qquad
+ B_r(v)=(\lceil v\rceil,\lfloor h_r\rfloor]\cap\mathbb N.
+\]
+
+They partition the original interval. Their upper endpoints
+b_i=floor(h_i) do not depend on v, and b_i belongs to B_i(v).
+Thus the endpoint read below uses existing rows; it adds no address.
+
+Let E_v repeat a layer coordinate at every original address in that
+layer. Let I_v insert the actual interval into {1,...,U}, with zero
+outside it. For a positive integer depth profile D, retain the original
+signed star
+
+\[
+ S_D e_j=D_j e_j-D_0e_0\quad(1\le j\le r).
+\]
+
+The original Hasse-translated star, inserted at its original addresses,
+is
+
+\[
+ X_{v,D}=I_vT_v(1)E_vS_D.                              \tag{1}
+\]
+
+Here T_v is the already established actual prime-exponent Hasse matrix
+on the interval. This is not an assertion that the full-prefix Hasse
+translate of a zero-extended vector has zero coordinates outside the
+interval. Equation (1) explicitly uses the original interval transport
+and then its original zero insertion.
+
+## 2. One decoder works at all widths
+
+Let T_U be the Hasse matrix on the whole positive prefix. Its inverse
+is T_U(-1), over the integers. Define one matrix
+
+\[
+ \boxed{L_{i,k}=T_U(-1)_{b_i,k}.}                       \tag{2}
+\]
+
+This definition depends on h, not on v or D. A reference admissible
+width is used in Lean only to certify membership of b_i in the prefix;
+`decoder_independent` proves that this choice does not change L.
+
+Let P_v read the existing upper endpoint of each interval band. The
+entries of the restricted Hasse matrix are the corresponding entries
+of the full-prefix matrix, so
+
+\[
+ LI_v=P_vT_v(-1).                                     \tag{3}
+\]
+
+The original interval is convex for divisibility. Consequently its
+restricted matrices satisfy the exact inverse identity
+T_v(-1)T_v(1)=I. This is `PhysicalJet.physical_inverse`, proved on the
+actual interval; it introduces no missing divisor rows. From (1)--(3),
+
+\[
+ LX_{v,D}
+ =P_vT_v(-1)T_v(1)E_vS_D
+ =P_vE_vS_D=S_D.                                      \tag{4}
+\]
+
+The last equality uses b_i in B_i(v). Equation (4) holds for every
+original admissible width with the **same** L.
+
+## 3. Integral splitting and the depth determinant
+
+Define the difference map
+
+\[
+ R(a)_j=a_j-a_0,
+ \qquad Q=RL.
+\]
+
+Then
+
+\[
+ \boxed{QX_{v,D}=K_D},\qquad
+ K_D=\operatorname{diag}(D_1,\ldots,D_r)+D_0\mathbf1\mathbf1^T.
+                                                               \tag{5}
+\]
+
+Choose one admissible original width v_0 and use its actual layer frame
+
+\[
+ J_0=I_{v_0}T_{v_0}(1)E_{v_0}.
+\]
+
+Equation (3) gives LJ_0=I. The integral map E_leaf(z)=(0,z) is a right
+inverse of R, so
+
+\[
+ Q(J_0E_{\rm leaf})=I.                                \tag{6}
+\]
+
+Thus L and Q are integrally split onto their stated targets. This
+claim concerns the common maps, not the determinant of their
+restriction to a particular depth star. That determinant is retained:
+
+\[
+ \boxed{\det K_D=Q_D:=\sum_{i=0}^r\prod_{j\ne i}D_j>0.} \tag{7}
+\]
+
+One proof of (7) appends the existing constant layer direction to S_D,
+then subtracts its zeroth row from the other rows. The resulting lower
+block is K_D. Expanding the original determinant in its first column
+gives the displayed sum. Equivalently, the matrix determinant lemma
+gives the same polynomial. The Lean proof uses the existing proved
+Schur determinant identities, including the case r=0.
+
+Repeated widths all have the same image K_D. Equation (6) therefore
+does not create independent source rank from repeated columns on the
+same shared address space.
+
+## 4. The actual metric price
+
+The Hasse column-mass bound gives |T_U(-1)_{a,k}|<=U. It follows from
+the binomial column sum 2^{Omega(k)} and 2^{Omega(k)}<=k<=U. Hence
+
+\[
+ |L_{i,k}|\le U,\qquad |Q_{j,k}|\le2U.
+\]
+
+For any real prefix vector z, Cauchy--Schwarz, summed over the actual
+rows, gives
+
+\[
+ \boxed{\|Lz\|_2^2\le(r+1)U^3\|z\|_2^2,\qquad
+        \|Qz\|_2^2\le4rU^3\|z\|_2^2.}                \tag{8}
+\]
+
+These are counting-metric bounds on the original prefix. They contain
+no factor counting the number of widths. The implementation obtains
+the entry cap from the public `physical_entry_cap` theorem applied to
+the single interval (0,U], then proves the rectangular energy bound.
+
+For completeness, the right section also has a direct paper bound.
+Zero insertion is an isometry, each layer has at most U addresses,
+and the established physical Hasse energy bound is U^4. Therefore
+
+\[
+ \|J_0a\|_2^2\le U^5\|a\|_2^2,
+ \qquad
+ \|J_0E_{\rm leaf}z\|_2^2\le U^5\|z\|_2^2.          \tag{9}
+\]
+
+Equation (9) is a deduction from the existing norm theorem, not a new
+root in the submitted Lean audit. Common fixed positive metric scalars
+multiply both sides of these energy inequalities. No changing scalar
+or unrelated metric has been silently canceled.
+
+## 5. Actual source images and their signed NNS reading
+
+Let Y be any actual r-column source frame and form the single forward
+map F=YQ. Equation (5) gives
+
+\[
+ FX_{v,D}=YK_D,
+ \qquad FX_{v,E}=YK_E.                                \tag{10}
+\]
+
+This is `source_realization`. Its algebraic statement holds over any
+commutative ring; it does not assume that Y has any arithmetic or
+shortness property. Those properties must come from an actual source
+producer when the formula is applied to that producer.
+
+For real Y of full column rank, the original four-part NNS
+reassembly `WheelNNS.coDiv` is the Gram matrix. Thus
+
+\[
+ \det\operatorname{coDiv}(YK_D)
+ =\det\operatorname{coDiv}(Y)\,Q_D^2.
+\]
+
+The same base determinant cancels exactly between the two profiles:
+
+\[
+ \frac12\log\det\operatorname{coDiv}(FX_{v,D})
+ -\frac12\log\det\operatorname{coDiv}(FX_{v,E})
+ =\log Q_D-\log Q_E.                                 \tag{11}
+\]
+
+Let l_i=|B_i(v)| and choose 0<m<=l_i for all i. The existing
+anchored-to-bare-star comparison gives
+
+\[
+ \left|\log Q_D-\log Q_E
+ -\bigl(\operatorname{logVolume}(B(v),D)
+       -\operatorname{logVolume}(B(v),E)\bigr)\right|
+ \le\frac12\left(\log\sum_i l_i-\log m\right).       \tag{12}
+\]
+
+The new `shared_relative_price` combines (10) with that established
+comparison. Both physical profiles keep their complete original rows
+and original depths. The Gram is computed from the realized columns;
+no norm is assigned to force (11).
+
+On the original block product, (12) is summed with the original
+multiplicities and normalization by the existing
+`SignSchurHandoff.originalGx_price`. This does not replace a Gram of
+overlapping columns by a block determinant product: these are distinct
+measurements, and the original `Gx` definition specifies the latter.
+Restored pivots, unserved primes and external rank-zero scalar factors
+remain in the complete certificate ledger.
+
+## 6. The source index transport and the remaining comparison
+
+The separately submitted source theorem
+`SourceShortFormIntegralSpan.short_forms_integral_span` extends the
+actual source producer's `IndexLe` bound to finite integer combinations
+at its unchanged source allowance. In particular, if Y consists of
+the required actual source images, YK_D and YK_E qualify by (7), with
+no inverse K_D and no new denominator cost. The generic theorem also
+covers rectangular integer recombinations.
+
+This is a finite-place statement. It does not identify source rank,
+source norm, source twist or the source allowance with the corresponding
+native objects. The companion anchored-family note constructs a real
+same-family comparison and explains this distinction quantitatively.
+
+The arithmetic transfer still needed by the proposed native fitted
+comparison can be expressed precisely. For the actual source frame
+B_theta, its Gram M_theta, and the original comparison output X_0,
+write B_theta^* X_0=Gamma_theta. Matching the projection of X_0 W with
+the short-frame output B_theta F requires
+
+\[
+ \Gamma_\theta W=M_\theta F,
+ \qquad F=M_\theta^{-1}\Gamma_\theta W.               \tag{13}
+\]
+
+Equations (2)--(12) provide the physical decoder and its metric price.
+They do not prove that the coefficients in (13) belong to the actual
+short module with the required native allowance, or that the resulting
+fitted determinant has the prescribed complete native signed reading.
+Integer-span stability applies after membership is established.
+
+Likewise, two separate source lower-volume inequalities cannot be
+subtracted to obtain a small native signed difference. In the anchored
+realization W_D=B_J+2c_D and W_E=B_J+2c_E. Crossing its lower bound for
+D with its upper bound for E and substituting R=c_D-c_E returns the
+original absolute inequality for c_D; it proves no additional relative
+estimate. This is an exact boundary of that attempted argument, not a
+claim that another native construction is impossible.
+
+## 7. Verification scope
+
+- The submitted native audit retains all nine previous star-quotient
+  roots and adds ten common-decoder roots: choice independence,
+  decoding, quotient, integral sections, surjectivity, realization,
+  both energy bounds and the original relative-volume price.
+- The audit inspects complete kernel types and proof bodies, requires
+  the named actual physical dependencies, and forbids the external
+  terminal or completed forward-height endpoints.
+- The workflow freshly compiles both new native files with warnings
+  fatal and replays the resulting audit module with `leanchecker
+  --fresh`. Dependency caching is only a build optimization; native
+  targets are still verified by Lake before the new proof check.
+- A separate exact integer check used U=36, endpoints (36,24,12),
+  lower widths 0,1,5,11 and profiles (3,5,7), (9,25,49), (1,1,1).
+  It checked the Hasse inverse, one common decoder, the integral layer
+  section, equation (5) and determinant (7). This finite check passed;
+  it is not being substituted for the universal proof or kernel replay.
+
+The code and this proof establish a concrete common integral NNS
+construction. Full native signed completion requires the additional
+quantitative arithmetic comparison just distinguished above.
