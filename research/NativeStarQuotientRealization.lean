@@ -24,6 +24,13 @@ namespace RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient
 
 open TrueZeroSchur SignSchurHandoff
 
+/-- The pinned ordinary matrix product with all three dimensions explicit.
+The body is exactly Mathlib's matrix `HMul` instance. Keeping this reducible
+avoids inference through unrelated matrix type synonyms. -/
+abbrev matrixProduct {I J K R : Type*} [Fintype J] [Mul R] [AddCommMonoid R]
+    (A : Matrix I J R) (B : Matrix J K R) : Matrix I K R :=
+  fun i k => dotProduct (fun j => A i j) (fun j => B j k)
+
 /-- The common integer quotient by the constant layer direction. -/
 def difference {r : ℕ} : Matrix (Fin r) (Fin (r+1)) ℤ :=
   fun i j => (if j=i.succ then 1 else 0)-(if j=0 then 1 else 0)
@@ -37,7 +44,7 @@ def amplitudeQuotient {r : ℕ} (D : Fin (r+1) → ℕ) : Matrix (Fin r) (Fin r)
   fun i j => (if i=j then (D i.succ:ℤ) else 0)+(D 0:ℤ)
 
 theorem difference_star {r : ℕ} (D : Fin (r+1) → ℕ) :
-    Matrix.mul (difference (r := r)) (star D) = amplitudeQuotient D := by
+    matrixProduct (difference (r := r)) (star D) = amplitudeQuotient D := by
   ext i j
   simp only [Matrix.mul_apply, difference, sub_mul, Finset.sum_sub_distrib]
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.sum_ite_eq',
@@ -84,7 +91,7 @@ def addressRead {r : ℕ} (S : Fin (r+1) → Finset ℕ)
 
 theorem addressRead_columns {r : ℕ} (S : Fin (r+1) → Finset ℕ)
     (hS : ∀ i, (S i).Nonempty) (D : Fin (r+1) → ℕ) :
-    Matrix.mul (addressRead S hS) (columns S D) = star D := by
+    matrixProduct (addressRead S hS) (columns S D) = star D := by
   ext i j
   simp only [Matrix.mul_apply, addressRead, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -94,7 +101,7 @@ theorem addressRead_columns {r : ℕ} (S : Fin (r+1) → Finset ℕ)
 def physicalQuotient {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) :
     Matrix (Fin r) (Address (bands h v)) ℤ :=
-  Matrix.mul (Matrix.mul (difference (r := r)) (addressRead (bands h v) hne))
+  matrixProduct (matrixProduct (difference (r := r)) (addressRead (bands h v) hne))
     (translation (PhysicalJet.profile h v hne) (-1))
 
 theorem physicalQuotient_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)

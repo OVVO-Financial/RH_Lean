@@ -98,8 +98,8 @@ The divisibility-convex interval inverse is already proved upstream. -/
 theorem decoder_inclusion {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) :
-    Matrix.mul (decoder h v₀ hne₀) (inclusion h v hne) =
-      Matrix.mul (boundaryRead h v hne)
+    matrixProduct (decoder h v₀ hne₀) (inclusion h v hne) =
+      matrixProduct (boundaryRead h v hne)
         (translation (profile h v hne) (-1)) := by
   ext i a
   simp only [Matrix.mul_apply, inclusion, boundaryRead, mul_ite, ite_mul,
@@ -114,7 +114,7 @@ theorem decoder_inclusion {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
 
 theorem boundaryRead_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (D : Fin (r+1) → ℕ) :
-    Matrix.mul (boundaryRead h v hne) (columns (bands h v) D) =
+    matrixProduct (boundaryRead h v hne) (columns (bands h v) D) =
       StarQuotient.star D := by
   ext i j
   simp only [Matrix.mul_apply, boundaryRead, ite_mul, one_mul, zero_mul,
@@ -125,14 +125,14 @@ theorem boundaryRead_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
 def sharedColumns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (D : Fin (r+1) → ℕ) :
     Matrix (Prefix ⌊h 0⌋₊) (Fin r) ℤ :=
-  Matrix.mul (inclusion h v hne)
-    (Matrix.mul (translation (profile h v hne) 1) (columns (bands h v) D))
+  matrixProduct (inclusion h v hne)
+    (matrixProduct (translation (profile h v hne) 1) (columns (bands h v) D))
 
 /-- The same decoder recovers every original width and every depth profile. -/
 theorem decoder_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (D : Fin (r+1) → ℕ) :
-    Matrix.mul (decoder h v₀ hne₀) (sharedColumns h v hne D) =
+    matrixProduct (decoder h v₀ hne₀) (sharedColumns h v hne D) =
       StarQuotient.star D := by
   rw [sharedColumns, ← Matrix.mul_assoc, decoder_inclusion,
     Matrix.mul_assoc, physical_decode, boundaryRead_columns]
@@ -140,12 +140,12 @@ theorem decoder_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
 def quotient {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) :
     Matrix (Fin r) (Prefix ⌊h 0⌋₊) ℤ :=
-  Matrix.mul (StarQuotient.difference (r := r)) (decoder h v₀ hne₀)
+  matrixProduct (StarQuotient.difference (r := r)) (decoder h v₀ hne₀)
 
 theorem quotient_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (D : Fin (r+1) → ℕ) :
-    Matrix.mul (quotient h v₀ hne₀) (sharedColumns h v hne D) =
+    matrixProduct (quotient h v₀ hne₀) (sharedColumns h v hne D) =
       amplitudeQuotient D := by
   rw [quotient, Matrix.mul_assoc, decoder_columns, difference_star]
 
@@ -156,7 +156,7 @@ def layers {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ) :
 
 theorem boundaryRead_layers {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) :
-    Matrix.mul (boundaryRead h v hne) (layers h v) = 1 := by
+    matrixProduct (boundaryRead h v hne) (layers h v) = 1 := by
   ext i j
   simp only [Matrix.mul_apply, boundaryRead, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -167,12 +167,12 @@ indicators at one fixed original width. -/
 def layerSection {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) :
     Matrix (Prefix ⌊h 0⌋₊) (Fin (r+1)) ℤ :=
-  Matrix.mul (inclusion h v₀ hne₀)
-    (Matrix.mul (translation (profile h v₀ hne₀) 1) (layers h v₀))
+  matrixProduct (inclusion h v₀ hne₀)
+    (matrixProduct (translation (profile h v₀ hne₀) 1) (layers h v₀))
 
 theorem decoder_section {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) :
-    Matrix.mul (decoder h v₀ hne₀) (layerSection h v₀ hne₀) = 1 := by
+    matrixProduct (decoder h v₀ hne₀) (layerSection h v₀ hne₀) = 1 := by
   rw [layerSection, ← Matrix.mul_assoc, decoder_inclusion, Matrix.mul_assoc,
     ← Matrix.mul_assoc (translation (profile h v₀ hne₀) (-1))
       (translation (profile h v₀ hne₀) 1),
@@ -183,7 +183,7 @@ def leafSection {r : ℕ} : Matrix (Fin (r+1)) (Fin r) ℤ :=
   fun i j => if i = j.succ then 1 else 0
 
 theorem difference_leafSection {r : ℕ} :
-    Matrix.mul (StarQuotient.difference (r := r)) (leafSection (r := r)) = 1 := by
+    matrixProduct (StarQuotient.difference (r := r)) (leafSection (r := r)) = 1 := by
   ext i j
   simp only [Matrix.mul_apply, leafSection, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -196,13 +196,13 @@ theorem difference_leafSection {r : ℕ} :
 def quotientSection {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) :
     Matrix (Prefix ⌊h 0⌋₊) (Fin r) ℤ :=
-  Matrix.mul (layerSection h v₀ hne₀) (leafSection (r := r))
+  matrixProduct (layerSection h v₀ hne₀) (leafSection (r := r))
 
 /-- The common shared-address quotient is integrally split. This does
 not assert that its restriction to a depth star is unimodular. -/
 theorem quotient_section {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) :
-    Matrix.mul (quotient h v₀ hne₀) (quotientSection h v₀ hne₀) = 1 := by
+    matrixProduct (quotient h v₀ hne₀) (quotientSection h v₀ hne₀) = 1 := by
   rw [quotient, quotientSection, Matrix.mul_assoc,
     ← Matrix.mul_assoc (decoder h v₀ hne₀) (layerSection h v₀ hne₀),
     decoder_section, Matrix.one_mul, difference_leafSection]
@@ -221,9 +221,9 @@ theorem source_realization {K I : Type*} [CommRing K] {r : ℕ}
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (D : Fin (r+1) → ℕ)
     (Y : Matrix I (Fin r) K) :
-    Matrix.mul (Matrix.mul Y ((quotient h v₀ hne₀).map (Int.castRingHom K)))
+    matrixProduct (matrixProduct Y ((quotient h v₀ hne₀).map (Int.castRingHom K)))
         ((sharedColumns h v hne D).map (Int.castRingHom K)) =
-      Matrix.mul Y ((amplitudeQuotient D).map (Int.castRingHom K)) := by
+      matrixProduct Y ((amplitudeQuotient D).map (Int.castRingHom K)) := by
   rw [Matrix.mul_assoc, ← Matrix.map_mul, quotient_columns]
 
 /-- Obtain the full-prefix entry bound from the existing actual physical
@@ -348,11 +348,11 @@ theorem shared_relative_price {I : Type*} [Fintype I] {r : ℕ}
     (hD : ∀ i, 0 < D i) (hE : ∀ i, 0 < E i)
     (Y : Matrix I (Fin r) ℝ) (hY : (WheelNNS.coDiv Y).det ≠ 0)
     (m : ℝ) (hm : 0 < m) (hmin : ∀ i, m ≤ ((bands h v i).card : ℝ)) :
-    let F := Matrix.mul Y ((quotient h v₀ hne₀).map (Int.castRingHom ℝ))
+    let F := matrixProduct Y ((quotient h v₀ hne₀).map (Int.castRingHom ℝ))
     |(Real.log (WheelNNS.coDiv
-        (Matrix.mul F ((sharedColumns h v hne D).map (Int.castRingHom ℝ)))).det / 2 -
+        (matrixProduct F ((sharedColumns h v hne D).map (Int.castRingHom ℝ)))).det / 2 -
       Real.log (WheelNNS.coDiv
-        (Matrix.mul F ((sharedColumns h v hne E).map (Int.castRingHom ℝ)))).det / 2) -
+        (matrixProduct F ((sharedColumns h v hne E).map (Int.castRingHom ℝ)))).det / 2) -
       (logVolume (bands h v) D - logVolume (bands h v) E)| ≤
       (Real.log (∑ i, ((bands h v i).card : ℝ)) - Real.log m) / 2 := by
   dsimp only
