@@ -178,6 +178,34 @@ theorem decoder_section {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
       (translation (profile h v₀ hne₀) 1),
     physical_inverse h v₀ hne₀, Matrix.one_mul, boundaryRead_layers]
 
+/-- The one shared decoder recovers the original layer section at every
+admissible width, independently of the width used to define the decoder. -/
+theorem decoder_common_section {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
+    (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
+    (hne : ∀ i, (bands h v i).Nonempty) :
+    matrixProduct (decoder h v₀ hne₀) (layerSection h v hne) = 1 := by
+  rw [decoder_independent h v₀ hne₀ v hne]
+  exact decoder_section h v hne
+
+/-- A common map realizes every coefficient matrix on the original
+layers, including the existing anchored matrices and rectangular stars.
+The output uses exactly the supplied r+1 source columns. -/
+theorem source_layer_realization {K I J : Type*} [CommRing K] {r : ℕ}
+    (h : Fin (r+1) → ℝ) (v₀ : ℝ)
+    (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
+    (hne : ∀ i, (bands h v i).Nonempty)
+    (Y : Matrix I (Fin (r+1)) K) (A : Matrix (Fin (r+1)) J K) :
+    matrixProduct (matrixProduct Y ((decoder h v₀ hne₀).map (Int.castRingHom K)))
+        (matrixProduct ((layerSection h v hne).map (Int.castRingHom K)) A) =
+      matrixProduct Y A := by
+  have hI : ((1 : Matrix (Fin (r+1)) (Fin (r+1)) ℤ).map (Int.castRingHom K)) =
+      (1 : Matrix (Fin (r+1)) (Fin (r+1)) K) :=
+    Matrix.map_one _ (map_zero (Int.castRingHom K)) (map_one (Int.castRingHom K))
+  rw [Matrix.mul_assoc,
+    ← Matrix.mul_assoc ((decoder h v₀ hne₀).map (Int.castRingHom K))
+      ((layerSection h v hne).map (Int.castRingHom K)) A,
+    ← Matrix.map_mul, decoder_common_section, hI, Matrix.one_mul]
+
 /-- The integer section z ↦ (0,z) of the difference quotient. -/
 def leafSection {r : ℕ} : Matrix (Fin (r+1)) (Fin r) ℤ :=
   fun i j => if i = j.succ then 1 else 0

@@ -6,6 +6,7 @@ on:
     paths:
       - research/NativeStarQuotientRealization.lean
       - research/NativeSharedBoundaryQuotient.lean
+      - research/NativePairedComparisonGram.lean
       - scripts/lean/NativeStarQuotientAudit.lean
       - .github/workflows/native-star-quotient.yml
   workflow_dispatch:
@@ -21,9 +22,9 @@ concurrency:
 
 jobs:
   check:
-    name: Original stars and shared boundary quotient, full audit and fresh replay
+    name: Original NNS quotient and paired comparison, full audit and fresh replay
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +34,7 @@ jobs:
         id: native_cache
       - name: Build and retain the exact native prerequisites
         env:
-          RHLEAN_RESEARCH_TARGETS: research/NativeSharedBoundaryQuotient.lean
+          RHLEAN_RESEARCH_TARGETS: research/NativePairedComparisonGram.lean
         run: python3 scripts/compile_research_import_closure.py --library-only
       # Retain successful prerequisites before checking the new leaf proof.
       # These are the existing source-pinned keys, scoped to this branch.
@@ -53,7 +54,7 @@ jobs:
       - name: Compile the original native import closure with warnings fatal
         uses: ./.github/actions/research-compile
         with:
-          targets: research/NativeSharedBoundaryQuotient.lean
+          targets: research/NativePairedComparisonGram.lean
           build-library: 'false'
           native-cache-ready: 'true'
       - name: Freshly compile the exact new proof and audit its dependencies
@@ -61,11 +62,13 @@ jobs:
           set -euo pipefail
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/research.NativeStarQuotientRealization.olean research/NativeStarQuotientRealization.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/research.NativeSharedBoundaryQuotient.olean research/NativeSharedBoundaryQuotient.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/research.NativePairedComparisonGram.olean research/NativePairedComparisonGram.lean
           cp scripts/alpoge_forward_height/ForwardHeightAudit.lean.in ForwardHeightAudit.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ForwardHeightAudit.olean ForwardHeightAudit.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/NativeStarQuotientAudit.olean scripts/lean/NativeStarQuotientAudit.lean 2>&1 | tee native-star-quotient-audit.log
           grep -F NATIVE_STAR_QUOTIENT_KERNEL_PASS native-star-quotient-audit.log
           grep -F NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS native-star-quotient-audit.log
+          grep -F NATIVE_PAIRED_COMPARISON_GRAM_KERNEL_PASS native-star-quotient-audit.log
       - name: Replay the new proof in a fresh kernel process
         run: lake env leanchecker --fresh NativeStarQuotientAudit
       - name: Preserve proof revision and diagnostics
@@ -82,5 +85,6 @@ jobs:
             native-star-quotient-*.closure.txt
             research/NativeStarQuotientRealization.lean
             research/NativeSharedBoundaryQuotient.lean
+            research/NativePairedComparisonGram.lean
             scripts/lean/NativeStarQuotientAudit.lean
 

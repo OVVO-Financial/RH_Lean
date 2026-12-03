@@ -300,13 +300,23 @@ claim that another native construction is impossible.
   axioms. This checks the finite-place integer-span supplier on the
   pinned compact source toolchain; it is not a native-file receipt.
 - The submitted native audit retains all nine previous star-quotient
-  roots and adds ten common-decoder roots: choice independence,
-  decoding, quotient, integral sections, surjectivity, realization,
-  both energy bounds and the original relative-volume price.
+  roots and adds twelve common-decoder roots: choice independence,
+  decoding, quotient, integral sections at every original width,
+  surjectivity, star and full-layer realizations, both energy bounds
+  and the original relative-volume price. The full-layer realization
+  covers the original anchored coefficient matrices with exactly
+  their supplied r+1 source columns.
+- It also checks five roots of `NativePairedComparisonGram.lean`:
+  the counting-metric specialization, the actual projected cross
+  pairing, its Gram, the retained source scalar, and the exact
+  amplitude-weighted determinant. The ambient Hermitian metric is
+  an explicit parameter. Their full closures include all eleven
+  helper and conclusion theorems in that file. This algebraic
+  construction supplies no finite-place allowance.
 - The audit inspects complete kernel types and proof bodies, requires
   the named actual physical dependencies, and forbids the external
   terminal or completed forward-height endpoints.
-- The workflow freshly compiles both new native files with warnings
+- The workflow freshly compiles all three new native files with warnings
   fatal and replays the resulting audit module with `leanchecker
   --fresh`. Dependency caching is only a build optimization; native
   targets are still verified by Lake before the new proof check.

@@ -873,11 +873,17 @@ scalar. The remaining arithmetic condition is a joint determinant
 price for actual integralizers. This section computes that condition;
 it does not assert that its price fits the original native budget.
 
-All assertions below are paper Hermitian linear algebra and uses of
-the stated source contracts. They are not an extension of the real
-`coDiv` Lean theorem in `NativeStarQuotientRealization.lean` or
-`NativeSharedBoundaryQuotient.lean`. Equality of complete determinants
-does not assert an entrywise metric identity or an isometry of frames.
+The complex Gram core of (9.8), including its full source scalar and
+arbitrary square amplitude matrices, is implemented in
+`NativePairedComparisonGram.lean` and submitted to the native audit
+and fresh replay. That file also proves the projected cross-pairing
+identity. It retains the supplied ambient Hermitian metric as an
+explicit parameter and assumes the original source Gram is
+nonsingular. The source-contract instantiation and
+finite-place arguments below remain paper proofs with their stated
+hypotheses. They are not assertions that a complex source frame has
+the original real `coDiv` entrywise metric. Equality of complete
+determinants does not assert an isometry of frames.
 
 ### 9.1. Keep the fixed table map and its normalization
 
@@ -1453,3 +1459,288 @@ gives \(2(s+a-m)\log p\ge0\). Dropping P_M would hide the
 cost which bought that local credit. This example verifies the
 normalization accounting; it is not evidence that the actual
 calibrated family has no better joint estimate.
+
+## 10. The literal prime-by-prime arithmetic dictionary
+
+This section compares the actual source jet bounds with the native
+depths, rather than identifying their scalar conclusions. It finds
+an exact capacity-shaped term in the source top ask and an explicit
+remaining determinant-content condition. It does not change the
+source-backed scalar estimate already proved in recovery section 19.
+
+The source references below are to `lsernau/grh-lean` at
+`72fead102f663d5c7a407964a13dc0cf9d977207`, under
+`grh-compact/src/`. Source parameters are distinguished from the
+native variable X and its integer calibration.
+
+### 10.1. Top ask and forcedPart are different explicit sums
+
+Let T be the source's `D.thick`, let
+\(g_{p,e}=D.\mathrm{placeOfInt}(-p^e)\), and put
+\(\omega_p=(1-\chi_K(p))/2\). An exponent is live when
+\(e>0\) and either e is odd or p is the ramified prime d.
+`New/Data/AdmissibleData.lean::nominalWeight` has exactly two values:
+
+\[
+ w(\sigma)=\begin{cases}a/x,&\sigma\in T,\\
+                         a/x_1,&\sigma\notin T.
+          \end{cases}
+\]
+
+Consequently `New/Curve/LiveSum.lean::localAsk` gives the following
+literal decomposition of the top ask:
+
+\[
+ \operatorname{ask}_p(a,\tau)=\omega_p\sum_{e\ \rm live}
+ \left[
+  \mathbf1_{g_{p,e}\tau\in T}\frac a x(x/p^e-1)_+
+ +\mathbf1_{g_{p,e}\tau\notin T}\frac a{x_1}(x_1/p^e-1)_+
+ \right].                                             \tag{10.1}
+\]
+
+For an inert prime, a top whose first partner is thick, and the
+scale identification X=x, the e=1 summand satisfies
+
+\[
+ \left\lfloor\frac{cX}{a}\,
+          \frac a x(x/p-1)\right\rfloor
+      =\lfloor cX/p\rfloor-c=d_p.                     \tag{10.2}
+\]
+
+Here c is the native integer scale and p<=X. This is an actual
+capacity match, conditional on the stated scale and partner match.
+For ramified primes the factor omega is 1/2; for split primes it is
+zero. The other source summands in (10.1) remain present. In
+particular p>=sqrt(x) does not eliminate thin-partner terms with
+\(p^e<x_1\). Summing over tops retains the actual counts of thick
+and thin partners, not one copy of every prime by declaration.
+
+The forced part uses y=w(sigma), rather than y=a. Since x<=x_1,
+only a thick-to-thin transition can contribute. If
+
+\[
+ N_{p,e}=\#\{\sigma\in T:g_{p,e}\sigma\notin T\},
+ \qquad X_F=x_1/x,
+\]
+
+the same definitions give exactly
+
+\[
+ F(p)=\mathrm{forcedPart}(p)
+   =\omega_p\frac a{x_1}
+        \sum_{e\ \rm live}N_{p,e}(X_F/p^e-1)_+.
+ \tag{10.3}
+\]
+
+For p>=sqrt(X_F), only e=1 can contribute. Matching this term to
+the native d_p would require the different scale identification
+X=X_F and would still retain N_{p,1} and a/x_1. It must not be
+substituted for the top-ask match (10.2). The source chain asks
+`LiveSum.lean::gain` for
+
+\[
+ m_{\rm src}\left(
+       \sum_{\tau\in\mathrm{tops}}\operatorname{ask}_p(a,\tau)
+                         +k_{\rm src}F(p)\right);
+\]
+
+both source multiplicities remain. Identifying the corresponding
+native incidence population is a further requirement.
+
+There is also an exact factorial description of the source direction
+cost. Put \(n_H=b_1+h_2\), \(n_L=b_2+h_2\),
+\(t_T=|T|\), and f=|Phi|. The definitions `w`, `jetSize`,
+`dirCost`, and `New/Columns/SizeEstimates.lean::primeSum_eq_sum_localAsk`
+give
+
+\[
+ \begin{split}
+ \mathrm{dirCost}
+ &=\log[(n_H!)^{t_T}(n_L!)^{f-t_T}]
+    -[t_Tn_H+(f-t_T)n_L]\log(\Omega/g)\\
+ &\hspace{12mm}-2\sum_{p<x_1}F(p)\log p .
+ \end{split}                                           \tag{10.4}
+\]
+
+The sum is over primes; Omega is `P.bigOmega D.s` and
+g is `D.gProd`. In particular F(p) is a real threshold bound, not
+itself an asserted integer valuation. The period term in (10.4) is
+an Archimedean term.
+
+### 10.2. The native calibrated valuation is an address sum
+
+Retain recovery (19.2), with \(m=4\lfloor X/4\rfloor\),
+\(n=m/2\), \(c=\lfloor\sqrt X\rfloor\), and
+\(b_k=\lfloor cH_m(k)\rfloor\) on n<k<m. Define the actual
+integer address weight
+
+\[
+ w_m(k)=\begin{cases}
+  2c-b_{m-k},&0<k<n,\\
+  c,&k=n,\\
+  b_k,&n<k<m.
+ \end{cases}
+\]
+
+Then the literal calibrated integer and its valuation are
+
+\[
+ J_{\rm cal}=\prod_{1\le k<m}k^{w_m(k)},\qquad
+ h_p=\sum_{e\ge1}\sum_{\substack{r\ge1\\rp^e<m}}w_m(rp^e).
+ \tag{10.5}
+\]
+
+For every original high prime with m<p^2 this is simply
+\(h_p=\sum_{rp<m}w_m(rp)\). The condition holds on the original
+sufficiently large high-prime population. The definition of H_m
+retains its even/fourfold Mobius-split terms and the fixed
+integral calibration; it is not the two-valued source weight.
+
+Write \(s_p=\beta_p-\alpha_p\). With remainders
+\(r_D=d_p-6\lfloor d_p/6\rfloor\) and
+\(r_H=(h_p-6)_+-6\lfloor(h_p-6)_+/6\rfloor\), both in
+\(\{0,\ldots,5\}\), the original definitions give exactly
+
+\[
+ 6s_p=(h_p-6)_+-d_p+r_D-r_H.                         \tag{10.6}
+\]
+
+Thus the part beyond the capacity match is the full address sum
+(10.5), together with the displayed rounding and fixed-six terms.
+It is not F(p). For example, take X=4p for an odd prime p>4. The
+three multiples p,2p,3p have weights summing to 3c, so h_p=d_p=3c
+and s_p=-1. If p is split in the source CM field, F(p)=0.
+This rules out identifying these individual quantities directly;
+it does not rule out a comparison including the other terms of
+(10.4).
+
+Equations (10.5)--(10.6) concern the complete original
+\(P^*(X)=\{p:\sqrt X\le p,\ p+1\le X\}\). Passing to served
+source partners cannot drop the original unserved valuations,
+restored pivots, or rank-zero scalar factors. The complete
+calibration to G_z includes all proper powers and the real Euler
+centering \(-X\log X+(1+\gamma_{\rm Euler})X\), with its
+already stated error. That equality of global weighted sums is
+not a primewise valuation credit for the finite-subset eta budget.
+
+### 10.3. What the source coefficient witness actually controls
+
+`New/Rows/GluedFormTheta.lean::depth_indicator_jet` fixes degrees
+\(w(\sigma)\le n_\sigma\le w(\sigma)+x^{42}\), and constructs
+one nonzero t with all conjugates bounded by
+\(\exp(fm_{\rm src}b/k_{\rm src})\). For every required prime,
+embedding and modulus it then chooses an indicator datum x_0 and
+a multi-index alpha of those degrees such that
+
+\[
+ p^{-F(p)}\le
+ \left|\jmath\left(
+ \frac{\kappa_0^{12}}t\prod_\sigma n_\sigma!\,
+                         a_{\alpha,x_0}\right)\right|.
+ \tag{10.7}
+\]
+
+Here a is a coefficient of the actual CM `Space.jetSeries` on
+\(\operatorname{Hom}(I_1,I_{12})\), with the stated
+`modDatum`, vacuum vector and jet scale. The construction of t
+includes
+\(g^{24f}\prod_\sigma\mathrm{depthLossInt}(n_\sigma)\),
+where `New/Curve/DepthPairs.lean::depthLossInt` is the square of an
+ascending factorial of length \(\lceil60b/k_{\rm src}\rceil\).
+Those factors are not native Hasse coefficients or free units.
+
+`New/Rows/HeckeValueHeight.lean::heightLe_inv_ratio` transports
+(10.7) into a rank-one test pairing. Write N_cl for the actual
+number of U(1) classes at `D.chosenLevel`, and z_theta for the
+relevant `Pair.trivialLift`. The proof supplies a fixed nonzero V,
+\(|\sigma V|\le e^{B_0}\), and actual test forms for which
+
+\[
+ |\jmath V|p^{-F(p)}\le
+ \left|\jmath\left(
+    N_{\rm cl}^{2}
+    \frac{\langle\Xi,z_\vartheta\rangle}
+         {q_2.\mathrm{ratio}(\vartheta)}\right)\right|.
+ \tag{10.8}
+\]
+
+V is chosen as a root of the product of the actual untwisted
+`intAlgPart` factors and t over the finite tame-character family.
+Combining the two conjugate tests with `rank_one_bound` gives the
+literal finite inequality used in its height witness:
+
+\[
+ \left|\jmath\left(
+  V\overline V\,
+  \frac{(q_2.\mathrm{ratio}(\vartheta)/\|z_\vartheta\|)^2}
+       {N_{\rm cl}^{3}}\right)\right|
+       \le e^{\beta_p}p^{2F(p)}.                      \tag{10.9}
+\]
+
+The source's further norm and Hecke-factor identities turn this
+into the reciprocal height used in section 9. All of V, N_cl,
+the factorials, and the period normalization participate. Neither
+N_cl nor the source's separate level prime `D.N` is a native
+incidence count or a native base prime by definition.
+
+The quantifier and matrix distinctions are concrete. Equation
+(10.7) selects one coefficient depending on the prime and embedding;
+(10.8) selects one rank-one test. The eta in (9.11) is the
+determinant content of a fixed full d-column B/glK frame. Choosing
+K from the varying coefficient witness changes C=Y*AK; simply
+repeating that coefficient does not prove a nonzero full minor.
+The outputs in (10.8) are the rank-one L-value auxiliary forms, not
+the full-chain B_mu output or a specified comparisonForm_j table.
+
+### 10.4. The joint inequality after these substitutions
+
+The native gain fit gives a fully explicit finite credit. At its
+selected unit root, a layer with owner prime p has
+\(v_p(s_i)=\beta_i-\alpha_i\), and
+
+\[
+ v_p(M_i s_i)=\max(\alpha_i,\beta_i)+\beta_i-\alpha_i\ge0.
+ \tag{10.10}
+\]
+
+The other conjugate root can only increase this valuation. For
+the original restored-product block of section 9.4, the selected
+native credit is therefore
+
+\[
+ A_p=\left[r\,v_p(Q)+v_p(\Delta)
+       +\sum_{i:p_i=p}
+          (\max(\alpha_i,\beta_i)+\beta_i-\alpha_i)\right]\log p.
+ \tag{10.11}
+\]
+
+In general set
+\(A_{p,\jmath}=-\tfrac12\log|
+\jmath(\mathcal D_\vartheta(\overline\chi\chi)^k)|\) and
+\(T_{p,\jmath}=-\tfrac12\log\eta_{\vartheta,\jmath}\).
+After multiplying over the complete actual block population,
+(9.13) is precisely
+
+\[
+ T_{p,\jmath}-A_{p,\jmath}\le e_p.                  \tag{10.12}
+\]
+
+The pairing bill can be added as b_p/2 here, or paid separately,
+but not both. Thus the required sharp nonnegative joint allowance
+uses the supremum, over the required twists and embeddings at p,
+of the positive part of this difference, before summing over p.
+
+The calculations above identify A explicitly and match a genuine
+piece of the source top ask to the native capacity. They do not
+bound T by those same capacities: (10.7)--(10.9) contain a selected
+coefficient and a rank-one ratio, not the determinant of the fixed
+comparison table whose integralizers define T. The source
+`SizeEstimates.lean::allowedLoss` also budgets nonsplit primes below
+x_1 and the separate level prime D.N; its upper allowance alone
+does not identify the actual eta losses with the high native
+prime-power support. Multiplying the supplied formulas before
+taking positive parts therefore leaves T explicitly in (10.12).
+A compatible full-minor or actual lattice-image identity would
+permit that final substitution. The scalar identities alone do
+not establish it, and no impossibility of such an identity is
+claimed here.
