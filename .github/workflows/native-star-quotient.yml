@@ -15,7 +15,9 @@ permissions:
 
 concurrency:
   group: native-star-quotient-${{ github.ref }}
-  cancel-in-progress: false
+  # Every current run checks the full old and new root set. Superseded
+  # research revisions need not block verification of the corrected head.
+  cancel-in-progress: true
 
 jobs:
   check:

@@ -22,17 +22,19 @@ was performed.
 
 ## 1. The original coordinates
 
-Fix the original heights h_0,...,h_r and put U=floor(h_0). For an
+Fix the original heights h_0,...,h_r and put U=⌊h_0⌋₊. Floors and
+ceilings here are the natural-number floor and ceiling used in Lean,
+clamped at zero. For an
 admissible width v, the nonempty bands are
 
 \[
- B_i(v)=(\lfloor h_{i+1}\rfloor,\lfloor h_i\rfloor]\cap\mathbb N
+ B_i(v)=(\lfloor h_{i+1}\rfloor_+,\lfloor h_i\rfloor_+]\cap\mathbb N
  \quad(i<r),\qquad
- B_r(v)=(\lceil v\rceil,\lfloor h_r\rfloor]\cap\mathbb N.
+ B_r(v)=(\lceil v\rceil_+,\lfloor h_r\rfloor_+]\cap\mathbb N.
 \]
 
 They partition the original interval. Their upper endpoints
-b_i=floor(h_i) do not depend on v, and b_i belongs to B_i(v).
+b_i=⌊h_i⌋₊ do not depend on v, and b_i belongs to B_i(v).
 Thus the endpoint read below uses existing rows; it adds no address.
 
 Let E_v repeat a layer coordinate at every original address in that
@@ -238,7 +240,8 @@ The separately submitted source theorem
 `SourceShortFormIntegralSpan.short_forms_integral_span` extends the
 actual source producer's `IndexLe` bound to finite integer combinations
 at its unchanged source allowance. In particular, if Y consists of
-the required actual source images, YK_D and YK_E qualify by (7), with
+the required actual source images, YK_D and YK_E qualify by the integral
+matrix formula (5), with
 no inverse K_D and no new denominator cost. The generic theorem also
 covers rectangular integer recombinations.
 
