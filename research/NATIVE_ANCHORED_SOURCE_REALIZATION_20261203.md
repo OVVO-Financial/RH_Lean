@@ -16,8 +16,20 @@ these actual-family images. It does not supply a new small bound for
 the native signed difference directly from the native arithmetic.
 The source-backed complete-certificate bound and its calibration were
 already available in the recovery note, section 19. They are not newly
-closed here. No claim of full native signed closure or new Lean
-verification is made.
+closed here. No claim of full native signed closure or Lean verification
+of this anchored proposition is made. The separate source integral-span
+extension has passed fresh compilation, full dependency auditing and
+fresh kernel replay at commit
+`2484fece357bbe165d4bd9015e6e742719996d3d`; see
+[the verification job](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47012737464/job/143934466077).
+
+Sections 7--8 give a local module route and its exact finite-place
+cost. Section 9 gives a different paired, positive-Gram construction
+that retains the source comparison scalar and avoids the projected
+short-module membership requirement. Its actual joint integralizer
+cost remains to be bounded within the original native allowance.
+These later constructions distinguish that remaining arithmetic
+obligation from the explicit determinant identities proved here.
 
 The cited source inputs are the pinned nonterminal short-family,
 integer-span index, and `Data.integral_forms_long` contracts, as used
@@ -686,3 +698,758 @@ lattice-preserving transfer from the full short-row chain to the
 single-lift comparison space. It does prove the claimed local
 inclusion with its exact joint determinant price, conditional on
 those stated actual inputs.
+
+## 8. The larger local source-image module has a uniform supplier
+
+The selected-Y target in section 7 is not the only module allowed by
+the source. The proof of `Data.short_forms` already gives the following
+stronger local statement. This is a paper extraction of its existing
+`IndexDvd.sup` argument, not a new submitted Lean theorem.
+The source identifiers below refer to `lsernau/grh-lean`, commit
+`72fead102f663d5c7a407964a13dc0cf9d977207`, under `grh-compact/src`.
+
+### 8.1. Uniform local image-module proposition
+
+Fix the source data D, its actual positive rational q and maps
+\(B_s=q\,D.\mathrm{projectedPoincare}(s)\), and the same finite
+translate set t. These are fixed before the prime, embedding, twist,
+or finite family of rows. At a prime p and embedding iota, put
+
+\[
+ \mathcal C_{p,\iota}
+  =\{\phi\in D.\mathrm{ramifiedColumns}:
+                \phi\in D.\mathrm{integralColumns}_{\iota}\},
+ \qquad
+ \mathscr M_{t,p,\iota}
+  =\sum_{s\in t} B_s(\mathcal C_{p,\iota}).            \tag{8.1}
+\]
+
+The first condition is understood through the actual ramified-column
+subtype map. These are O_iota-modules. In particular the second is
+the whole local integral image module, not the local span of a
+previously selected short basis. The integer span of the global
+`Set.image2 (B ·) t D.integralRamified` is contained in it.
+
+Let c_col=dim_C D.Column, and set
+
+\[
+ e_p=|t|c_{\rm col}\,D.\mathrm{allowedLoss}(p)\log p.
+ \tag{8.2}
+\]
+
+For every prime p, every iota above p, every admissible source twist
+vartheta prime to p, every finite n, and every tuple
+\(y:\operatorname{Fin}n\to D.\mathrm{rows}\) whose entries belong
+to \(\mathscr M_{t,p,\iota}\), there is a matrix
+\(u\in M_n(O_\iota)\) such that
+
+\[
+ |\iota(\det u)|\ge e^{-e_p},\qquad
+ D.\Theta_\vartheta\left(\sum_k u_{ik}y_k\right)
+      \in\operatorname{integralForms}_{\iota}
+ \quad\text{for every }i.                              \tag{8.3}
+\]
+
+The same explicit e_p works for every such tuple, irrespective of
+its number of generators or its dependence on the place. The source
+bound `sum_allowedLoss_mul_log_le` gives, with the source's original
+nonprime convention,
+
+\[
+ \sum_{p\in U}e_p\le |t|c_{\rm col}D.\mathrm{budget}
+ \quad\text{for every finite }U.                       \tag{8.4}
+\]
+
+For the original selected translates, this is at most
+\(5d\log(1+b^2)D.\mathrm{budget}\). This remains a source
+allowance, not an identification with the prescribed native allowance.
+No short-norm bound is asserted for arbitrary members of this larger
+module; the source's specially chosen short spanning family and its
+Archimedean estimate remain separate inputs.
+
+**Proof provenance.** In `New/Columns/LocalStatement.lean`,
+`Data.exists_indexDvd_Bmu_divisible` supplies, for fixed p and iota,
+an integral column submodule S with `IndexDvd` dividing p^ell,
+\(\ell\le D.\mathrm{allowedLoss}(p)c_{\rm col}\).
+Importantly, this same S works for every twist prime to p and every
+`IsGoodDatum` Psi, before those data are chosen. Take the integer
+beta and the rational q exactly as in `Data.short_forms`; their
+p-adic valuations cancel the stated B_mu divisibility.
+
+Restrict S to the ramified columns. `Data.seesaw` supplies its actual
+good datum for each twist, and
+`Data.goodProjTranslate_mem_integralForms` transports the resulting
+integrality to each B_s image under the full chain Theta. The same
+`IndexDvd.comap` and `IndexDvd.sup` calls used in `short_forms` now
+apply to an arbitrary finite tuple in the module (8.1), rather than
+only to members of the global image set. The clearing determinant
+divides the corresponding p-power with exponent at most |t|ell.
+This proves (8.3); the displayed common e_p and the original
+allowed-loss sum prove (8.4).
+
+Thus local, place-dependent tuples can use this supplier once their
+membership in (8.1) is proved: the summable bound has been chosen
+uniformly before the tuple. This is a direct use of the underlying
+local module argument. It does not deduce global integer-span
+membership from local coefficients or change the quantifiers of the
+already compiled integer-span endpoint without proof.
+
+### 8.2. What the actual comparison construction supplies
+
+The available larger module does not yet identify the comparison
+output as one of its images. The literal source domains and targets
+are:
+
+| Construction | Domain | Output |
+| --- | --- | --- |
+| B_s | Ramified columns on X_0 | `D.rows`, the good forms on Y_0 at the source principal level |
+| `D.Bμ vartheta Psi` | `D.Column` | Algebraic forms on Y_m after the full m-step definite chain and `restrictToY` |
+| `D.Theta vartheta` | `D.rows` | The full-chain realization on Y_m at its actual `lastResLevel` |
+| `comparisonForm j vartheta` | `Tables j` | `(D.auxPair vartheta j).FormV`, on V_j=I_(r+t) at its auxiliary-pair level |
+| `goodLift vartheta j` | Good forms on W_j | That same auxiliary-pair form space on V_j |
+
+Here the r,t,m in the space names are the source parameters, not the
+native star rank or the finite translate set in (8.1).
+
+`New/Exchange/CrudeModularData.lean` defines B_mu as the full chain
+followed by `restrictToY`. `New/Trace/GoodIdempotent.lean` defines
+the auxiliary pair with W=W_j and V=I_(r+t). In
+`New/Rows/ComparisonForms.lean`, the comparison output is instead
+a class sum of product forms built from `lineMultiplier` and the
+input table. Its proved identity is
+
+\[
+ u_\vartheta^*gl_\vartheta
+       =\gamma_\vartheta A,                            \tag{8.5}
+\]
+
+with A a common surjection from tables to good forms on W_j.
+The source seesaw identity is a different equality: the full-chain
+image of a Poincare generator agrees with B_mu for the good datum
+it constructs; good-projection translates are then accounted for by
+`iota_goodProjTranslate_apply`.
+
+The all-good-data quantifier in the divisibility theorem permits any
+proved `IsGoodDatum` in that full-chain construction. It does not
+change B_mu's column domain, its Y_m target or its output level,
+and it does not by itself express gl_j or X_0 as B_mu of a locally
+integral ramified column. Nor does the seesaw theorem assert that
+every good Psi has the same Poincare-image identity. The comparison
+identity (8.5) concerns an adjoint; it is not such an integral
+preimage assertion.
+
+For example, after an actual compatible transfer T_j from the row
+space to good forms on W_j has been supplied, the concrete sufficient
+membership for the projected comparison is
+
+\[
+ (T_jY)M_\vartheta^{-1}\boldsymbol\Gamma_\vartheta
+                 W_{0,\vartheta}O_\iota^q
+       \subseteq T_j(\mathscr M_{t,p,\iota}).             \tag{8.6}
+\]
+
+This allows the entire module (8.1), including its generators beyond
+the selected Y. The present source comparison-form and seesaw
+identities do not establish (8.6). `GoodFormTransfer.lean` proves
+equal Hecke traces, determinants, dimensions and eigensystem
+occurrence on Y_0 and W_j; those statements do not themselves
+construct T_j with the required local-module property. A new direct
+full-chain comparison could also address the membership without
+choosing this particular transfer route.
+
+Consequently the whole-image-module avenue remains available and
+has the uniform supplier (8.3)--(8.4). The unresolved assertion for
+this application is the actual comparison-output membership, not a
+restriction that forces use of the smaller selected-Y lattice.
+
+## 9. Keeping the actual comparison form in the paired determinant
+
+There is a second route which does not require the projected
+membership equation of section 7. The actual comparison form can
+remain in the two existing sectors, with its source comparison scalar
+retained. The mixed determinant, and also a projected positive Gram
+determinant, then have an exact native reading multiplied by that
+scalar. The remaining arithmetic condition is a joint determinant
+price for actual integralizers. This section computes that condition;
+it does not assert that its price fits the original native budget.
+
+All assertions below are paper Hermitian linear algebra and uses of
+the stated source contracts. They are not an extension of the real
+`coDiv` Lean theorem in `NativeStarQuotientRealization.lean` or
+`NativeSharedBoundaryQuotient.lean`. Equality of complete determinants
+does not assert an entrywise metric identity or an isometry of frames.
+
+### 9.1. Keep the fixed table map and its normalization
+
+At the pinned source revision
+`72fead102f663d5c7a407964a13dc0cf9d977207`,
+`New/Rows/ComparisonForms.lean::exists_comparison_forms` supplies
+
+\[
+ u_\vartheta^*gl_\vartheta=\gamma_\vartheta A,
+ \qquad A:\mathrm{Tables}\longrightarrow\mathrm{goodForms}
+ \quad\hbox{surjective}.                              \tag{9.1}
+\]
+
+The source and target here are the single-lift spaces listed in
+section 8.2. Choose an actual injective d-column frame Y in that
+domain, and a fixed d-column table map K. Put
+
+\[
+ B_\vartheta=u_\vartheta Y,\qquad
+ X_\vartheta=gl_\vartheta K,\qquad
+ C=Y^*AK.
+\]
+
+Assume C is invertible. Then the actual identity is
+
+\[
+ B_\vartheta^*X_\vartheta=\gamma_\vartheta C
+      =:\Gamma_\vartheta.                            \tag{9.2}
+\]
+
+In particular C is not silently replaced by the identity. The
+normalized table section used in recovery section 16.6 is
+
+\[
+ K_0=A^*(AA^*)^{-1}Y(Y^*Y)^{-1},\qquad Y^*AK_0=I_d.
+ \tag{9.3}
+\]
+
+The inverses exist by surjectivity of A and injectivity of Y.
+For its actual table metric this section has
+
+\[
+ K_0^*K_0=(Y^*Y)^{-1}Y^*(AA^*)^{-1}Y(Y^*Y)^{-1}.
+ \tag{9.4}
+\]
+
+Formula (9.3) supplies a right inverse over the complex field. It
+does not supply integrality in the table gauges. The repaired
+smaller-cut testedness and algebraic realization established in
+recovery sections 16--20 are needed when this particular section is
+used as a qualified comparison family; they are not asserted for an
+arbitrary K merely from (9.2).
+
+One may use the concrete source normalization \(\gamma_1=1\).
+Its provenance is the proof of `exists_comparison_forms`, which
+chooses \(\gamma_\vartheta=\overline{\kappa_1/\kappa_\vartheta}\)
+after proving every \(\kappa_\vartheta\ne0\). This normalization
+does not remove C or make K integral. The theorem's interface states
+the nonzero scalar and its relative squared norm; the additional
+baseline equality here refers to that displayed concrete choice.
+
+The same source contract proves that \(gl_\vartheta\zeta\) is
+integral away from the twist conductor when the input table satisfies
+the stated conjugate Weyl-gauge integrality. Its norm statement is
+
+\[
+ h\,(gl_1\zeta).\mathrm{normSqAt}(\sigma)
+ \le e^{2r_{\rm src}B_0}
+             \sum_a\mathrm{weylNormSq}(\sigma\circ\zeta_a),
+ \qquad h=\mathrm{smallHookNumber}.                  \tag{9.5}
+\]
+
+For \(\zeta=Kz\), this carries the actual table-map norm of K.
+For K_0, that norm includes (9.4). No estimate by the physical
+Hasse-frame norm follows just from (9.5). Conversely the determinant
+argument below does not require a separate column-norm estimate for
+K_0: its baseline determinant is known exactly. Its finite-place
+integralization still has to be paid.
+
+### 9.2. The mixed identity and its positive-Gram realization
+
+Keep one original completed physical block, including both existing
+sectors and their original anchors. Use the recovery notation
+
+\[
+ J=TE,\quad H=J^*J,\quad\Delta=\det H>0,
+ \quad A_M,A_D,A_\vartheta\in GL_d(\mathbb C),
+ \quad A_o=A_D.
+\]
+
+Here the A's must be the actual specified native amplitude matrices,
+with their proved fitted reading. They are not inferred from a
+source theta action. Let \(a_M=\det A_M\),
+\(a_\vartheta=\det A_\vartheta\), and keep the original positive
+rational metric scalars \(q_+,q_-\). Define
+
+\[
+ \mathcal D_\vartheta
+  =(q_+q_-)^d\Delta^2
+        \overline{a_Ma_\vartheta}\,a_Ma_\vartheta.
+ \tag{9.6}
+\]
+
+This is the complete physical Gram determinant. In particular its
+unsigned factor \(a_M\) has not been canceled. On the two copies of
+the actual source output space corresponding to those same sectors,
+put
+
+\[
+ \begin{split}
+ U_\vartheta&=\operatorname{diag}
+  (\sqrt{q_+}B_\vartheta A_M,
+          \sqrt{q_-}X_\vartheta H A_\vartheta),\\
+ V_\vartheta&=\operatorname{diag}
+  (\sqrt{q_+}X_\vartheta A_M,
+          \sqrt{q_-}B_\vartheta H A_\vartheta).
+ \end{split}
+\]
+
+Taking determinants of their cross Gram gives exactly
+
+\[
+ \det(U_\vartheta^*V_\vartheta)
+   =\mathcal D_\vartheta
+        \overline{\det C}\det C\,
+        (\overline{\gamma_\vartheta}\gamma_\vartheta)^d.
+ \tag{9.7}
+\]
+
+Indeed the two diagonal cross-Gram blocks contain respectively
+\(\Gamma_\vartheta\) and \(\Gamma_\vartheta^*\). Their
+determinants multiply as in (9.7), whether or not C or H commute.
+The part of X orthogonal to B disappears from this mixed pairing.
+For K_0 and the concrete \(\gamma_1=1\), its baseline determinant
+is exactly \(\mathcal D_o\).
+
+There is also a realization using a positive Gram, so one need not
+first formalize a new two-map version of `one_determinant_paired`.
+Write \(M_\vartheta=B_\vartheta^*B_\vartheta\) and
+
+\[
+ \widehat X_\vartheta=P_{\operatorname{range}B_\vartheta}X_\vartheta
+             =B_\vartheta M_\vartheta^{-1}\Gamma_\vartheta.
+\]
+
+Replace X by \(\widehat X\) in U and call the resulting frame
+\(\widehat U\). Then
+
+\[
+ \det\operatorname{Gram}(\widehat U_\vartheta)
+   =\mathcal D_\vartheta
+      \overline{\det C}\det C\,
+      (\overline{\gamma_\vartheta}\gamma_\vartheta)^d.
+ \tag{9.8}
+\]
+
+This follows by canceling \(\det M_\vartheta\) between the two
+Gram blocks. The comparison scalar is retained: there has been no
+division by \(\gamma_\vartheta\). The complete frame has rank
+2d, the fixed input can remain \(\operatorname{diag}(A_M,A_D)\),
+and the varying map uses the actual factor
+\(A_\vartheta A_D^{-1}\), as in recovery section 20.1.
+
+Using the unprojected positive Gram instead of (9.7) or (9.8) would
+introduce a different quantity. If
+\(X=BM^{-1}\Gamma+E\), \(B^*E=0\), its extra factor is
+
+\[
+ \frac{\det M\det(X^*X)}{|\det\Gamma|^2}
+   =\det\bigl(I+(E\Gamma^{-1}M^{1/2})^*
+                       (E\Gamma^{-1}M^{1/2})\bigr)\ge1.
+ \tag{9.9}
+\]
+
+No bound for this factor is needed in (9.7)--(9.8), and it cannot
+simply be omitted when using the unprojected positive Gram. These
+are determinant comparisons in the stated metrics; no assertion
+that the source frame has the physical entrywise Gram is made.
+
+### 9.3. Actual integralizers and the exact paired recovery price
+
+Fix the prime and required embedding \(\jmath\), with
+\(\jmath^c=\jmath\circ\mathrm{conj}\). Choose nonsingular
+actual integralizers at the two places:
+
+\[
+ B W_{B,\jmath},\quad X W_{X,\jmath}
+       \text{ integral at }\jmath,
+ \qquad
+ B W_{B,\jmath^c},\quad X W_{X,\jmath^c}
+       \text{ integral at }\jmath^c.
+\]
+
+The X families retain whatever qualified-test witnesses are used.
+These are integralizers of the actual output forms, including the
+class representatives and Weyl gauges. An integral matrix acting
+on coefficients alone does not supply these assertions.
+
+For each fixed twist and prime, choose one representative from every
+orbit of embeddings under \(\jmath\mapsto\jmath^c\). Define the
+following two target bases once for each such pair, with the displayed
+swapped assignment at its conjugate. This gives one coherent family
+of paired targets. The orbits have no fixed point: an embedding of
+the algebraic numbers cannot identify i with -i.
+
+For the projected frame (9.8), take target bases
+
+\[
+ \Xi_\jmath=\operatorname{diag}
+    (BW_{B,\jmath},\widehat XW_{X,\jmath}),\qquad
+ \Xi_{\jmath^c}=\operatorname{diag}
+    (\widehat XW_{X,\jmath^c},BW_{B,\jmath^c}).
+ \tag{9.10}
+\]
+
+Both lie in the same original \(L\oplus L\), with
+\(L=\operatorname{range}B\). Their cross pairings are pairings
+of the actual integral B and X families, since
+\(B^*\widehat X=B^*X\). If the actual class/Weyl metric gives
+paired integrality, the O-linear spans of these targets have the
+integrality required by the paired determinant theorem. Otherwise
+the actual determinant denominator bill must be retained. Denote a
+bound on the cross-pairing determinant by \(e^{b_p}\), uniformly
+over the required embeddings. A class-based paired-integrality
+estimate for these actual output spaces is one way to obtain b_p.
+It uses the corresponding class and Weyl normalization and does
+not require the separate `DenominatorLe` hypotheses.
+
+Alternatively, suppose `DenominatorLe` is available at the embedding
+where the determinant is estimated for this same cut L. To obtain
+\(b_p=2d r_{\rm src}\beta_p\), require the actual first families
+\(XW_{X,\jmath^c}\) and \(BW_{B,\jmath^c}\) to be integral
+at every embedding above p. Require the second families
+\(BW_{B,\jmath}\) and \(XW_{X,\jmath}\) to be integral at
+the selected place and to satisfy the required testedness relative
+to \(L^\perp\). Apply the denominator bound to the two diagonal
+pairing blocks. The first block can use its unprojected first
+family X because its second family lies in L. The second block
+uses B against the projection of X. These all-place and cut
+hypotheses are additional to the per-place integralizer assertions
+above. Use this bill or a valid class-based bill; do not charge
+both when only one is used.
+
+Define the actual positive recovery-content factor
+
+\[
+ \eta_{\vartheta,\jmath}=
+ |\jmath(\det W_{B,\jmath}\det W_{X,\jmath})|
+ |\jmath^c(\det W_{X,\jmath^c}\det W_{B,\jmath^c})|.
+ \tag{9.11}
+\]
+
+Let \(R_\jmath,R_{\jmath^c}\) recombine the columns of
+\(\widehat U\) into (9.10). Direct block multiplication gives
+
+\[
+ |\jmath\det R_\jmath|\,
+ |\jmath^c\det R_{\jmath^c}|
+       =\frac{\eta_{\vartheta,\jmath}}
+                    {|\jmath\mathcal D_\vartheta|}.
+ \tag{9.12}
+\]
+
+For the conjugate target the first recovery block contains
+\(M^{-1}\Gamma\), and the second contains
+\(\Gamma^{-1}M\). Their determinants cancel. What survives is
+exactly the four actual integralizer determinants in (9.11), along
+with the full native coefficient determinant in (9.6). The source
+row convention transposes these recovery matrices and does not
+change their determinant.
+
+For the original complementary exponent k and the actual chosen
+complement scalar chi, the paired determinant lower-bound condition
+is therefore exactly
+
+\[
+ \boxed{\quad
+  \log|\jmath(\mathcal D_\vartheta
+                     (\overline\chi\chi)^k)|
+          -\log\eta_{\vartheta,\jmath}\le 2e_p.
+ \quad}                                                   \tag{9.13}
+\]
+
+The same e_p must work uniformly for every required twist and
+embedding; it is chosen before those choices. In addition one needs
+\(\sum_{p\in U}e_p\le\delta\) for every finite U, and a uniform total bill
+\(\sum_{p\in U}b_p\le B_{\rm pair}\) when the pairing is not
+integral. One can instead incorporate \(b_p/2\) into e_p; the
+same cost must not be charged twice. A determinant bound with
+\(b_p\ne0\) uses the same determinant-integrality proof with
+that explicit right side; it is not the literal zero-bill hypothesis
+of the already checked theorem.
+
+These formulas require no equation \(\Gamma W=MF\), no membership
+in the selected short-row module, and no assertion that an orthogonal
+projection preserves an output lattice. They still require the
+actual B and X integralizers and their quantitative price.
+
+When their finite adjusted coordinate tables have full rank, the
+saturation construction gives an especially explicit version. Let
+\(\Pi_{B,\jmath}\) and \(\Pi_{X,\jmath}\) be the maximum norms
+of their full-size minors at the indicated place. For the saturated
+integralizers,
+
+\[
+ \eta_{\vartheta,\jmath}^{-1}
+   =\Pi_{B,\jmath}\Pi_{X,\jmath}
+      \Pi_{B,\jmath^c}\Pi_{X,\jmath^c}.
+ \tag{9.14}
+\]
+
+Thus (9.13) is a concrete joint minor-content inequality, not an
+unpriced statement that a dual frame exists. The original field and
+gauge hypotheses of that saturation construction remain necessary.
+
+Formula (9.14) describes saturation for the stated local integrality
+conditions. If the chosen `DenominatorLe` route requires simultaneous
+integrality at all embeddings above p, its actual stronger
+integralizers and their determinant prices must be used. Independently
+optimal local integralizers do not acquire that all-place property
+without proof.
+
+### 9.4. The candidate height bound, with every contribution retained
+
+In this subsection take o=1 and use the concrete source normalization
+\(\gamma_1=1\) described in section 9.1.
+
+Put \(c_C=\overline{\det C}\det C\). Suppose its actual
+all-conjugate baseline bound is
+\(\lvert\sigma(c_C)\rvert\le e^{\alpha_C}\); for K_0 one
+can take \(c_C=1\), \(\alpha_C=0\). Let
+\(\alpha_{\rm phys}\) be the original complete physical baseline
+determinant allowance. If (9.13) has the stated finite-subset bound,
+the paired determinant argument applied to (9.8) gives
+
+\[
+ \operatorname{HeightLe}\left(
+   \alpha_{\rm phys}+\alpha_C+2\delta+k g_\chi+B_{\rm pair},
+   \frac{\mathcal D_\vartheta}{\mathcal D_o}
+                 |\gamma_\vartheta/\gamma_o|^{2d}\right).
+ \tag{9.15}
+\]
+
+Here \(g_\chi\) is a proved height bound for \(|\chi|^{-2}\).
+The source comparison factor has not disappeared. At an actual
+source fit, `New/Rows/HeckeValueHeight.lean` proves
+
+\[
+ \operatorname{HeightLe}\left(g_\gamma,
+         |\gamma_{(\theta_\iota)^j}/\gamma_1|^{-2}\right),
+ \qquad
+ g_\gamma=10m_{\rm src}x^{999}
+       +k_{\rm src}(6B_0-\mathrm{dirCost}).
+\]
+
+This is `heightLe_inv_heckeValueProd_div`, using the relative squared
+norm identity in (9.1); its \(k_{\rm src}\) is not the native
+complement count k. Multiplication in `HeightLe` consequently gives
+
+\[
+ \boxed{\quad
+ \operatorname{HeightLe}\left(
+  \alpha_{\rm phys}+\alpha_C+2\delta+k g_\chi
+                       +B_{\rm pair}+d g_\gamma,
+  \mathcal D_\vartheta/\mathcal D_o\right).
+ \quad}                                                   \tag{9.16}
+\]
+
+For several actual source components replace \(d g_\gamma\) by
+the corresponding sum over their actual dimensions and fit
+families. This is a genuine surviving source term in the candidate
+bound. Its use does not identify the source chi of `crude_rows`
+with a native metric scalar, nor does it change the proved native
+reciprocal reading of \(\mathcal D_\vartheta/\mathcal D_o\).
+
+For clarity, specialize to the restored-product gain-fit instance
+of recovery section 22, retaining its actual restored-anchor scales
+and norm ledger. There
+
+\[
+ \mathcal D_o=Q^{2d}\Delta^2(P_M P_D)^2,\qquad
+ d=r+1,\quad k=2,\quad g_\chi=-\log Q,\quad
+ \delta_Q=r\log\operatorname{den}(Q),
+\]
+
+and the proved native inverse reading has height
+\(-2\log P_E\). If the actual (9.13) allowance satisfies
+\(\delta\le\delta_Q+E_{\rm int}\), product-formula
+nonnegativity applied to (9.16) and that inverse reading yields
+
+\[
+ \boxed{\quad
+ \log(P_D/P_E)\ge
+  -\log P_M-\log\Delta-r\log\operatorname{num}(Q)
+  -\tfrac12\alpha_C-E_{\rm int}
+  -\tfrac12 B_{\rm pair}-\tfrac12 d g_\gamma.
+ \quad}                                                   \tag{9.17}
+\]
+
+This displays the candidate additional source gain and all the
+costs that accompany it. It does not remove P_M. It is a
+specialization to the already specified gain fit, not a new claim
+that any anchored determinant has that reciprocal reading.
+
+For the complete original matrix population use the product of all
+\(\mathcal D_b\), all \(c_{C,b}\), and all actual integralizer
+determinants before bounding (9.13). This retains same-prime
+cross-block credits. The native allowance is the original
+\(\delta_Q=\sum_b r_b\log\operatorname{den}(Q_b)\), and
+the physical contribution in (9.17) is
+\(\sum_b[\log P_{M,b}+\log\Delta_b+
+r_b\log\operatorname{num}(Q_b)]\). Replace the source term by
+\(G_\gamma=\sum_b d_b g_{\gamma,b}\), use the joint
+\(\alpha_C,E_{\rm int},B_{\rm pair}\), and retain the old
+complement count. If the original certificate has an outside
+rank-zero or unserved scalar factor \(R_{\rm out}\), the bound
+for \(\log R_{\rm all}\) has the additional explicit term
+\(+\log R_{\rm out}\) on the right, since
+\(R_{\rm all}=R_{\rm out}\prod_b(P_{D,b}/P_{E,b})\).
+Its existing separate reading and bound are still required. No
+partner row or anchor is inserted for such a factor. The original
+four-to-two-sector change, including its finite factors at 2, and
+any later bare-star/angular conversion keep their existing costs.
+
+### 9.5. What is paid and the exact remaining estimate
+
+The original native fit calculation pays the first term of (9.13):
+the full product \(P_M P_s\) is integral, and the prescribed
+metric-denominator allowance is \(\delta_Q\). The source supplies
+the comparison identity, the input-gauge implication for actual
+comparison-form integrality, the norm bound (9.5), and the reciprocal
+height used in (9.16). The source index supplier can pay actual B
+integralizers only where its domain, realization and local-module
+hypotheses have genuinely been matched. Section 8 does not match
+the single-lift comparison output to `B_mu` merely by its uniform
+all-good-data quantifier.
+
+What has not been proved for the retained physical family is the
+additional joint estimate in (9.13), with the actual four
+integralizers and any pairing bill, at the original available
+finite-subset budget. In the normalized version, the first literal
+unavailable implication is that K_0 satisfies the comparison input
+gauge, or that its failure is compensated by the other integralizer
+and native coefficient determinants within that budget. An explicit
+algebraic right inverse in (9.3) is not that implication. The
+stronger sufficient assertion \(\eta\ge1\) would remove this
+additional cost when the pairing bill is zero, but it is not needed
+and is not supplied: the actual joint inequality can use native
+same-prime divisibility credits.
+
+There is a useful check on normalizing C. If one starts with K and
+then replaces it by \(K C^{-1}\), the same actual integral output
+forms use
+\(W_{X,\jmath}'=C W_{X,\jmath}\) and its conjugate-place
+counterpart. Consequently
+
+\[
+ c_C'=1,\qquad
+ \eta_{\vartheta,\jmath}'=|\jmath(c_C)|
+                              \eta_{\vartheta,\jmath}.
+ \tag{9.18}
+\]
+
+The factor removed from the baseline is thus present in the finite
+recovery price. When c_C is rational, its complete signed
+Archimedean/finite change is exactly accounted for by the product
+formula; the required finite-subset allowance still has to be
+recomputed from its positive local parts. For general algebraic
+normalization the corresponding embeddings and norm must be kept.
+One cannot keep the improved baseline and silently reuse the old
+integralizers.
+
+Finally, paired integrality itself gives
+\(|\jmath(\overline{\det\Gamma}\det\Gamma)|\eta
+\le e^{b_p}\). This supplies a lower bound on the needed content
+loss when the comparison scalar has a pole, not the upper bound
+on that loss required by (9.13). It does not prove universal
+cancellation of the source gain: the actual native coefficient
+divisibility can still pay part or all of that loss. Thus this route
+avoids the projected short-module membership requirement and
+retains a potential source gain, while leaving a precise joint
+finite-budget assertion to prove for the actual original family.
+
+### 9.6. A source-only price cannot leave a free negative gain
+
+There is an exact limitation on estimating the new costs separately
+from the native coefficients. It does not rule out the joint
+same-prime estimate (9.13).
+
+**Proposition.** Keep the actual B,X,C of section 9, with C invertible
+and the concrete baseline \(\gamma_o=1\). Assume:
+
+1. \(\lvert\sigma(\overline{\det C}\det C)\rvert
+   \le e^{\alpha_C}\) for every required complex automorphism.
+2. At every required prime and pair of embeddings there are actual
+   B and X integralizers as in (9.10)--(9.11), with the qualification
+   hypotheses of the chosen pairing bound. Their cross-pairing
+   determinant has norm at most \(e^{b_p}\).
+3. A bound independent of the native amplitudes pays their recovery
+   content: \(-\log\eta_{\vartheta,\jmath}\le2e_{B,p}\),
+   with \(\sum_{p\in U}e_{B,p}\le\tau\) and
+   \(\sum_{p\in U}b_p\le B_{\rm pair}\) for every finite U.
+4. The actual source family satisfies
+   \(\operatorname{HeightLe}(g_\gamma,
+      |\gamma_\vartheta/\gamma_o|^{-2})\).
+
+Then
+
+\[
+ \boxed{\alpha_C+2\tau+B_{\rm pair}+d g_\gamma\ge0.}
+ \tag{9.19}
+\]
+
+**Proof.** Apply the same paired determinant argument to the auxiliary
+source frame
+\(\operatorname{diag}(B,BM^{-1}\Gamma)\), taking identity
+amplitudes and metrics and complement exponent zero. This is an
+auxiliary source calculation, not a change to the measured native
+family. Its Gram determinant is
+\(\overline{\det C}\det C\,|\gamma_\vartheta|^{2d}\),
+and its paired recovery product is precisely eta. The assumptions
+therefore give
+
+\[
+ \operatorname{HeightLe}(\alpha_C+2\tau+B_{\rm pair},
+                         |\gamma_\vartheta/\gamma_o|^{2d}).
+\]
+
+Multiply by the d-th power of assumption 4. The resulting family is
+the constant 1. `HeightLe.nonneg` proves (9.19). The proof also
+works for a joint block population with the corresponding source
+height sum. It does not assume that a place-dependent integralizer
+preserves the Archimedean metric.
+
+In particular, if K is an actual integral table frame at all the
+required places, the comparison-form contract permits
+\(W_{X,\jmath}=I\). One still pays C's baseline price and the
+actual B-integralizers. Paying these by a standalone source bound
+and then multiplying by the reciprocal gamma height cannot produce
+a net negative additional allowance. A useful improvement must
+instead exploit (9.13) before separating its native and source
+terms. For nonnegative local source loss t and negative native
+term a, the saving between the separated and joint positive parts
+is exactly
+\(a_++t-(a+t)_+=\min(-a,t)\). This is where actual native
+prime-power divisibility could pay a source loss. Matching those
+terms requires information about their locations and sizes, not
+only separate global upper bounds.
+
+**Sanity check, not a counterexample to the arithmetic family.**
+Take a prime p and integers \(a,m\ge0\). In one-dimensional
+standard Hermitian spaces set Y=K=1, \(gl_\vartheta=1\),
+\(A=C=p^a\), and \(B_o=p^a\). At the selected prime use
+\(B_\vartheta=p^{a-m}\), \(\gamma_\vartheta=p^{-m}\);
+at other primes use the baseline values and gamma=1. These satisfy
+the comparison identity with integral K and comparison output.
+The exact baseline price is \(\alpha_C=2a\log p\). The minimal
+B-integralizer at p is \(p^{(m-a)_+}\), so
+\(\tau=(m-a)_+\log p\), with no pairing bill. The inverse gamma
+family has the explicit height bound \(g_\gamma=-2m\log p\).
+Thus
+
+\[
+ \alpha_C+2\tau+g_\gamma
+       =2(a-m)_+\log p\ge0.                         \tag{9.20}
+\]
+
+If a fixed unsigned coefficient \(P_M=p^s\) is added in this
+scalar model, its native local divisibility pays the whole source
+loss at zero extra finite allowance only when
+\(s\ge(m-a)_+\). Its retained Archimedean contribution then
+gives \(2(s+a-m)\log p\ge0\). Dropping P_M would hide the
+cost which bought that local credit. This example verifies the
+normalization accounting; it is not evidence that the actual
+calibrated family has no better joint estimate.

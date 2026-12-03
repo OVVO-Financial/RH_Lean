@@ -250,8 +250,8 @@ source norm, source twist or the source allowance with the corresponding
 native objects. The companion anchored-family note constructs a real
 same-family comparison and explains this distinction quantitatively.
 
-The arithmetic transfer still needed by the proposed native fitted
-comparison can be expressed precisely. For the actual source frame
+One route to the native fitted comparison asks for an arithmetic
+transfer. For the actual source frame
 B_theta, its Gram M_theta, and the original comparison output X_0,
 write B_theta^* X_0=Gamma_theta. Matching the projection of X_0 W with
 the short-frame output B_theta F requires
@@ -263,9 +263,23 @@ the short-frame output B_theta F requires
 
 Equations (2)--(12) provide the physical decoder and its metric price.
 They do not prove that the coefficients in (13) belong to the actual
-short module with the required native allowance, or that the resulting
-fitted determinant has the prescribed complete native signed reading.
-Integer-span stability applies after membership is established.
+short module with the required native allowance, or identify a source
+twist with a native change of depth profile. Integer-span stability
+applies after membership is established. Section 8 of the companion
+[anchored-family note](NATIVE_ANCHORED_SOURCE_REALIZATION_20261203.md)
+also supplies the larger local image module and its uniform source
+allowance; membership in that module suffices for that route.
+
+Equation (13) is not necessary for every possible construction.
+Section 9 of the companion note gives a second, positive-Gram
+realization which retains the actual comparison output and source
+scalar. It avoids (13) by using paired target families. Its determinant
+is exactly the complete physical determinant times the actual source
+comparison factor. Its remaining quantitative hypothesis is the joint
+finite-place price of the four actual source/comparison integralizers,
+including any pairing denominator. That price has not been proved to
+fit the original native allowance. The explicit construction does not
+permit replacing actual integralizer determinants by free unit factors.
 
 Likewise, two separate source lower-volume inequalities cannot be
 subtracted to obtain a small native signed difference. In the anchored
@@ -277,6 +291,14 @@ claim that another native construction is impossible.
 
 ## 7. Verification scope
 
+- The separate source integral-span extension at commit
+  `2484fece357bbe165d4bd9015e6e742719996d3d` passed fresh compilation,
+  its full dependency audit and `leanchecker --fresh` in
+  [run 47012737464, job 143934466077](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47012737464/job/143934466077).
+  Each audited endpoint had 152,735 declarations in its dependency
+  closure and only `propext`, `Classical.choice`, and `Quot.sound` as
+  axioms. This checks the finite-place integer-span supplier on the
+  pinned compact source toolchain; it is not a native-file receipt.
 - The submitted native audit retains all nine previous star-quotient
   roots and adds ten common-decoder roots: choice independence,
   decoding, quotient, integral sections, surjectivity, realization,
