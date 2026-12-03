@@ -71,7 +71,7 @@ theorem observedFrame_from_fourChannels {I C : Type*}
   ext s j
   cases s <;>
     simp [observedFrame, SignSchurHandoff.observations, Matrix.fromBlocks] <;>
-    push_cast <;> ring
+    ring
 
 /-- The fixed difference of the two physical decoder slots. -/
 def differenceDecoder {R I K : Type*} [CommRing R]
