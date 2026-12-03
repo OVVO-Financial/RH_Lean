@@ -333,7 +333,8 @@ theorem exists_unit_capacityRoot {K : Type*} [NormedField K] [IsUltrametricDist 
     exact_mod_cast RHLean.Analysis.NativePositiveTwist.root_product p
   have hs : ι (RHLean.Analysis.NativePositiveTwist.upper p : ℂ) +
       ι (RHLean.Analysis.NativePositiveTwist.lower p : ℂ) = 2 * ι (p : ℂ) + 1 := by
-    simpa using congrArg ι hsC
+    rw [two_mul] at hsC ⊢
+    simpa only [map_add, map_one] using congrArg ι hsC
   have hp : ι (RHLean.Analysis.NativePositiveTwist.upper p : ℂ) *
       ι (RHLean.Analysis.NativePositiveTwist.lower p : ℂ) = (ι (p : ℂ)) ^ 2 := by
     simpa using congrArg ι hpC
