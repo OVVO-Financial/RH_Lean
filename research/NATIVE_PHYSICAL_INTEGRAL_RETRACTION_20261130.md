@@ -367,9 +367,10 @@ be proved for this actual mixed matrix. The source Auerbach construction
 normalizes `inner(f_a,gl_theta^* z)`, not the different physical table.
 Using a square anchored family can factor the common `M_p` algebraically,
 but must retain the original anchor amplitudes, index, complement count
-and norm price; it cannot silently replace the star consumer. Inserting
-a mixed-matrix inverse also requires its independent integral and norm
-price. The physical `r U^14` bound does not price the source synthesis
+and norm price; it cannot silently replace the star consumer. Section 6.2
+constructs a fixed canonical dual and proves that the auxiliary Auerbach
+basis cancels. Its actual finite and real changes must be retained jointly;
+a separate inverse bound is not required when those changes cancel. The physical `r U^14` bound does not price the source synthesis
 map, and the source scalar `gamma_theta` has not been identified with
 the native depth reading or the original short-module inclusion.
 
@@ -384,6 +385,178 @@ retraction with a proved norm price and an unchanged complete coefficient
 table. It removes a physical projection obstruction while making the
 remaining qualified arithmetic compatibility precise. It proves no new
 RH criterion and changes no production acceptance gate.
+
+### 6.2. A fixed canonical dual removes the auxiliary Auerbach matrix
+
+The matrix in section 6.1 is not an intrinsic obstruction to matching a
+coefficient table. Here is a direct construction on the actual source
+spaces. It also isolates what changes when the native primal frame
+varies with its selected twist.
+
+Use the baseline normalization of the mixed-pairing note, section 2:
+\(A=u_1^*g_1\) and \(\gamma_1=1\). Keep that common surjection
+\(A:\mathcal T\to U\), the actual lifts \(u_\theta\), comparison maps
+\(g_\theta=\mathrm{gl}_\theta\), and scalars \(\gamma_\theta\ne0\), with
+\[
+ u_\theta^*g_\theta=\gamma_\theta A,\qquad K=AA^*>0.
+\]
+The source proves that \(g_\theta(A^*y)\) is tested for every \(y\in U\).
+This is qualification relative to the original full lift range. It
+does not automatically assert qualification for a smaller retained
+cut's orthogonal complement.
+
+Let \(W:\mathbb C^n\to U\) be a fixed injective retained coordinate
+frame in that actual good-form space. This is not an assertion that an
+arbitrary physical frame already has such an identification. Put
+\[
+ G_W=W^*KW,\qquad
+ R_W=A^*W G_W^{-1},\qquad
+ X_\theta=u_\theta W,\qquad
+ \widehat Z_\theta=H g_\theta R_W,
+ \tag{6.2.1}
+\]
+where \(H\) is the unchanged source hook factor. The construction uses
+no locally chosen Auerbach basis. Since \(K>0\) and \(W\) is injective,
+\(G_W>0\), so its inverse exists. Every column of \(\widehat Z_\theta\)
+is source-tested, because \(R_W=A^*(WG_W^{-1})\) and the tested space is
+a complex linear subspace. Direct multiplication proves
+\[
+ \boxed{X_\theta^*\widehat Z_\theta
+              =H\gamma_\theta I_n,\qquad
+        R_W^*R_W=G_W^{-1}.}
+ \tag{6.2.2}
+\]
+The first identity also proves that both displayed frames have rank
+\(n\). It does not identify \(n\) with a near-full source row dimension.
+
+The anchored-source note, section 9.1, already gives a normalized table
+\[
+ R_0=A^*K^{-1}W(W^*W)^{-1},\qquad W^*AR_0=I_n.
+\]
+The choice in (6.2.1) is the minimum-norm table right inverse, in the
+original source metric. More precisely, for any \(S\) with \(W^*AS=I_n\),
+write \(E=S-R_W\). Then
+\[
+ W^*AE=0,\quad R_W^*E=G_W^{-1}W^*AE=0,\quad
+ \boxed{S^*S=G_W^{-1}+E^*E\succeq G_W^{-1}.}
+\]
+This includes \(S=R_0\). Thus there is no benefit, in this table metric,
+to an arbitrary larger right inverse. This comparison removes an
+avoidable original-embedding cost; it does not by itself prove an
+improvement at all conjugates or in the finite marked lattices.
+
+In the square case of section 6.1, with \(W=Y\),
+\(M_p=Y^*KB_p\) and \(V_{\theta,p}=Hg_\theta A^*B_p\), the same
+construction is exactly
+\[
+ V_{\theta,p}M_p^{-1}
+   =Hg_\theta A^*K^{-1}(Y^*)^{-1}.
+ \tag{6.2.3}
+\]
+The auxiliary \(B_p\) cancels. Its dependence on the chosen finite place
+is therefore not an unavoidable obstruction in this route.
+
+The normalization is not a claim of integrality of the displayed
+columns. Its actual finite and archimedean changes can be retained
+exactly. Write \(Z_\theta=Hg_\theta A^*W\); then
+\(\widehat Z_\theta=Z_\theta G_W^{-1}\). At a finite place \(v\), use
+the original marked ambient lattice and let
+\[
+ t_v(B)=\log\max_I|\det B_I|_v
+\]
+be the full \(n\)-minor content of a rank-\(n\) column frame in its
+actual integral coordinates. Whenever the source endpoint algebraicity
+hypotheses hold, right multiplication gives
+\[
+ t_v(\widehat Z_\theta)
+       =t_v(Z_\theta)-\log|\det G_W|_v.
+ \tag{6.2.4}
+\]
+This follows because every maximal minor is multiplied by the same
+determinant. In particular,
+\[
+ t_v(\widehat Z_\theta)-t_v(\widehat Z_1)
+                 =t_v(Z_\theta)-t_v(Z_1).
+ \tag{6.2.5}
+\]
+The subspace and its saturated lattice are unchanged by this invertible
+column change. The full prescribed marked pairing and its norm are also
+unchanged; this is not a replacement of that marking by the selected
+columns.
+
+For the endpoint frames in the mixed-pairing note, algebraicity of this
+normalizer is supplied by \(G_W\) being a fixed nonzero scalar multiple
+of the already algebraic mixed pairing matrix. It is not inferred from
+an arbitrary complex frame. If actual integral *columns* are needed
+before passing to saturation, the domain must still be computed in the
+original marked lattice. For a full-rank coordinate matrix \(B\) with
+normalized local invariant exponents \(s_i\), the domain
+\(\{a\in\mathcal O_v^n:Ba\in\Lambda_v\}\) has normalized logarithmic index
+\(\sum_i(-s_i)_+\log p\), with \(v(p)=1\). For \(\widehat Z_\theta\)
+these are its actual invariant exponents, not those of an unrelated
+physical matrix.
+
+At each archimedean embedding, right multiplication gives the exact
+positive-Gram identity
+\[
+ \det\operatorname{Gram}_\sigma(\widehat Z_\theta)
+  =\frac{\det\operatorname{Gram}_\sigma(Z_\theta)}
+         {|\sigma(\det G_W)|^2}.
+ \tag{6.2.6}
+\]
+Here the Gram is formed using the actual source metric at that embedding.
+The base-embedding identity \(R_W^*R_W=G_W^{-1}\) alone does not identify
+its conjugates with \(\sigma(G_W)^{-1}\): arbitrary automorphisms of
+\(\mathbb C\) need not commute with complex conjugation. The original
+all-conjugate source norm theorem must still be used in its stated form.
+
+Equations (6.2.4) and (6.2.6), with the product-formula weights, cancel
+the contribution of this fixed algebraic determinant in the full
+basis-independent arithmetic height. Thus an independent large inverse
+bound must not be imposed as a necessary loss when the actual joint
+ledger already cancels it. Likewise, normalization of the table does
+not manufacture a new favorable height bound.
+
+Now replace the fixed \(W\) by actual retained frames \(W_\kappa\)
+that vary with the proposed native twist, and keep any independently
+constructed correspondence between \(\kappa\) and \(\theta\). Define
+\(G_\kappa=W_\kappa^*KW_\kappa\) and
+\(Z_{\theta,\kappa}=Hg_\theta A^*W_\kappa\). The same calculation still
+constructs tested identity-pairing frames, but its relative finite
+content is now
+\[
+ \begin{split}
+ t_v(\widehat Z_{\theta,\kappa})-t_v(\widehat Z_{1,1})
+   ={}&t_v(Z_{\theta,\kappa})-t_v(Z_{1,1})\\
+     &-\log\left|\frac{\det G_\kappa}{\det G_1}\right|_v.
+ \end{split}
+ \tag{6.2.7}
+\]
+There is the corresponding relative archimedean Gram factor from
+(6.2.6). The actual selector uses \(\kappa=\kappa(v)\), so this is a
+family of different algebraic determinants at different selected places.
+A product formula for one fixed \(G_W\) does not cancel that family.
+For each fixed twist, its saturated subspace height is still independent
+of the chosen column basis; no contradiction to that invariance is being
+asserted. In the selected-place comparison these terms remain in the
+exact joint ledger. They may cancel against other proved contributions;
+they cannot be discarded on the basis of the fixed-frame calculation.
+
+Consequently identity matching and source qualification are explicit
+elementary constructions. What remains is to identify or compare the
+actual varying NNS family with these source frames and bound the
+*combined* source-image contents, relative Gram factors, marked-lattice
+norm and all-conjugate transport contribution within the original
+allowance, including the fixed rank and every outside factor. The
+source scalar \(\gamma_\theta\) has not thereby become the native
+owner-dependent depth reading. The positive-depth remainder in section
+9 of the selected-twist graph note survives the currently established
+upper comparison.
+
+This section is a paper proof. It changes no Lean declaration, verified
+receipt, original population, metric, window, or terminal acceptance
+status. It removes the auxiliary local table as a claimed obstruction;
+it does not assert a new native signed upper estimate.
 
 ## 7. Exact regression
 
