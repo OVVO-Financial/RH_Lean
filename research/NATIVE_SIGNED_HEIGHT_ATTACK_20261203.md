@@ -262,3 +262,49 @@ The next concrete mathematical obligation is the relative saturated
 pairing estimate on this exact family. The source input-height and
 physical transport costs now have stronger, explicit constructions
 available for that comparison.
+
+
+## 7. Continuation: an explicit selected family and its exact signed reading
+
+The continuation
+[NATIVE_SELECTED_TWIST_GRAPH_20261203.md](NATIVE_SELECTED_TWIST_GRAPH_20261203.md)
+constructs a finite native capacity family on the original two-sector
+physical rows. A fixed decoder pairing has exterior norm one on the
+preexisting native marked layer lattice. At a selected nonpivot owner,
+its saturated determinant ratio reads exactly
+\(2(\alpha_p-\beta_p)\log p\), retaining both signs.
+
+With the original incidence count \(K_0=k|\mathrm{Top}|\), let \(m_p\)
+count retained nonpivot incidences and retain the explicit outside product
+\[
+ R_{\rm out}=\prod_{p\in P^*}p^{(K_0-m_p)(\beta_p-\alpha_p)}.
+\]
+It includes every omitted pivot, rank-zero block and unserved label.
+The complete normalized score is exactly
+\[
+ \frac3{cK_0}\mathscr S_{\rm graph}
+   -\frac6{cK_0}\log R_{\rm out}
+ =-\frac6c\log R_{\rm full}
+ =G_z(x)+O(\sqrt{x}\log x).
+\]
+The finite constructor, coefficient integrality, actual root selector,
+four-channel extraction and determinant algebra are in
+[NativeCapacityGraphPairing.lean](NativeCapacityGraphPairing.lean);
+the exact hosted audit scope is in
+[NATIVE_CAPACITY_GRAPH_PAIRING_RECEIPT_20261203.json](NATIVE_CAPACITY_GRAPH_PAIRING_RECEIPT_20261203.json).
+The saturated local and complete-population deductions are paper proofs.
+
+The continuation also proves an intrinsic height lower bound for this
+same graph containing the positive depth mass. It has selected rank
+\(r\) inside the inherited marked rank \(2(r+1)\), so no source
+almost-spanning quota follows. It cannot acquire the earlier source
+theta-image upper bound without a proved coefficient and lattice
+comparison. Full physical quantitative closure remains open.
+
+A separate source endpoint construction is proved on paper in
+[NATIVE_MIXED_PAIRING_LOWER_COMPARISON_20261203.md](NATIVE_MIXED_PAIRING_LOWER_COMPARISON_20261203.md).
+The canonical adjoint table frame removes the second preimage-content
+cost, retains the actual marked-lattice hook and class factors, and
+leaves the first lift-image correction \(J_X\), with main coefficient
+\((k/2)\operatorname{dirCost}\). Its actual source IsFitFamily has not
+been identified with the native capacity family.

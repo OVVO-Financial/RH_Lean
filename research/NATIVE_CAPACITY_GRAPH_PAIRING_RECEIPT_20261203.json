@@ -1,0 +1,65 @@
+{
+  "schema": "rhlean.native-proof-receipt.v1",
+  "repository": "OVVO-Financial/RH_Lean",
+  "branch": "research/nns-index-reduction-1216",
+  "proof_commit": "ddd2dcbab1235e7fc158c5cf7333911f0549f9f6",
+  "proof_file": "research/NativeCapacityGraphPairing.lean",
+  "proof_blob": "c5a96c6e457c3e8fad7532164197bbf9cfbdb0e5",
+  "audit_file": "scripts/lean/NativeStarQuotientAudit.lean",
+  "audit_blob": "5dfe791e132eb8413f4fa4b0013547f292d0e2e4",
+  "audit_implementation_blob": "6e6abe0a7321992eacbc88f5bbc68c739d4cb01c",
+  "workflow_file": ".github/workflows/native-star-quotient.yml",
+  "workflow_blob": "4da5c7dcf2209c4ab9dbd9984d4a589373c5e3b8",
+  "scope": {
+    "new_formal_result": "Finite served-owner capacity family, integral positive selected profiles, existence of a local unit root, literal four-channel graph extraction, original Hasse decoder section, full marked pairing minor ideal, exact actual selected graph determinant, and signed paired-depth norm ratio.",
+    "local_lean_execution": false,
+    "selected_place_saturation_and_original_incidence_calibration_formalized": false,
+    "paper_source_endpoint_mixed_pairing_included_in_kernel_receipt": false,
+    "native_capacity_family_identified_with_source_IsFitFamily": false,
+    "full_native_quantitative_construction_complete": false
+  },
+  "run": {
+    "id": 47167540832,
+    "job_id": 144471647894,
+    "url": "https://github.com/OVVO-Financial/RH_Lean/actions/runs/47167540832/job/144471647894",
+    "status": "in_progress",
+    "conclusion": null,
+    "started_at": "2026-12-03T17:53:31Z",
+    "completed_at": null
+  },
+  "checks": {
+    "warnings_fatal_original_import_closure": "success",
+    "fresh_compile_exact_five_native_files": "success",
+    "full_type_and_body_dependency_audit": "success",
+    "total_roots": 60,
+    "prior_roots": 42,
+    "new_roots": 18,
+    "required_original_native_dependencies": "retained and checked",
+    "unsafe_dependencies": "rejected",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_dependencies": [
+      "native_riemannHypothesis",
+      "New.grh",
+      "riemannHypothesis",
+      "SourceForwardHeightConstruction.forwardHeightComparison"
+    ],
+    "fresh_kernel_replay": {
+      "command": "lake env leanchecker --fresh NativeStarQuotientAudit",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-03T17:56:08Z",
+      "completed_at": null
+    }
+  },
+  "markers": [
+    "NATIVE_STAR_QUOTIENT_KERNEL_PASS",
+    "NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS",
+    "NATIVE_PAIRED_COMPARISON_GRAM_KERNEL_PASS",
+    "NATIVE_PRIMITIVE_SECTION_CONTENT_KERNEL_PASS",
+    "NATIVE_CAPACITY_GRAPH_PAIRING_KERNEL_PASS"
+  ]
+}
