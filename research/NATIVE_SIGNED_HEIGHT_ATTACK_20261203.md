@@ -308,3 +308,28 @@ cost, retains the actual marked-lattice hook and class factors, and
 leaves the first lift-image correction \(J_X\), with main coefficient
 \((k/2)\operatorname{dirCost}\). Its actual source IsFitFamily has not
 been identified with the native capacity family.
+
+
+The stronger continuation in section 9 of the native graph note proves
+the exact outside-restored gap. If \(\mathcal U\) is the full height
+upper-comparison expression, including \(R_{\rm out}\), then
+\[
+ \mathcal U=\mathcal C_{\rm native}
+ +\frac6{cK_0}\sum_p m_p\beta_p\log p
+ +\frac3{cK_0}\sum_b(\eta_b+\zeta_b),
+ \qquad \eta_b,\zeta_b\ge0.
+\]
+For equal metrics on the two original sectors an additional lower term
+\(\frac3{cK_0}\sum_p m_p\log(1+p^{2\delta_p})\) is proved. These are
+exact gaps above the signed reading, not asymptotic claims about the
+retained multiplicities.
+
+Section 9 of the source endpoint note constructs the actual adjoint-based
+coefficient map for chosen equal-rank source and native frames. It
+computes the selected-image index, the stronger full-marked-lattice
+divisibility requirement, and the exact archimedean volume price. The
+relative paired index defect is \(-J_X\). A single source mixed family
+with one common scalar also cannot be identified by fixed column changes
+with a rank-at-least-two native block whose nontrivial owner twist changes
+only one coefficient direction. These results narrow the coupling issue;
+they do not establish the original rank quota or economical transport.

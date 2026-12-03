@@ -25,7 +25,8 @@ independent small upper bound for that reading.
 
 There is also a concrete obstruction to using this graph as the completed
 forward-height supplier: section 9 proves a lower bound on its intrinsic
-height containing the positive depth mass. The economical source
+height containing the positive depth mass, and an exact formula showing
+that this cost survives restoration of every outside factor. The economical source
 theta-image estimate belongs to a different space. No identification of
 these spaces, their local lattices, their fit selectors or their retained
 rank has been proved. Thus the exclusive
@@ -560,6 +561,130 @@ pairing produces the signed corrected summand
 \]
 This loses the opposite sign's credit. Rescaling does not establish the
 desired cancellation.
+
+
+### Exact gap after restoring every outside factor
+
+Let \(\mathcal U(x)\) denote the entire right-hand side of (27), with its
+original metric allowance and the full outside product. There is an exact
+nonnegative-remainder identity:
+\[
+ \boxed{\mathcal U(x)=\mathcal C_{\rm native}(x)
+ +\frac6{cK_0}\sum_{p\in P^*}m_p\beta_p\log p
+ +\frac3{cK_0}\sum_b(\eta_b+\zeta_b),\qquad
+ \eta_b,\zeta_b\ge0.}
+ \tag{33}
+\]
+Thus the positive retained depth cost survives the complete outside-factor
+restoration. This statement is stronger than inserting a rough decoder
+bound in (31).
+
+Here is the proof with the actual metric retained. In one rank-positive
+block set \(F=F_1\), \(Q=Q_j\), and
+\[
+ M=QG^{-1}Q^{\mathsf T},\quad V=F^{\mathsf T}GF,\quad
+ Z=(QF)^{\mathsf T}M^{-1}(QF).
+\]
+The section of \(Q\) and the nonzero determinant of \(QF\) make these
+matrices positive definite. The matrix
+\[
+ \Pi=G^{-1/2}Q^{\mathsf T}M^{-1}QG^{-1/2}
+\]
+is an orthogonal projection. Hence \(Z\preceq V\), and
+\[
+ \zeta_b:=\log\det V-\log\det Z\ge0.
+\]
+Because \(QF=R_jS_E\),
+\[
+ \log\det Z=2\sum_{i\ne j}\alpha_i\log p_i-\log\det M.
+\]
+The allowance in section 5 is the logarithm of the bilinear operator
+norm of \(P=Q^{\mathsf T}Q\), or a larger allowance. Therefore
+\(K_{\infty,b}\ge\log\lambda_{\max}(M)\), so
+\[
+ \eta_b:=r_bK_{\infty,b}-\log\det M\ge0.
+\]
+Baseline primitivity gives
+\[
+ H_G(W_{b,1})+r_bK_{\infty,b}
+ =2\sum_{i\ne j_b}\alpha_i\log p_i+\eta_b+\zeta_b.
+ \tag{34}
+\]
+For embedding-dependent metrics, take this identity at each embedding
+and average its nonnegative remainders.
+
+The outside identity (23) gives exactly
+\[
+ \mathcal U-\mathcal C_{\rm native}
+ =\frac3{cK_0}\sum_b
+   [H_G(W_{b,1})+r_bK_{\infty,b}+2\log R_{b,j_b}].
+ \tag{35}
+\]
+Substituting (34) and using \(\alpha_p+\delta_p=\beta_p\) proves (33).
+There is no uncounted pivot, rank-zero block or unserved prime in (35).
+A scalar change \(G\mapsto qG\) shifts height and pairing allowance in
+opposite directions, leaving this gap unchanged.
+
+For the original counting metric, and more generally
+\(G=\operatorname{diag}(G_0,G_0)\), there is a sharper inequality:
+\[
+ \boxed{\mathcal U-\mathcal C_{\rm native}
+ \ge\frac6{cK_0}\sum_p m_p\beta_p\log p
+    +\frac3{cK_0}\sum_p m_p\log(1+p^{2\delta_p}).}
+ \tag{36}
+\]
+To prove it, put \(A=R_jL\), \(T=\operatorname{diag}(A,A)\) and
+\(\lambda=\|AG_0^{-1/2}\|^2\). Then
+\[
+ \|TG^{-1/2}\|^2=\lambda,\qquad
+ K_\infty\ge\log(2\lambda).
+\]
+The all-one star minor \(C_j=R_jS_{\mathbf1}\) has determinant \(\pm1\).
+Consequently
+\[
+ TF=\frac12
+ \begin{pmatrix}\operatorname{diag}(D_i+E_i)\\
+                 \operatorname{diag}(D_i-E_i)\end{pmatrix}_{i\ne j}C_j,
+ \qquad
+ \det((TF)^{\mathsf T}(TF))
+ =2^{-r}\prod_{i\ne j}(D_i^2+E_i^2).
+\]
+Exterior submultiplicativity now gives
+\[
+ H_G(W_1)+rK_\infty
+ \ge\sum_{i\ne j}\log(D_i^2+E_i^2).
+ \tag{37}
+\]
+Substitute into (35) and use
+\[
+ \log(p^{2\beta}+p^{2\alpha})+2(\beta-\alpha)\log p
+ =2\beta\log p+\log(1+p^{2(\beta-\alpha)})
+\]
+to obtain (36). No decoder-size loss is needed. Equivalently, its
+right-hand side is
+\[
+ \frac6{cK_0}\sum_p m_p[\beta_p+(\delta_p)_+]\log p
+ +\frac3{cK_0}\sum_p m_p\log(1+p^{-2|\delta_p|}).
+ \tag{38}
+\]
+The additional logarithm is strictly positive for positive selected rank.
+
+These statements are gaps above \(\mathcal C_{\rm native}\), not
+unqualified asymptotic lower bounds for \(\mathcal U\). For example, an
+independently established \(\mathcal C_{\rm native}\ge-E(x)\) makes any
+proposed \(\mathcal U\le B(x)\) require
+\[
+ \frac6{cK_0}\sum_p m_p\beta_p\log p\le B(x)+E(x).
+\]
+The actual retained multiplicities must still be evaluated before drawing
+an asymptotic conclusion. If all selected ranks are zero, all \(m_p=0\)
+and (33) reduces to \(\mathcal U=\mathcal C_{\rm native}\).
+
+This proves precisely why the current upper comparison does not exploit
+the signed lower reading: after exact restoration it is that same
+reading plus positive depth mass and nonnegative volume remainders.
+It does not exclude a different construction satisfying the original
+contract with a proved common-main-term cancellation.
 
 ## 10. Consequence for the original acceptance cut
 

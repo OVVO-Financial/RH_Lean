@@ -21,8 +21,8 @@ The leading coefficient is \(k/2\); it cannot be doubled without paying
 the corresponding second-frame height. The actual first lift-image
 content correction \(J_X\) remains.
 
-No coefficient map has been proved that identifies these source endpoint
-frames with the native capacity graph of
+No rank-compatible, lattice-controlled identification has been proved
+between these source endpoint frames and the native capacity graph of
 [NATIVE_SELECTED_TWIST_GRAPH_20261203.md](NATIVE_SELECTED_TWIST_GRAPH_20261203.md).
 The exact source scalar reading does not provide that map. This note
 therefore does not discharge the physical native forward-height contract.
@@ -63,6 +63,16 @@ class-coordinate matrix \(T_\theta\), using kernel integrality at all
 identifications over a good prime. Thus \(X_\theta\) is algebraic for
 each fixed \(\theta\). It does not assert that the separate scalar
 \(c_\pi\) is algebraic.
+
+The same cleared-kernel integrality argument in
+[NATIVE_ANCHORED_SOURCE_REALIZATION_20261203.md](NATIVE_ANCHORED_SOURCE_REALIZATION_20261203.md),
+section 17, equation (17.4), applies to the actual integral inputs
+\(z\phi\): \(X_\theta\) is integral in the output gauge whenever the
+prime is coprime to the twist conductor. Its finite integrality uses
+the pointwise cleared kernel and the free source class sum, not a
+shortness hypothesis on the input columns. Thus \(X_1\) is integral at
+every prime, and every selected \(X_\theta\) is integral at its selected
+prime.
 
 The spaces and local lattices retain the source class-value Weyl gauges,
 the actual class-stabilizer weights and the prescribed Weyl Gram
@@ -594,7 +604,196 @@ quantities. Such a bound does not identify the source endpoint columns,
 saturated image lattices, marked tested space or selected twist
 parameters with the native graph.
 
-## 9. Precisely what remains
+
+## 9. An explicit algebraic map and its exact comparison costs
+
+The endpoint construction supplies a concrete map once actual source and
+native frames of the same rank have been specified. It does not establish
+the required rank matching or identify the two twist parameters.
+
+Fix the actual source frames of rank \(n\) and put
+\[
+ C=X_1^*Z_1=A_Vh\,Y^*AA^*Y.
+\]
+This matrix is positive definite, and
+\[
+ X_\theta^*Z_\theta=\gamma_\theta C,\qquad
+ Z_\theta^*X_\theta=\overline{\gamma_\theta}C.
+ \tag{22}
+\]
+All adjoints here use the actual source metric. For an actual native graph
+frame \(N_\kappa\) of that same rank define
+\[
+ \boxed{\mathcal T_{\theta,\kappa}
+   =N_\kappa(\overline{\gamma_\theta}C)^{-1}Z_\theta^*.}
+ \tag{23}
+\]
+Then \(\mathcal T_{\theta,\kappa}X_\theta=N_\kappa\), so its restriction
+is an isomorphism of the two selected image spaces.
+
+These matrices are algebraic. In addition to endpoint algebraicity of
+\(X_\theta\), the all-automorphism bound for \(g_1\) in finite algebraic
+class coordinates forces its entries to be algebraic: a transcendental
+entry could be sent to arbitrarily large values. Hence the table frame
+\(F=A_Vh g_1^*X_1\) is algebraic. At one prime away from a fixed twist's
+conductor, clear the actual finite algebraic table gauges by an integer.
+Comparison-form integrality at every identification then makes all output
+coordinates of that multiple of \(Z_\theta\) bounded at every identification,
+which forces algebraicity by the same universal-place argument used for
+the endpoint lift. Equation (22) and invertibility of \(C\) make
+\(\gamma_\theta\) algebraic as well. This does not assert algebraicity of
+the separate endpoint clearing scalar \(c_\pi\).
+
+### 9.1 The selected image index cannot be removed by choosing another inverse
+
+Work in a finite local coefficient model as in section 4.0 and extend
+its actual lattices afterward. At a selected finite place where
+\(X_\theta\) is integral and \(N_\kappa\) is primitive, choose primitive
+image bases and write
+\[
+ X_\theta=P_{\rm src}U_\theta,\qquad
+ N_\kappa=P_{\rm nat}V_\kappa.
+\]
+Here \(U_\theta\) is integral and nonsingular, and \(V_\kappa\) is
+unimodular. Every map sending the specified columns \(X_\theta\) to
+\(N_\kappa\) restricts, in these bases, to
+\[
+ [\mathcal T_{\theta,\kappa}]=V_\kappa U_\theta^{-1}.
+\]
+It preserves the saturated image lattices if and only if \(U_\theta\)
+is unimodular. Its exact domain of integral image is
+\[
+ \mathcal T_{\theta,\kappa}^{-1}(\Lambda_{\rm nat})
+       \cap\Lambda_{\rm src}=X_\theta\mathcal O_\nu^n.
+\]
+Thus its normalized logarithmic determinant index, using \(|p|_\nu=p^{-1}\), is
+\[
+ e_{\theta,\nu}=-\log|\det U_\theta|_\nu
+              =-t_{X,\theta,\nu}\ge0.
+ \tag{24}
+\]
+This is the normalized index cost of a domain sublattice. Over a finite
+local field, the literal logarithm of its quotient cardinality is this
+quantity times the local degree over \(\mathbb Q_p\). The normalized
+quantity is the one used in the embedding averages here. Clearing the
+entire map by one scalar can cost more: if its Smith exponents, measured
+in the same valuation units, are \(s_i\ge0\), the determinant cost is
+their sum, while a scalar can cost \(n\max_i s_i\). An alternative ambient left inverse cannot change the
+restriction determined by these columns.
+
+The relative correction has the opposite sign from the paper's content
+convention:
+\[
+ \sum_{p,\nu}\operatorname{av}
+ [(e_{\theta,\nu}-e_{1,\nu})+
+  (e_{\theta,\nu j}-e_{1,\nu j})]=-J_X.
+ \tag{25}
+\]
+The absolute defect \(-t_{X,\theta,\nu}\) must not be confused with this
+relative paired defect.
+
+### 9.2 The full marked lattice requires a stronger divisibility identity
+
+Put
+\[
+ \Gamma_\theta=\overline{\gamma_\theta}C,\qquad
+ \mathscr R_{\theta,\nu}=Z_\theta^*(\Lambda_{\mathcal T_\theta,\nu}).
+\]
+This is an actual full-rank fractional lattice in the \(n\) output
+coordinates. Because the integral columns \(X_\theta\) lie in the tested
+space, (22) gives
+\[
+ \Gamma_\theta\mathcal O_\nu^n\subseteq\mathscr R_{\theta,\nu}.
+\]
+Equation (23) gives
+\[
+ \mathcal T_{\theta,\kappa}(\Lambda_{\mathcal T_\theta,\nu})
+       =N_\kappa\Gamma_\theta^{-1}\mathscr R_{\theta,\nu}.
+\]
+Since \(N_\kappa\) is primitive, preservation of the full source marking
+in the native marking is equivalent to
+\[
+ \boxed{\mathscr R_{\theta,\nu}
+                 =\Gamma_\theta\mathcal O_\nu^n.}
+ \tag{26}
+\]
+For a basis matrix \(B_{\mathscr R}\), the normalized logarithmic determinant index of the
+necessary domain restriction is
+\[
+ v_\nu(\det\Gamma_\theta)-v_\nu(\det B_{\mathscr R})\ge0,
+ \qquad v_\nu(a)=-\log|a|_\nu.
+\]
+This follows by taking the preimage of \(\Gamma_\theta\mathcal O_\nu^n\)
+under the surjection onto \(\mathscr R_{\theta,\nu}\); its kernel does
+not affect the index. The available pairing integrality bounds do not
+prove the equality (26). Selected-image preservation alone would not
+justify transporting the exterior norm on the larger marking.
+
+### 9.3 The archimedean price is an actual volume ratio
+
+At the baseline, restrict \(\mathcal T=\mathcal T_{1,1}\) to the selected
+source image. In the original source and native metrics,
+\[
+ \log\|\bigwedge^n(\mathcal T|_{\operatorname{range}X_1})\|_\sigma^2
+ =\log\det\operatorname{Gram}_{\rm nat,\sigma}(N_1)
+  -\log\det\operatorname{Gram}_{\rm src,\sigma}(X_1).
+\]
+Set
+\[
+ \mathcal A_1=\operatorname{av}_\sigma
+                   \log\|\bigwedge^n(\mathcal T|_{\operatorname{range}X_1})\|_\sigma,\qquad
+ E_1=\sum_p\operatorname{av}_\nu e_{1,\nu}.
+\]
+With the squared-height convention and primitive native baseline,
+\[
+ \boxed{H_{\rm nat}(N_1)
+       =H_{\rm src}(X_1)+2\mathcal A_1+2E_1.}
+ \tag{27}
+\]
+The untwisted source frame is integral at every prime, so \(E_1\ge0\);
+\(\mathcal A_1\) is a signed actual volume ratio, not an assumed
+nonnegative or small allowance. Equation (27) accounts for transport,
+but does not bound it economically. In particular (23) contains
+\(C^{-1}\), the scalar normalization, and the actual native frame;
+the short bound on \(g_1\) does not bound their combined cost.
+
+### 9.4 One fixed scalar family cannot reproduce an owner-selective matrix family
+
+For this single source mixed family with fixed \(Y\), the cross-Gram
+matrix is \(M_\theta=\gamma_\theta C\). Any fixed invertible changes of
+the two column bases leave its relative matrices scalar:
+\[
+ M_1^{-1}M_\theta=\gamma_\theta I.
+\]
+For a native block, let \(B_j=R_jS_{\mathbf1}\). It is fixed and
+unimodular, and the actual native pairing matrix is
+\[
+ K_\kappa=B_j^*
+       \operatorname{diag}(t_{E,i}^2:i\ne j)B_j.
+\]
+If the block has rank at least two and one nonpivot owner has
+\(\delta_p\ne0\), its owner twist changes one factor while leaving the
+others fixed. The eigenvalues of the relative matrix are
+\[
+ \operatorname{spec}(K_1^{-1}K_\kappa)
+ =\{1,\ldots,1,q_p\},\qquad
+ q_p=(t_{E,p}/E_p)^2=(p/u_p)^{2\delta_p}\ne1.
+ \tag{28}
+\]
+The positive capacity root \(u_p\) is not \(p\). Fixed left and right
+column changes conjugate relative matrices and cannot turn (28) into a
+scalar matrix.
+
+Consequently no fixed invertible two-slot column changes identify this
+one source mixed family with the native owner-selective pairing family
+under those hypotheses. This does not exclude maps varying with the
+twist, ownerwise source decompositions, or a different qualified tested
+space. Such constructions would still have to preserve the original
+population and pay their actual lattice, rank and metric costs. The
+Hasse identity \(LJ=I\) supplies none of the missing Hecke-character
+coefficient identities.
+
+## 10. Precisely what remains
 
 The construction proves a signed lower comparison on the actual source
 endpoint images, with a canonical integral partner and explicit
@@ -608,7 +807,9 @@ native graph: that graph has a proved positive-depth intrinsic height
 lower bound, and its inherited selected rank does not satisfy a
 near-full quota.
 
-An actual integral coefficient map intertwining these source twists
-and the native two-sector graph has not been constructed. No such
-map is supplied by the common final scalar reading. The quantitative
+Section 9 constructs an algebraic coefficient map for chosen equal-rank
+frames and computes its necessary lattice and volume costs. It does not
+prove the rank matching, the required marked-lattice divisibility, or an
+economical simultaneous twist identification. No such controlled map is
+supplied by the common final scalar reading. The quantitative
 native attachment and terminal acceptance therefore remain open.
