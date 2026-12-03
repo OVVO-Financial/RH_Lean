@@ -47,6 +47,27 @@ joint finite-place allowance are explicit, but their normalized cost
 has not been shown to fit the original native signed bound. Thus this
 candidate narrows the remaining task to a quantitative comparison;
 it does not complete that comparison or have a native Lean receipt.
+Section 14 gives a cheaper comparison-operator witness that eliminates
+the B-baseline for the native matrix ratio multiplied by the inverse
+source lift-volume ratio. The supplied lift-volume theorem bounds that
+same extra factor, so its direction does not remove it. The valid
+M-only alternative recovers the native ratio and retains its actual
+B-baseline. An explicit HeightLe counterexample proves the limitation
+of dividing two upper height bounds; it does not rule out a better
+construction.
+Sections 15--16 give a sharper explicit endpoint operator allowance
+and prove that these particular rationally cleared certificates are
+dominated by the sharp native-only certificate, on the same fit
+family and with all physical costs retained. This is a comparison
+of displayed upper bounds, not a lower bound on actual frame norms
+or an impossibility claim for other native constructions.
+Section 17 uses the actual algebraic level generator and singleton
+trivial-twist datum to reduce the clearing cost further. Its exact
+finite and all-conjugate norm accounting is given explicitly.
+Section 16.4 shows that the same generic short-input certificate
+still prevents these displayed bounds from improving the sharp
+native certificate. A smaller actual norm or a new independent
+joint arithmetic estimate remains possible and is not ruled out.
 
 The cited source inputs are the pinned nonterminal short-family,
 integer-span index, and `Data.integral_forms_long` contracts, as used
@@ -892,8 +913,12 @@ it does not assert that its price fits the original native budget.
 
 The complex Gram core of (9.8), including its full source scalar and
 arbitrary square amplitude matrices, is implemented in
-`NativePairedComparisonGram.lean` and submitted to the native audit
-and fresh replay. That file also proves the projected cross-pairing
+`NativePairedComparisonGram.lean`. At native commit
+`1e5ac8b11a804ba13e17f8a3cf22bbda490f6790`, that file passed fresh
+warnings-fatal compilation, the complete type-and-proof dependency
+audit, and independent `leanchecker --fresh` replay in
+[run 47026845809](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47026845809).
+That file also proves the projected cross-pairing
 identity. It retains the supplied ambient Hermitian metric as an
 explicit parameter and assumes the original source Gram is
 nonsingular. The source-contract instantiation and
@@ -901,6 +926,24 @@ finite-place arguments below remain paper proofs with their stated
 hypotheses. They are not assertions that a complex source frame has
 the original real `coDiv` entrywise metric. Equality of complete
 determinants does not assert an isometry of frames.
+
+The paper scalar bridge does not require realifying the auxiliary
+source columns. For an original real native matrix X, its complex
+cast has Gram equal to the cast of `WheelNNS.coDiv X`; taking the
+determinant commutes with that cast. The existing
+`NativeSignSchurHandoff.observations_det` and
+`TrueZeroSchur.augmented_gram`/`augmented_det` provide the original
+real determinant factors used in (9.6). The source comparison below
+concerns that same scalar through a different auxiliary complex
+frame. Its complete typed source/coDiv instantiation has not been
+compiled. Taking real parts of a Hermitian Gram would generally
+change its determinant, while adjoining imaginary columns would
+change the retained rank; neither step is used here.
+This real coDiv identification uses the actual real native amplitude
+matrices and their complex casts, including the reality statement of
+the specified positive fit. For arbitrary complex fitted amplitudes,
+(9.6) is a physical Hermitian determinant and does not by itself
+identify a real coDiv frame.
 
 ### 9.1. Keep the fixed table map and its normalization
 
@@ -3185,3 +3228,1044 @@ assertion is the quantitative comparison of (13.16), the actual b_B,
 and g_gamma in (13.20)--(13.22) with the required original native
 bound. The rank and integrality steps do not by themselves prove
 that comparison.
+
+## 14. A cheaper witness controls the native ratio times the inverse lift volume
+
+There is an exact way to remove the endpoint B-baseline from the
+fixed witness. It changes the family whose height is bounded: the
+result contains the inverse source lift-volume ratio. The existing
+source theorem bounds that same factor, so it does not remove it
+from the product. This section records the directions and costs
+explicitly. It is a paper derivation from the pinned contracts, not
+a new Lean verification or a proof of the native budget.
+
+All source references use commit
+72fead102f663d5c7a407964a13dc0cf9d977207 of lsernau/grh-lean.
+
+### 14.1. The full-basis identity cancels the fixed input Gram
+
+Use the full-source-copy construction of Section 13, at the same
+actual fitting twists. Write c for its number of copies,
+d=c*d_src for the one-sector rank, and R for the source rank D.r.
+Let Y be the fixed full basis of the good endpoint space, with
+its original source inner product, and set
+
+\[
+ B_\vartheta=u_\vartheta Y,\qquad
+ M_\vartheta=\operatorname{Gram}(B_\vartheta),\qquad
+ \lambda_\vartheta=\operatorname{normDet}(u_\vartheta)^2.
+\]
+
+Here lambda is the actual Data.liftVolume at j=m: the twist used
+by u is the j-th power prescribed in that definition. For one
+copy, ordinary full-basis change of coordinates gives
+
+\[
+ \det M_\vartheta
+   =\det\operatorname{Gram}(Y)\lambda_\vartheta,
+ \qquad
+ \frac{\det M_\vartheta}{\det M_1}
+             =\frac{\lambda_\vartheta}{\lambda_1}.
+ \tag{14.1}
+\]
+
+This uses a full basis. It does not identify a proper-cut Gram
+ratio with the determinant of the full lift. The source definition
+is in
+[RowVolume.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean),
+Data.liftVolume. Its normDet_sq_eq_pow_mul_det records the same
+relationship between the lift metric and its determinant.
+
+Let bold M and T denote the c-copy products/direct sums. Keep the
+actual compressed operator T from Section 12 and the concrete
+normalization gamma_1=1. Define
+
+\[
+ L_\vartheta=
+     \left(\frac{\lambda_1}{\lambda_\vartheta}\right)^c
+     =\frac{\det\mathbf M_1}{\det\mathbf M_\vartheta},
+ \qquad
+ Z_\vartheta=
+     \frac{\det\mathbf T_\vartheta}{\det\mathbf T_1}.
+ \tag{14.2}
+\]
+
+Divide the actual determinant identity
+det M_theta det T_theta = h^d |gamma_theta|^(2d) det C_0^c
+by its value at the trivial twist. This proves
+
+\[
+ \boxed{\quad Z_\vartheta
+      =|\gamma_\vartheta|^{2d}L_\vartheta.\quad}
+ \tag{14.3}
+\]
+
+Every factor is nonzero by the original injectivity, full-rank
+and comparison-map hypotheses. Here |gamma|^2 means the complex
+algebraic expression bar(gamma)*gamma under the required field
+embeddings. It must not be replaced by the norm at only one
+embedding.
+
+### 14.2. The cheaper witness and its exact finite allowance
+
+Keep the complete retained native matrix ratio
+\(\mathcal R_\vartheta=\mathcal D_\vartheta/\mathcal D_o\),
+the complement exponent k_comp and scalar chi, and the original
+native credit A defined by
+
+\[
+ -2A_{p,\jmath}=
+  \log\left|\jmath\left(
+    \mathcal D_\vartheta(\overline\chi\chi)^{k_{\rm comp}}
+  \right)\right|.
+ \tag{14.4}
+\]
+
+The physical baseline has all-conjugate allowance alpha_phys.
+The full-range compressed-operator contracts in
+[LiftVolumeHeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean),
+norm_det_compressedGramOp_arch_le and
+norm_det_compressedGramOp_padic_le, give
+
+\[
+ |\sigma(\det\mathbf T_1)|\le e^{2dRB_0},\qquad
+ \log|\jmath(\det\mathbf T_\vartheta)|\le dR\beta_p,
+ \qquad \sum_{p\in S}\beta_p\le B_0
+ \tag{14.5}
+\]
+
+for the actual fits and every finite prime set S. These require
+the full source range, original testedness and comparison-table
+integrality. No B-integralizer or B-baseline is used in (14.5).
+Section 13 already supplies integral B frames, but that additional
+fact is unnecessary for this particular witness.
+
+Take the fixed nonzero witness
+
+\[
+ H_T=\mathcal D_o\det\mathbf T_1.
+ \tag{14.6}
+\]
+
+Its all-conjugate allowance is alpha_phys+2dRB_0. The same
+algebraicity qualifications as Section 12 may be imposed; the
+literal source HeightLe definition itself permits a complex
+nonzero witness with the stated conjugate and finite bounds.
+Exactly,
+
+\[
+ \begin{aligned}
+ &\log\left|\jmath\left(
+ H_T\mathcal R_\vartheta Z_\vartheta
+           (\overline\chi\chi)^{k_{\rm comp}}\right)\right|\\
+ &\hspace{2cm}\le -2A_{p,\jmath}+dR\beta_p.
+ \end{aligned}
+ \tag{14.7}
+\]
+
+Thus the sufficient nonnegative finite allowance is
+
+\[
+ \boxed{\quad
+ e'_p=\sup_{\text{required fits/embeddings over }p}
+             \left(\frac{dR\beta_p}{2}-A_{p,\jmath}\right)_+.
+ \quad}
+ \tag{14.8}
+\]
+
+Native and source fits must coexist on the same actual family.
+All amplitudes, metric factors, P_M and other factors actually
+included in the retained native matrix determinant stay in
+mathcal D, and the displayed complement stays in (14.4). External
+unserved, pivot or rank-zero scalar factors are not absorbed into
+mathcal D by this notation; they keep their original separate
+contributions in the final ledger, as in Sections 9 and 13.
+The supremum is taken before summing over primes, and log p is
+already included in these logarithmic valuations.
+
+If every finite prime sum of e'_p is at most delta', the fixed
+witness and the proved complementary reciprocal height give
+
+\[
+ \operatorname{HeightLe}\left(
+  \alpha_{\rm phys}+2dRB_0+2\delta'+k_{\rm comp}g_\chi,
+           \mathcal R_\vartheta Z_\vartheta\right).
+ \tag{14.9}
+\]
+
+Multiply by the actual d-fold reciprocal-gamma height from
+Sections 9 and 13. Equation (14.3) then gives
+
+\[
+ \boxed{\quad
+ \operatorname{HeightLe}\left(
+  \alpha_{\rm phys}+2dRB_0+2\delta'
+       +k_{\rm comp}g_\chi+d g_\gamma,
+              \mathcal R_\vartheta L_\vartheta\right).
+ \quad}
+ \tag{14.10}
+\]
+
+This is the promised bound with no b_B term. Its measured family
+is the native ratio multiplied by the inverse lift-volume ratio.
+
+### 14.3. The supplied lift-volume bound has the same direction
+
+The literal source theorem heightLe_liftVolume_ratio in
+LiftVolumeHeight.lean proves, per full source copy,
+
+\[
+ \operatorname{HeightLe}\left(
+ d_{\rm src}k_{\rm src}(\log b\,B_0-\mathrm{dirCost}),
+             \frac{\lambda_1}{\lambda_\vartheta}\right).
+\]
+
+Taking c copies therefore supplies
+
+\[
+ \operatorname{HeightLe}(h_\lambda,L_\vartheta),
+ \qquad
+ h_\lambda=d k_{\rm src}
+                   (\log b\,B_0-\mathrm{dirCost}).
+ \tag{14.11}
+\]
+
+It bounds L, which is already multiplying the native ratio in
+(14.10). Multiplication of (14.10) by (14.11) would bound
+\(\mathcal R_\vartheta L_\vartheta^2\), not
+\(\mathcal R_\vartheta\). Removing L instead requires a
+height bound for \(L^{-1}=(\lambda_\vartheta/\lambda_1)^c\)
+or an actual identity placing that reciprocal in the original
+native measured family. Neither follows from (14.11).
+
+In particular, one cannot divide an upper height estimate by
+another upper estimate. These are varying prime-indexed families,
+not a single fixed algebraic number for which one might invoke
+symmetry of the usual absolute Weil height. The common input Gram
+has canceled in (14.1); the remaining lift-volume quotient has
+not become one.
+
+The literal HeightLe convention already distinguishes these
+directions for constant families. Take \(L=2\) and
+\(\mathcal R=1/2\). Then \(\mathcal R L=1\) has
+HeightLe(0,1). Also HeightLe(-log 2,2) holds: choose the fixed
+witness H=1/2, whose every complex conjugate has norm 1/2;
+H*L=1 has zero finite bill. Nevertheless HeightLe(0,1/2) is
+impossible by the product formula; a constant 1/2 requires total
+allowance at least log 2. Thus a zero-cost bound on the product
+and even a negative allowance for L do not supply a zero-cost
+bound on the remaining factor. This is a sanity check for the
+direction of the height argument, not a counterexample to the
+actual native family.
+
+### 14.4. The M-only fallback returns the endpoint baseline
+
+For comparison, take
+\(H_M=\mathcal D_o\det\mathbf M_1\). Section 13 gives
+all-conjugate allowance alpha_phys+d b_B. Its all-place-integral
+B frame and the actual DenominatorLe bound give
+
+\[
+ \log|\jmath(\det\mathbf M_\vartheta)|\le dR\beta_p.
+\]
+
+Because det M_theta/det M_1=L_theta^{-1}, the same finite
+allowance (14.8) now proves
+
+\[
+ \operatorname{HeightLe}\left(
+   \alpha_{\rm phys}+d b_B+2\delta'+k_{\rm comp}g_\chi,
+                 \mathcal R_\vartheta L_\vartheta^{-1}\right).
+ \tag{14.12}
+\]
+
+Multiplying by (14.11) does recover the original target:
+
+\[
+ \operatorname{HeightLe}\left(
+   \alpha_{\rm phys}+d b_B+2\delta'
+              +k_{\rm comp}g_\chi+h_\lambda,
+                   \mathcal R_\vartheta\right).
+ \tag{14.13}
+\]
+
+The b_B term remains. This route uses the relative theorem in its
+correct direction, and (14.13) retains its actual h_lambda, which
+may improve on a separately estimated source allowance. It does
+not provide a new cheap baseline for the actual normalized
+endpoint frame.
+
+For an explicit separated comparison, let a_p be the already paid
+nonnegative native allowance from Section 13. If
+-A_{p,jmath}<=a_p and all finite sums of a_p are at most delta_nat,
+then
+\[
+ \delta'\le\delta_{\rm nat}+\tfrac12 dRB_0.
+ \tag{14.14}
+\]
+Apply the source bound on beta to its positive subset if needed.
+Retaining the unsimplified compressed-operator and reciprocal-gamma
+allowances in the proof of (14.11) gives
+\(d(3RB_0+g_\gamma)\) as a sufficient height allowance for L:
+the T_1 baseline costs 2dRB_0 and its finite bill costs dRB_0.
+Combining this with (14.12) and (14.14) yields the same separated
+source surcharge as the unsimplified separated route in Section 13,
+
+\[
+ d\bigl(b_B+4RB_0+g_\gamma\bigr).
+ \tag{14.15}
+\]
+
+Equation (14.15) describes that unsimplified fallback only. It
+does not assert equality of all available allowances or replace a
+proved sharper h_lambda in (14.13).
+
+The cheaper T-only witness is a useful exact alternative for the
+changed family in (14.10). It does not by itself complete the
+original native cancellation. A sharper actual B norm or a
+genuine same-family arithmetic comparison could still improve
+the endpoint budget; this calculation is not a universal
+obstruction.
+
+## 15. An explicit endpoint bound from the source Schur operator estimate
+
+The 2*x1 in Section 13 comes from applying a deliberately coarse
+scalar-kernel wrapper. The source contains a more informative
+operator estimate in the original Weyl norms. It gives the
+following explicit alternative certificate for an actual fixed,
+all-place-integral endpoint frame. No source metric is replaced,
+and no period or clearing factor is assigned height zero.
+
+This is a paper composition of contracts pinned at
+72fead102f663d5c7a407964a13dc0cf9d977207. It has not received a
+separate Lean verification and does not establish the final native
+budget comparison.
+
+### 15.1. Specify the actual common clearing scalar
+
+Keep the endpoint ranks R and n=6R, the actual polynomial weight
+kappa, ell=boxes(kappa,n), and the projected short basis psi_i
+from Section 13. To avoid collision with prime and twist indices,
+write
+
+\[
+ q_H=Rn,\quad f=\#\Phi,\quad g=D.gProd,\quad
+ N_0=g^2,\quad v=P.\mathrm{vacuumScale}(s),\quad
+ t=P.\mathrm{jetScale}(s),\quad
+ d_0=P.d,\quad \Omega=P.\mathrm{bigOmega}(s)>0.
+ \tag{15.1}
+\]
+
+Choose the explicit nonzero scalar
+
+\[
+ \boxed{\quad
+ c_\ell^\sharp=N_0^{2f q_H}v^{q_H}
+                           (N_0d_0t)^\ell.
+ \quad}                                                   \tag{15.2}
+\]
+
+The fixed input tuple is
+\[
+ Y_i^\sharp=
+   \frac{c_\ell^\sharp N_W I_W}{\beta_h}
+                         \operatorname{ofAlgForm}(\psi_i),
+ \qquad B_{\vartheta,i}^\sharp=u_\vartheta Y_i^\sharp.
+ \tag{15.3}
+\]
+The actual beta_h identity from Section 13 gives
+\(B_{\vartheta,i}^\sharp=c_\ell^\sharp\mathcal K_\vartheta\psi_i\).
+Thus this specifies the previously free common normalization in
+the endpoint construction. If a different opaque witness was
+already selected, (15.3) is a new fixed basis of the same source
+space with the same number of columns; it is not an unsupported
+claim that the two witnesses are equal.
+
+For every prime p, embedding above p and allowed twist whose
+conductor norm is prime to p, the literal theorem
+Parameters.smul_vacuumDatum_mem_standardData in
+[CrudeModularData.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeModularData.lean)
+puts
+\[
+ N_0^{2f q_H}v^{q_H}\mathrm{auxDatum}_\vartheta
+                      \in\mathrm{standardData}_{N_0}.
+ \tag{15.4}
+\]
+Its modulus hypothesis is the actual conductor-norm times g^2
+membership in M^2Q; its residue function is integral away from
+the conductor. Apply norm_jet_jetSeries_le_one in
+[ConjugatesOfJets.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/ConjugatesOfJets.lean)
+at scale N_0*d_0*t. The polynomial entries of the Schur matrix
+are integral and homogeneous of degree ell. Hence
+schurJet_jetSeries_eq_smul in
+[BranchingPeriod.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/BranchingPeriod.lean)
+identifies the resulting integral matrix with c_ell^sharp times
+the raw scale-one matrix. The actual K_W invariance and free
+source class sum established in Section 13 give
+
+\[
+ B_{\vartheta,i}^\sharp\in\mathrm{integralForms}_\iota
+ \quad\text{for every allowed }(p,\iota,\vartheta).
+ \tag{15.5}
+\]
+
+Thus the B-normalizers remain the identity. The scalar t and the
+vacuum scalar v have been paid by the standard-data and jet
+theorems, not declared units. The source comparison gamma and the
+compressed operator are unchanged: those depend on the original
+maps and their full range, not on the choice of its full basis.
+
+### 15.2. Keep the uncompressed Schur operator bound
+
+For each tau and 0<=i<R let
+\[
+ w_{\tau i}=\mathrm{diagramWeight}
+                   (\mathrm{rankAt}(n),\kappa)(\tau,i).
+\]
+These are nonnegative integers, and FitsRanks.sum_diagramWeight_eq_boxes
+in
+[MemberKernels.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberKernels.lean)
+gives \(\sum_{\tau,i}w_{\tau i}=\ell\).
+
+At the trivial twist, the actual residue datum is an indicator.
+Its values have norm at most one under every automorphism of C.
+Parameters.isAdmissibleComb_vacuumDatum in CrudeModularData.lean
+therefore gives admissible-combination mass J^q_H for
+\(v^{q_H}\mathrm{auxDatum}_1\), where
+\[
+ J=\#(\mathcal O_E/M^2)=g^{2f}.
+ \tag{15.6}
+\]
+The equality is the actual modulus cardinality formula
+Data.card_𝔪 in
+[CostOfSquares.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CostOfSquares.lean),
+together with prod_q_chosenPlace and the trivial twist's empty Q.
+
+Fix any positive integer L. Apply the second, Schur-operator
+conclusion of Parameters.norm_jet_le_of_isAdmissibleComb in
+MemberKernels.lean, with the integer scale multiplier N_0*d_0.
+Because every automorphism fixes this integer, the theorem's u
+is the same for all automorphisms:
+\[
+ u=\log\frac{(N_0d_0)^2}{\Omega}.
+ \tag{15.7}
+\]
+For arbitrary finite adelic source and target points, and every
+source Weyl vector xi, the squared-root Weyl norm of the
+c_ell^sharp-cleared kernel applied to xi is at most C_L times
+the squared-root source Weyl norm, after any automorphism sigma,
+where
+
+\[
+ \begin{split}
+ C_L={}&N_0^{2f q_H}J^{q_H}\exp\left(
+ P.c\,(P.N_1(s)q_H+1)^2+f q_H\log(2L+2)\right.\\
+ &\left.\hspace{2.5cm}
+ +\frac12\left[
+ \frac\ell L+\sum_{\tau,i}\log(w_{\tau i}!)
+                              +\ell u\right]\right).
+ \end{split}                                             \tag{15.8}
+\]
+
+This is the literal source operator inequality, using the actual
+Schur weight and datum. The outer N_0^(2f q_H) is the integer
+standard-data clearing factor from (15.4); it is not omitted.
+The period t and vacuum v are already included on the left side
+of the source estimate. Its semilinear conjugation theorem proves
+the bound for every sigma; there is no assumption that sigma
+commutes with complex conjugation.
+
+### 15.3. The resulting all-conjugate Gram allowance
+
+Retain m_W, m_V, G, M_W and C_bas from Section 13. The projected
+short input obeys squared Weyl norm at most
+\(|G|^4C_{\rm bas}^{6M_W}\), uniformly in the finite point and
+every sigma. Sum the m_W source-class terms using the Weyl norm
+triangle inequality and then the at-most-m_V target-class terms.
+This gives
+
+\[
+ (B^\sharp_{1,i}).\mathrm{normSqAt}(\sigma)
+ \le m_Vm_W^2 C_L^2 |G|^4 C_{\rm bas}^{6M_W}
+                   =\exp(b_B^\sharp(L)).
+ \tag{15.9}
+\]
+
+Substituting N_0=g^2 and J=g^(2f) gives every term explicitly:
+
+\[
+ \boxed{\begin{aligned}
+ b_B^\sharp(L)={}&
+   \log m_V+2\log m_W+4\log|G|+6M_W\log C_{\rm bas}\\
+ &+12f q_H\log g+2P.c\,(P.N_1(s)q_H+1)^2
+                      +2f q_H\log(2L+2)\\
+ &+\frac\ell L+\sum_{\tau,i}\log(w_{\tau i}!)
+          +\ell\log\frac{(g^2d_0)^2}{\Omega}.
+ \end{aligned}}                                         \tag{15.10}
+\]
+
+No coordinate conversion is used, so this certificate has no
+a_W, a_V, N_W-coordinate or polynomial coefficient-l1 penalties.
+It also avoids replacing the explicit jet estimate by exp(x1).
+The Weyl metric, input basis cost, both class counts, finite
+datum clearing and the weight factorials are all retained.
+L is free to optimize as a positive integer determined by the
+fixed parameters; it is not chosen separately for primes or
+embeddings.
+
+Apply LevelForms.covolumeSq_le and then
+LevelForms.norm_map_det_gram_le, exactly as in Section 13.
+For c full source copies the actual all-conjugate Gram allowance
+is \(\alpha_B^\sharp=d b_B^\sharp(L)\). Thus the valid endpoint
+height expressions of Sections 13--14 may use this actual basis
+and b_B^sharp(L), with the same finite denominator allowances,
+native credits and gamma. All external scalar ledgers remain
+separate.
+
+This is an explicit improvement in the available analytic
+certificate, not a proof that its total cost fits the native
+allowance. In particular it still contains
+\(\ell[4\log g+2\log d_0-\log\Omega]\), the actual
+standard-data clearing and the input short-frame cost. Those
+terms must be compared with the original budget; removing the
+coarse 2*x1 term does not make them disappear.
+
+## 16. The present endpoint certificates are dominated by the sharp native certificate
+
+For the particular fit supplier and explicit endpoint bounds used in
+Sections 13--15, one can compare the complete certificates without
+identifying the source scales x, x1 or b with the native variable X.
+The comparison is unfavorable to these chosen source additions:
+they give an allowance at least as large as the native-only
+certificate with its sharp finite bill. This is a statement about
+the displayed upper bounds, not a lower bound on the actual frame
+norms or an impossibility theorem for the original NNS construction.
+
+All source references below are pinned to
+72fead102f663d5c7a407964a13dc0cf9d977207. Keep the same completed
+native determinant family, actual metrics, complement, amplitudes,
+compatible fit selectors, source full-copy population and outside
+scalar ledger on both sides of every comparison.
+
+### 16.1. This actual fit supplier has a nonnegative local envelope
+
+The constructor
+[FitTwistsExist.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean),
+exists_isFitFamily, uses
+
+\[
+ \beta_p=\operatorname{rowBudget}(D,p)\log p .
+ \tag{16.1}
+\]
+
+Its rowBudget is defined in
+[RibetElement.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/RibetElement.lean)
+as
+\[
+ h_2^{27}\bigl(\operatorname{crudeUnit}(p,D)+v_p(Z)\bigr)
+                  +4f\,\operatorname{loss}(D,p),
+\]
+with values in NNReal. Here Z is the positive-integer-data witness
+used in that definition; its natural p-adic valuation is
+nonnegative. The definitions
+[AptTupleDefs.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/AptTupleDefs.lean)
+and
+[DeterminantBound.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DeterminantBound.lean)
+give, respectively,
+\[
+ \operatorname{crudeUnit}(p,D)=v_p(D.\mathrm{chosenGroupOrder})+2^{-p},
+ \qquad
+ \operatorname{loss}(D,p)=10^6\frac{m}{k_{\rm src}}
+       \bigl(b_1v_p(g)+\operatorname{lambdaLoss}(h_2,b_1,p)\bigr),
+\]
+again in NNReal. Consequently beta_p is nonnegative for every
+prime p. The finite-sum supplier in exists_isFitFamily gives
+sum beta_p <= B0; in particular B0>=0.
+
+This sign conclusion concerns this actual constructor. It does not
+assert that the abstract IsFitFamily contract forbids a sharper
+signed local bound.
+
+For each prime let F_p be the same nonempty collection of
+compatible fits and embeddings used in Sections 13--14. Define
+\[
+ e_{0,p}=\sup_{\jmath\in F_p}(-A_{p,\jmath})_+,\qquad
+ \delta_{\min}=\sup_{U\ {\rm finite}}\sum_{p\in U}e_{0,p}.
+ \tag{16.2}
+\]
+Thus delta_min is the least finite-subset allowance for the
+unchanged native witness on exactly that family. The native
+supplier bounds it, so it is finite. Do not replace F_p on one
+side by a different set of permitted twists.
+
+Since beta_p>=0, the specific sufficient bills already obtained
+in Sections 13 and 14 satisfy pointwise
+\[
+ \begin{split}
+ e_p&=\sup_{\jmath\in F_p}(dR\beta_p-A_{p,\jmath})_+
+                                              \ \ge e_{0,p},\\
+ e'_p&=\sup_{\jmath\in F_p}(\tfrac12dR\beta_p-A_{p,\jmath})_+
+                                              \ \ge e_{0,p}.
+ \end{split}
+ \tag{16.3}
+\]
+Every valid total delta_joint or delta_prime for those respective
+bills is therefore at least delta_min. This comparison permits
+all native same-prime and cross-block credits. It does not compare
+against the potentially larger convenient allowance delta_Q.
+
+### 16.2. The explicit endpoint allowance exceeds its direction credit
+
+Write k=k_src in this subsection only, and put
+\[
+ S=\sum_\tau w_0(\tau)>0,\qquad G=\log g.
+\]
+The literal endpoint weight has the following useful degree:
+\[
+ \boxed{\quad
+ \ell=(k-1)S+
+          f\bigl[m(2R-m)R^8-3R^2\bigr]\ \ge (k-1)S .
+ \quad}
+ \tag{16.4}
+\]
+This follows directly from rowParameter in
+[IndexTypes.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean)
+and the endpoint auxPair in
+[GoodIdempotent.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean).
+Indeed R+1=k+m, h2=R^8, h=2R^8 and t=5R. At each tau the
+nonzero positive-column jumps are
+\[
+ \begin{array}{c|c}
+ \text{height}&\text{column multiplicity}\\ \hline
+ k-1&w_0(\tau)+R^8-k/2\\
+ k,\ldots,R-1&2R^8-1\\
+ R&R^8-(5R+1)/2 .
+ \end{array}
+\]
+The other positive-column multiplicities and all negative-column
+multiplicities vanish at this definite endpoint. The source gap
+bounds select these branches and make the entries nonnegative.
+Summing height times multiplicity gives
+(k-1)w0+[R^2-(k-1)^2]R^8-3R^2, proving (16.4).
+The source inequalities m>=10000, 100m<=k, R+1=k+m and R>=3
+make its extra polynomial term positive.
+
+The literal jetSize and dirCost definitions in
+[AdmissibleData.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/AdmissibleData.lean),
+the bound w0<=2b in
+[Weights.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Weights.lean),
+and nonnegativity of primeSum imply
+\[
+ \mathrm{dirCost}\le
+              S\bigl(\log(2b)+G-\log\Omega\bigr).
+ \tag{16.5}
+\]
+Here log(w0!)<=w0 log(2b). The nonnegative prime terms are
+subtracted in dirCost; their sign follows from
+lambdaClass_nonneg_and_abs_le in
+[PrimeError.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean).
+
+Every omitted term in (15.10) is nonnegative, and d0=P.d>=2.
+Consequently, for every permitted positive integer L,
+\[
+ b_B^\sharp(L)\ge\ell(4G-\log\Omega).
+ \tag{16.6}
+\]
+The magnitude bounds in
+[Magnitudes.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Magnitudes.lean)
+and IndexTypes.lean give
+G>=20 log b and x^(-13)<=Omega<=1. Also x>=2: m>=10000
+and m<=2 sqrt(x) already suffice. The two scale inequalities
+log(x1)>=10^6 log x and log b>=10^6 log(x1) then imply
+log 2+13 log x<=log b. In particular log b>0 and k>=2.
+Combining these bounds with (16.4)--(16.6) yields
+\[
+ \begin{aligned}
+ b_B^\sharp(L)-k\,\mathrm{dirCost}
+ &\ge S\bigl[(3k-4)G-k\log(2b)+\log\Omega\bigr]\\
+ &\ge S\bigl[(3k-4)G-2k\log b\bigr]\\
+ &\ge(58k-80)S\log b\\
+ &\ge18kS\log b>0.
+ \end{aligned}
+ \tag{16.7}
+\]
+No native scale has been substituted into this calculation.
+For the older displayed bound (13.11), its term 8 ell log g
+instead gives b_B-k dirCost>=58kS log b by the same estimates.
+
+### 16.3. Compare complete height allowances
+
+Restore k_src in the notation, and let
+\[
+ H_0=\alpha_{\rm phys}
+                 +k_{\rm comp}g_\chi+2\delta_{\min}
+ \tag{16.8}
+\]
+be the native-only sharp witness allowance for the unchanged
+measured family. All possibly signed physical and metric terms
+are retained in H0; none are assumed nonnegative.
+
+For the paired/compressed construction of Section 13, using the
+explicit basis of Section 15, put
+\[
+ \begin{split}
+ C_{13}&=b_B^\sharp+2RB_0+g_\gamma\\
+ &=b_B^\sharp-k_{\rm src}\mathrm{dirCost}
+       +(2R+6k_{\rm src})B_0+10m x^{999}>0.
+ \end{split}
+ \tag{16.9}
+\]
+The literal reciprocal-gamma allowance is
+heightLe_inv_heckeValueProd_div in
+[HeckeValueHeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean).
+Equations (13.20), (16.3) and (16.7) give the exact difference
+\[
+ \boxed{\quad H_{13}-H_0
+       =dC_{13}+2(\delta_{\rm joint}-\delta_{\min})\ge0.\quad}
+ \tag{16.10}
+\]
+
+The M-only witness followed by the actual lift-volume height in
+(14.13) has instead
+\[
+ C_{14}=b_B^\sharp
+           +k_{\rm src}(\log b\,B_0-\mathrm{dirCost})>0,
+ \qquad
+ H_{14}-H_0=dC_{14}+2(\delta'-\delta_{\min})\ge0.
+ \tag{16.11}
+\]
+The positivity follows from (16.7) and B0>=0. The original
+coarse endpoint certificate obeys both comparisons as well.
+The T-only witness of (14.10) measures a different family,
+the native ratio times L_theta, so it is not a counterexample
+to these same-family comparisons.
+
+For the restored gain fit of recovery Section 22, retain its
+prescribed owner-prime unit reading and write
+\[
+ S_{\rm nat}=\prod_b
+       \bigl(P_{M,b}Q_b^{r_b}\Delta_bR_b\bigr)>0 .
+ \tag{16.12}
+\]
+This is a positive rational number. Its exact same-family
+native bill is delta_min=log den(S_nat). For this exact choice take
+alpha_phys=log(prod_b D_{o,b}), the rational physical baseline,
+rather than a larger permitted upper bound. With
+P_E=prod_b P_{E,b}, the sharp native forward allowance is
+\[
+ H_0=2\log P_E+2\log\operatorname{num}(S_{\rm nat}).
+ \tag{16.13}
+\]
+Thus combining that particular native witness with its existing
+inverse reading of height -2 log P_E yields the nonnegativity
+of log num(S_nat). This is the unsigned-baseline/denominator
+identity already recorded in recovery Sections 22.4--22.6.
+P_M remains in S_nat: removing it changes its sharp finite
+denominator bill. The present source additions are dominated by
+this same sharp certificate, not merely by a comparison in which
+the native metric-denominator credit has been discarded.
+
+The comparison is unchanged after adding the same unserved,
+rank-zero, pivot and conversion terms to both sides. For the
+original liftedGx normalization, an extra height E>=0 worsens
+the resulting lower-bound allowance by exactly
+3E/(c_nat k_nat |Top|). In particular the dC portion contributes
+3|P|C/c_nat, as in Section 13.8. The fixed population and its
+complement count have not changed.
+
+This proves a precise limitation of the currently chosen
+certificates. It does not show that the actual endpoint Gram
+is as large as b_B or b_B^sharp, that every local source
+valuation requires the nonnegative beta envelope, or that a
+different joint native arithmetic argument cannot give the
+required estimate. It also does not reopen the already proved
+source-backed native scalar bounds. What it excludes is
+obtaining a stronger same-family height certificate merely by
+combining these particular endpoint upper bounds, this actual
+nonnegative fit envelope, and the supplied reciprocal-gamma
+or inverse-lift-volume heights.
+
+An independently proved tighter bound on delta_joint or delta_prime
+could still contain useful arithmetic information: (16.3) would
+then also bound delta_min. The domination calculation does not
+preclude proving such a bound from further source arithmetic.
+
+### 16.4. The algebraic-generator proposal with the same input certificate
+
+The algebraic-generator proposal in Section 17 replaces the integer
+standard-data scale in Section 15. Its explicit bound (17.8) has
+the form
+\[
+ b_B^\pi(L)=B_{\rm other}
+      +6M_W\log C_{\rm bas}
+      +\sum_{\tau,i}\log(w_{\tau i}!)
+      +\ell(G+2\log d_0-\log\Omega),
+ \qquad B_{\rm other}\ge0.
+ \tag{16.14}
+\]
+The remaining terms include its class counts, projector norm,
+finite datum clearing, vacuum estimate and positive-L terms.
+This subsection compares that displayed certificate subject to
+the actual standard-data membership (17.3) and the application
+of Parameters.norm_jet_le_of_isAdmissibleComb in (17.7), with
+the prescribed datum and scale and all required conjugates.
+It does not itself establish those normalization, finite-place
+or operator-theorem hypotheses. In particular it retains the
+same generic short-input allowance
+M_W=fR+boxes(kappa,R) and C_bas=6N_E(fR)^2 from Section 13.
+
+For this finer clearing factor the factorials, rather than merely
+their nonnegativity, should be retained. Put
+F0=sum_tau log(w0(tau)!). The definition of diagramWeight in
+[ZerosCostDegree.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/General/Algebra/ZerosCostDegree.lean)
+and the jumps in (16.4) show that the first k-1 rows at every tau
+have the common weight
+\[
+ w_{\tau i}=w_0(\tau)+2mR^8-\frac{7R-k+1}{2}
+                 \ge w_0(\tau)\qquad(0\le i<k-1).
+ \tag{16.15}
+\]
+Thus their factorial terms contribute at least (k-1)F0.
+The input degree excludes exactly the height-R contribution:
+\[
+ \begin{aligned}
+ \mathrm{boxes}(\kappa,R)
+ &=\ell-fR\left(R^8-\frac{5R+1}{2}\right)\\
+ &=(k-1)S+
+ f\left[(m(2R-m)-R)R^8-\frac{R(R-1)}2\right]\\
+ &\ge(k-1)S.
+ \end{aligned}
+ \tag{16.16}
+\]
+The source rank and gap inequalities used in (16.4) make both
+remainders nonnegative. Hence M_W>=(k-1)S.
+
+Use the sharper form dirCost<=F0+S(G-log Omega) of (16.5).
+Equations (16.14)--(16.16), ell>=(k-1)S and d0>=2 give
+\[
+ \begin{aligned}
+ b_B^\pi-k\,\mathrm{dirCost}
+ &\ge6(k-1)S\log C_{\rm bas}-F0-S(G-\log\Omega)\\
+ &\ge S\left[6(k-1)\log C_{\rm bas}
+                   -\log(2b)-G+\log\Omega\right]\\
+ &\ge S\left[6(k-1)\log C_{\rm bas}-24\log b\right].
+ \end{aligned}
+ \tag{16.17}
+\]
+The last step uses the upper bound G<=22 log b from
+Magnitudes.lean, as well as log 2+13 log x<=log b.
+The actual scale condition 100 log log b<=log x implies
+log b<=x^(1/100)<=sqrt(x)<=m. Since 100m<=k, it follows
+that k>=100 log b. Also C_bas>=6 and k>=2, so
+6(k-1)log C_bas>=3k and 24 log b<=0.24k. Therefore
+\[
+ \boxed{\quad b_B^\pi(L)-k\,\mathrm{dirCost}\ge2kS>0.\quad}
+ \tag{16.18}
+\]
+
+Consequently the complete comparisons (16.10)--(16.11) extend to
+this proposed finer certificate when it uses the same input
+bound and actual nonnegative beta supplier. The finer scalar
+normalization is a real reduction in the analytic allowance.
+The explicit generic short-input cost nevertheless prevents
+these displayed upper bounds from leaving a negative additional
+source allowance. No assertion about the minimal possible norm
+of this frame, a different fixed input tuple, or a sharper
+arithmetic bound on its determinant follows.
+
+## 17. Use the actual algebraic level generator in the endpoint normalization
+
+The rational clearing in Section 15 is not forced by the source
+datum. The actual auxiliary datum is a sum of integral finite
+translates of a datum modulo MQ, and the source's admissible-sum
+theorem accepts the algebraic generator piGBar of M. This gives a
+stronger actual endpoint certificate. The short input basis and
+its cost remain; no final native budget comparison is asserted.
+
+All references are pinned to
+72fead102f663d5c7a407964a13dc0cf9d977207. This is a paper
+composition, not a separately checked Lean theorem.
+
+### 17.1. The exact finite normalization
+
+Keep R,n=6R,q_H=Rn,f,g,ell,v,t,d_0,Omega and the fixed projected
+short basis psi_i from Sections 13 and 15, with
+\(f=\#\Phi=\mathrm{numInfPlaces}(E)\). Let pi denote the
+complex image of D.piG in the imaginary quadratic field P.K.
+Its conjugate piBar maps to D.piGBar in E. Set
+
+\[
+ A_\pi=g^{f q_H},\qquad
+ \boxed{\quad c_\pi=A_\pi v^{q_H}
+                         (\overline\pi d_0t)^\ell.\quad}
+ \tag{17.1}
+\]
+
+Every factor is fixed before choosing the prime, embedding or
+twist, and is nonzero. The actual input tuple and output are
+
+\[
+ Y_i^\pi=\frac{c_\pi N_WI_W}{\beta_h}
+                       \operatorname{ofAlgForm}(\psi_i),
+ \qquad
+ B_{\vartheta,i}^\pi=u_\vartheta Y_i^\pi
+                         =c_\pi\mathcal K_\vartheta\psi_i.
+ \tag{17.2}
+\]
+
+To prove its uniform finite integrality, first use
+AuxPair.upsilon_eq_sum in
+[AuxiliaryPair.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Forms/AuxiliaryPair.lean).
+It writes the actual auxDatum, originally represented modulo
+M^2Q, as the sum over TwistGL_R of the datum with levelIndicator
+modulo MQ, translated by the source points twistLift(A). All
+these points lie in K_f.
+
+Apply isAdmissibleComb_name in
+[IntegralVacuum.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/IntegralVacuum.lean)
+to the point datum on Hom(I_R,I_n), with algebraic argument
+g_alg=D.piGBar, modulus MQ and q equal to the twist conductor
+norm. Its hypothesis g_alg*q in MQ follows from span_piGBar and
+the conductor norm's membership in Q. The input residue function
+is an indicator, so is integral away from q.
+
+The literal conclusion has denominator
+\(\operatorname{Norm}_{E/\mathbb Q}(M)^{q_H}=A_\pi\)
+and translates x for which pi*x is integral away from q. The
+conjugation is essential: the theorem uses star(g_alg), hence
+the standard-data parameter is **piG**, not piGBar. The norm
+equality is Data.absNorm_piGBar in
+[PairTensorData.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/PairTensorData.lean).
+The same algebraic argument is already used in
+[GoodDatumExists.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/GoodDatumExists.lean).
+
+At every p prime to q, multiply by A_pi and use the definition
+of standardData, with the vacuum normalized by v^q_H. This puts
+the point datum in standardData_piG. The theorem
+pairWeil_mem_standardData in
+[ConjugatesOfJets.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/ConjugatesOfJets.lean)
+preserves that module under each twistLift(A), since it is in K_f.
+Closure under finite sums therefore gives
+
+\[
+ A_\pi v^{q_H}\mathrm{auxDatum}_\vartheta
+                            \in\mathrm{standardData}_{\pi_G}
+ \tag{17.3}
+\]
+
+at every required embedding. No division by the order of TwistGL
+is used, so no such denominator is omitted.
+
+Now norm_jet_jetSeries_le_one at delta=piG uses scale
+star(delta)*d_0*t = piBar*d_0*t. Integral Schur coefficients and
+degree-ell homogeneity identify its cleared kernel with exactly
+c_pi times the raw scale-one kernel. The actual K_W invariance,
+free source class sum and input gauges from Section 13 prove
+
+\[
+ B^\pi_{\vartheta,i}\in\mathrm{integralForms}_\iota
+ \quad\text{for every }p,\iota,\vartheta
+                    \text{ with }p\nmid q_\vartheta.
+ \tag{17.4}
+\]
+
+Thus the B-normalizers are still the identity, at all the
+required places simultaneously. This is another fixed basis of
+the same actual good endpoint space; it preserves its original
+metric and full range. The comparison gamma and compressed
+operator are unchanged.
+
+### 17.2. The trivial-twist datum has combination mass one
+
+At the trivial twist Q is empty, TwistGL has one element, and
+levelIndicator modulo M is the indicator of the inclusion matrix.
+The residue maps at the chosen places identify that unique
+matrix by the Chinese remainder theorem. Thus, for every
+automorphism sigma,
+
+\[
+ \sum_x|\sigma(\mathrm{levelIndicator}_1(x))|=1.
+ \tag{17.5}
+\]
+
+Equivalently, AuxPair.levelIndicator_support_and_normSq in
+[CharacterLiftNorm.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean)
+gives sum of squared values one here; all its values are zero or
+one. Use the B=1 conclusion of isAdmissibleComb_name directly.
+This gives admissible-combination mass one for
+\(v^{q_H}\mathrm{auxDatum}_1\), before multiplying by the
+finite clearing factor A_pi. Weakening its translation and
+coefficient-integrality restrictions to the unrestricted
+Archimedean operator contract does not change this mass.
+
+There is also an exact all-conjugate scale identity. The theorem
+Data.norm_map_star_piG_sq in
+[SizeEstimates.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/SizeEstimates.lean)
+states
+\[
+ |\sigma(\overline\pi)|^2=g.
+\]
+Thus the actual operator estimate has
+\[
+ u_\pi=\log\frac{g d_0^2}{\Omega},
+ \tag{17.6}
+\]
+uniformly over sigma. This uses the source theorem on the
+quadratic-field element; it does not assume arbitrary complex
+automorphisms commute with conjugation.
+
+### 17.3. The improved explicit Gram allowance
+
+Use the same diagram rows w_(tau,i), with total weight ell, and
+any fixed positive integer L. The second conclusion of
+Parameters.norm_jet_le_of_isAdmissibleComb in
+[MemberKernels.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberKernels.lean)
+now gives square-root Weyl-norm multiplier
+
+\[
+ A_\pi\exp\left(
+ P.c(P.N_1(s)q_H+1)^2+f q_H\log(2L+2)
+ +\frac12\left[
+ \frac\ell L+\sum_{\tau,i}\log(w_{\tau i}!)
+                         +\ell u_\pi\right]\right).
+ \tag{17.7}
+\]
+
+Sum the original m_W source classes, use the projected input
+bound |G|^4 C_bas^(6M_W), and sum the at-most-m_V target classes.
+Exactly as in Section 15, the actual B_1 column squared norms at
+every sigma are bounded by exp(b_pi(L)), where
+
+\[
+ \boxed{\begin{aligned}
+ b_\pi(L)={}&
+ \log m_V+2\log m_W+4\log|G|+6M_W\log C_{\rm bas}\\
+ &+2f q_H\log g+2P.c(P.N_1(s)q_H+1)^2
+                      +2f q_H\log(2L+2)\\
+ &+\frac\ell L+\sum_{\tau,i}\log(w_{\tau i}!)
+                         +\ell\log\frac{g d_0^2}{\Omega}.
+ \end{aligned}}                                        \tag{17.8}
+\]
+
+The integer norm denominator A_pi is responsible for the
+2f q_H log g term. The period and vacuum scalars occur exactly
+once in (17.1) and are covered by the literal semilinear operator
+estimate. Neither is separately assumed to have height zero.
+The input short-basis cost, its projection, both class counts,
+all weight factorials and the original Weyl metric remain.
+
+The covolumeSq_le then norm_map_det_gram_le passage gives actual
+all-conjugate Gram allowance d*b_pi(L) for d columns in full
+source copies. It can replace d*b_B in the corresponding valid
+height comparisons, using this explicit fixed endpoint basis.
+Native finite credits and external scalar contributions retain
+their original scope and normalization.
+
+Compared with the rational certificate (15.10), this algebraic
+choice reduces 12f q_H log g to 2f q_H log g and the leading
+weight-normalization term 4ell log g to ell log g. The separately
+proved source-only sanity check still requires
+b_pi(L)+4R B_0+g_gamma>=0 whenever all these contracts apply.
+This section does not infer an actual norm lower bound or settle
+the remaining same-family native allowance. In particular, its
+retained short-basis term 6M_W log C_bas must still be paid.

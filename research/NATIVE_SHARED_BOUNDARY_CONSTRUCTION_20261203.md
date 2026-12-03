@@ -10,15 +10,15 @@ integer right inverse, a bound in the actual counting metric, and an
 exact signed determinant reading with the existing angular price.
 
 This is a construction theorem, not the full native signed arithmetic
-completion. In particular, it does not identify the outside comparison
-vectors with a native integral module at its prescribed allowance.
+completion. In particular, it does not prove that the arithmetic
+comparison fits the prescribed native norm and finite-place allowances.
 The separate already supplied complete source bounds remain established.
 They are not being presented as new consequences of this finite map.
 
-The implementation is submitted to the hosted native compiler, full
-type-and-proof dependency audit, and fresh kernel replay. This note's
-algebraic proof does not replace those receipts. No local Lean execution
-was performed.
+The implementation passed the hosted native compiler, full
+type-and-proof dependency audit, and fresh kernel replay at commit
+`1e5ac8b11a804ba13e17f8a3cf22bbda490f6790`. The exact scope and
+receipts are recorded below. No local Lean execution was performed.
 
 ## 1. The original coordinates
 
@@ -295,8 +295,16 @@ claim that another native construction is impossible.
   all three new files passed fresh compilation with warnings fatal,
   and the full type-and-proof dependency audit passed all 26 roots in
   [run 47026845809, job 143981749409](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47026845809/job/143981749409).
-  The independent `leanchecker --fresh` step was still running when
-  this receipt was recorded. Its success is not yet claimed.
+  The independent `lake env leanchecker --fresh NativeStarQuotientAudit`
+  replay also passed, and the full workflow completed successfully.
+  The audit inspected full kernel types and proof bodies for all 26
+  roots, allowing only the three standard axioms. Root closures ranged
+  from 3,795 declarations for `difference_star` to 20,568 for
+  `shared_relative_price`. The common decoder and weighted paired
+  determinant roots had 12,358 and 10,950 declarations respectively.
+  The [proof artifact](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47026845809/artifacts/15682578902)
+  has ZIP SHA256
+  `3cbdf98cb03ccd86ec0fc49d9ea9fd9182d6a08a14295af44b9f88a2d246df2a`.
 - The separate source integral-span extension at commit
   `2484fece357bbe165d4bd9015e6e742719996d3d` passed fresh compilation,
   its full dependency audit and `leanchecker --fresh` in
@@ -305,7 +313,7 @@ claim that another native construction is impossible.
   closure and only `propext`, `Classical.choice`, and `Quot.sound` as
   axioms. This checks the finite-place integer-span supplier on the
   pinned compact source toolchain; it is not a native-file receipt.
-- The submitted native audit retains all nine previous star-quotient
+- The passed native audit retains all nine previous star-quotient
   roots and adds twelve common-decoder roots: choice independence,
   decoding, quotient, integral sections at every original width,
   surjectivity, star and full-layer realizations, both energy bounds
@@ -384,9 +392,90 @@ b_B+4R B_0+g_gamma>=0 by the product formula. It therefore cannot
 provide a free negative contribution; the actual same-prime credits
 and a sufficiently sharp measured norm estimate must do the work.
 
+The companion note's section 14 also proves a cheaper alternative:
+the comparison-operator witness bounds the native matrix ratio times
+(lambda_1/lambda_theta)^c without b_B. The supplied source relative
+volume theorem bounds that same factor, so it cannot cancel the factor
+from this product by division of upper height bounds. Using the source
+relative theorem in the correct direction with the M-only witness
+recovers the native ratio, but keeps the actual b_B baseline. The
+outside unserved and rank-zero factors retain their original separate
+ledger throughout.
+
 This endpoint construction and its cost calculations are paper
 deductions from the pinned nonterminal source, not additional Lean
 receipts. The kernel-checked native maps and determinant identities
 do not prove that their explicit remaining price satisfies the full
 original NNS signed bound. The supplied scalar NNS, Chebyshev and
 signed-high estimates are not being relabeled as missing inputs.
+
+## 9. Quantitative verdict for the constructed endpoint certificates
+
+The companion note's sections 15--17 improve the actual source
+normalization twice. First they use the literal Schur operator
+bound rather than the coarse exp(x1) kernel wrapper. Then they use
+the algebraic level generator piGBar and the singleton untwisted
+datum. The latter reduces the normalization terms from
+12 f R n log g to 2 f R n log g and from 4 ell log g to ell log g,
+while retaining identity B integralizers, the actual source metric,
+the vacuum and period factors, and the same full source copies.
+These are paper constructions; the native Lean receipts in section 7
+cover the three stated native files, not these source instantiations.
+
+The resulting certificate still pays the actual generic short-input
+allowance 6 M_W log C_bas. The source's exact endpoint weights and
+scale bounds give, for its displayed improved allowance b_pi,
+
+\[
+ b_\pi-k_{\rm src}\,\mathrm{dirCost}
+       \ge 2k_{\rm src}S>0,\qquad S=\sum_\tau w_0(\tau).
+\]
+
+This is a lower bound on the numerical upper allowance we obtained.
+It is not a lower bound on the frame's actual Gram norm.
+
+There is also an exact sign check on the finite bill. The concrete
+source fit constructor uses beta_p=rowBudget(D,p) log p, where
+rowBudget takes values in NNReal. Hence beta_p>=0. Over the same
+compatible fit family define
+
+\[
+ e_{0,p}=\sup_\jmath(-A_{p,\jmath})_+,\qquad
+ \delta_{\min}=\sup_{U\ {\rm finite}}\sum_{p\in U}e_{0,p}.
+\]
+
+The displayed new joint bill is at least e_0 prime by prime. If H_0
+is the original native height allowance with its sharp delta_min,
+the paired/compressed certificate satisfies
+
+\[
+ \begin{split}
+ H_{\rm new}-H_0
+ &=d\bigl(b_\pi+2RB_0+g_\gamma\bigr)
+                    +2(\delta_{\rm joint}-\delta_{\min})\ge0,\\
+ b_\pi+2RB_0+g_\gamma
+ &=b_\pi-k_{\rm src}\mathrm{dirCost}
+            +(2R+6k_{\rm src})B_0+10m x^{999}>0.
+ \end{split}
+\]
+
+The valid M-only alternative also has a positive additional core,
+b_pi+k_src(log b B0-dirCost). All physical metrics, unsigned
+amplitudes, complements and external scalar factors are the same
+on both sides of these comparisons. No comparison between source
+and native scales is needed for this conclusion.
+
+Thus these specific explicit norm bounds and this nonnegative
+source envelope do not improve the sharp native certificate. The
+unsigned-main/denominator identity in recovery section 22 remains
+in the resulting bound. Increasing the translation count does not
+change the normalized per-column cost.
+
+This is a proved limitation of these chosen upper certificates.
+It does not prove that the actual source frame is too large, or
+that no different native construction can work. A sharper actual
+basis/determinant estimate, a sharper signed local supplier, or
+new independent arithmetic controlling the joint finite bill could
+still be useful. In particular, such a joint bill bound would also
+bound delta_min. The already supplied source-backed NNS,
+Chebyshev and signed-high scalar estimates remain established.
