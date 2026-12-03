@@ -1,4 +1,5 @@
 import «research.NativePairedComparisonGram»
+import «research.NativePrimitiveSectionContent»
 import ForwardHeightAudit
 
 open Lean Elab Command
@@ -62,7 +63,42 @@ run_cmd do
       [``PairedComparisonGram.paired_gram_det, ``Matrix.det_smul]),
     (``PairedComparisonGram.paired_gram_det_weighted_smul,
       [``PairedComparisonGram.paired_gram_det_weighted,
-        ``PairedComparisonGram.paired_gram_det, ``Matrix.det_conjTranspose])]
+        ``PairedComparisonGram.paired_gram_det, ``Matrix.det_conjTranspose]),
+    (``PrimitiveSectionContent.det_rectangular_mul, []),
+    (``PrimitiveSectionContent.maximalMinorIdeal_mul_le,
+      [``PrimitiveSectionContent.det_rectangular_mul]),
+    (``PrimitiveSectionContent.maximalMinorIdeal_split,
+      [``PrimitiveSectionContent.maximalMinorIdeal_mul_le]),
+    (``PrimitiveSectionContent.maximalMinorIdeal_le_span_singleton_iff, []),
+    (``PrimitiveSectionContent.decoder_section_map,
+      [``SharedBoundaryQuotient.decoder_common_section]),
+    (``PrimitiveSectionContent.layerSection_maximalMinorIdeal,
+      [``PrimitiveSectionContent.maximalMinorIdeal_split,
+        ``PrimitiveSectionContent.decoder_section_map]),
+    (``PrimitiveSectionContent.layerSection_minors_dvd_iff,
+      [``PrimitiveSectionContent.layerSection_maximalMinorIdeal,
+        ``PrimitiveSectionContent.maximalMinorIdeal_le_span_singleton_iff]),
+    (``PrimitiveSectionContent.layers_star, [``columns, ``StarQuotient.star]),
+    (``PrimitiveSectionContent.sharedColumns_eq_layerSection_star,
+      [``PrimitiveSectionContent.layers_star]),
+    (``PrimitiveSectionContent.sharedColumns_maximalMinorIdeal,
+      [``PrimitiveSectionContent.sharedColumns_eq_layerSection_star,
+        ``PrimitiveSectionContent.maximalMinorIdeal_split,
+        ``SharedBoundaryQuotient.decoder_common_section]),
+    (``PrimitiveSectionContent.minorIdeal_transpose, []),
+    (``PrimitiveSectionContent.minorIdeal_mul_left_le,
+      [``PrimitiveSectionContent.det_rectangular_mul]),
+    (``PrimitiveSectionContent.minorIdeal_mul_right_le,
+      [``PrimitiveSectionContent.minorIdeal_mul_left_le,
+        ``PrimitiveSectionContent.minorIdeal_transpose]),
+    (``PrimitiveSectionContent.minorIdeal_sandwich_le,
+      [``PrimitiveSectionContent.minorIdeal_mul_left_le,
+        ``PrimitiveSectionContent.minorIdeal_mul_right_le]),
+    (``PrimitiveSectionContent.pairing_minorIdeal_split,
+      [``PrimitiveSectionContent.minorIdeal_sandwich_le]),
+    (``PrimitiveSectionContent.native_pairing_minorIdeal,
+      [``PrimitiveSectionContent.pairing_minorIdeal_split,
+        ``PrimitiveSectionContent.decoder_section_map])]
   let forbidden := [`native_riemannHypothesis, `New.grh, `riemannHypothesis,
     `SourceForwardHeightConstruction.forwardHeightComparison]
   for (root, required) in roots do
@@ -72,4 +108,6 @@ run_cmd do
   logInfo "NATIVE_STAR_QUOTIENT_KERNEL_PASS"
   logInfo "NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS"
   logInfo "NATIVE_PAIRED_COMPARISON_GRAM_KERNEL_PASS"
+  logInfo "NATIVE_PRIMITIVE_SECTION_CONTENT_KERNEL_PASS"
+
 
