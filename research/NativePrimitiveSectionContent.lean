@@ -72,6 +72,7 @@ theorem maximalMinorIdeal_mul_le {R I K : Type*} [CommRing R] [Fintype K]
     maximalMinorIdeal (matrixProduct P X) ≤ maximalMinorIdeal X := by
   apply Ideal.span_le.mpr
   rintro _ ⟨f, rfl⟩
+  change ((matrixProduct P X).submatrix f id).det ∈ maximalMinorIdeal X
   have hsub : (matrixProduct P X).submatrix f id =
       matrixProduct (P.submatrix f id) X := by
     ext i j
@@ -151,9 +152,9 @@ theorem layerSection_minors_dvd_iff {R : Type*} [CommRing R] {r n : ℕ}
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty)
     (X : Matrix (Fin (r+1)) (Fin n) R) (q : R) :
-    (∀ f : Fin n → Prefix ⌊h 0⌋₊,
-      q ∣ ((matrixProduct ((layerSection h v hne).map (Int.castRingHom R)) X)
-        .submatrix f id).det) ↔
+    (∀ f : Fin n → PhysicalJet.Prefix ⌊h 0⌋₊,
+      q ∣ ((matrixProduct ((layerSection h v hne).map (Int.castRingHom R)) X).submatrix
+        f id).det) ↔
       ∀ f : Fin n → Fin (r+1), q ∣ (X.submatrix f id).det := by
   rw [← maximalMinorIdeal_le_span_singleton_iff,
     layerSection_maximalMinorIdeal h v₀ hne₀ v hne,
@@ -180,7 +181,7 @@ theorem sharedColumns_eq_layerSection_star {r : ℕ}
       matrixProduct (layerSection h v hne) (StarQuotient.star D) := by
   change (inclusion h v hne *
       (translation (PhysicalJet.profile h v hne) 1 * columns (bands h v) D) :
-        Matrix (Prefix ⌊h 0⌋₊) (Fin r) ℤ) =
+        Matrix (PhysicalJet.Prefix ⌊h 0⌋₊) (Fin r) ℤ) =
     (inclusion h v hne *
       (translation (PhysicalJet.profile h v hne) 1 * layers h v)) * StarQuotient.star D
   have hc : (layers h v * StarQuotient.star D :
@@ -212,6 +213,7 @@ private theorem minorIdeal_transpose_le {R I K : Type*} [CommRing R]
     minorIdeal n M.transpose ≤ minorIdeal n M := by
   apply Ideal.span_le.mpr
   rintro _ ⟨⟨f, g⟩, rfl⟩
+  change (M.transpose.submatrix f g).det ∈ minorIdeal n M
   have ht : M.transpose.submatrix f g = (M.submatrix g f).transpose := rfl
   rw [ht, Matrix.det_transpose]
   exact Ideal.subset_span ⟨(g, f), rfl⟩
@@ -228,6 +230,7 @@ theorem minorIdeal_mul_left_le {R I K U : Type*} [CommRing R] [Fintype K]
     minorIdeal n (matrixProduct A M) ≤ minorIdeal n M := by
   apply Ideal.span_le.mpr
   rintro _ ⟨⟨f, g⟩, rfl⟩
+  change ((matrixProduct A M).submatrix f g).det ∈ minorIdeal n M
   have hsub : (matrixProduct A M).submatrix f g =
       matrixProduct (A.submatrix f id) (M.submatrix id g) := by
     ext i j
