@@ -335,3 +335,58 @@ claim that another native construction is impossible.
 The code and this proof establish a concrete common integral NNS
 construction. Full native signed completion requires the additional
 quantitative arithmetic comparison just distinguished above.
+
+## 8. A constructed source candidate and its remaining quantitative price
+
+Sections 11--13 of
+`NATIVE_ANCHORED_SOURCE_REALIZATION_20261203.md` sharpen the
+remaining question. The integer splitting above preserves the
+full-minor content of every actual adjusted source table: if
+LS=I, then the ideals of maximal minors of ZL and Z agree, and
+ZL(O^n)=Z(O^d). Thus this native transport adds no saturation cost.
+
+At the source's definite endpoint, the paper construction chooses
+a fixed full good-form basis whose actual lifts B are integral at
+every required place. Its B integralizers are the identity. If the
+one-sector rank is a multiple of the full source rank, the existing
+two-sector population can be reindexed into complete source copies.
+One may achieve this when initially choosing the original free row
+parameter. This does not change a previously fixed population or
+turn overlapping shared-prefix widths into independent directions.
+
+The source comparison operator then gives a sufficient joint local
+allowance
+
+\[
+ e_p=\sup_{\text{required fits/embeddings}}
+                 (d R\beta_p-A_{p,\jmath})_+,
+\]
+
+where d is the existing one-sector rank, R is the source auxiliary
+rank, beta_p is its actual full-range denominator allowance, and A
+is the complete original native prime credit. An explicit separated
+bound is delta_joint<=delta_nat+d R B_0. It is not a proof that the
+original native allowance is unchanged.
+
+The fixed source basis also has a proved paper norm allowance b_B
+per column, with all its class, polynomial and metric factors
+retained. If delta_joint<=delta_nat+d lambda_fin, the extra height
+allowance is dL, where
+
+\[
+ L=b_B+2R B_0+2\lambda_{\rm fin}+g_\gamma.
+\]
+
+In the original signed recovery, its normalized loss allowance is
+exactly 3|P|L/c_nat. The row count cancels from this expression. The
+separated source-only calculation gives
+b_B+4R B_0+g_gamma>=0 by the product formula. It therefore cannot
+provide a free negative contribution; the actual same-prime credits
+and a sufficiently sharp measured norm estimate must do the work.
+
+This endpoint construction and its cost calculations are paper
+deductions from the pinned nonterminal source, not additional Lean
+receipts. The kernel-checked native maps and determinant identities
+do not prove that their explicit remaining price satisfies the full
+original NNS signed bound. The supplied scalar NNS, Chebyshev and
+signed-high estimates are not being relabeled as missing inputs.

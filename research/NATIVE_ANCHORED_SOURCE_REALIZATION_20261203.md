@@ -37,6 +37,16 @@ the independent comparison-output integralizer price. That stronger
 route still requires the actual single-lift frame cost, the correct
 subspace hypotheses, and its own source baseline within the original
 native allowances. These are paper deductions, not new Lean receipts.
+Section 13 gives a concrete definite-endpoint candidate with a fixed
+full input basis and identity B integralizers. Grouping the existing
+two-sector population into full source copies removes the smaller-cut
+condition when its original row parameter is freely chosen, or the
+fixed one-sector rank is divisible by the source rank. The source
+parameter inequalities are checked on paper. The actual baseline and
+joint finite-place allowance are explicit, but their normalized cost
+has not been shown to fit the original native signed bound. Thus this
+candidate narrows the remaining task to a quantitative comparison;
+it does not complete that comparison or have a native Lean receipt.
 
 The cited source inputs are the pinned nonterminal short-family,
 integer-span index, and `Data.integral_forms_long` contracts, as used
@@ -2489,3 +2499,689 @@ to the explicit native credits A. The independent X table price has been
 derived or bypassed, not assumed zero. Establishing that (12.15) fits the
 original native allowance, with the baseline and cut qualifications above,
 is still required for native completion.
+
+For the specific endpoint and full-copy construction in section 13,
+the B normalizers can be chosen to be the identity and full-range
+source theorems provide the cut hypotheses. Its explicit source
+baseline and joint finite allowance still need the original-budget
+comparison. The general assertions in this section do not claim
+that this specialization is available for every previously fixed cut.
+
+## 13. A fixed integral full frame at the definite endpoint
+
+This is a proposed paper construction, not a new Lean verification
+receipt. It supplies a concrete candidate for the actual single-lift
+frame B at the definite endpoint j=m. Its finite-place normalization
+is uniform in the twist and the place. Its explicit Archimedean price
+is retained below and has not been shown to fit the original native
+allowance. In particular, obtaining an integral frame is not yet the
+signed cancellation estimate.
+
+All source links in this section use commit
+72fead102f663d5c7a407964a13dc0cf9d977207 of lsernau/grh-lean.
+
+### 13.1. The actual endpoint and its lattices
+
+Write R=D.r and n=R+D.t=6R for the source ranks. The file
+[GoodIdempotent.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodIdempotent.lean)
+contains the instance that D.spaceW D.m is standard definite.
+The proof uses signsW=1 at j=m. Set
+
+\[
+ W=W_m,\quad K_W=K(M),\quad
+ U=\mathrm{goodForms}(W_m),\quad d_{\rm src}=\dim_{\mathbb C}U .
+ \tag{13.1}
+\]
+
+Assume \(d_{\rm src}>0\). This is needed both for the nonzero-input
+argument below and to use d_src as the original positive row
+parameter. The rank-zero case belongs to the existing separate
+ledger.
+
+K_W is the original principal level at the chosen places. It is free
+by Data.classAut_eq_bot_of_le_chosenLevel in
+[ChosenPlaceLevels.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/ChosenPlaceLevels.lean).
+That theorem requires K_W to lie in chosenLevel and
+\(R\le2D.n(D.m)\). The former is principal-level inclusion;
+the latter follows directly from \(D.m\ge1\),
+\(D.t=5R\), and \(D.n(D.m)=D.k+D.m(D.t+1)\).
+This freeness argument does not use the stronger rank bounds for
+the Archimedean kernel estimate below.
+Let O_\vartheta=D.auxPair \vartheta m and
+V_\vartheta=O_\vartheta.FormV. The actual map is
+
+\[
+ u_\vartheta:U\longrightarrow V_\vartheta,\qquad
+ u_\vartheta=\mathrm{goodLift}(\vartheta,m).
+\]
+
+It is injective by Data.auxLift_injective.
+
+W_m has the same rank as Y_0, but these are not the same given
+space, metric, or input lattice. The rows are good forms on Y_0.
+[GoodFormTransfer.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean)
+proves equality of Hecke traces, determinants and dimensions. It
+does not transfer the existing short-row tuple or its integral
+lattice to W_m. The construction below chooses a new fixed tuple
+directly in U.
+
+At this endpoint colsMinus is zero, so the auxiliary weight
+\(\kappa=O_\vartheta.\kappa\) and all the following weights are
+independent of \(\vartheta\). The input determinant exponent is
+\(e_W=e_b+\kappa(R)\), where \(e_b\) is the weight of
+O_\vartheta.b; the target exponent is zero. The rank condition,
+FitsRanks and the parameter matching follow from
+Data.fitsParams_auxPair and colsMinus=0. Thus the definite
+IsLiftWeight contract has precisely these original source and
+target weights.
+
+Put
+
+\[
+ \ell=\mathrm{boxes}(\kappa,n),\qquad
+ N_W=\#\mathrm{WeylIndex}(R,\kappa),\quad
+ N_V=\#\mathrm{WeylIndex}(n,\kappa),\quad
+ I_W=\mathrm{stdLevelIndex}(K_W).
+ \tag{13.2}
+\]
+
+I_W is the positive integer principal-level index. The original
+parameters supply all three size inequalities used by the
+Archimedean estimate in Section 13.5:
+\[
+ R\le40D.k,\qquad n\le40D.k,\qquad \ell\le D.gProd.
+ \tag{13.2a}
+\]
+Here is an explicit derivation. In
+[Magnitudes.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Magnitudes.lean),
+r_add gives \(R+1=k+m\), and hundred_mul_m_le_k gives
+\(100m\le k\). Thus \(R<2k\) and
+\(n=6R<12k\le40k\); the source rank bound follows too.
+
+For the degree bound, FitsParams at j=m gives
+\(\mathrm{colsMinus}(\tau,h)=0\) for h>0 and
+\(\mathrm{colsPlus}(\tau,h)=0\) for h>R. Therefore the
+definition of mixedWeight in
+[StackedDeterminants.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/StackedDeterminants.lean)
+gives \(\kappa(\tau,h)=\mathrm{colsPlus}(\tau,h)\) for
+\(1\le h<n\), with support only at \(h\le R\).
+The literal Data.auxPair formula in GoodIdempotent.lean is
+\[
+ \mathrm{colsPlus}(\tau,h)=
+ \bigl(\rho_\tau(h-1)
+       -\max(\rho_\tau(h),\lfloor t/2\rfloor-w_m(\tau))-1
+ \bigr)_+,
+\]
+where \(\rho=\mathrm{rowParameter}\), and the positive part
+here is integer truncation to a natural number. Its definition in
+[IndexTypes.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/IndexTypes.lean)
+gives \(\rho_\tau(i)\le k/2\): the first branch is
+\(\lfloor k/2\rfloor-1-i\), and the second is
+\(h_2-w_j(\tau)\le0\). Consequently
+\[
+ \kappa(\tau,h)\le k/2+w_m(\tau)
+        \le R/2+2b\le3b\qquad(1\le h\le R).
+\]
+The middle inequality uses Magnitudes.k_le_r and the literal
+w_le_two_mul_b at \(j=m\le2m\) in
+[Weights.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Weights.lean).
+The HasLogBound instances for f, R and gProd in Magnitudes.lean,
+together with Data.scale and le_of_hasLogBound, give
+\(3,f,R\le b\), \(b\ge1\), and \(b^{20}\le gProd\).
+Since boxes counts heights strictly below n, it follows that
+\[
+ \ell=\sum_\tau\sum_{h=1}^{R}h\kappa(\tau,h)
+ \le3fb\sum_{h=1}^{R}h
+ \le3fbR^2\le b^5\le b^{20}\le gProd.
+\]
+This proves (13.2a) as a paper consequence of the actual source
+parameters; no asymptotic order notation or additional numerical
+hypothesis is used. The finite-place construction itself only
+needs the freeness condition already checked.
+
+### 13.2. Keep the scalar in the literal definite-lift identity
+
+The definitions in
+[FitTwists.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean)
+make auxLift the adjoint of the auxiliary descent and goodLift its
+restriction to U. This does not leave the map abstract:
+[CharacterLiftNorm.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CharacterLiftNorm.lean),
+AuxPair.adjoint_theta_eq_formLift, identifies it exactly with the
+theta formLift using the actual datum
+
+\[
+ O_\vartheta.\mathrm{fockDatum}
+       (\mathrm{highestVector}(\kappa,\mathrm{paramV})).
+\]
+
+There is no extra scalar in that adjoint-to-formLift identity.
+The target factor
+\(\#\mathrm{WeylIndex}(n,\kappa)\,
+ \mathrm{stdLevelIndex}(O_\vartheta.\mathrm{levelGroup})\)
+in the descent is already canceled by the target
+class-sum/Petersson normalization. This is the factor displayed in
+AuxPair.theta_eq_smul_star_lift_swap in
+[AuxiliaryPair.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Forms/AuxiliaryPair.lean).
+
+Let \(\mathcal K_\vartheta\) denote the algebraic definite lift
+Kernel.lift at K_W, with the raw jet scale c=1, the actual
+characters O_\vartheta.a and O_\vartheta.b, and the actual finite
+datum O_\vartheta.auxDatum. The definitions are in
+[BranchingPeriod.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/BranchingPeriod.lean).
+Its entries are the jets of the integer Schur polynomials
+
+\[
+ Q_{ab}(Z)=S_\kappa(Z)_{ab},\qquad
+ a\in\mathrm{WeylIndex}(n,\kappa),\
+ b\in\mathrm{WeylIndex}(R,\kappa),
+\]
+
+all homogeneous of total degree ell.
+
+Matching the actual highest harmonic with the corresponding
+definite joint harmonic and applying
+[RallisFormula.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Weil/CompactLift/RallisFormula.lean),
+exists_lift_ofAlgForm_eq_smul, gives one fixed scalar
+\(\beta_h\ne0\) such that
+
+\[
+ \boxed{\quad
+ u_\vartheta(\mathrm{ofAlgForm}\,\phi)
+   =\frac{\beta_h}{N_W I_W}\,
+                          \mathcal K_\vartheta\phi .
+ \quad}                                               \tag{13.3}
+\]
+
+The harmonic matching is on the one-dimensional highest-harmonic
+line: the actual polynomial is supplied by
+AuxPair.FitsParams.exists_isJointHarmonic, and the scalar comparison
+is the same joint-harmonic uniqueness used in the proof of
+exists_lift_ofAlgForm_eq_smul. The latter theorem's beta includes
+the factor \(N_W^{-1}\); beta_h in (13.3) has that factor displayed
+separately. Its remaining harmonic/period normalization depends on
+the fixed weights and the raw jet scale, not on the twist, level Q,
+prime, embedding, or input phi. Injectivity of auxLift and a nonzero
+input prove beta_h is nonzero. No estimate or integrality of
+beta_h is being assumed.
+
+There is a useful check on the Q-level accounting.
+AuxPair.lift_auxDatum_eq_lift_modDatum gives the multiplier
+
+\[
+ G_\vartheta=\#\mathrm{TwistGL}_R
+            =\prod_{w\in Q_\vartheta}\#\mathrm{GL}_R(k_w)
+\]
+
+when replacing the averaged auxDatum by levelIndicator. If that
+indicator lift is written as a class sum at the finer source
+principal level \(K'_W=K(MQ_\vartheta)\), then
+\(I(K'_W)=I_WG_\vartheta\). Consequently
+\(G_\vartheta/I(K'_W)=1/I_W\). One must not keep the numerator
+G_theta and omit this measure factor. In particular,
+\(p\nmid\vartheta.\mathrm{levelNorm}\) does not imply G_theta is
+a p-unit: factors \(q_w^i-1\) can be divisible by p. Formula
+(13.3), using the original averaged datum at K_W, retains all these
+factors without asserting an additional divisibility credit.
+
+### 13.3. One normalization serves every allowed twist and place
+
+Apply
+[MemberKernels.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MemberKernels.lean),
+exists_modKernel_integral_bound, at degree ell and ranks R,n.
+It supplies a single \(c_\ell\ne0\). For every allowed
+\(\vartheta\), prime p, and PadicPlace iota above p, it makes
+the raw kernel entries integral whenever
+\(p\nmid\vartheta.\mathrm{levelNorm}\).
+
+Here the theorem is applied to the literal original modulus
+M^2 Q and resDetDatum. Its modulus condition follows from the
+source norm-times-gProd-squared membership; the residue function
+is zero or a product of finite-order character values, hence
+integral away from the conductor. The polynomials Q_ab have
+integer coefficients. Their homogeneity is what permits the same
+c_ell for every entry and every twist.
+
+The actual auxiliary datum is fixed under the original
+principal source level K_W by the literal
+AuxPair.pairWeil_upsilon identity in AuxiliaryPair.lean: take
+\(k\in K_W\), target \(k'=1\), and \(j=1\) in auxLevel.
+The chosen-place reduction of k is 1, so the hypothesis is
+\(1=\mathrm{firstBlockHom}(1)\cdot1\), and the multiplier in
+the conclusion is 1. Thus the integral
+defining K_theta phi is a class sum at K_W for a K_W-fixed phi.
+Its stabilizers are trivial. After moving the finitely many class
+representatives to points integral above p, the source Weyl gauge
+and the rational automorphy law give integral input coordinates.
+The kernel entries, their finite sums, and hence the output are
+integral. Equivalently, one applies
+weylGauge_le_one_of_integralAbove after this coordinate check.
+This proves the concrete implication
+
+\[
+ \left[
+   \phi\text{ is integral in the original Weyl gauge at }\iota
+ \right]
+ \ \Longrightarrow\
+ c_\ell\mathcal K_\vartheta\phi
+       \in\mathrm{integralForms}_\iota
+ \quad\bigl(p\nmid\vartheta.\mathrm{levelNorm}\bigr).
+ \tag{13.4}
+\]
+
+This is a composition of the stated source kernel and class-sum
+facts, rather than a claim that the source already has a theorem
+named (13.4). In particular its K_W-invariance and weight
+identifications are part of the construction to check on the
+literal auxiliary datum; no IndexLe for the different forward
+map B_mu is used.
+
+### 13.4. A fixed full-rank tuple in the good endpoint space
+
+Let \(N_E=D.\mathrm{cycloConductor}\), which the source places in
+the different, and put
+
+\[
+ C_{\rm bas}=6N_E(fR)^2,\qquad
+ M_W=fR+\mathrm{boxes}(\kappa,R),\qquad
+ H_{\rm in}=C_{\rm bas}^{6M_W}.
+ \tag{13.5}
+\]
+
+By
+[ChainValuation.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/ChainValuation.lean),
+span_isShort_eq_top, the original principal-level algebraic forms
+on W_m are spanned by phi that are integral at every prime and
+embedding and obey
+
+\[
+ \mathrm{weylNormSq}(\sigma\phi(g))\le H_{\rm in}
+ \qquad(\sigma\in\operatorname{Aut}(\mathbb C),\ g\in G_f(W_m)).
+\]
+
+Write \(\mathsf G=D.G\) and project by the actual
+\(|\mathsf G|e_0\). The coefficients
+\(|\mathsf G|e_0(t)\) are algebraic integers, by
+Data.isCentralProj_e0.isChar.isIntegral, as used explicitly in
+[MonomialCoefficientVector.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/MonomialCoefficientVector.lean).
+The translations are by K_f elements. Therefore the projected
+forms psi remain integral at every place. Their span is all of U
+under algFormEquiv. Select d_src independent projected images
+once and for all.
+
+For a safe explicit size bound, every conjugate of a central
+projection coefficient has modulus at most one. Thus the
+coefficient l1 norm of \(|\mathsf G|e_0\) is at most
+\(|\mathsf G|^2\), giving
+
+\[
+ \mathrm{weylNormSq}(\sigma\psi_i(g))
+        \le |\mathsf G|^4 H_{\rm in}.                 \tag{13.6}
+\]
+
+Now choose the actual fixed input tuple
+
+\[
+ \boxed{\quad
+ Y_i=\frac{c_\ell N_W I_W}{\beta_h}\,
+             \mathrm{ofAlgForm}(\psi_i)\in U,
+ \qquad 1\le i\le d_{\rm src}.
+ \quad}                                               \tag{13.7}
+\]
+
+All factors in this definition are fixed before choosing a twist,
+prime or embedding. It remains a full basis of U. Equations
+(13.3)--(13.4) give
+
+\[
+ B_{\vartheta,i}=u_\vartheta Y_i
+                  =c_\ell\mathcal K_\vartheta\psi_i
+                  \in\mathrm{integralForms}_\iota
+ \tag{13.8}
+\]
+
+simultaneously for every prime p, every iota above p, and every
+allowed theta with p coprime to theta.levelNorm. The B-only
+coefficient-integral normalizer may therefore be the identity:
+\(W_{B,\iota}=I\), with determinant price zero. The tuple is
+independent for every twist by injectivity of u_theta.
+
+This does not prove the original unscaled input tuple has that
+price. For that tuple, the scalar
+\(\beta_h/(c_\ell N_WI_W)\) remains in the output and its
+valuations must be charged. Here it is absorbed in a newly chosen,
+fixed actual input tuple, and its resulting Archimedean output
+cost is computed next.
+
+### 13.5. The all-conjugate baseline is explicit and still must fit
+
+Let G_W,G_V be the integral positive-definite Weyl Gram matrices
+for the input and target weights. Set
+
+\[
+ a_W=\max\left(1,\max_i(G_W^{-1})_{ii}\right),\qquad
+ a_V=\max\left(1,\sum_{a,b}|(G_V)_{ab}|\right).
+\]
+
+Here a_W bounds the squared coordinate-to-Gram-norm constant.
+Let
+
+\[
+ L_\kappa=\max\left(1,\max_{a,b}
+                 \sum_\alpha |[Z^\alpha]Q_{ab}|\right),\quad
+ m_W=\#\mathrm{StdClasses}(K_W),\quad
+ m_V=\#\mathrm{StdClasses}(O_1.\mathrm{levelGroup}),
+ \quad g=D.gProd .
+\]
+
+For entries bounded by g^4, homogeneity gives
+\(|Q_{ab}(Z)|\le L_\kappa g^{4\ell}\). At the trivial
+twist the actual residue datum is an indicator, so its conjugate
+bound M in exists_modKernel_integral_bound is exactly one.
+That theorem therefore yields the uniform entry estimate
+
+\[
+ |\sigma(c_\ell K_{ab,1}(x,y))|
+       \le e^{x_1} L_\kappa g^{4\ell}.               \tag{13.9}
+\]
+
+Use (13.6), the N_W input coordinates, and the m_W source class
+terms. Then the squared Weyl norm of every value of B_1 is at most
+
+\[
+ H_{\rm val}=
+ a_V\left(m_W N_W e^{x_1}L_\kappa g^{4\ell}\right)^2
+          a_W|\mathsf G|^4 H_{\rm in}.
+\]
+
+The target class sum has at most m_V terms and stabilizer weights
+at most one. Hence every required conjugate satisfies
+
+\[
+ (B_{1,i}).\mathrm{normSqAt}(\sigma)\le H_B,\qquad
+ H_B=m_V H_{\rm val}.
+ \tag{13.10}
+\]
+
+Writing \(b_B=\log H_B\), every term is
+
+\[
+ \begin{split}
+ b_B={}&\log m_V+\log a_V+2\log m_W+2\log N_W
+        +2x_1+2\log L_\kappa\\
+      &+\boxed{8\ell\log g}
+        +\log a_W+4\log|\mathsf G|
+        +6M_W\log C_{\rm bas}.
+ \end{split}                                          \tag{13.11}
+\]
+
+The source's covolumeSq_le in
+[LevelForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean)
+first gives squared covolume at most
+\(\exp(d_{\rm src} b_B)\) for the full basis, at every
+complex automorphism. Then norm_map_det_gram_le in the same file
+gives the required bound on the actual Gram determinant:
+\[
+ \left|\sigma\bigl(\det\operatorname{Gram}(B_1)\bigr)\right|
+       \le \exp(d_{\rm src}b_B)\qquad\text{for every }\sigma.
+ \tag{13.11a}
+\]
+The second step is essential: a complex-field automorphism need
+not commute with conjugation, so conjugated squared covolume
+cannot simply be identified with the automorphism of the original
+Gram determinant. These two source lemmas give the same allowance
+\(\alpha_B=d_{\rm src}b_B\), without an extra factor of two.
+
+There is no separate omitted beta_h or c_ell bill in (13.11):
+equation (13.8) is the actual output of the scaled fixed tuple,
+and (13.9) bounds precisely that normalized output under every
+automorphism. The scalar was handled by an equality, not declared
+a unit or assumed to have height zero.
+
+This estimate is deliberately coarse. In particular the
+8 ell log g term and the polynomial coefficient term remain
+substantive. Nothing here shows that alpha_B, the actual
+comparison-operator baseline, the denominator allowance and the
+reciprocal-gamma height fit the original native budget. A zero
+B-integralizer price does not allow these size terms to be omitted.
+
+### 13.6. Full copies use the existing two sectors
+
+For the original block-Gram product,
+\(s_0=2|T||\mathrm{Top}||P|\) and \(N=s_0n_{\rm tr}\).
+If n_tr is still the original free positive row parameter, one
+may initially choose \(n_{\rm tr}=d_{\rm src}\). There are then
+
+\[
+ c_{\rm copy}=s_0/2=|T||\mathrm{Top}||P|,\qquad
+ d=c_{\rm copy}d_{\rm src}=N/2
+\]
+
+full source copies in the B frame, and the two existing sectors
+have total rank N. Taking s_0 copies and then pairing them would
+incorrectly double the rank. Full-source denominator tests are
+applied separately to the c_copy copies; their baseline and
+finite allowances multiply by c_copy. The permutation must
+transport the actual amplitudes, layer Gram matrices and sector
+metric factors together.
+
+This is a reindexing of the original product of block Gram
+determinants. It does not treat overlapping shared-prefix
+addresses as independent directions inside a single ambient
+operator. For any already fixed positive n_tr, retain that value:
+full source copies are still possible whenever d_src divides the
+one-sector rank \(d=|T|n_{\rm tr}|\mathrm{Top}||P|\), using
+\(d/d_{\rm src}\) copies. Only when this divisibility fails does
+this particular full-copy construction leave a remainder requiring
+a qualified cut or another rank construction. Empty populations
+and the existing external rank-zero or unserved scalar ledger
+remain as before.
+
+Subject to the literal endpoint lemma composition detailed
+above, the result is a concrete full-rank B supplier with
+identity finite normalizers. The remaining issue for this
+candidate is the quantitative fit of its actual size and
+comparison-operator costs, with the complete native unsigned,
+signed and complement factors retained. For j<m, the original
+indefinite input-period/lattice transfer question is not resolved
+by this endpoint construction.
+
+### 13.7. The exact full-copy finite allowance
+
+Use c_copy and d=c_copy d_src=N/2 from section 13.6, and the same
+actual fitting twist in every copy. Bold symbols denote direct sums
+of the one-copy B, M and T from section 12. Their exact identity is
+
+\[
+ \det\mathbf M_\vartheta\det\mathbf T_\vartheta
+ =h^d|\gamma_\vartheta|^{2d}(\det C_0)^{c_{\rm copy}},
+ \qquad C_0=Y^*AA^*Y .
+ \tag{13.12}
+\]
+
+The native square amplitudes may mix these source copies. Transport
+the actual amplitudes, layer Gram matrices and positive metric
+factors by the same column permutation. Square column multiplication
+changes a Gram determinant by the squared absolute determinant of
+its coefficient matrix. The weighted paired Gram identity therefore
+retains exactly the original native factor mathcal D_theta:
+
+\[
+ \det\operatorname{Gram}(\widehat{\mathbf U}_\vartheta)
+ =\mathcal D_\vartheta(\det C_0)^{2c_{\rm copy}}
+                             |\gamma_\vartheta|^{2d}.
+ \tag{13.13}
+\]
+
+This paired Gram has two powers of det C_0 per copy, whereas the
+compressed determinant (13.12) has one. Use the latter for the
+direct height argument. Apply the source denominator theorem to
+each full source copy before taking the product; no arbitrary mixed
+subspace is submitted to it. Keep the arbitrary native amplitudes
+through their separate exact determinant factor. Neither identity
+asserts an isometry between source and physical frames.
+
+Let beta_p be the actual full-range denominator allowance from
+IsFitFamily.denominator_le at j=m, with its original bound
+
+\[
+ \sum_{p\in S}\beta_p\le B_0
+ \quad\text{for every finite set S of primes}.
+ \tag{13.14}
+\]
+
+The endpoint-normalized B is integral at every embedding above p.
+At the selected fitting embedding, DenominatorLe bounds the one-copy
+Gram determinant by d_src R beta_p; the source compressed-operator
+theorem bounds its determinant by the same amount. Their testedness
+and denominator hypotheses are the original full-range ones. Thus
+
+\[
+ \log|\jmath(\det\mathbf M_\vartheta
+                         \det\mathbf T_\vartheta)|
+                          \le 2dR\beta_p .
+ \tag{13.15}
+\]
+
+Only the selected-place denominator instance is used: the first B
+family is already integral at all embeddings. No second fit for the
+same theta at the conjugate place is required. The B-normalizers are
+I, and this compressed route needs no X-normalizer.
+
+Keep the complete original native credit A_{p,jmath}, including its
+metric denominators, unsigned factors and actual complement. The
+exact sufficient joint allowance from section 12 becomes
+
+\[
+ \boxed{\quad
+ e_p=\sup_{\text{required fits/embeddings above }p}
+                  (dR\beta_p-A_{p,\jmath})_+ .
+ \quad}                                                   \tag{13.16}
+\]
+
+The supremum precedes the prime sum. Native and source fits must
+coexist on this same actual family; reindexing does not identify
+unrelated twist parameters.
+
+For a separated bound, let the already paid native nonnegative a_p
+satisfy -A_{p,jmath}<=a_p at every fit, with all finite sums at most
+delta_nat. Then
+
+\[
+ e_p\le a_p+dR(\beta_p)_+,\qquad
+ \sum_{p\in S}e_p\le\delta_{\rm nat}+dRB_0 .
+ \tag{13.17}
+\]
+
+For the last step apply (13.14) to the subset where beta_p>0;
+no unstated nonnegativity of beta_p is needed. This is an explicit
+extra allowance, not proof that the original native allowance is
+unchanged. The joint expression (13.16) retains same-prime credits
+before positive parts and can be sharper. These logarithmic bills
+already contain log p; no additional log p factor is inserted.
+
+### 13.8. The baseline cost survives the native normalization
+
+The one-copy all-conjugate Gram allowance from (13.11) is d_src b_B.
+The full-range source Archimedean theorem gives compressed allowance
+2 d_src R B_0. Using gamma_1=1, the fixed nonzero source factor
+
+\[
+ H_{\rm src}=h^d(\det C_0)^{c_{\rm copy}}
+              =\det\mathbf M_1\det\mathbf T_1
+\]
+
+therefore has all-conjugate allowance
+
+\[
+ \alpha_{\rm src}=d(b_B+2RB_0).
+ \tag{13.18}
+\]
+
+The endpoint normalization is retained through its actual output
+norm b_B; it is not assigned the physical Hasse norm. The hook is
+already in T and H_src and is not billed again.
+
+If delta_joint bounds all finite sums of (13.16), the legal fixed
+witness H=mathcal D_o H_src and section 12 give
+
+\[
+ \operatorname{HeightLe}\left(
+  \alpha_{\rm phys}+d(b_B+2RB_0)+2\delta_{\rm joint}
+      +k_{\rm comp}g_\chi+d g_\gamma,\,
+                 \mathcal D_\vartheta/\mathcal D_o\right).
+ \tag{13.19}
+\]
+
+Here k_comp is the unchanged native complement exponent. The source
+reciprocal-gamma allowance is the actual one from section 9,
+
+\[
+ g_\gamma=10m_{\rm src}x^{999}
+                   +k_{\rm src}(6B_0-\mathrm{dirCost}).
+\]
+
+Neither k_src nor k_comp is the native translation-row count. The
+physical baseline alpha_phys, P_M, Delta, metric numerators and
+denominators, and the outside scalar ledger remain.
+
+If delta_joint<=delta_nat+d lambda_fin, the extra source height
+allowance relative to that ledger is dL, where
+
+\[
+ L=b_B+2RB_0+2\lambda_{\rm fin}+g_\gamma .
+ \tag{13.20}
+\]
+
+The separated bound (13.17) permits lambda_fin=R B_0, so
+L_sep=b_B+4RB_0+g_gamma. There is an exact source-only check: set
+the native determinant and complement equal to one. Equations
+(13.15) and (13.18) give height at most d(b_B+4RB_0) for
+|gamma_theta|^(2d). Multiply by its reciprocal height d g_gamma.
+The family is one, and the literal source HeightLe.nonneg gives
+
+\[
+ d(b_B+4RB_0+g_\gamma)\ge0 .
+ \tag{13.21}
+\]
+
+This supplies no free negative source-only surcharge. The sharper
+joint allowance (13.16) and the sharpness of the endpoint norm bound
+remain quantitative questions; this is not an obstruction to the
+actual native family.
+
+Finally keep the literal liftedGx normalization, using c_nat for
+the native integer scale:
+
+\[
+ k_{\rm nat}=|T|n_{\rm tr},\qquad
+ G_x=\frac{6}{c_{\rm nat}k_{\rm nat}|\mathrm{Top}|}
+          \sum_{\rm original\ blocks}\log R_b,\qquad
+ d=k_{\rm nat}|\mathrm{Top}|\,|P|.
+\]
+
+An extra height allowance dL contributes dL/2 to the log-ratio
+bound in the original recovery orientation. Its exact contribution
+to the normalized Gx allowance is
+
+\[
+ \boxed{\quad
+ \frac{6(dL/2)}{c_{\rm nat}k_{\rm nat}|\mathrm{Top}|}
+                          =\frac{3|P|}{c_{\rm nat}}L .
+ \quad}                                                   \tag{13.22}
+\]
+
+Increasing n_tr cannot dilute a per-column source cost: the same
+factor occurs in d and in the original normalization. The integer
+c_nat is unrelated to the kernel-clearing scalar c_ell. Existing
+bare-star/angular errors and unserved, pivot and rank-zero factors
+retain their separate original contributions.
+
+Subject to the literal endpoint lemma composition above, the full
+source range and identity B-normalizers are available for this
+parameterized paper construction. Its rank and degree conditions
+for the Archimedean estimate have been discharged in Section 13.1;
+the construction has not received a new Lean verification. The remaining
+assertion is the quantitative comparison of (13.16), the actual b_B,
+and g_gamma in (13.20)--(13.22) with the required original native
+bound. The rank and integrality steps do not by themselves prove
+that comparison.
