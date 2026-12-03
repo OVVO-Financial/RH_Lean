@@ -11,14 +11,15 @@ decoder, rather than replacing their lattice cost by a norm estimate.
 The corrected new file was submitted at commit
 `0c3b27bbcf5078a9e7d46506a870501b6a7fef10` to the existing research branch.
 Fresh warnings-fatal compilation and the full dependency audit have
-**passed**. The independent fresh kernel replay remains **pending** in run
-[47120110073](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47120110073).
+**passed**, and the independent fresh kernel replay has **passed** in
+[run 47120110073, job 144301537491](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47120110073/job/144301537491).
 The first run, 47119280268, built the prerequisites but found three
 membership-rewrite elaboration errors and an unqualified prefix type.
 The corrected revision batches those diagnostics without changing the
 theorem statements or verification gates.
-No local Lean execution was performed. This status will be updated
-against the actual successful or failed revision.
+No local Lean execution was performed. The successful job completed on
+2026-12-03 at 14:23:06 UTC. The receipt below identifies the exact proof
+revision; the paper deductions in this note have a separate scope.
 
 The complete source-derived scalar NNS bound recorded in the recovery
 note, section 19, remains supplied. The present task is to realize the
@@ -324,6 +325,35 @@ axioms, and excludes terminal RH and the completed forward-height
 supplier. The hosted workflow freshly compiles the new file with
 warnings fatal and independently replays the audit with
 `leanchecker --fresh`.
+
+### Successful hosted receipt
+
+The full import closure and all four exact native source files compiled
+with warnings fatal. All 42 roots passed the type-and-body audit, with
+26 prior roots retained and 16 new roots added. The new-root dependency
+closures contain between 7,068 and 13,452 declarations. The following
+four markers were observed:
+
+- `NATIVE_STAR_QUOTIENT_KERNEL_PASS`
+- `NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS`
+- `NATIVE_PAIRED_COMPARISON_GRAM_KERNEL_PASS`
+- `NATIVE_PRIMITIVE_SECTION_CONTENT_KERNEL_PASS`
+
+The separate command `lake env leanchecker --fresh NativeStarQuotientAudit`
+then succeeded, running from 13:54:47 to 14:23:01 UTC. The complete job
+concluded successfully. The proof artifact contains the exact source,
+audit, 42 closure lists, and checked commit identifier:
+
+- Code commit: `0c3b27bbcf5078a9e7d46506a870501b6a7fef10`.
+- [Artifact 15732313485](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47120110073/artifacts/15732313485), 2,299,861 bytes, 49 files.
+- ZIP SHA256: `fdda53476b398e8c9eea1292d41f3e3c13db6b03551783ccaac0111d30d39c44`.
+- [Machine-readable receipt](NATIVE_PRIMITIVE_SECTION_CONTENT_RECEIPT_20261203.json), including every audited root and its closure size.
+
+This receipt covers the finite determinantal-ideal identities and the
+retained native prerequisites. The analytic height consequences, new
+intrinsic source-height construction, and averaging arguments remain
+paper deductions. The complete native arithmetic comparison remains
+unfinished.
 
 No main-branch change, merge, new PR or external message is part of
 this attack.

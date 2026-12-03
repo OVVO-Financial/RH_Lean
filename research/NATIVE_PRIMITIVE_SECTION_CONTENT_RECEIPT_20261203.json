@@ -1,0 +1,281 @@
+{
+  "schema": "rhlean.native-proof-receipt.v1",
+  "repository": "OVVO-Financial/RH_Lean",
+  "branch": "research/nns-index-reduction-1216",
+  "proof_commit": "0c3b27bbcf5078a9e7d46506a870501b6a7fef10",
+  "proof_file": "research/NativePrimitiveSectionContent.lean",
+  "proof_blob": "37325fc948c3b8aec64e518b1ba9f28d95b23cb8",
+  "audit_file": "scripts/lean/NativeStarQuotientAudit.lean",
+  "audit_blob": "b448ebcad0b4d62f900d2cd29cca90933eeb8cda",
+  "audit_implementation_blob": "6e6abe0a7321992eacbc88f5bbc68c739d4cb01c",
+  "workflow_file": ".github/workflows/native-star-quotient.yml",
+  "workflow_blob": "a2e47cdb233515dfdc5ac64b7a0128263c8e846e",
+  "run": {
+    "id": 47120110073,
+    "job_id": 144301537491,
+    "url": "https://github.com/OVVO-Financial/RH_Lean/actions/runs/47120110073/job/144301537491",
+    "conclusion": "success",
+    "started_at": "2026-12-03T13:51:20Z",
+    "completed_at": "2026-12-03T14:23:06Z"
+  },
+  "checks": {
+    "warnings_fatal_original_import_closure": "success",
+    "fresh_compile_exact_four_native_files": "success",
+    "full_type_and_body_dependency_audit": "success",
+    "total_roots": 42,
+    "prior_roots": 26,
+    "new_roots": 16,
+    "required_original_native_dependencies": "retained and checked",
+    "unsafe_dependencies": "rejected",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_dependencies": [
+      "native_riemannHypothesis",
+      "New.grh",
+      "riemannHypothesis",
+      "SourceForwardHeightConstruction.forwardHeightComparison"
+    ],
+    "fresh_kernel_replay": {
+      "command": "lake env leanchecker --fresh NativeStarQuotientAudit",
+      "conclusion": "success",
+      "started_at": "2026-12-03T13:54:47Z",
+      "completed_at": "2026-12-03T14:23:01Z"
+    }
+  },
+  "markers": [
+    "NATIVE_STAR_QUOTIENT_KERNEL_PASS",
+    "NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS",
+    "NATIVE_PAIRED_COMPARISON_GRAM_KERNEL_PASS",
+    "NATIVE_PRIMITIVE_SECTION_CONTENT_KERNEL_PASS"
+  ],
+  "artifact": {
+    "id": 15732313485,
+    "name": "native-star-quotient-0c3b27bbcf5078a9e7d46506a870501b6a7fef10",
+    "url": "https://github.com/OVVO-Financial/RH_Lean/actions/runs/47120110073/artifacts/15732313485",
+    "size_in_bytes": 2299861,
+    "file_count": 49,
+    "sha256": "fdda53476b398e8c9eea1292d41f3e3c13db6b03551783ccaac0111d30d39c44",
+    "expires_at": "2027-03-03T13:51:17Z"
+  },
+  "roots": [
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.difference_star",
+      "closure_declarations": 3795,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.amplitudeQuotient_det",
+      "closure_declarations": 11512,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.amplitudeQuotient_det_pos",
+      "closure_declarations": 11577,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.addressRead_columns",
+      "closure_declarations": 3828,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.physicalQuotient_columns",
+      "closure_declarations": 12346,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.source_realization",
+      "closure_declarations": 12354,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.realized_gram_det",
+      "closure_declarations": 11553,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.realized_relative",
+      "closure_declarations": 18112,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient.realized_relative_price",
+      "closure_declarations": 18645,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.decoder_independent",
+      "closure_declarations": 10491,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.decoder_columns",
+      "closure_declarations": 12358,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.quotient_columns",
+      "closure_declarations": 12373,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.decoder_section",
+      "closure_declarations": 12354,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.decoder_common_section",
+      "closure_declarations": 12356,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.source_layer_realization",
+      "closure_declarations": 12365,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.quotient_section",
+      "closure_declarations": 12370,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.quotient_surjective",
+      "closure_declarations": 12375,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.source_realization",
+      "closure_declarations": 12381,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.decoder_energy",
+      "closure_declarations": 14429,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.quotient_energy",
+      "closure_declarations": 14453,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.SharedBoundaryQuotient.shared_relative_price",
+      "closure_declarations": 20568,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PairedComparisonGram.gram_one",
+      "closure_declarations": 6663,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PairedComparisonGram.projectedFrame_cross",
+      "closure_declarations": 10815,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PairedComparisonGram.gram_projectedFrame",
+      "closure_declarations": 10926,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PairedComparisonGram.paired_gram_det_smul",
+      "closure_declarations": 10949,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PairedComparisonGram.paired_gram_det_weighted_smul",
+      "closure_declarations": 10950,
+      "added_in_this_revision": false
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.det_rectangular_mul",
+      "closure_declarations": 7397,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.maximalMinorIdeal_mul_le",
+      "closure_declarations": 7547,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.maximalMinorIdeal_split",
+      "closure_declarations": 7639,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.maximalMinorIdeal_le_span_singleton_iff",
+      "closure_declarations": 7068,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.decoder_section_map",
+      "closure_declarations": 12365,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.layerSection_maximalMinorIdeal",
+      "closure_declarations": 13400,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.layerSection_minors_dvd_iff",
+      "closure_declarations": 13412,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.layers_star",
+      "closure_declarations": 8367,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.sharedColumns_eq_layerSection_star",
+      "closure_declarations": 10664,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.sharedColumns_maximalMinorIdeal",
+      "closure_declarations": 13399,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.minorIdeal_transpose",
+      "closure_declarations": 7155,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.minorIdeal_mul_left_le",
+      "closure_declarations": 7547,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.minorIdeal_mul_right_le",
+      "closure_declarations": 7659,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.minorIdeal_sandwich_le",
+      "closure_declarations": 7660,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.pairing_minorIdeal_split",
+      "closure_declarations": 7754,
+      "added_in_this_revision": true
+    },
+    {
+      "name": "RHLean.Analysis.AlpogeThin.SlotProjector.PrimitiveSectionContent.native_pairing_minorIdeal",
+      "closure_declarations": 13452,
+      "added_in_this_revision": true
+    }
+  ],
+  "scope": {
+    "new_formal_result": "Exact maximal-minor ideal transport by the original split Hasse section, literal physical-star specialization, and all-order exterior-minor ideal transport for the comparison pairing.",
+    "local_lean_execution": false,
+    "paper_height_dimension_and_averaging_proofs_included_in_this_kernel_receipt": false,
+    "full_native_quantitative_construction_complete": false
+  }
+}

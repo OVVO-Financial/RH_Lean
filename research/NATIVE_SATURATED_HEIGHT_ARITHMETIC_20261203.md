@@ -64,10 +64,13 @@ Two-sided Cauchy--Binet therefore gives
 
     I_k(J_v S_a) = I_k(S_a) for every k.                     (4)
 
-The new native formalization is verifying the corresponding determinantal
-ideal transport. Equations (1)--(3) hence describe the physical rows as
-well. The original real Gram metric is still retained at infinity. This
-assertion does not identify that metric with the layer Euclidean metric.
+The frame and pairing determinantal-ideal transport now has a successful
+[hosted compile, dependency audit, and fresh kernel receipt](NATIVE_PRIMITIVE_SECTION_CONTENT_RECEIPT_20261203.json).
+Applying the frame theorem to each choice of k columns gives (4).
+The explicit star spectra (1)--(3) remain paper calculations; they hence
+describe the physical rows as well. The original real Gram metric is
+still retained at infinity. This assertion does not identify that metric
+with the layer Euclidean metric.
 
 At an odd owner prime the original four-channel observation is related
 to the direct sum of its unsigned and signed sectors by invertible
