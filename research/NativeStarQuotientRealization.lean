@@ -37,14 +37,15 @@ def amplitudeQuotient {r : ℕ} (D : Fin (r+1) → ℕ) : Matrix (Fin r) (Fin r)
   fun i j => (if i=j then (D i.succ:ℤ) else 0)+(D 0:ℤ)
 
 theorem difference_star {r : ℕ} (D : Fin (r+1) → ℕ) :
-    difference * star D = amplitudeQuotient D := by
+    Matrix.mul (difference (r := r)) (star D) = amplitudeQuotient D := by
   ext i j
   simp only [Matrix.mul_apply, difference, sub_mul, Finset.sum_sub_distrib]
-  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true]
   by_cases hij : i=j
   · subst j
-    simp [star, starColumn, amplitudeQuotient]
-  · simp [star, starColumn, amplitudeQuotient, hij]
+    simp [star, starColumn, amplitudeQuotient, (Fin.succ_ne_zero i).symm]
+  · simp [star, starColumn, amplitudeQuotient, hij, (Fin.succ_ne_zero j).symm]
 
 /-- This is the existing anchored determinant, with no lost rank. -/
 theorem amplitudeQuotient_det {r : ℕ} (D : Fin (r+1) → ℕ)
@@ -57,8 +58,8 @@ theorem amplitudeQuotient_det {r : ℕ} (D : Fin (r+1) → ℕ)
     ext i j
     by_cases hij : i=j
     · subst j
-      simp [schur, A, amplitude, amplitudeQuotient]
-    · simp [schur, A, amplitude, amplitudeQuotient, hij]
+      simp [schur, A, amplitude, amplitudeQuotient, (Fin.succ_ne_zero i).symm]
+    · simp [schur, A, amplitude, amplitudeQuotient, hij, (Fin.succ_ne_zero j).symm]
   have hd := schur_det A (by rw [h00]; norm_num)
   rw [h00, one_mul, hs] at hd
   rw [← hd]
@@ -83,16 +84,18 @@ def addressRead {r : ℕ} (S : Fin (r+1) → Finset ℕ)
 
 theorem addressRead_columns {r : ℕ} (S : Fin (r+1) → Finset ℕ)
     (hS : ∀ i, (S i).Nonempty) (D : Fin (r+1) → ℕ) :
-    addressRead S hS * columns S D = star D := by
+    Matrix.mul (addressRead S hS) (columns S D) = star D := by
   ext i j
-  simp [Matrix.mul_apply, addressRead, ite_mul, selected, columns, star]
+  simp only [Matrix.mul_apply, addressRead, ite_mul, one_mul, zero_mul,
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  rfl
 
 /-- One integral decoder for all depth profiles on the same physical rows. -/
 def physicalQuotient {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) :
     Matrix (Fin r) (Address (bands h v)) ℤ :=
-  difference * addressRead (bands h v) hne *
-    translation (PhysicalJet.profile h v hne) (-1)
+  Matrix.mul (Matrix.mul (difference (r := r)) (addressRead (bands h v) hne))
+    (translation (PhysicalJet.profile h v hne) (-1))
 
 theorem physicalQuotient_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     (hne : ∀ i, (bands h v i).Nonempty) (D : Fin (r+1) → ℕ) :
@@ -165,3 +168,4 @@ theorem realized_relative_price {I : Type*} [Fintype I] {r : ℕ}
   exact anchor_relative_price S D E hS hD hE m hm hmin
 
 end RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient
+
