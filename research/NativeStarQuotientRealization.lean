@@ -50,7 +50,7 @@ theorem difference_star {r : ℕ} (D : Fin (r+1) → ℕ) :
     amplitudeQuotient D
   ext i j
   simp only [Matrix.mul_apply, difference, sub_mul, Finset.sum_sub_distrib]
-  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.sum_ite_eq',
+  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true]
   by_cases hij : i=j
   · subst j
@@ -99,7 +99,7 @@ theorem addressRead_columns {r : ℕ} (S : Fin (r+1) → Finset ℕ)
     star D
   ext i j
   simp only [Matrix.mul_apply, addressRead, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rfl
 
 /-- One integral decoder for all depth profiles on the same physical rows. -/

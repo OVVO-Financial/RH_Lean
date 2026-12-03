@@ -106,7 +106,7 @@ theorem decoder_inclusion {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     boundaryRead h v hne * translation (profile h v hne) (-1)
   ext i a
   simp only [Matrix.mul_apply, inclusion, boundaryRead, mul_ite, ite_mul,
-    mul_one, mul_zero, one_mul, zero_mul, Finset.sum_ite_eq,
+    mul_one, mul_zero, one_mul, zero_mul,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   change translation (factorizationProfile (Finset.Ioc 0 ⌊h 0⌋₊)) (-1)
       (boundaryPrefix h v₀ hne₀ i) (physicalEmbedding h v hne a) =
@@ -123,7 +123,7 @@ theorem boundaryRead_columns {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
       Matrix (Fin (r+1)) (Fin r) ℤ) = StarQuotient.star D
   ext i j
   simp only [Matrix.mul_apply, boundaryRead, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rfl
 
 /-- The actual translated star, inserted into the shared prefix. -/
@@ -185,7 +185,7 @@ theorem boundaryRead_layers {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
     Matrix (Fin (r+1)) (Fin (r+1)) ℤ) = 1
   ext i j
   simp only [Matrix.mul_apply, boundaryRead, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rfl
 
 /-- An integral section formed from the actual Hasse-translated layer
@@ -257,7 +257,7 @@ theorem difference_leafSection {r : ℕ} :
     Matrix (Fin r) (Fin r) ℤ) = 1
   ext i j
   simp only [Matrix.mul_apply, leafSection, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   by_cases hij : i = j
   · subst j
     simp [StarQuotient.difference, Matrix.one_apply]
