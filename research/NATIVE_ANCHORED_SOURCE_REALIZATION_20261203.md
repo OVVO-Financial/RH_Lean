@@ -30,6 +30,13 @@ short-module membership requirement. Its actual joint integralizer
 cost remains to be bounded within the original native allowance.
 These later constructions distinguish that remaining arithmetic
 obligation from the explicit determinant identities proved here.
+Section 11 proves that the common native decoder preserves actual
+full-minor contents without an added saturation cost. Section 12 uses
+the source's full comparison-operator estimates to derive or bypass
+the independent comparison-output integralizer price. That stronger
+route still requires the actual single-lift frame cost, the correct
+subspace hypotheses, and its own source baseline within the original
+native allowances. These are paper deductions, not new Lean receipts.
 
 The cited source inputs are the pinned nonterminal short-family,
 integer-span index, and `Data.integral_forms_long` contracts, as used
@@ -1173,9 +1180,14 @@ embedding; it is chosen before those choices. In addition one needs
 \(\sum_{p\in U}b_p\le B_{\rm pair}\) when the pairing is not
 integral. One can instead incorporate \(b_p/2\) into e_p; the
 same cost must not be charged twice. A determinant bound with
-\(b_p\ne0\) uses the same determinant-integrality proof with
-that explicit right side; it is not the literal zero-bill hypothesis
-of the already checked theorem.
+any value of \(b_p\), including zero, can instead be used in the
+same determinant argument with that explicit right side. The checked
+`SourcePairedOneDeterminant.one_determinant_paired` interface assumes
+entrywise pairing integrality for its paired sets. A bound on the
+full determinant does not imply that entrywise hypothesis even when
+\(b_p=0\). Unless entrywise integrality is separately proved, this
+use of `DenominatorLe` is a paper determinant-bound variant of that
+argument, not a literal instantiation of the checked interface.
 
 These formulas require no equation \(\Gamma W=MF\), no membership
 in the selected short-row module, and no assertion that an orthogonal
@@ -1750,3 +1762,730 @@ A compatible full-minor or actual lattice-image identity would
 permit that final substitution. The scalar identities alone do
 not establish it, and no impossibility of such an identity is
 claimed here.
+
+Section 12 supplies a different full-minor bound from the source's
+Fock-dual family and the actual same-cut `DenominatorLe` hypothesis,
+and a compressed-operator comparison that uses only B integralizers.
+Thus (10.7)--(10.9) are not the limit of the available source input.
+The stronger route retains the actual B price, subspace and baseline
+conditions; it has not proved their fit to the original native budget.
+
+## 11. The common integral decoder preserves the exact minor-content price
+
+The common boundary decoder supplies a precise local arithmetic fact for
+the full anchored family. Its integral section is primitive at every
+prime, and pulling an actual source coordinate table back to the shared
+address space preserves its top determinantal ideal exactly. Thus this
+realization introduces no additional saturation price. It also does not
+remove a price already present in the source table.
+
+This section is a paper proposition about determinantal ideals. Its
+native input is the identity `decoder_common_section` in
+`NativeSharedBoundaryQuotient.lean`; it does not assert that the
+determinantal-ideal statements below have been formalized in Lean.
+
+### 11.1. Local setting and the exact integral splitting
+
+Fix one required prime and embedding. Let K be the resulting
+characteristic-zero valued field, with a non-Archimedean absolute value, and let
+\(O=\{z\in K:|z|\le1\}\) be its valuation ring. The integer
+matrices below map into O. No discrete valuation, DVR, module length,
+or common global number field is assumed.
+
+Take finite dimensions d and n, and matrices
+
+\[
+ L\in M_{d,n}(O),\qquad S\in M_{n,d}(O),\qquad LS=I_d.
+ \tag{11.1}
+\]
+
+For the actual native block, d=r+1, the rows of S are the shared
+positive prefix `Prefix floor(h 0)`, and
+
+\[
+ L=\mathrm{decoder}(h,v_0),\qquad
+ S=S_v=\mathrm{layerSection}(h,v).
+\]
+
+Here v_0 and v are any of the original admissible widths. The section
+S_v consists of the original layer indicators, their actual integral
+Hasse translates, and zero insertion at their original integer
+addresses. Equation (11.1) is `decoder_common_section`. Enumerating
+the finite prefix as Fin n only permutes rows and does not change
+any assertion below.
+
+The splitting gives both
+
+\[
+ Sx\in O^n\quad\Longleftrightarrow\quad x\in O^d
+ \quad(x\in K^d),\qquad L(O^n)=O^d.                    \tag{11.2}
+\]
+
+Indeed the forward implication applies the integral L, and the
+reverse implication applies the integral S. Surjectivity follows
+from LS=I. In particular S and L have rank d and n>=d. This is an
+integral statement on the native coordinates; it does not assert
+that a map from those coordinates into source forms is integral.
+
+### 11.2. Determinantal ideals and minor norms
+
+For a finite matrix M over K, let \(\mathfrak I_d(M)\) be the
+O-submodule of K generated by all its d by d minors, allowing both
+row and column selections. This is a finitely generated fractional
+ideal when it is nonzero. Define
+
+\[
+ \Pi_d(M)=\max_{I,J}|\det M_{I,J}|,
+\]
+
+with value zero if there are no such minors. When d=0 the empty
+minor has determinant one, so the ideal is O and the content is one.
+For a full-column-rank m by d matrix, \(\Pi_d\) is the usual
+maximum over its full-size row minors. Logs and inverse contents
+below are used only when the indicated rank is d.
+
+**Primitivity of the native section and decoder.** Equation (11.1)
+implies
+
+\[
+ \mathfrak I_d(L)=\mathfrak I_d(S)=O,
+ \qquad \Pi_d(L)=\Pi_d(S)=1.                           \tag{11.3}
+\]
+
+All minors have norm at most one by integrality. Cauchy--Binet gives
+
+\[
+ 1=\det(LS)=\sum_{|J|=d}\det(L_{[:,J]})\det(S_{[J,:]}).
+\]
+
+This places 1 in each of the two determinantal ideals. By the
+non-Archimedean triangle inequality, at least one summand has norm
+one; its two factors then each have norm one. The selected minor
+may depend on the prime and the width. This does not assert that
+one fixed integer minor is +1 or -1 at every place.
+
+**Exact preservation under the common pullback.** For every
+\(Z\in M_{m,d}(K)\), put \(F=ZL\in M_{m,n}(K)\). Then
+
+\[
+ \boxed{\mathfrak I_d(ZL)=\mathfrak I_d(Z),\qquad
+                    \Pi_d(ZL)=\Pi_d(Z).}             \tag{11.4}
+\]
+
+One proof is two-sided Cauchy--Binet: integrality of L gives the
+inclusion from left to right; the identity \(Z=(ZL)S\) and
+integrality of S give the reverse inclusion. Equivalently, each
+d-minor of ZL is \(\det Z_I\det L_J\), so its ideal is
+\(\mathfrak I_d(Z)\mathfrak I_d(L)=\mathfrak I_d(Z)\).
+The same two inequalities for maximal minor norms prove the
+norm equality directly, including the rank-deficient case.
+
+There is also an exact equality of generated output modules:
+
+\[
+                      ZL(O^n)=Z(O^d).                \tag{11.5}
+\]
+
+Thus adding all shared addresses or repeating admissible widths
+does not enlarge this source image module. If Z has rank d, F has
+rank d, not n. Its kernel in the larger address domain must not be
+counted as additional source rank.
+
+### 11.3. Actual coordinate gauges and what the price measures
+
+To apply (11.4) to source forms, Z must be their actual finite
+adjusted coordinate table at the chosen place. In particular,
+output integrality must mean
+
+\[
+                 \text{the output for }z\text{ is integral}
+                  \quad\Longleftrightarrow\quad Zz\in O^m.
+ \tag{11.6}
+\]
+
+This includes the original class representatives, Weyl gauges,
+and any required coefficient normalizations. The same coordinate
+map must be used on the source forms and on their combinations, so
+that the table of their common pullback is ZL. A K-linear adjusted
+coordinate map has this property; a semilinear convention must
+carry its corresponding coefficient conjugation explicitly.
+The native matrices L and S are integer matrices, so they are
+fixed under that conjugation. Bare unadjusted form values cannot
+replace the table required by (11.6).
+
+For full-column-rank Z, its saturated coefficient preimage is
+
+\[
+                  \Lambda_Z=\{z\in K^d:Zz\in O^m\}.
+\]
+
+Choose a row minor C=Z_I attaining \(\Pi_d(Z)>0\). Replacement
+row minors and Cramer's rule show that \(ZC^{-1}\) is integral.
+Conversely, if Zz is integral, its selected coordinates Cz are
+integral. Consequently
+
+\[
+ \Lambda_Z=C^{-1}O^d,\qquad
+                  |\det C^{-1}|=\Pi_d(Z)^{-1}.       \tag{11.7}
+\]
+
+This supplies the exact determinant price of an output-integral
+basis at this place, without a discreteness assumption. It does
+not bound that price by the original allowance. It also does not
+require the basis-change matrix \(C^{-1}\) itself to have entries
+in O. Any qualified-test condition must separately be preserved
+under these combinations; (11.7) itself proves output integrality.
+If the application requires the stronger coefficient-integral
+`IndexLe` witness, that additional condition must be proved.
+For example, Z=diag(p,p^(-1)) has top content one, while its
+saturated normalizer diag(p^(-1),p) is not coefficient-integral.
+
+There is no converse from native coordinate integrality to source
+integrality without using the source table. With F=ZL one has
+FS=Z, so integrality of F(Sx) means Zx is integral, rather than
+merely that x is integral. The native splitting in (11.2) cannot
+replace (11.6). Likewise, (11.4) concerns rank-d minors of the
+rank-d map F; it does not give an invertible n-column output frame.
+
+### 11.4. Full anchored amplitudes and the original metric
+
+Let \(A\in M_d(K)\) be an actual full anchored coefficient
+matrix. For every Z with d columns, the full-column minors satisfy
+
+\[
+ \begin{split}
+ \mathfrak I_d(SA)&=\det(A)O,&
+                  \Pi_d(SA)&=|\det A|,\\
+ \mathfrak I_d(ZA)&=\det(A)\mathfrak I_d(Z),&
+                  \Pi_d(ZA)&=|\det A|\Pi_d(Z),\\
+                       F(SA)&=ZA.&&
+ \end{split}                                           \tag{11.8}
+\]
+
+These follow by taking determinants of each row submatrix. They
+hold as ideal identities even for singular A; the full-rank
+application assumes det A is nonzero. More generally, for a
+d by t coefficient matrix A, the identity is
+\(\mathfrak I_d(ZA)=\mathfrak I_d(Z)\mathfrak I_d(A)\).
+It yields a nonzero rank-d reading only when A has rank d. A
+bare star with d-1 columns does not satisfy that qualification;
+one cannot discard its original anchor and retain (11.8) as a
+rank-d statement.
+
+On the two existing sectors use \(\mathcal S=S\oplus S\) and
+\(\mathcal L=L\oplus L\). They satisfy the same integral
+splitting in dimension 2d. For the literal four-channel anchored
+coefficient matrix
+
+\[
+ C_D=\frac12
+ \begin{pmatrix}A_M+A_D&A_M-A_D\\A_M-A_D&A_M+A_D\end{pmatrix},
+\]
+
+the fixed change of sectors gives
+\(\det C_D=\det A_M\det A_D\), without a commutation
+assumption. Hence
+
+\[
+ \Pi_{2d}(\mathcal S C_D)=|\det A_M\det A_D|.
+ \tag{11.9}
+\]
+
+For the original all-ones anchors these determinants are their
+actual omit-one sums Q_M and Q_D. For the already specified
+restored-product instance they are the corresponding P_M and P_D,
+with its stated anchor scales retained. They are different
+instances, not interchangeable determinant assignments. The
+unsigned factor remains in both cases.
+
+When the original odd-prime amplitudes make A_M and A_D congruent
+modulo 2, C_D is integral, including at 2. Otherwise its rational
+halves cannot be declared integral there. If the already recorded
+source-image fallback uses \(\lambda C_D\), its determinant
+factor is \(\lambda^{2d}\), and both its finite and
+Archimedean costs remain as previously charged. Equation (11.9)
+by itself is a top-minor statement and does not certify entrywise
+integrality of an arbitrary rational C_D.
+
+Primitivity does not set the counting Gram to the identity. Put
+\(H=S^*S\), \(\Delta=\det H>0\), using the actual original
+counting metric, or use the stated common fixed base metric in this
+definition. The separately displayed sector scalars q_+,q_- are
+not included in H a second time. The complete two-sector Gram determinant
+is still
+
+\[
+ \mathcal D_\vartheta=(q_+q_-)^d\Delta^2
+             |\det A_M\det A_\vartheta|^2.           \tag{11.10}
+\]
+
+The integral splitting leaves Delta in this formula. For example,
+the primitive column S=(1,1)^T with L=(1,0) has counting Gram 2.
+There is no conflict with \(\Pi_1(S)=1\).
+
+If metric scalars are realized as actual coordinate factors
+\(\sqrt{q_+}\) and \(\sqrt{q_-}\), include them in the local
+field or its algebraic extension. Their top-minor factor for the
+two sectors is
+\(|q_+q_-|^{d/2}\), while their Gram-determinant factor is
+\((q_+q_-)^d\). More generally multiplying any d-column frame
+by a scalar u multiplies its content by \(|u|^d\). This records
+metric scaling explicitly; it does not confuse a fixed physical
+metric with the source integrality gauge.
+
+### 11.5. Consequence for the actual paired cost T_p
+
+Assume the B and X frames in section 9 have their actual full-rank
+adjusted coordinate tables at the two conjugate places. Apply
+(11.4) separately to all four tables. Define the saturated paired
+normalizer determinant by
+
+\[
+ \eta_{\rm sat}^{-1}
+  =\Pi_d(Z_{B,\jmath})\Pi_d(Z_{X,\jmath})
+      \Pi_d(Z_{B,\jmath^c})\Pi_d(Z_{X,\jmath^c}),
+\]
+
+Replacing each table by its pullback through the native common
+decoder leaves this product exactly unchanged. If the saturated
+normalizers from (11.7) satisfy every additional qualification of
+the actual pairing contract, they may be chosen in section 9 and
+then \(\eta=\eta_{\rm sat}\). Without that qualification, this
+equality is not asserted. Indeed every output-integral square
+normalizer W satisfies \(|\det W|\le\Pi_d(Z)^{-1}\), since
+all minors of ZW are integral. Thus arbitrary admissible
+normalizers give only \(\eta\le\eta_{\rm sat}\) and
+\(T_{p,\jmath}\ge-\tfrac12\log\eta_{\rm sat}\).
+
+Every existing admissible normalization can still be transported
+through S with exactly the same source outputs, by FSW=ZW.
+Consequently the native address realization introduces no
+additional output-integrality surcharge for that normalization;
+it does not improve its original determinant allowance. The
+anchored amplitudes contribute precisely the known
+determinant factors in (11.8)--(11.10). Their joint native credit
+is the A_p already computed in section 10.
+
+For the complete original population take direct sums of the
+actual split native sections and multiply the amplitude and
+source-content factors before taking positive local parts. All
+existing incidence multiplicities, anchors, four-sector factors,
+and metric scalars remain. Direct sums here are only across blocks
+or sectors already independent in the original family. Different
+widths sharing one prefix stay in that same address space and do
+not acquire independent summands. Original unserved or rank-zero scalar
+ledger factors that lie outside those matrices remain outside;
+this proposition adds no rows to represent them.
+
+The constructive conclusion is therefore exact: the native shared
+decoder transports the source saturation problem without inflating
+it. It does not prove the affordability of its original source
+content. To complete (10.12) one still needs quantitative control
+of those actual B/glK tables at the required places, or a compatible
+integral-image statement supplying that control. The particular
+projected matching equation Gamma W=MF is not required by this
+route. Nor does the splitting supply the missing identification
+between the source full-chain short-row realization and the
+single-lift comparison domain. These are specific remaining
+arithmetic attachments, not an assertion that a native completion
+is impossible or that its scalar estimate is missing.
+
+## 12. A full-table denominator bound and a comparison using only the B integralizers
+
+The independent X-integralizer price can be removed from the sufficient
+comparison route. There are two precise statements behind this improvement.
+First, the source's full determinant denominator theorem bounds all full-size
+minors of the actual adjoint table K=A*Y once the B-columns have been made
+integral. Second, its compressed-operator theorem permits a direct height
+comparison using only the B-integralizers. The remaining inputs are the
+actual B content relative to the native prime credits, the denominator and
+testedness hypotheses on the actual cut, and an independently bounded
+baseline in the actual source metric. None is replaced by the previously
+proved native scalar estimate.
+
+These are paper deductions from the pinned source, not additional submitted
+Lean declarations. Source links in this section refer to
+`lsernau/grh-lean` at `72fead102f663d5c7a407964a13dc0cf9d977207`:
+
+- [ComparisonForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/ComparisonForms.lean),
+  especially `exists_comparison_forms` and
+  `comparisonForm_mem_integralForms`.
+- [LiftVolumeHeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean),
+  especially `compressedGramOp`, `norm_det_compressedGramOp_padic_le`,
+  and `norm_det_compressedGramOp_arch_le`.
+- [FitTwists.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwists.lean),
+  for the exact `IsTested`, `DenominatorLe`, and `IsFitFamily` quantifiers.
+- [Heights.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean),
+  for the fixed-witness definition of `HeightLe` and its multiplication rule.
+
+### 12.1. One fixed full-rank adjoint comparison table
+
+Write T for the source table space, U for the good-form domain of one
+actual source lift, and V_theta for its output space. All adjoints and
+Grams below use their actual source inner products, including the class
+and Weyl metrics. Keep the source maps
+
+\[
+ u_\theta:U\longrightarrow V_\theta,\qquad
+ gl_\theta:T\longrightarrow V_\theta,\qquad
+ u_\theta^*gl_\theta=\gamma_\theta A,
+\]
+
+where A is surjective, u_theta is injective, gamma_theta is nonzero,
+and the concrete source normalization has gamma_1=1. Fix the proposed
+injective d-column Y in U, with d>0 for the nonempty block considered here,
+and put
+
+\[
+ K=A^*Y,\qquad C_0=Y^*AA^*Y=K^*K,\qquad
+ B_\theta=u_\theta Y,\qquad X_\theta=gl_\theta K,
+ \qquad M_\theta=B_\theta^*B_\theta.                 \tag{12.1}
+\]
+
+Surjectivity of A makes A* injective. Thus K has rank d, C_0 is positive
+definite, and B_theta has rank d. Moreover
+
+\[
+ gl_\theta^*B_\theta=\overline{\gamma_\theta}K,
+ \qquad B_\theta^*X_\theta=\gamma_\theta C_0.        \tag{12.2}
+\]
+
+Consequently X_theta also has rank d. This gives one fixed table K for
+every twist; it is not a collection of independently selected rank-one
+coefficient witnesses. It neither makes K integral nor bounds C_0.
+Algebraicity of the fixed maps and their adjusted finite coordinate tables
+must be established wherever a common number-field lattice is used below.
+
+### 12.2. The full Fock-dual family bounds the full table minors
+
+Fix p and an embedding jmath above p, and an actual twist theta prime to p.
+Set h=smallHookNumber>0 for the actual admissible Weyl weight of this source
+lift. This is the positive integer hook number; the source explicitly uses
+`hookNumber_pos` in the comparison-form norm proof. All divisions by h
+below use that nonvanishing fact. The proof of
+`norm_det_compressedGramOp_padic_le` constructs, using
+`exists_mul_mem_integralAbove` at every small class representative, a finite
+full Fock-dual table family f_a and a linear coordinate map Psi_p on T.
+Its displayed identity is
+
+\[
+ \langle f_a,\zeta\rangle=h\,\Psi_p(\zeta)_a,
+ \qquad
+ \Psi_p(\zeta)_a=
+ \overline{\operatorname{weightRep}(\delta_{a_1.2})
+                         (\overline{\zeta_{a_1}})_{a_2}}.
+                                                               \tag{12.3}
+\]
+
+Here the source's weight, zero determinant exponent, class representative,
+and coordinate indices are retained. Psi_p is the adjusted table coordinate
+map, not the unadjusted vector of entries. The full coordinate family is
+injective. Its relation to the source gauges is exactly the one used in
+that proof: the inequalities |jmath Psi_p(zeta)_a|<=1 for all a imply the
+conjugate Weyl-gauge hypothesis for `gl_theta zeta` to be integral at jmath.
+The conjugation in (12.3) is necessary: the source input gauge evaluates
+star(zeta) at jmath composed with conjugation.
+
+The same proof shows that each gl_theta f_a is integral at **every**
+embedding above p. This uses the integral Fock pairing matrix and the
+actual adjusted class representatives. The table family can be fixed for
+p before theta; the comparison-form integrality contract applies to every
+theta prime to p.
+
+Let L_theta=range(B_theta), so dim L_theta=d. Suppose the actual
+`DenominatorLe(jmath, L_theta, beta_{p,jmath})` is available, and let W_B be
+nonsingular with B_theta W_B integral at the selected place jmath. No
+all-place hypothesis on this second family is needed. Every column of
+B_theta W_B belongs to L_theta, so it is automatically `IsTested` relative
+to L_theta-perp: every test subspace in that definition is contained in
+L_theta-perp.
+
+For every selection rho of d distinct rows of Psi_p, apply DenominatorLe
+with first family gl_theta f_{rho(a)} and second family B_theta W_B.
+The first family has the required all-place integrality, and projection
+onto L_theta does not change the second family. By (12.2)--(12.3), its
+pairing matrix is
+
+\[
+ h\overline{\gamma_\theta}
+                  (\Psi_p K W_B)_\rho.
+\]
+
+Define Pi_{p,jmath}(K) to be the maximum jmath-adic absolute value of the
+d-row minors of Psi_p K. It is positive, since K and Psi_p are injective.
+DenominatorLe therefore proves the genuine full-minor inequality
+
+\[
+ \boxed{
+ |\jmath(h\overline{\gamma_\theta})|^d
+      \Pi_{p,\jmath}(K W_B)
+       \le \exp(d r_{\rm src}\beta_{p,\jmath}).}
+                                                               \tag{12.4}
+\]
+
+Right multiplication gives the exact identity
+Pi_{p,jmath}(K W_B)=Pi_{p,jmath}(K)|jmath det W_B|. No claim about a
+single nonzero coefficient has been substituted for a determinant.
+
+There is an explicit integralizer. Choose a d-row minor C_p of Psi_p K W_B
+attaining its maximum and put Z=C_p^{-1}. By the replacement-row form of
+Cramer's rule, all entries of Psi_p K W_B Z have absolute value at most one.
+Thus, with W_X=W_B Z, the actual comparison output X_theta W_X is integral
+at jmath, and
+
+\[
+ \begin{split}
+ |\jmath\det W_X|
+  &=|\jmath\det W_B|\,\Pi_{p,\jmath}(K W_B)^{-1}\\
+  &\ge |\jmath\det W_B|
+       |\jmath(h\overline{\gamma_\theta})|^d
+            e^{-d r_{\rm src}\beta_{p,\jmath}}.      \tag{12.5}
+ \end{split}
+\]
+
+The recombining matrices need not have integral entries; the assertion is
+integrality of the actual output. This local construction needs no DVR
+module length and no global integer-span claim.
+
+If the same denominator hypothesis is also supplied at jmath^c for this
+**same** theta, write
+
+\[
+ \rho_B=|\jmath\det W_{B,\jmath}|
+            |\jmath^c\det W_{B,\jmath^c}|.
+\]
+
+The two applications of (12.5) give the section-9 recovery content bound
+
+\[
+ \eta\ge \rho_B^2
+       |\jmath(h^2\overline\gamma_\theta\gamma_\theta)|^d
+       e^{-d r_{\rm src}(\beta_{p,\jmath}+
+                              \beta_{p,\jmath^c})}.          \tag{12.6}
+\]
+
+The fixed gamma, hook, and B-content terms remain. Source `IsFitFamily`
+does not by itself supply the additional conjugate-place denominator
+claim for the same theta: it may choose a different twist at the conjugate
+identification. When only one selected-place bound is available, (12.4)
+and (12.5) remain valid there; (12.6) must not be asserted without its second
+instance.
+
+**Exact cut qualification.** Compact DenominatorLe bounds determinants
+whose size is exactly the dimension of its stated subspace. Its full
+good-lift-range instance cannot directly be used for d-row minors when
+d is smaller. This would require the actual smaller-cut supplier or a
+completion with its determinant cost proved. Containment of B in the full
+range is not sufficient: a full determinant bound need not bound smaller
+minors. For example the positive metric diag(p^{-m},p^m) on the integral
+two-dimensional coordinate lattice has full determinant one, while its
+first one-dimensional pairing has norm p^m. This diagnoses the proposed
+deduction from that contract, not the actual NNS arithmetic family.
+
+Applying a later paired denominator estimate to X additionally requires
+its actual testedness on the chosen cut, or a valid class-based pairing
+bill. It does not follow from the minor argument, whose second family was
+B. Also, a full determinant pairing bound, even with zero bill, is not the
+entrywise paired-integrality hypothesis of the literal
+`one_determinant_paired` theorem. That distinction remains necessary if
+the section-9 route is used.
+
+### 12.3. The compressed-operator route needs no X integralizer
+
+There is a shorter direct height comparison. Keep (12.1), and on
+L_theta=range(B_theta) define the actual source endomorphism
+
+\[
+ T_\theta=h\,P_{L_\theta}gl_\theta gl_\theta^*|_{L_\theta}.
+                                                               \tag{12.7}
+\]
+
+In the B_theta basis its matrix is
+h |gamma_theta|^2 M_theta^{-1} C_0. Hence
+
+\[
+ \boxed{\det M_\theta\det T_\theta
+    =h^d|\gamma_\theta|^{2d}\det C_0.}               \tag{12.8}
+\]
+
+This contains one power of det C_0. The section-9 paired Gram with
+X_theta=gl_theta A*Y instead contains (det C_0)^2. Those are different
+determinants and must not be interchanged.
+
+The source p-adic theorem applies to (12.7) if:
+
+1. gl_theta* is injective on L_theta;
+2. gl_theta gl_theta* z is `IsTested` relative to L_theta-perp for every
+   z in L_theta;
+3. comparison-form integrality holds for the actual conjugate table gauges;
+4. the actual d-dimensional cut has the stated DenominatorLe instance.
+
+The first condition follows here from (12.2), injectivity of A* and Y,
+and gamma_theta nonzero. The third is the supplied source comparison-form
+contract. The second and fourth are supplied by the original full-range
+construction when L_theta is that entire range; they are additional
+requirements for a proper cut. In particular, one must not deduce smaller-
+cut testedness merely from invariance under AA*: the pulled-back lift
+metric u_theta* u_theta participates in projecting onto that cut.
+
+At its actual hypotheses the source proves
+
+\[
+ \log|\jmath\det T_\theta|
+                \le d r_{\rm src}\beta_{p,\jmath}.    \tag{12.9}
+\]
+
+Next choose actual B-integralizers at the conjugate pair and let rho_B be
+as above. A valid bound b_{B,p,jmath} for the determinant of their actual
+cross pairing gives
+
+\[
+ \log|\jmath\det M_\theta|
+       \le b_{B,p,\jmath}-\log\rho_B.                \tag{12.10}
+\]
+
+This bill must include the actual class/Weyl normalization. It can be a
+proved class-based bill. Alternatively, a single B-normalizer W_{B,p}
+whose actual output is integral at **all** embeddings above p permits
+DenominatorLe itself to prove (12.10) with
+b_{B,p,jmath}=d r_src beta_{p,jmath}: use B W_{B,p} as both families.
+The second family is tested because it lies in L_theta, while the first
+satisfies the separate all-place condition. In this case
+
+\[
+ \rho_B=|\jmath\det W_{B,p}|
+               |\jmath^c\det W_{B,p}|.              \tag{12.11}
+\]
+
+Recovery section 16.2 supplies such simultaneous saturation without an
+extra determinant surcharge when the actual full-rank adjusted output
+tables lie in a common conjugation-stable finite number field, and their
+local gauge descriptions at all places above p describe the output
+integrality required at every complex embedding above p. Start with
+maximal-minor local normalizers in that field, not an arbitrary complex
+single-place normalizer. The CRT construction preserves each local optimal
+minor content while making the same output frame integral at all those
+places. Those hypotheses must be checked for the actual B-family. This
+does not transfer the full-chain B_mu index theorem to a single lift,
+bound the B minor contents, or assert an Archimedean bound for the local
+normalizer.
+
+(12.9)--(12.11) use the source denominator estimate only at
+the selected fitting embedding for the same theta. Unlike (12.6), they
+do not require a second fit for that theta at the conjugate embedding:
+the first family is already integral at all embeddings. Charge either
+the valid class-based bill or this denominator bill, not both.
+
+### 12.4. Exact remaining joint inequality and the correct baseline
+
+Keep the original complete native determinants D_theta, baseline D_o,
+complement exponent k, and complementary scalar chi. The native and source
+fits must be realized on the same actual index family; their parameters
+and multiplicities are not identified merely by notation. All factors
+used in logarithms and reciprocal height bounds are required to be nonzero;
+in particular this applies to D_theta, D_o, and chi. Throughout these
+identities |gamma_theta|^2 denotes the complex product
+bar(gamma_theta) gamma_theta, to which the stated field embeddings apply.
+Define
+
+\[
+ F_\theta=(\mathcal D_\theta/\mathcal D_o)
+                    |\gamma_\theta|^{2d},\qquad
+ H=h^d\mathcal D_o\det C_0.                          \tag{12.12}
+\]
+
+Require H to be algebraic and nonzero, fixed before the prime and fitting
+embedding, and to have an independently proved all-conjugate bound
+|sigma H|<=exp(alpha_H). Such a bound is not the original physical-only
+baseline. With gamma_1=1, (12.8) identifies it exactly as
+
+\[
+ H=\mathcal D_o\det M_1\det T_1.                    \tag{12.13}
+\]
+
+Thus valid all-conjugate bounds alpha_phys, alpha_B, alpha_T for the
+three factors give alpha_H<=alpha_phys+alpha_B+alpha_T. The source
+Archimedean compressed-operator theorem gives
+alpha_T=2d r_src B_0 when its full-good-lift-range hypothesis is met.
+For a proper cut one needs a proved extension or a separate all-conjugate
+bound. Neither that hypothesis nor the actual B_1 Gram allowance can be
+replaced by the physical Hasse norm without a comparison proof. The hook
+is already present in T_1 and H; it is not charged a second time.
+
+Let A_{p,jmath} be the exact complete native credit from (10.11)--(10.12),
+so -2A_{p,jmath}=log|jmath(D_theta (bar chi chi)^k)|. Equations
+(12.8)--(12.12) give the finite estimate
+
+\[
+ \log|\jmath(HF_\theta(\overline\chi\chi)^k)|
+  \le -2A_{p,\jmath}-\log\rho_B
+                  +b_{B,p,\jmath}+d r_{\rm src}\beta_{p,\jmath}.
+                                                               \tag{12.14}
+\]
+
+Consequently a sufficient uniform nonnegative allowance is
+
+\[
+ \boxed{\quad e_p\ge
+ \sup_{\text{required fits/embeddings over }p}
+ \left(
+  -\tfrac12\log\rho_B-A_{p,\jmath}
+  +\tfrac12b_{B,p,\jmath}
+  +\tfrac12d r_{\rm src}\beta_{p,\jmath}
+ \right)_+ .\quad}                                  \tag{12.15}
+\]
+
+For the simultaneous all-place B-normalizer and the denominator bill in
+(12.11), this simplifies to
+
+\[
+ e_p\ge\sup\left(
+  -\tfrac12\log\rho_B+d r_{\rm src}\beta_{p,\jmath}
+                     -A_{p,\jmath}\right)_+.        \tag{12.16}
+\]
+
+If these e_p satisfy the original required finite-subset bound
+sum_{p in U} e_p<=delta, the definition of HeightLe applied directly to
+the fixed witness H gives
+
+\[
+ \operatorname{HeightLe}(\alpha_H+2\delta+k g_\chi,F_\theta),
+\]
+
+after multiplying by the proved complementary reciprocal height. Adding
+the source d-fold reciprocal gamma height then yields
+
+\[
+ \operatorname{HeightLe}(\alpha_H+2\delta+k g_\chi+d g_\gamma,
+                         \mathcal D_\theta/\mathcal D_o).
+                                                               \tag{12.17}
+\]
+
+The literal source definition permits H in C, requires H nonzero, bounds
+all complex automorphisms of H, and evaluates H times the family at every
+`PrimePadicIso`. It does not require H=1. The algebraicity requirement in
+(12.12) is a stated stronger hypothesis for this arithmetic construction,
+not something inferred from the formal determinant identity. With the
+finite-place allowance 2e_p and alpha_H as above, the required eventual
+prime-prefix inequality follows from the stronger finite-subset bound.
+Thus the witness has exactly the source's allowed field and normalization.
+
+This direct scalar-height construction uses the full determinant bounds
+(12.9)--(12.10), and does not assert entrywise paired integrality or invoke
+the literal `one_determinant_paired` interface with an unproved hypothesis.
+All valuation notation v=-log|.| already includes log p; no second log p
+factor belongs in (12.14)--(12.16).
+
+For the complete original block population, multiply the actual D, C_0,
+M, T and normalizer determinants first, add the actual source dimension
+and denominator contributions, and only then take the positive part in
+(12.15). Preserve the original complement count and any existing
+unserved, pivot or rank-zero scalar terms. A direct-sum source construction
+does not turn repeated shared-address widths into independent directions.
+
+The remaining quantitative assertion is now about the B minor contents
+in rho_B, the actual source denominator bills, and their locations relative
+to the explicit native credits A. The independent X table price has been
+derived or bypassed, not assumed zero. Establishing that (12.15) fits the
+original native allowance, with the baseline and cut qualifications above,
+is still required for native completion.

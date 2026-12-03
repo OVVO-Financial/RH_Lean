@@ -291,6 +291,12 @@ claim that another native construction is impossible.
 
 ## 7. Verification scope
 
+- At native commit `1e5ac8b11a804ba13e17f8a3cf22bbda490f6790`,
+  all three new files passed fresh compilation with warnings fatal,
+  and the full type-and-proof dependency audit passed all 26 roots in
+  [run 47026845809, job 143981749409](https://github.com/OVVO-Financial/RH_Lean/actions/runs/47026845809/job/143981749409).
+  The independent `leanchecker --fresh` step was still running when
+  this receipt was recorded. Its success is not yet claimed.
 - The separate source integral-span extension at commit
   `2484fece357bbe165d4bd9015e6e742719996d3d` passed fresh compilation,
   its full dependency audit and `leanchecker --fresh` in
