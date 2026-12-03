@@ -25,11 +25,12 @@ namespace RHLean.Analysis.AlpogeThin.SlotProjector.StarQuotient
 open TrueZeroSchur SignSchurHandoff
 
 /-- The pinned ordinary matrix product with all three dimensions explicit.
-The body is exactly Mathlib's matrix `HMul` instance. Keeping this reducible
-avoids inference through unrelated matrix type synonyms. -/
+The generic scalar assumptions pin Mathlib's ordinary rectangular `HMul`
+instance, and the body retains that multiplication head for matrix rewrites. -/
 abbrev matrixProduct {I J K R : Type*} [Fintype J] [Mul R] [AddCommMonoid R]
     (A : Matrix I J R) (B : Matrix J K R) : Matrix I K R :=
-  fun i k => dotProduct (fun j => A i j) (fun j => B j k)
+  @HMul.hMul (Matrix I J R) (Matrix J K R) (Matrix I K R)
+    (inferInstanceAs (HMul (Matrix I J R) (Matrix J K R) (Matrix I K R))) A B
 
 /-- The common integer quotient by the constant layer direction. -/
 def difference {r : ℕ} : Matrix (Fin r) (Fin (r+1)) ℤ :=
