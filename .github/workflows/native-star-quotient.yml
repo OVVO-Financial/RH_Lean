@@ -5,6 +5,7 @@ on:
     branches: [research/nns-index-reduction-1216]
     paths:
       - research/NativeStarQuotientRealization.lean
+      - research/NativeSharedBoundaryQuotient.lean
       - scripts/lean/NativeStarQuotientAudit.lean
       - .github/workflows/native-star-quotient.yml
   workflow_dispatch:
@@ -18,7 +19,7 @@ concurrency:
 
 jobs:
   check:
-    name: Original star quotient, dependency audit and fresh kernel replay
+    name: Original stars and shared boundary quotient, full audit and fresh replay
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -30,15 +31,17 @@ jobs:
       - name: Compile the original native import closure with warnings fatal
         uses: ./.github/actions/research-compile
         with:
-          targets: research/NativeStarQuotientRealization.lean
+          targets: research/NativeSharedBoundaryQuotient.lean
       - name: Freshly compile the exact new proof and audit its dependencies
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/research.NativeStarQuotientRealization.olean research/NativeStarQuotientRealization.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/research.NativeSharedBoundaryQuotient.olean research/NativeSharedBoundaryQuotient.lean
           cp scripts/alpoge_forward_height/ForwardHeightAudit.lean.in ForwardHeightAudit.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ForwardHeightAudit.olean ForwardHeightAudit.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/NativeStarQuotientAudit.olean scripts/lean/NativeStarQuotientAudit.lean 2>&1 | tee native-star-quotient-audit.log
           grep -F NATIVE_STAR_QUOTIENT_KERNEL_PASS native-star-quotient-audit.log
+          grep -F NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS native-star-quotient-audit.log
       - name: Replay the new proof in a fresh kernel process
         run: lake env leanchecker --fresh NativeStarQuotientAudit
       - name: Preserve proof revision and diagnostics
@@ -54,4 +57,6 @@ jobs:
             native-star-quotient-audit.log
             native-star-quotient-*.closure.txt
             research/NativeStarQuotientRealization.lean
+            research/NativeSharedBoundaryQuotient.lean
             scripts/lean/NativeStarQuotientAudit.lean
+

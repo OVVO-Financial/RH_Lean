@@ -1,4 +1,4 @@
-import «research.NativeStarQuotientRealization»
+import «research.NativeSharedBoundaryQuotient»
 import ForwardHeightAudit
 
 open Lean Elab Command
@@ -23,7 +23,31 @@ run_cmd do
     (``StarQuotient.realized_relative,
       [``TrueZeroSchur.augmented_det, ``StarQuotient.realized_gram_det]),
     (``StarQuotient.realized_relative_price,
-      [``StarQuotient.realized_relative, ``SignSchurHandoff.anchor_relative_price])]
+      [``StarQuotient.realized_relative, ``SignSchurHandoff.anchor_relative_price]),
+    (``SharedBoundaryQuotient.decoder_independent,
+      [``SharedBoundaryQuotient.boundaryPrefix_eq]),
+    (``SharedBoundaryQuotient.decoder_columns,
+      [``PhysicalJet.physical_decode, ``SharedBoundaryQuotient.decoder_inclusion,
+        ``SharedBoundaryQuotient.boundaryRead_columns]),
+    (``SharedBoundaryQuotient.quotient_columns,
+      [``SharedBoundaryQuotient.decoder_columns, ``StarQuotient.difference_star]),
+    (``SharedBoundaryQuotient.decoder_section,
+      [``PhysicalJet.physical_inverse, ``SharedBoundaryQuotient.boundaryRead_layers]),
+    (``SharedBoundaryQuotient.quotient_section,
+      [``SharedBoundaryQuotient.decoder_section,
+        ``SharedBoundaryQuotient.difference_leafSection]),
+    (``SharedBoundaryQuotient.quotient_surjective,
+      [``SharedBoundaryQuotient.quotient_section]),
+    (``SharedBoundaryQuotient.source_realization,
+      [``SharedBoundaryQuotient.quotient_columns]),
+    (``SharedBoundaryQuotient.decoder_energy,
+      [``SharedBoundaryQuotient.decoder_entry_cap, ``PhysicalJet.physical_entry_cap]),
+    (``SharedBoundaryQuotient.quotient_energy,
+      [``SharedBoundaryQuotient.quotient_entry_cap,
+        ``SharedBoundaryQuotient.decoder_entry_cap]),
+    (``SharedBoundaryQuotient.shared_relative_price,
+      [``SharedBoundaryQuotient.source_realization,
+        ``StarQuotient.realized_relative_price])]
   let forbidden := [`native_riemannHypothesis, `New.grh, `riemannHypothesis,
     `SourceForwardHeightConstruction.forwardHeightComparison]
   for (root, required) in roots do
@@ -31,3 +55,5 @@ run_cmd do
       s!"native-star-quotient-{root}.closure.txt"
     logInfo m!"Checked native star quotient root {root}: {n} declarations"
   logInfo "NATIVE_STAR_QUOTIENT_KERNEL_PASS"
+  logInfo "NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS"
+
