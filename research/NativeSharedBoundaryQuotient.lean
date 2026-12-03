@@ -260,9 +260,9 @@ theorem difference_leafSection {r : ℕ} :
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   by_cases hij : i = j
   · subst j
-    simp [StarQuotient.difference, Matrix.one_apply]
+    simp [StarQuotient.difference]
   · simp only [StarQuotient.difference, Fin.succ_inj, Ne.symm hij, hij,
-      Fin.succ_ne_zero, if_false, sub_zero, Matrix.one_apply]
+      Fin.succ_ne_zero, ite_false, sub_zero, Matrix.one_apply]
 
 def quotientSection {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     (hne₀ : ∀ i, (bands h v₀ i).Nonempty) :
@@ -327,9 +327,13 @@ private theorem prefix_inverse_entry_cap {r : ℕ} (h : Fin (r+1) → ℝ) (v₀
   let a : Fin 1 → ℝ := fun _ => h 0
   have ha : ∀ k, (bands a 0 k).Nonempty := by
     intro k
-    have hk : k = Fin.last 0 := Subsingleton.elim _ _
-    subst k
-    simpa [bands, a] using
+    have hk : k = Fin.last 0 := by
+      apply Fin.ext
+      have hklt : k.val < 1 := k.isLt
+      change k.val = 0
+      omega
+    rw [hk, bands, Fin.lastCases_last]
+    simpa [a] using
       (show (Finset.Ioc 0 ⌊h 0⌋₊).Nonempty from
         ⟨⌊h 0⌋₊, Finset.mem_Ioc.mpr ⟨hu, le_rfl⟩⟩)
   obtain ⟨b, hb⟩ := (physicalEmbedding_range a 0 ha i).2
@@ -366,7 +370,7 @@ theorem quotient_entry_cap {r : ℕ} (h : Fin (r+1) → ℝ) (v₀ : ℝ)
     |quotient h v₀ hne₀ i k| ≤ 2 * (⌊h 0⌋₊ : ℤ) := by
   rw [quotient_apply, sub_eq_add_neg]
   calc
-    _ ≤ |decoder h v₀ hne₀ i.succ k| + |-decoder h v₀ hne₀ 0 k| := abs_add _ _
+    _ ≤ |decoder h v₀ hne₀ i.succ k| + |-decoder h v₀ hne₀ 0 k| := abs_add_le _ _
     _ = |decoder h v₀ hne₀ i.succ k| + |decoder h v₀ hne₀ 0 k| := by rw [abs_neg]
     _ ≤ (⌊h 0⌋₊ : ℤ) + (⌊h 0⌋₊ : ℤ) :=
       add_le_add (decoder_entry_cap h v₀ hne₀ i.succ k)

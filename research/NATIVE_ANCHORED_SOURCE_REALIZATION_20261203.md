@@ -1535,7 +1535,13 @@ the same definitions give exactly
 For p>=sqrt(X_F), only e=1 can contribute. Matching this term to
 the native d_p would require the different scale identification
 X=X_F and would still retain N_{p,1} and a/x_1. It must not be
-substituted for the top-ask match (10.2). The source chain asks
+substituted for the top-ask match (10.2). `Data.scale` additionally requires
+\(10^6\log x\le\log x_1\), hence
+\(X_F\ge x^{999999}\). These two source scales cannot both
+be identified with the same native X. This does not prohibit a
+construction using both scales with their actual costs.
+
+The source chain asks
 `LiveSum.lean::gain` for
 
 \[
