@@ -123,7 +123,22 @@ run_cmd do
       [``CapacityGraphPairing.pairingDet_decoder,
         ``CapacityGraphPairing.native_graph_decode]),
     (``CapacityGraphPairing.pairedDepth_product_ratio_norm,
-      [``RHLean.Analysis.NativePositiveTwist.pairedDepth_selected_norm])]
+      [``RHLean.Analysis.NativePositiveTwist.pairedDepth_selected_norm]),
+    (``CapacityGraphPairing.selectedNativeGraph_baseline,
+      [``CapacityGraphPairing.selectedProfile, ``CapacityGraphPairing.nativeObservedGraph]),
+    (``CapacityGraphPairing.selectedNativeGraph_pairing_det,
+      [``CapacityGraphPairing.selectedProfile, ``CapacityGraphPairing.native_pairing_det]),
+    (``CapacityGraphPairing.capacityRoot_integral,
+      [``RHLean.Analysis.NativePositiveTwist.root_integral]),
+    (``CapacityGraphPairing.capacityDepth_integral,
+      [``CapacityGraphPairing.capacityRoot_integral,
+        ``RHLean.Analysis.NativePositiveTwist.pairedDepth]),
+    (``CapacityGraphPairing.selectedProfile_integral,
+      [``CapacityGraphPairing.capacityDepth_integral]),
+    (``CapacityGraphPairing.exists_unit_capacityRoot,
+      [``RHLean.Analysis.NativePositiveTwist.root_sum,
+        ``RHLean.Analysis.NativePositiveTwist.root_product,
+        ``RHLean.Analysis.NativePositiveTwist.unit_root])]
   let forbidden := [`native_riemannHypothesis, `New.grh, `riemannHypothesis,
     `SourceForwardHeightConstruction.forwardHeightComparison]
   for (root, required) in roots do

@@ -250,4 +250,100 @@ theorem pairedDepth_product_ratio_norm {K : Type*} [NormedField K] {r : ℕ}
   rw [norm_pow, norm_div, hn, norm_prod]
   simp only [norm_pow]
 
+/-- Finite native family: baseline or one original served owner and one root. -/
+abbrev CapacityTwist (P : Finset ℕ) := Option (↥P × Bool)
+
+def capacityRoot (p : ℕ) (s : Bool) : ℂ :=
+  if s then (RHLean.Analysis.NativePositiveTwist.upper p : ℂ)
+  else (RHLean.Analysis.NativePositiveTwist.lower p : ℂ)
+
+/-- The original profile away from the selected owner; the checked polynomial
+capacity fit at that owner. old is the untwisted exponent. -/
+def selectedProfile {r : ℕ} (P : Finset ℕ) (p : Fin (r+1) → ℕ)
+    (old new : Fin (r+1) → ℕ) (θ : CapacityTwist P) : Fin (r+1) → ℂ :=
+  fun i => match θ with
+  | none => (p i : ℂ) ^ old i
+  | some (q,s) =>
+      if p i = q.val then
+        RHLean.Analysis.NativePositiveTwist.pairedDepth (p i : ℂ)
+          (capacityRoot (p i) s) (capacityRoot (p i) (!s)) (new i) (old i)
+      else (p i : ℂ) ^ old i
+
+def selectedNativeGraph {r : ℕ} (P : Finset ℕ) (p : Fin (r+1) → ℕ)
+    (alpha beta : Fin (r+1) → ℕ) (h : Fin (r+1) → ℝ) (v : ℝ)
+    (hne : ∀ i, (bands h v i).Nonempty) (θ : CapacityTwist P) :=
+  nativeObservedGraph h v hne
+    (selectedProfile P p beta alpha θ) (selectedProfile P p alpha beta θ)
+
+@[simp] theorem selectedNativeGraph_baseline {r : ℕ}
+    (P : Finset ℕ) (p : Fin (r+1) → ℕ) (alpha beta : Fin (r+1) → ℕ)
+    (h : Fin (r+1) → ℝ) (v : ℝ) (hne : ∀ i, (bands h v i).Nonempty) :
+    selectedNativeGraph P p alpha beta h v hne none =
+      nativeObservedGraph h v hne
+        (fun i => (p i : ℂ) ^ beta i) (fun i => (p i : ℂ) ^ alpha i) := rfl
+
+theorem selectedNativeGraph_pairing_det {r : ℕ}
+    (P : Finset ℕ) (p : Fin (r+1) → ℕ) (alpha beta : Fin (r+1) → ℕ)
+    (h : Fin (r+1) → ℝ) (v₀ : ℝ) (hne₀ : ∀ i, (bands h v₀ i).Nonempty)
+    (v : ℝ) (hne : ∀ i, (bands h v i).Nonempty) (θ : CapacityTwist P) :
+    pairingDet (nativePairing ℂ h v₀ hne₀)
+      (selectedNativeGraph P p alpha beta h v hne θ) =
+      (∏ i : Fin r, selectedProfile P p alpha beta θ i.succ) ^ 2 :=
+  native_pairing_det h v₀ hne₀ v hne
+    (selectedProfile P p beta alpha θ) (selectedProfile P p alpha beta θ)
+
+theorem capacityRoot_integral (p : ℕ) (s : Bool) :
+    IsIntegral ℤ (capacityRoot p s) := by
+  cases s with
+  | false => simpa [capacityRoot] using (RHLean.Analysis.NativePositiveTwist.root_integral p).2
+  | true => simpa [capacityRoot] using (RHLean.Analysis.NativePositiveTwist.root_integral p).1
+
+theorem capacityDepth_integral (p old new : ℕ) (s : Bool) :
+    IsIntegral ℤ (RHLean.Analysis.NativePositiveTwist.pairedDepth (p : ℂ)
+      (capacityRoot p s) (capacityRoot p (!s)) new old) := by
+  unfold RHLean.Analysis.NativePositiveTwist.pairedDepth
+  split_ifs
+  · exact ((isIntegral_natCast p).pow _).mul ((capacityRoot_integral p s).pow _)
+  · exact ((isIntegral_natCast p).pow _).mul ((capacityRoot_integral p (!s)).pow _)
+
+theorem selectedProfile_integral {r : ℕ} (P : Finset ℕ)
+    (p : Fin (r+1) → ℕ) (old new : Fin (r+1) → ℕ)
+    (θ : CapacityTwist P) (i : Fin (r+1)) :
+    IsIntegral ℤ (selectedProfile P p old new θ i) := by
+  cases θ with
+  | none =>
+      simpa [selectedProfile] using (isIntegral_natCast (p i) :
+        IsIntegral ℤ (p i : ℂ)).pow (old i)
+  | some z =>
+      rcases z with ⟨q,s⟩
+      simp only [selectedProfile]
+      split_ifs
+      · exact capacityDepth_integral (p i) (old i) (new i) s
+      · exact (isIntegral_natCast (p i)).pow (old i)
+
+/-- Every finite identification admits an actual root in the finite family
+that is a unit at the selected owner. -/
+theorem exists_unit_capacityRoot {K : Type*} [NormedField K] [IsUltrametricDist K]
+    (ι : ℂ →+* K) (p : ℕ) : ∃ s : Bool, ‖ι (capacityRoot p s)‖ = 1 := by
+  have hsC : (RHLean.Analysis.NativePositiveTwist.upper p : ℂ) +
+      (RHLean.Analysis.NativePositiveTwist.lower p : ℂ) = 2 * (p : ℂ) + 1 := by
+    exact_mod_cast RHLean.Analysis.NativePositiveTwist.root_sum p
+  have hpC : (RHLean.Analysis.NativePositiveTwist.upper p : ℂ) *
+      (RHLean.Analysis.NativePositiveTwist.lower p : ℂ) = (p : ℂ) ^ 2 := by
+    exact_mod_cast RHLean.Analysis.NativePositiveTwist.root_product p
+  have hs : ι (RHLean.Analysis.NativePositiveTwist.upper p : ℂ) +
+      ι (RHLean.Analysis.NativePositiveTwist.lower p : ℂ) = 2 * ι (p : ℂ) + 1 := by
+    simpa using congrArg ι hsC
+  have hp : ι (RHLean.Analysis.NativePositiveTwist.upper p : ℂ) *
+      ι (RHLean.Analysis.NativePositiveTwist.lower p : ℂ) = (ι (p : ℂ)) ^ 2 := by
+    simpa using congrArg ι hpC
+  have hN : ‖ι (p : ℂ)‖ ≤ 1 := by
+    simpa using IsUltrametricDist.norm_natCast_le_one K p
+  rcases (RHLean.Analysis.NativePositiveTwist.unit_root
+    (ι (RHLean.Analysis.NativePositiveTwist.upper p : ℂ))
+    (ι (RHLean.Analysis.NativePositiveTwist.lower p : ℂ))
+    (ι (p : ℂ)) hs hp hN).2.2 with hu | hu
+  · exact ⟨true, by simpa [capacityRoot] using hu⟩
+  · exact ⟨false, by simpa [capacityRoot] using hu⟩
+
 end RHLean.Analysis.AlpogeThin.SlotProjector.CapacityGraphPairing
