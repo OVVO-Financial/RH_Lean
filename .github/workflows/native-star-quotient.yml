@@ -28,10 +28,32 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/lean-setup
       - uses: ./.github/actions/lean-compiled-cache
+        id: native_cache
+      - name: Build and retain the exact native prerequisites
+        env:
+          RHLEAN_RESEARCH_TARGETS: research/NativeSharedBoundaryQuotient.lean
+        run: python3 scripts/compile_research_import_closure.py --library-only
+      # Retain successful prerequisites before checking the new leaf proof.
+      # These are the existing source-pinned keys, scoped to this branch.
+      # Lake still validates every native target on every run.
+      - name: Preserve completed native prerequisites
+        if: steps.native_cache.outputs.native-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: .lake/build
+          key: rhlean-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'RHLean.lean', 'RHLean/**/*.lean', 'vendor/alpoge_forward_height/**/*.lean') }}
+      - name: Preserve completed pinned PNT prerequisites
+        if: steps.native_cache.outputs.wiener-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: .lake/packages/PrimeNumberTheoremAnd/.lake/build
+          key: ${{ steps.native_cache.outputs.wiener-primary-key }}
       - name: Compile the original native import closure with warnings fatal
         uses: ./.github/actions/research-compile
         with:
           targets: research/NativeSharedBoundaryQuotient.lean
+          build-library: 'false'
+          native-cache-ready: 'true'
       - name: Freshly compile the exact new proof and audit its dependencies
         run: |
           set -euo pipefail
