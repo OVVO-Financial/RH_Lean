@@ -1,5 +1,6 @@
 import «research.NativePairedComparisonGram»
 import «research.NativePrimitiveSectionContent»
+import «research.NativeCapacityGraphPairing»
 import ForwardHeightAudit
 
 open Lean Elab Command
@@ -98,7 +99,29 @@ run_cmd do
       [``PrimitiveSectionContent.minorIdeal_sandwich_le]),
     (``PrimitiveSectionContent.native_pairing_minorIdeal,
       [``PrimitiveSectionContent.pairing_minorIdeal_split,
-        ``PrimitiveSectionContent.decoder_section_map])]
+        ``PrimitiveSectionContent.decoder_section_map]),
+    (``CapacityGraphPairing.amplitudeStar_nat, [``StarQuotient.star]),
+    (``CapacityGraphPairing.amplitudeStar_leaf, []),
+    (``CapacityGraphPairing.differenceDecoder_split, []),
+    (``CapacityGraphPairing.differenceDecoder_observedFrame, []),
+    (``CapacityGraphPairing.native_decoder_section,
+      [``PrimitiveSectionContent.decoder_section_map,
+        ``CapacityGraphPairing.differenceDecoder_split]),
+    (``CapacityGraphPairing.native_graph_decode,
+      [``PrimitiveSectionContent.decoder_section_map,
+        ``CapacityGraphPairing.differenceDecoder_observedFrame,
+        ``CapacityGraphPairing.amplitudeStar_leaf]),
+    (``CapacityGraphPairing.minorIdeal_identity_top, []),
+    (``CapacityGraphPairing.native_pairing_minorIdeal_top,
+      [``PrimitiveSectionContent.pairing_minorIdeal_split,
+        ``CapacityGraphPairing.native_decoder_section,
+        ``CapacityGraphPairing.minorIdeal_identity_top]),
+    (``CapacityGraphPairing.pairingDet_decoder, [``Matrix.det_mul]),
+    (``CapacityGraphPairing.native_pairing_det,
+      [``CapacityGraphPairing.pairingDet_decoder,
+        ``CapacityGraphPairing.native_graph_decode]),
+    (``CapacityGraphPairing.pairedDepth_product_ratio_norm,
+      [``RHLean.Analysis.NativePositiveTwist.pairedDepth_selected_norm])]
   let forbidden := [`native_riemannHypothesis, `New.grh, `riemannHypothesis,
     `SourceForwardHeightConstruction.forwardHeightComparison]
   for (root, required) in roots do
@@ -109,5 +132,6 @@ run_cmd do
   logInfo "NATIVE_SHARED_BOUNDARY_QUOTIENT_KERNEL_PASS"
   logInfo "NATIVE_PAIRED_COMPARISON_GRAM_KERNEL_PASS"
   logInfo "NATIVE_PRIMITIVE_SECTION_CONTENT_KERNEL_PASS"
+  logInfo "NATIVE_CAPACITY_GRAPH_PAIRING_KERNEL_PASS"
 
 
