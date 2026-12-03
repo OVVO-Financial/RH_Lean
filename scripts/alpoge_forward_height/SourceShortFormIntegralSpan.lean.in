@@ -125,7 +125,9 @@ private lemma exists_finite_span_family {V : Type*} [AddCommGroup V]
     intro i _
     apply Submodule.smul_mem
     apply Submodule.subset_span
-    exact ⟨e ⟨j, i⟩, by simp only [Equiv.symm_apply_apply]⟩
+    exact ⟨e ⟨j, i⟩, congrArg
+      (fun p : (Σ j : Fin n, Fin (m j)) => (z p.1 p.2 : V))
+      (e.symm_apply_apply ⟨j, i⟩)⟩
 
 /-- The same constructed `q`, actual maps `B`, and short spanning set as
 the source's `Data.short_forms`, with the exact same index allowance for
