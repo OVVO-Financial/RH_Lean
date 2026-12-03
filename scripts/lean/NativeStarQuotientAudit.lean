@@ -102,6 +102,8 @@ run_cmd do
         ``PrimitiveSectionContent.decoder_section_map]),
     (``CapacityGraphPairing.amplitudeStar_nat, [``StarQuotient.star]),
     (``CapacityGraphPairing.amplitudeStar_leaf, []),
+    (``CapacityGraphPairing.observedFrame_from_fourChannels,
+      [``CapacityGraphPairing.observedFrame, ``SignSchurHandoff.observations]),
     (``CapacityGraphPairing.differenceDecoder_split, []),
     (``CapacityGraphPairing.differenceDecoder_observedFrame, []),
     (``CapacityGraphPairing.native_decoder_section,

@@ -57,6 +57,22 @@ def observedFrame {I C : Type*} (A B : Matrix I C ℂ) :
   fun s j => Sum.elim (fun i => (A i j+B i j)/2)
     (fun i => (A i j-B i j)/2) s
 
+/-- The native graph is the fixed row-flip and column-difference extraction
+from the four actual observed column blocks. The common M cancels. -/
+theorem observedFrame_from_fourChannels {I C : Type*}
+    (M A B : Matrix I C ℝ) :
+    observedFrame (A.map Complex.ofReal) (B.map Complex.ofReal) =
+      (fun s j => Complex.ofReal
+        (((Sum.elim (fun _ : I => (1 : ℝ)) (fun _ : I => (-1 : ℝ)) s) *
+            (SignSchurHandoff.observations M A s (Sum.inl j) -
+             SignSchurHandoff.observations M A s (Sum.inr j)) +
+            (SignSchurHandoff.observations M B s (Sum.inl j) -
+             SignSchurHandoff.observations M B s (Sum.inr j))) / 2)) := by
+  ext s j
+  cases s <;>
+    simp [observedFrame, SignSchurHandoff.observations, Matrix.fromBlocks] <;>
+    push_cast <;> ring
+
 /-- The fixed difference of the two physical decoder slots. -/
 def differenceDecoder {R I K : Type*} [CommRing R]
     (L : Matrix K I R) : Matrix K (I ⊕ I) R :=
@@ -118,11 +134,14 @@ theorem native_decoder_section (R : Type*) [CommRing R] {r : ℕ}
     matrixProduct (nativeDecoder R h v₀ hne₀) (nativeSection R h v hne) = 1 := by
   unfold nativeDecoder nativeSection
   apply differenceDecoder_split
+  let L0 := (decoder h v₀ hne₀).map (Int.castRingHom R)
+  let J0 := (layerSection h v hne).map (Int.castRingHom R)
+  have hs : (L0 * J0 : Matrix (Fin (r+1)) (Fin (r+1)) R) = 1 :=
+    decoder_section_map h v₀ hne₀ v hne
+  change (L0 * J0).submatrix Fin.succ Fin.succ = (1 : Matrix (Fin r) (Fin r) R)
+  rw [hs]
   ext i j
-  have hs := decoder_section_map (R := R) h v₀ hne₀ v hne
-  have he := congrArg (fun M : Matrix (Fin (r+1)) (Fin (r+1)) R =>
-    M i.succ j.succ) hs
-  simpa [matrixProduct, Matrix.mul_apply] using he
+  simp [Matrix.one_apply]
 
 /-- The two original star profiles in the actual observed physical rows. -/
 def nativeObservedGraph {r : ℕ} (h : Fin (r+1) → ℝ) (v : ℝ)
@@ -177,8 +196,11 @@ theorem native_pairing_minorIdeal_top (R : Type*) [CommRing R] {r : ℕ}
   have he := pairing_minorIdeal_split r (nativeDecoder R h v₀ hne₀)
     (nativeSection R h v hne) (native_decoder_section R h v₀ hne₀ v hne)
     (1 : Matrix (Fin r) (Fin r) R)
-  simpa only [nativePairing, matrixProduct, Matrix.mul_one] using
-    he.trans (minorIdeal_identity_top (R := R) r)
+  change minorIdeal r
+    (((nativeDecoder R h v₀ hne₀).transpose * (1 : Matrix (Fin r) (Fin r) R)) *
+      nativeDecoder R h v₀ hne₀) = minorIdeal r (1 : Matrix (Fin r) (Fin r) R) at he
+  rw [Matrix.mul_one] at he
+  exact he.trans (minorIdeal_identity_top (R := R) r)
 
 /-- The determinant of an actual bilinear comparison on a selected frame. -/
 def pairingDet {R I : Type*} [CommRing R] [Fintype I] {r : ℕ}
